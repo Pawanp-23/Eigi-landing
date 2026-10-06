@@ -17,8 +17,8 @@ const PANELS = [
   '12,293 492,308 478,588 12,588',
   '508,308 988,322 988,588 494,588',
 ]
-/** The rope that ties each part through the middle into the gateway, drawn once all three are in. */
-const ROPES = ['M260 190 C 380 230, 440 270, 500 300', 'M760 180 C 640 230, 560 270, 500 300', 'M250 440 C 360 380, 440 330, 500 300', 'M500 300 C 580 360, 640 410, 700 450']
+/** Once all three are in, the gutters stitch together in gold, from each edge of the page into the middle. */
+const SEAMS = ['M515 0 L500 300', 'M0 285 L500 300', 'M485 600 L500 300', 'M1000 315 L500 300']
 
 const WIDE = '(min-width: 901px)'
 const subscribe = (cb: () => void) => { const q = matchMedia(WIDE); q.addEventListener('change', cb); return () => q.removeEventListener('change', cb) }
@@ -43,7 +43,7 @@ function Panel({ on, title, n, body, color, tint, art, children }: {
 /**
  * What Eigi is, as a comic page. On wide screens the page holds still while you scroll, and the panels
  * switch on one by one (you, the sherpas, your Eigis), with speech bubbles at the crossing reacting to each.
- * When all three are in, a rope draws from each into the fourth panel: the gateway to singularity.
+ * When all three are in, the gutters stitch together in gold and the fourth panel lights up: the gateway to singularity.
  */
 export function Gateway() {
   const isWide = useWide()
@@ -81,11 +81,11 @@ export function Gateway() {
                 </header>
 
                 <div className={styles.page}>
-                  {/* the panel shapes, gutters and rope (wide screens only) */}
+                  {/* the panel shapes, and the gold seams that join them (wide screens only) */}
                   <svg className={styles.frame} viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
                     {PANELS.map((pts, i) => <polygon key={pts} points={pts} data-on={on(i)} style={{ '--t': i < 3 ? GATEWAY.parts[i].tint : 'var(--yellow-t)' } as CSSProperties} />)}
-                    {ROPES.map((d, i) => <m.path key={d} d={d} className={styles.rope} initial={false}
-                      animate={{ pathLength: assembled ? 1 : 0, opacity: assembled ? 1 : 0 }} transition={{ duration: 0.6, delay: assembled ? i * 0.12 : 0, ease: 'easeInOut' }} />)}
+                    {SEAMS.map((d, i) => <m.path key={d} d={d} className={styles.seam} initial={false}
+                      animate={{ pathLength: assembled ? 1 : 0, opacity: assembled ? 1 : 0 }} transition={{ duration: 0.55, delay: assembled ? i * 0.1 : 0, ease: 'easeInOut' }} />)}
                   </svg>
 
                   {GATEWAY.parts.map((part, i) => {

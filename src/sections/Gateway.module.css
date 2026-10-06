@@ -33,7 +33,7 @@
 .strip b { background: var(--ink); color: var(--snow); padding: 5px 10px; transition: background 0.3s; }
 .strip b[data-done='true'] { background: var(--green); }
 
-/* ---------- the page: panel shapes, gutters, and the rope ---------- */
+/* ---------- the page: panel shapes, gutters, and the gold seams ---------- */
 .page { position: relative; height: var(--fh); }
 .frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .frame polygon {
@@ -41,7 +41,7 @@
   transition: fill 0.5s ease;
 }
 .frame polygon[data-on='true'] { fill: var(--t); }
-.rope { fill: none; stroke: var(--ink); stroke-width: 2.5px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.seam { fill: none; stroke: var(--yellow); stroke-width: 7px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 
 /* where each panel's content sits, inside its slanted shape */
 .slot { position: absolute; z-index: 1; }
@@ -118,6 +118,10 @@
   .checklist li, .done li { font-size: 11.5px; }
   .checklist li { padding: 4px 8px; }
   .card { width: min(220px, 100%); }
+  .chrome { padding: 5px 8px; }
+  .cardLine { padding: 7px 10px 6px; font-size: 12.5px; }
+  .approve, .edit { padding: 3px 10px; font-size: 12px; }
+  .tiles li { width: 34px; height: 34px; }
 }
 
 /* phones and tablets: a stack of comic panels, each switching on as you reach it */
