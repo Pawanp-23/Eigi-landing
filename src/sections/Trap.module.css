@@ -41,7 +41,7 @@
 .slot { position: absolute; z-index: 1; }
 .slotCustomers { left: 2.5%; top: 3.5%; width: 95%; height: 20%; }
 .slotHire { left: 2.4%; top: 30.5%; width: 41.5%; height: 66%; }
-.slotEigi { left: 49.4%; top: 32%; width: 48.2%; height: 64.5%; }
+.slotEigi { left: 49.4%; top: 34.5%; width: 48.2%; height: 62%; }
 
 /* your customers */
 .customers { height: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: center; padding: 0 10px; }
@@ -92,7 +92,7 @@
 .eigiName { font: 700 14px var(--font-display); }
 .eigiLoad { font: 500 10.5px var(--font-mono); color: var(--ink-2); }
 
-.bubbles { position: absolute; left: 47.6%; top: 28.5%; translate: -50% -50%; z-index: 5; pointer-events: none; }
+.bubbles { position: absolute; left: 46.5%; top: 26%; translate: -50% -50%; z-index: 5; pointer-events: none; }
 .bubble {
   border-radius: 50%; padding: 14px 22px; min-width: 170px; max-width: 230px; text-align: center; box-shadow: 4px 4px 0 var(--ink);
   font: 700 12.5px/1.35 var(--font-mono); letter-spacing: 0.05em; text-transform: uppercase; rotate: -3deg;
