@@ -4,7 +4,7 @@ import { buddy } from '../content/site.ts'
 import { WHY } from '../content/why.ts'
 import styles from './Why.module.css'
 
-/** Why Eigi, part 1: the questions founders already ask themselves, each flipping to how Eigi takes it. */
+/** Why Eigi, part 1: the questions founders already ask themselves, each turning over (on hover, or a tap) to how Eigi takes it. */
 export function Why() {
   const [mine, setMine] = useState<ReadonlySet<number>>(new Set())
   const toggle = (i: number) => {
@@ -36,7 +36,7 @@ export function Why() {
               <span className={styles.back}>
                 <span className={styles.area}>How Eigi takes it</span>
                 <span className={styles.answer}>{q.answer}</span>
-                <span className={styles.tap}>✓ That’s us</span>
+                <span className={styles.tap}>{mine.has(i) ? '✓ That’s us' : 'That’s us'}</span>
               </span>
             </button>
           </li>)}

@@ -7,7 +7,7 @@
 export const WHY = {
   eyebrow: 'Sound familiar?',
   title: ['You didn’t start a company to', 'run its operations.'],
-  lede: 'We know your business, the work behind it, and what it’s quietly costing you. Tap the ones that sound like your week.',
+  lede: 'We know your business, the work behind it, and what it’s quietly costing you. Mark the ones that sound like your week.',
   questions: [
     { area: 'Hiring', ask: 'Hiring for growth, or for a broken system?', answer: 'Fix the system first. Your Eigi takes the repeat work, so your next hire is for growth.' },
     { area: 'Follow-ups', ask: 'If you don’t follow up, nobody does.', answer: 'Your Eigi chases every lead, invoice and reply, every day, and brings you only what needs you.' },
@@ -16,7 +16,7 @@ export const WHY = {
     { area: 'Growth', ask: 'Customers double. Your team doesn’t. What breaks first: the team, or the customers?', answer: 'Neither. Eigi grows with the work, not with your headcount.' },
   ],
   tally: {
-    none: 'Tap the ones that sound like your company.',
+    none: 'Mark the ones that sound like your company.',
     some: 'You’re not behind. You’re carrying too much on your own.',
     all: 'You’re exactly who we built Eigi for.',
   },
