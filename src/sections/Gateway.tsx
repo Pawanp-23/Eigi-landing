@@ -31,7 +31,8 @@ function scene(p: number, t: number) {
     z: Math.sin(b.angle + spin) * r * 0.85,
     w: 1,
   }))
-  const pull = (0.2 + 0.16 * come + 0.22 * merge) * (1 - 0.65 * wave)
+  // each body's pull; when all three sit together their wells add up, so this stays modest
+  const pull = (0.13 + 0.05 * come + 0.06 * merge) * (1 - 0.7 * wave)
   const spread = 0.34 - 0.12 * merge + 0.1 * wave
   const step = wave > 0.3 ? 3 : merge > 0.5 ? 2 : come > 0.3 ? 1 : 0
   return { come, merge, wave, bodies, pull, spread, step }
@@ -71,7 +72,7 @@ export function Gateway() {
     const draw = (now: number) => {
       const s = scene(p, calm ? 0 : (now - start) / 1000)
       const phone = w < 700
-      const view: View = { cx: w / 2, cy: h * (phone ? 0.6 : 0.58), scale: Math.min(w * (phone ? 0.46 : 0.34), h * 0.5) }
+      const view: View = { cx: w / 2, cy: h * (phone ? 0.56 : 0.5), scale: Math.min(w * (phone ? 0.46 : 0.34), h * 0.48) }
       const wave = { r: s.wave * 2.6, amp: 0.07 * Math.sin(Math.PI * Math.min(1, s.wave * 1.15)) }
       const at = (x: number, z: number) => project(x, z, depthAt(x, z, s.bodies, s.spread, s.pull, wave), view)
 
