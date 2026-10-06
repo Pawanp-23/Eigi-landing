@@ -71,7 +71,7 @@
   .hiring::after { content: 'Hiring'; }
   .talk { padding: 9px 12px; font-size: 13px; }
   .toggle { padding: 9px 11px; font-size: 0; gap: 0; }   /* icon only; the label is still read out */
-  .menu { right: 12px; width: calc(100vw - 24px); grid-template-columns: 1fr; padding: 18px; }
+  .menu { right: 12px; width: calc(100vw - 24px); grid-template-columns: 1fr; gap: 20px; padding: 18px; }
   .start ul { grid-template-columns: 1fr; }
 }
 @media (max-width: 380px) { .brand { width: 70px; } .talk { padding: 9px 10px; font-size: 12px; } }
