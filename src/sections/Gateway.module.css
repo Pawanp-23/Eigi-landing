@@ -107,9 +107,9 @@
   .copy h2 { font-size: clamp(32px, 9vw, 48px); }
   .copy :global(.lede) { display: none; }
   .steps { margin-top: 2px; }
-  .steps li { border-left: 0; padding: 0; grid-template-columns: auto auto; justify-content: center; }
+  .steps li { border-left: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 2px 8px; }
   .steps li:not([data-state='now']) { display: none; }
-  .text { grid-column: 1 / -1; max-width: 34ch; }
+  .text { flex-basis: 100%; max-width: 34ch; margin-inline: auto; }
   .part i { display: none; }
   .stats { grid-template-columns: 1fr; }
 }
