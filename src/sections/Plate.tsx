@@ -1,61 +1,76 @@
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from 'react'
-import { JOBS, PAINS, PLATE } from '../content/plate.ts'
-import { ROLE_ORDER, ROLES, type Role } from '../content/site.ts'
-import styles from './Plate.module.css'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { JOBS, PAINS, PLATE, WAVES } from '../content/plate.ts'
+import { buddy, ROLE_ORDER, ROLES } from '../content/site.ts'
 import { track } from '../lib/analytics.ts'
+import { prefersReducedMotion } from '../lib/motion.ts'
+import styles from './Plate.module.css'
 
-interface Drag { i: number; x: number; y: number; dx: number; dy: number; moved: boolean }
+/** How long a group of jobs takes to fly to its Eigi (each card a beat after the last), and the pause before the next group. */
+const FLIGHT = 620
+const STAGGER = 80
+const LANDED = FLIGHT + STAGGER * 2
+const BREATH = 260
+const tilt = (i: number) => ((i * 47) % 11) - 5
 
-/** Find the Eigi dock under the pointer, if any. */
-const dockAt = (x: number, y: number) =>
-  (document.elementsFromPoint(x, y).find(el => (el as HTMLElement).dataset?.dock) as HTMLElement | undefined)?.dataset.dock as Role | undefined
+interface Flight { i: number; x: number; y: number; w: number; dx: number; dy: number }
 
 /**
- * Sound familiar? + First jobs, as a game: the founder's plate is piled with jobs.
- * Drag each one to the Eigi who should own it (or tap a job, then tap an Eigi).
+ * Sound familiar? + First jobs: the founder's plate is piled with jobs. Once the plate is on screen,
+ * the jobs leave by themselves, one Eigi's group at a time, for the Eigi who should own them. When the plate
+ * is clear, the visitor is invited to start. It pauses while scrolled away, so nobody misses it.
  */
 export function Plate() {
-  const [placed, setPlaced] = useState<Record<number, Role>>({})
-  const [selected, setSelected] = useState<number | null>(null)
-  const [drag, setDrag] = useState<Drag | null>(null)
-  const [over, setOver] = useState<Role | null>(null)
-  const [nudge, setNudge] = useState<{ i: number; text: string } | null>(null)
-  const nudgeTimer = useRef(0)
+  const [sent, setSent] = useState(() => (prefersReducedMotion() ? WAVES.length : 0))
+  const [flights, setFlights] = useState<Flight[] | null>(null)
+  const [inView, setInView] = useState(() => typeof IntersectionObserver === 'undefined')
+  const board = useRef<HTMLDivElement>(null)
 
-  const left = JOBS.map((_, i) => i).filter(i => placed[i] === undefined)
-  const done = left.length === 0
-  useEffect(() => { if (done) track('plate_cleared') }, [done])
+  useEffect(() => {
+    const el = board.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.35 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
 
-  const hand = (i: number, role: Role) => {
-    setSelected(null)
-    if (JOBS[i].role === role) {
-      setPlaced(p => ({ ...p, [i]: role }))
-      setNudge(null)
-    } else {
-      clearTimeout(nudgeTimer.current)
-      setNudge({ i, text: `Close! That’s one for your ${ROLES[JOBS[i].role].short} Eigi.` })
-      nudgeTimer.current = window.setTimeout(() => setNudge(null), 2200)
-    }
-  }
+  // One group per step: lift its jobs off the plate, fly them to their Eigi, then land them there.
+  useEffect(() => {
+    if (!inView || flights || sent >= WAVES.length) return
+    const t = window.setTimeout(() => {
+      const root = board.current
+      const dock = root?.querySelector(`[data-dock="${JOBS[WAVES[sent][0]].role}"]`)
+      if (!root || !dock) { setSent(s => s + 1); return }
+      const b = root.getBoundingClientRect(), d = dock.getBoundingClientRect()
+      setFlights(WAVES[sent].flatMap(i => {
+        const job = root.querySelector(`[data-job="${i}"]`)
+        if (!job) return []
+        const j = job.getBoundingClientRect()
+        return [{
+          i, x: j.left - b.left, y: j.top - b.top, w: j.width,
+          dx: d.left + d.width / 2 - (j.left + j.width / 2), dy: d.top + d.height / 2 - (j.top + j.height / 2),
+        }]
+      }))
+    }, sent === 0 ? 450 : BREATH)
+    return () => clearTimeout(t)
+  }, [inView, flights, sent])
 
-  const down = (i: number) => (e: RPointerEvent<HTMLButtonElement>) => {
-    if (e.button !== 0) return
-    e.currentTarget.setPointerCapture(e.pointerId)
-    setDrag({ i, x: e.clientX, y: e.clientY, dx: 0, dy: 0, moved: false })
-  }
-  const move = (e: RPointerEvent<HTMLButtonElement>) => {
-    if (!drag) return
-    const dx = e.clientX - drag.x, dy = e.clientY - drag.y
-    setDrag({ ...drag, dx, dy, moved: drag.moved || Math.hypot(dx, dy) > 6 })
-    setOver(dockAt(e.clientX, e.clientY) ?? null)
-  }
-  const up = (e: RPointerEvent<HTMLButtonElement>) => {
-    if (!drag) return
-    const role = drag.moved ? dockAt(e.clientX, e.clientY) : undefined
-    if (role) hand(drag.i, role)
-    else if (!drag.moved) setSelected(s => (s === drag.i ? null : drag.i))
-    setDrag(null); setOver(null)
-  }
+  // Land the group when its flight ends. This isn't tied to the animation finishing, which a hidden tab can hold back.
+  useEffect(() => {
+    if (!flights) return
+    const t = window.setTimeout(() => {
+      setFlights(null)
+      setSent(s => {
+        if (s + 1 === WAVES.length) track('plate_cleared')
+        return s + 1
+      })
+    }, LANDED)
+    return () => clearTimeout(t)
+  }, [flights])
+
+  const landed = WAVES.slice(0, sent).flat()
+  const gone = new Set([...landed, ...(flights ?? []).map(f => f.i)])
+  const left = JOBS.length - landed.length
+  const done = left === 0
 
   return (
     <section id="plate" className={`section ${styles.section}`} aria-labelledby="plate-title">
@@ -69,60 +84,61 @@ export function Plate() {
             <p className="lede">{PLATE.lede}</p>
             <p className={styles.meter} aria-live="polite">
               <span>Jobs still on your plate</span>
-              <b>{left.length}</b>
-              <i style={{ '--fill': `${(left.length / JOBS.length) * 100}%` } as CSSProperties} />
+              <b>{left}</b>
+              <i style={{ '--fill': `${(left / JOBS.length) * 100}%` } as CSSProperties} />
             </p>
           </div>
         </div>
 
-        <div className={styles.board}>
+        <div className={styles.board} ref={board}>
           <div className={styles.plate} data-done={done}>
-            {!done && <p className={styles.thought}>“{PAINS[left.length % PAINS.length]}”</p>}
             {done
               ? <div className={styles.clear}>
+                  <span className={styles.tick} aria-hidden="true">✓</span>
                   <p>{PLATE.done} <span className="serif">you.</span></p>
-                  <button type="button" className="btn ghost" onClick={() => setPlaced({})}>Pile it back on ↺</button>
+                  <div className={styles.actions}>
+                    <a className="btn ink" href={buddy(PLATE.cta.text, PLATE.cta.ref)} target="_blank" rel="noopener noreferrer">{PLATE.cta.label} ↗</a>
+                    <button type="button" className={styles.again} onClick={() => setSent(0)}>{PLATE.again} ↺</button>
+                  </div>
                 </div>
-              : <ul className={styles.pile}>
-                  {left.map((i, n) => {
-                    const dragging = drag?.i === i
-                    return <li key={i} style={{ '--r': `${((i * 47) % 11) - 5}deg`, '--z': dragging ? 20 : n } as CSSProperties}>
-                      <button
-                        type="button"
-                        className={styles.job}
-                        data-selected={selected === i}
-                        data-dragging={dragging}
-                        data-shake={nudge?.i === i}
-                        style={dragging ? { transform: `translate(${drag.dx}px, ${drag.dy}px) rotate(0deg) scale(1.05)` } : undefined}
-                        onPointerDown={down(i)} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDrag(null)}
-                        onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelected(s => (s === i ? null : i)) } }}
-                        aria-pressed={selected === i}
-                      >{JOBS[i].task}</button>
-                    </li>
-                  })}
-                </ul>}
-            {nudge && <p className={styles.nudge} role="status">{nudge.text}</p>}
+              : <>
+                  <p className={styles.thought}>“{PAINS[left % PAINS.length]}”</p>
+                  <ul className={styles.pile}>
+                    {JOBS.map((job, i) =>
+                      <li key={i} data-job={i} data-gone={gone.has(i)} style={{ '--r': `${tilt(i)}deg` } as CSSProperties}>
+                        <span className={styles.job}>{job.task}</span>
+                      </li>)}
+                  </ul>
+                </>}
           </div>
+
+          {flights?.map((f, n) => <span
+            key={f.i}
+            className={`${styles.job} ${styles.flying}`}
+            aria-hidden="true"
+            style={{
+              left: f.x, top: f.y, width: f.w,
+              '--r': `${tilt(f.i)}deg`, '--dx': `${f.dx}px`, '--dy': `${f.dy}px`,
+              '--c': ROLES[JOBS[f.i].role].color, '--flight': `${FLIGHT}ms`, '--delay': `${n * STAGGER}ms`,
+            } as CSSProperties}
+          >{JOBS[f.i].task}</span>)}
 
           <ul className={styles.docks} aria-label="Your Eigis">
             {ROLE_ORDER.map(role => {
-              const mine = Object.entries(placed).filter(([, r]) => r === role).map(([i]) => JOBS[Number(i)].task)
+              const mine = landed.filter(i => JOBS[i].role === role).map(i => JOBS[i].task)
               return <li key={role}>
-                <button
-                  type="button"
+                <div
                   data-dock={role}
-                  data-over={over === role}
-                  data-ready={selected !== null}
+                  data-busy={mine.length > 0}
                   className={styles.dock}
                   style={{ '--c': ROLES[role].color, '--t': ROLES[role].tint } as CSSProperties}
-                  onClick={() => selected !== null && hand(selected, role)}
                   aria-label={`${ROLES[role].name}, ${mine.length} of 3 jobs`}
                 >
                   <span className={styles.avatar} aria-hidden="true">{ROLES[role].mark}</span>
                   <span className={styles.name}>{ROLES[role].name}</span>
-                  <span className={styles.count}>{mine.length}/3</span>
+                  <span key={mine.length} className={styles.count}>{mine.length}/3</span>
                   <span className={styles.taken}>{mine.map(t => <em key={t}>{t}</em>)}</span>
-                </button>
+                </div>
               </li>
             })}
           </ul>
