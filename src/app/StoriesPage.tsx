@@ -8,7 +8,7 @@ export function StoriesPage() {
   useLookAt()
   return <>
     <Nav page="stories" />
-    <main id="top">
+    <main id="top" data-paper>
       <Stories />
     </main>
     <Footer />

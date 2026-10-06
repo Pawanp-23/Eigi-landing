@@ -206,6 +206,14 @@
 /* ---------- the pause: on wide screens the computer holds still while the scroll walks through the apps ---------- */
 @media (min-width: 901px) {
   .pin { height: 340svh; }
-  .stage { position: sticky; top: calc(var(--nav-h) + 2svh); }
-  .screen { height: min(430px, calc(100svh - var(--nav-h) - 250px)); }
+  /* the whole computer, bezel to stand, fills the screen at a desktop size: the display takes the height left
+     after the menu, frame, stand and caption (--sh), and the width follows at a desktop ratio */
+  .stage {
+    --sh: clamp(380px, calc(100svh - var(--nav-h) - 196px), 680px);
+    position: sticky; top: calc(var(--nav-h) + 14px);
+  }
+  .device { max-width: min(1240px, calc(var(--sh) * 1.78 + 28px)); }
+  .screen { height: var(--sh); }
+  .window { width: min(900px, calc(100% - 48px)); top: 28px; height: calc(100% - 136px); }
+  .caption { margin-top: 14px; max-width: min(1240px, calc(var(--sh) * 1.78 + 28px)); }
 }

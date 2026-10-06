@@ -9,7 +9,7 @@ export function HumansPage() {
   useLookAt()
   return <>
     <Nav page="humans" />
-    <main id="top">
+    <main id="top" data-paper>
       <section className={`section ${styles.mission}`} aria-labelledby="humans-title">
         <div className={`wrap ${styles.missionGrid}`}>
           <div className={styles.intro}>
@@ -18,9 +18,9 @@ export function HumansPage() {
             <p className={styles.promise}>We’re on a mission to make AI work for everyone.</p>
           </div>
           <div className={styles.story}>
-            <p>We believe this is the most transformational time in the history of humanity. A technology this consequential should help better our society.</p>
+            <p>AI is changing how work gets done, faster than most businesses can keep up. Something this big should help better our society, not just the biggest companies.</p>
             <p>That’s why we’re building a technical tribe: people who care about turning AI’s possibilities into something useful in everyday life.</p>
-            <p>Our Sensie and Sherpas are all members of this tribe. Different roles, one shared purpose: to help people and communities move forward with AI.</p>
+            <p>Our Sensei and Sherpas are all members of this tribe. Different roles, one shared purpose: to help people and communities move forward with AI.</p>
             <a className="btn ghost" href="#people">Meet the tribe ↓</a>
           </div>
         </div>

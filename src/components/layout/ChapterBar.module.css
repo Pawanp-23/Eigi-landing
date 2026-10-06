@@ -1,5 +1,5 @@
 /* the chapter bar: seven inked segments along the bottom edge of the menu, filling as you read */
-.bar { position: fixed; z-index: 31; left: 0; right: 0; top: var(--nav-h); pointer-events: none; }
+.bar { position: fixed; z-index: 29; left: 0; right: 0; top: var(--nav-h); pointer-events: none; }
 .segments { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; padding-inline: 3px; height: 5px; }
 .segments li { position: relative; overflow: hidden; background: var(--line); border-radius: 0 0 3px 3px; }
 .segments i { position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--p, 0)); background: var(--ink); will-change: transform; }
