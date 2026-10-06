@@ -84,6 +84,7 @@ export function Gateway() {
                   </span>
                 </div>
               })}
+              <span className={styles.halo} aria-hidden="true" />
               <span className={styles.ripple} aria-hidden="true" />
               <span className={`${styles.ripple} ${styles.ripple2}`} aria-hidden="true" />
               <span className={styles.point} aria-hidden="true" />
