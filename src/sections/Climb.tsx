@@ -92,7 +92,7 @@ export function Climb() {
               <g className={styles.sky}>
                 <circle className={styles.sun} cx="470" cy="70" r="30" />
                 {[0, 1, 2, 3, 4, 5, 6, 7].map(i => <line key={i} className={styles.ray} x1="470" y1="70" x2={470 + Math.cos(i * Math.PI / 4) * 46} y2={70 + Math.sin(i * Math.PI / 4) * 46} />)}
-                <path className={styles.cloud} d="M120 92a18 18 0 0 1 34-8 14 14 0 0 1 24 10 12 12 0 0 1-2 24h-52a14 14 0 0 1-4-26z" />
+                <path className={styles.cloud} transform="translate(440 -52)" d="M120 92a18 18 0 0 1 34-8 14 14 0 0 1 24 10 12 12 0 0 1-2 24h-52a14 14 0 0 1-4-26z" />
                 <path className={styles.cloud} d="M610 150a14 14 0 0 1 26-6 11 11 0 0 1 19 8 9 9 0 0 1-2 19h-40a11 11 0 0 1-3-21z" />
               </g>
               <path className={styles.far} d="M0 420 L120 250 L210 300 L330 150 L420 230 L540 90 L640 170 L800 60 L800 420 Z" />
