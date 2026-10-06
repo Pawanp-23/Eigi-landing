@@ -1,0 +1,23 @@
+services:
+  vaani-lp:
+    build:
+      context: ./frontend/landing_page
+      dockerfile: Dockerfile
+    container_name: vaani-lp
+    image: cliniq360/vaani-lp:${IMAGE_TAG}
+    environment:
+      - MONGODB_URL=${MONGODB_URL:?Application database URI is required}
+      - DATABASE_NAME=${DATABASE_NAME:?Application database name is required}
+      - VITE_APP_BASE_URL=${VITE_APP_BASE_URL}
+      - VITE_APP_STUDIO_BASE_URL=${VITE_APP_STUDIO_BASE_URL}
+      - VITE_GOOGLE_CLIENT_ID=${VITE_GOOGLE_CLIENT_ID}
+    ports:
+      - "3000:82"
+    volumes:
+      - ./frontend/landing_page:/app/src
+      - singularity-registrations:/var/lib/eigi/singularity-registrations
+    restart: "on-failure"
+
+volumes:
+  singularity-registrations:
+    name: eigi-singularity-registrations

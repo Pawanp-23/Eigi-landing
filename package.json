@@ -10,9 +10,11 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "lint": "oxlint",
-    "test": "vitest run",
-    "check": "npm run lint && npm test && npm run build"
+    "lint": "oxlint src vite.config.ts",
+    "test": "vitest run src",
+    "check": "npm run lint && npm test && npm run build",
+    "intake": "node --env-file=.env registration/server.mjs",
+    "check:intake": "npm --prefix registration test"
   },
   "dependencies": {
     "react": "^19.3.0",

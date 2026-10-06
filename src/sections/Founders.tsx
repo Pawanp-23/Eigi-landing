@@ -6,15 +6,15 @@ import styles from './Founders.module.css'
 
 const PHOTOS = [aman, mrunmay]
 
-/** The founders, on their own: a short intro and two clean portrait cards. */
+/** Senior leadership, part of the Humans at Eigi technical tribe. */
 export function Founders() {
   return (
     <section id="people" className={`section ${styles.people}`} aria-labelledby="people-title">
       <div className={`wrap ${styles.peopleGrid}`}>
         <div className={styles.intro}>
-          <p className="eyebrow dot">Small team. Same as you.</p>
-          <h2 id="people-title">Real people. <span className="serif">In your corner.</span></h2>
-          <p className="lede">We’re building Eigi for the founders who want to do more without becoming a bigger company. We know the feeling.</p>
+          <p className="eyebrow dot">Our senior leadership</p>
+          <h2 id="people-title">Sensie. <span className="serif">Guiding the tribe.</span></h2>
+          <p className="lede">Our Sensie bring the direction and care that guide our technical tribe. Together with our Sherpas, they’re building towards one mission: making AI work for everyone.</p>
           <a className="btn ghost" href={LINKS.email}>Say hello to the team ↗</a>
         </div>
         <ul className={styles.founders}>

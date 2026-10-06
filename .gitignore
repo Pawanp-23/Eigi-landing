@@ -13,6 +13,8 @@ out/
 .turbo/
 .cache/
 coverage/
+!src/lib/
+!src/lib/**
 playwright-report/
 test-results/
 storybook-static/
@@ -29,3 +31,9 @@ pnpm-debug.log*
 # repo-specific
 Thumbs.db
 .claude/settings.local.json
+
+# Local intake data and developer exports
+.local/
+*.pdf
+applications.jsonl
+singularity-club-registrations.csv

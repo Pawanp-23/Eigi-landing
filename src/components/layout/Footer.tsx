@@ -18,7 +18,13 @@ export function Footer() {
           <a className={styles.alt} href={LINKS.email}>buddy@eigi.ai</a>
         </div>
         <nav className={styles.links} aria-label="More">
+          <a href="/singularity-club/">Singularity Club</a>
+          <a href="/careers/">We are hiring</a>
+          <a href="/humans/">Humans at Eigi</a>
           <a href="/stories/">Success stories</a>
+          <a href="/privacy-policy">Privacy policy</a>
+          <a href="/terms-of-service">Terms of service</a>
+          <a href="/data-deletion">Data deletion</a>
           <a href={LINKS.studio}>Go to Studio</a>
           <a href={LINKS.docs} target="_blank" rel="noopener noreferrer">Documentation ↗</a>
           <a href="#top">Back to the top ↑</a>

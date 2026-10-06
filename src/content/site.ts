@@ -15,7 +15,7 @@ export const ROLES: Record<Role, { name: string; short: string; mark: string; co
 export const ROLE_ORDER: readonly Role[] = ['ops', 'support', 'sales', 'finance']
 
 export const LINKS = {
-  studio: 'https://studio.eigi.ai/',
+  studio: import.meta.env.VITE_APP_STUDIO_BASE_URL || 'https://studio.eigi.ai/',
   docs: 'https://docs.eigi.ai/',
   email: 'mailto:buddy@eigi.ai',
 }
