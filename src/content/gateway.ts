@@ -1,24 +1,23 @@
-/** What Eigi is: three parts that switch on one by one as you scroll, and what you get with only some of them. */
+/**
+ * What Eigi is: three parts that, as you scroll, come together until they meet in a single point.
+ * Each part on its own falls short (from "what you've probably tried"); all three as one is the gateway.
+ */
 export const GATEWAY = {
   eyebrow: 'What Eigi is',
-  title: 'Your gateway to singularity.',
-  lede: 'Three parts, working as one. Keep scrolling and watch the door open.',
+  title: ['Three parts,', 'one point.'],
+  lede: 'You, the engineers who set it up, and the Eigis who do the work. Keep scrolling and watch them become one.',
   parts: [
-    { id: 'you', step: 'You', title: 'You', note: 'Your judgment. The final say.' },
-    { id: 'sherpa', step: 'Engineers', title: 'Forward-deployed engineers', note: 'Your sherpas. They set it up and stay.' },
-    { id: 'eigi', step: 'Eigis', title: 'Your Eigis', note: 'AI teammates that do the work.' },
+    { id: 'you', title: 'You', note: 'Your judgment. The final say.', alone: 'Just you, doing ten jobs.' },
+    { id: 'sherpa', title: 'Forward-deployed engineers', note: 'Your sherpas. They set it up and stay.', alone: 'Consultants, at enterprise pace.' },
+    { id: 'eigi', title: 'Your Eigis', note: 'AI teammates that do the work.', alone: 'A subscription and a blank chat box.' },
   ],
-  outcomes: {
-    '': 'Three parts. One door.',
-    you: 'Just you, doing ten jobs. The door stays shut.',
-    sherpa: 'Consultants. Thorough, at enterprise prices and enterprise pace.',
-    eigi: 'An AI subscription. Powerful, and a blank chat box.',
-    'you+eigi': 'Working out where AI fits is still your job.',
-    'you+sherpa': 'Good advice. Still your hands doing the work.',
-    'sherpa+eigi': 'An agency builds it and leaves. It breaks the week your process changes.',
-    'you+sherpa+eigi': 'All three, working as one. The door opens.',
-  } as Record<string, string>,
-  final: { step: 'Gateway', title: 'Gateway to singularity.', sub: 'Your business, AI-first.' },
+  steps: [
+    { label: 'Apart', text: 'On its own, each one falls short.' },
+    { label: 'Together', text: 'Any two still leave a gap: advice without hands, or tools without a plan.' },
+    { label: 'As one', text: 'All three, working as one.' },
+    { label: 'Singularity', text: 'One point, where an idea turns into work that’s done.' },
+  ],
+  final: { title: 'Gateway to singularity.', sub: 'Your business, AI-first.', cta: 'Talk to Buddy', text: 'I want my business to be AI-first. Where do we start?', ref: 'gateway' },
   vision: 'Our vision of singularity: the distance between an idea and making it happen gets smaller, every day.',
   stats: [
     { figure: '<20%', claim: 'of US businesses with four or fewer employees use AI.', source: 'US Census Bureau, BTOS, May 2026', href: 'https://www.census.gov/library/stories/2026/05/ai-use-businesses.html' },
