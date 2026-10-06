@@ -1,6 +1,6 @@
 import { ROLE_ORDER, type Role } from './site.ts'
 
-/** First jobs: the founder's week, as cards that leave the plate one by one for the Eigi who owns them. */
+/** First jobs: the founder's week, as cards that leave the plate in groups for the Eigi who owns them. */
 export const PLATE = {
   eyebrow: 'Picture it in your week',
   title: ['Before you hire for it,', 'hand it to an Eigi.'],
@@ -34,6 +34,5 @@ export const PAINS = [
   'You ran the company this week. You didn’t build it.',
 ]
 
-/** The order jobs leave the plate: one for each Eigi in turn, so all four start working together. */
-const byRole = ROLE_ORDER.map(role => JOBS.flatMap((job, i) => (job.role === role ? [i] : [])))
-export const HANDOFF: readonly number[] = byRole[0].flatMap((_, k) => byRole.map(jobs => jobs[k]))
+/** The jobs leave the plate in groups, one Eigi's three at a time, in the order the Eigis are shown. */
+export const WAVES: readonly (readonly number[])[] = ROLE_ORDER.map(role => JOBS.flatMap((job, i) => (job.role === role ? [i] : [])))

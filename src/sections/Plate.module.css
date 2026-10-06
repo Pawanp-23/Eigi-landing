@@ -40,10 +40,10 @@
   box-shadow: 0 10px 18px -14px rgba(23,33,31,.55);
 }
 
-/* the job on its way: lifts off the plate, tips straight, and shrinks into its Eigi */
+/* jobs on their way: a group lifts off the plate together, tips straight, and shrinks into its Eigi */
 .flying {
   position: absolute; z-index: 5; pointer-events: none; text-align: center;
-  border-color: var(--c); animation: fly var(--flight) cubic-bezier(.5,0,.3,1) forwards;
+  border-color: var(--c); animation: fly var(--flight) cubic-bezier(.5,0,.3,1) var(--delay, 0ms) both;
 }
 @keyframes fly {
   0% { transform: rotate(var(--r)); }

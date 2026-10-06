@@ -1,25 +1,27 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { HANDOFF, JOBS, PAINS, PLATE } from '../content/plate.ts'
+import { JOBS, PAINS, PLATE, WAVES } from '../content/plate.ts'
 import { buddy, ROLE_ORDER, ROLES } from '../content/site.ts'
 import { track } from '../lib/analytics.ts'
 import { prefersReducedMotion } from '../lib/motion.ts'
 import styles from './Plate.module.css'
 
-/** How long a job takes to fly to its Eigi, and the breath before the next one leaves. */
+/** How long a group of jobs takes to fly to its Eigi (each card a beat after the last), and the pause before the next group. */
 const FLIGHT = 620
-const BREATH = 180
+const STAGGER = 80
+const LANDED = FLIGHT + STAGGER * 2
+const BREATH = 260
 const tilt = (i: number) => ((i * 47) % 11) - 5
 
 interface Flight { i: number; x: number; y: number; w: number; dx: number; dy: number }
 
 /**
  * Sound familiar? + First jobs: the founder's plate is piled with jobs. Once the plate is on screen,
- * the jobs leave by themselves, one at a time, each for the Eigi who should own it. When the plate
+ * the jobs leave by themselves, one Eigi's group at a time, for the Eigi who should own them. When the plate
  * is clear, the visitor is invited to start. It pauses while scrolled away, so nobody misses it.
  */
 export function Plate() {
-  const [sent, setSent] = useState(() => (prefersReducedMotion() ? JOBS.length : 0))
-  const [flight, setFlight] = useState<Flight | null>(null)
+  const [sent, setSent] = useState(() => (prefersReducedMotion() ? WAVES.length : 0))
+  const [flights, setFlights] = useState<Flight[] | null>(null)
   const [inView, setInView] = useState(() => typeof IntersectionObserver === 'undefined')
   const board = useRef<HTMLDivElement>(null)
 
@@ -31,39 +33,43 @@ export function Plate() {
     return () => io.disconnect()
   }, [])
 
-  // One job per step: lift it off the plate, fly it to its dock, then land it there.
+  // One group per step: lift its jobs off the plate, fly them to their Eigi, then land them there.
   useEffect(() => {
-    if (!inView || flight || sent >= JOBS.length) return
+    if (!inView || flights || sent >= WAVES.length) return
     const t = window.setTimeout(() => {
-      const i = HANDOFF[sent]
       const root = board.current
-      const job = root?.querySelector(`[data-job="${i}"]`)
-      const dock = root?.querySelector(`[data-dock="${JOBS[i].role}"]`)
-      if (!root || !job || !dock) { setSent(s => s + 1); return }
-      const b = root.getBoundingClientRect(), j = job.getBoundingClientRect(), d = dock.getBoundingClientRect()
-      setFlight({
-        i, x: j.left - b.left, y: j.top - b.top, w: j.width,
-        dx: d.left + d.width / 2 - (j.left + j.width / 2), dy: d.top + d.height / 2 - (j.top + j.height / 2),
-      })
+      const dock = root?.querySelector(`[data-dock="${JOBS[WAVES[sent][0]].role}"]`)
+      if (!root || !dock) { setSent(s => s + 1); return }
+      const b = root.getBoundingClientRect(), d = dock.getBoundingClientRect()
+      setFlights(WAVES[sent].flatMap(i => {
+        const job = root.querySelector(`[data-job="${i}"]`)
+        if (!job) return []
+        const j = job.getBoundingClientRect()
+        return [{
+          i, x: j.left - b.left, y: j.top - b.top, w: j.width,
+          dx: d.left + d.width / 2 - (j.left + j.width / 2), dy: d.top + d.height / 2 - (j.top + j.height / 2),
+        }]
+      }))
     }, sent === 0 ? 450 : BREATH)
     return () => clearTimeout(t)
-  }, [inView, flight, sent])
+  }, [inView, flights, sent])
 
-  // Land the job when its flight ends. This isn't tied to the animation finishing, which a hidden tab can hold back.
+  // Land the group when its flight ends. This isn't tied to the animation finishing, which a hidden tab can hold back.
   useEffect(() => {
-    if (!flight) return
+    if (!flights) return
     const t = window.setTimeout(() => {
-      setFlight(null)
+      setFlights(null)
       setSent(s => {
-        if (s + 1 === JOBS.length) track('plate_cleared')
+        if (s + 1 === WAVES.length) track('plate_cleared')
         return s + 1
       })
-    }, FLIGHT)
+    }, LANDED)
     return () => clearTimeout(t)
-  }, [flight])
+  }, [flights])
 
-  const gone = new Set(HANDOFF.slice(0, sent))
-  const left = JOBS.length - sent
+  const landed = WAVES.slice(0, sent).flat()
+  const gone = new Set([...landed, ...(flights ?? []).map(f => f.i)])
+  const left = JOBS.length - landed.length
   const done = left === 0
 
   return (
@@ -99,26 +105,27 @@ export function Plate() {
                   <p className={styles.thought}>“{PAINS[left % PAINS.length]}”</p>
                   <ul className={styles.pile}>
                     {JOBS.map((job, i) =>
-                      <li key={i} data-job={i} data-gone={gone.has(i) || flight?.i === i} style={{ '--r': `${tilt(i)}deg` } as CSSProperties}>
+                      <li key={i} data-job={i} data-gone={gone.has(i)} style={{ '--r': `${tilt(i)}deg` } as CSSProperties}>
                         <span className={styles.job}>{job.task}</span>
                       </li>)}
                   </ul>
                 </>}
           </div>
 
-          {flight && <span
+          {flights?.map((f, n) => <span
+            key={f.i}
             className={`${styles.job} ${styles.flying}`}
             aria-hidden="true"
             style={{
-              left: flight.x, top: flight.y, width: flight.w,
-              '--r': `${tilt(flight.i)}deg`, '--dx': `${flight.dx}px`, '--dy': `${flight.dy}px`,
-              '--c': ROLES[JOBS[flight.i].role].color, '--flight': `${FLIGHT}ms`,
+              left: f.x, top: f.y, width: f.w,
+              '--r': `${tilt(f.i)}deg`, '--dx': `${f.dx}px`, '--dy': `${f.dy}px`,
+              '--c': ROLES[JOBS[f.i].role].color, '--flight': `${FLIGHT}ms`, '--delay': `${n * STAGGER}ms`,
             } as CSSProperties}
-          >{JOBS[flight.i].task}</span>}
+          >{JOBS[f.i].task}</span>)}
 
           <ul className={styles.docks} aria-label="Your Eigis">
             {ROLE_ORDER.map(role => {
-              const mine = HANDOFF.slice(0, sent).filter(i => JOBS[i].role === role).map(i => JOBS[i].task)
+              const mine = landed.filter(i => JOBS[i].role === role).map(i => JOBS[i].task)
               return <li key={role}>
                 <div
                   data-dock={role}

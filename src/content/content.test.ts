@@ -9,7 +9,7 @@ import * as site from './site.ts'
 import * as stories from './stories.ts'
 import * as why from './why.ts'
 import { roleFor, SCRIPTS, scriptFor } from './hero.ts'
-import { HANDOFF, JOBS } from './plate.ts'
+import { JOBS, WAVES } from './plate.ts'
 import { buddy } from './site.ts'
 import { CUSTOMER_STOPS, eigisFor, hiresFor } from './why.ts'
 
@@ -71,9 +71,9 @@ describe('handing a job to an Eigi', () => {
     expect(['ops', 'support', 'sales', 'finance'].map(count)).toEqual([3, 3, 3, 3])
   })
 
-  it('hands every job off exactly once, one for each Eigi in turn', () => {
-    expect([...HANDOFF].sort((a, b) => a - b)).toEqual(JOBS.map((_, i) => i))
-    expect(HANDOFF.map(i => JOBS[i].role).slice(0, 8)).toEqual(['ops', 'support', 'sales', 'finance', 'ops', 'support', 'sales', 'finance'])
+  it('hands every job off exactly once, in one group per Eigi', () => {
+    expect(WAVES.flat().sort((a, b) => a - b)).toEqual(JOBS.map((_, i) => i))
+    expect(WAVES.map(wave => new Set(wave.map(i => JOBS[i].role)).size)).toEqual([1, 1, 1, 1])
   })
 })
 
