@@ -11,17 +11,14 @@
 }
 
 .track { height: 340svh; }
-.stage {
-  --fh: min(620px, calc(100svh - var(--nav-h) - 190px));   /* the comic page's height */
-  position: sticky; top: var(--nav-h); height: calc(100svh - var(--nav-h));
-  display: grid; align-items: center;
-}
-.inner { width: 100%; }
+.stage { position: sticky; top: var(--nav-h); height: calc(100svh - var(--nav-h)); }
+/* header, page, strip: the comic page takes whatever height the header leaves, so it always fits the screen */
+.inner { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding-block: clamp(14px, 3svh, 32px) clamp(10px, 2svh, 20px); }
 
 /* ---------- header and strip ---------- */
 .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 12px 40px; align-items: end; margin-bottom: 16px; }
 .top > div { display: grid; gap: 10px; }
-.top h2 { font-size: clamp(30px, min(3.8vw, 6svh), 54px); }
+.top h2 { font-size: clamp(28px, min(3.6vw, 5.6svh), 52px); }
 .lede { font-size: 15.5px; line-height: 1.5; color: var(--ink-2); max-width: 48ch; }
 
 .strip { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; font: 600 11.5px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
@@ -29,7 +26,7 @@
 .strip b[data-done='true'] { background: var(--green); }
 
 /* ---------- the page ---------- */
-.page { position: relative; height: var(--fh); }
+.page { position: relative; height: 100%; max-height: 640px; align-self: center; }
 .frame { position: absolute; inset: 0; width: 100%; height: 100%; }
 .frame polygon {
   fill: var(--paper); stroke: var(--ink); stroke-width: 2.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke;
@@ -138,6 +135,7 @@
 @media (max-width: 900px) {
   .track { height: auto; }
   .stage { position: static; height: auto; padding-top: clamp(56px, 9vw, 88px); }
+  .inner { height: auto; display: block; padding: 0 var(--gutter); }
   .frame, .bubbles { display: none; }
   .top { grid-template-columns: minmax(0, 1fr); margin-bottom: 22px; }
   .lede { display: block; }
