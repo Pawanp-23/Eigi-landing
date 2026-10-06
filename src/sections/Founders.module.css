@@ -1,4 +1,4 @@
-.people { background: var(--snow); border-top: 1px solid var(--line); }
+.people { background-color: var(--snow); border-top: 1px solid var(--line); }
 .peopleGrid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
 @media (max-width: 900px) { .peopleGrid { grid-template-columns: minmax(0, 1fr); } }
 .intro { display: grid; gap: 20px; justify-items: start; }
@@ -15,7 +15,7 @@
 .about p { font-size: 14px; line-height: 1.5; color: var(--ink-2); }
 .role {
   justify-self: start; font: 500 11px var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--ink); background: var(--snow); border: 1px solid var(--line); padding: 4px 9px; border-radius: 999px;
+  color: var(--ink); background: var(--snow); border: var(--ink-line); padding: 4px 9px; border-radius: 999px;
 }
 @media (max-width: 520px) {
   .founders { gap: 10px; }

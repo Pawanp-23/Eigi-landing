@@ -41,7 +41,7 @@ export function ClubPage() {
           <p className={styles.date}><time dateTime="2026-10-19">19 October 2026</time><span>IIM Nagpur · Nagpur</span></p>
           <div className={styles.copy}>
             <h2>A new era. A different kind of builder.</h2>
-            <p>We believe AI is opening one of the most transformational chapters in human history. As intelligence becomes more accessible, we see a path towards abundance: tackling humanity’s hardest challenges and meeting more of our shared needs.</p>
+            <p>AI is putting expert-level help within reach of anyone with an idea. As it gets cheaper and easier to use, we see a path towards abundance: hard problems solved faster, and more of what people need within reach.</p>
             <p>The companies of tomorrow can look different. Individuals and entrepreneurs can take the helm, build ambitious businesses with lean teams, and keep control of their ship.</p>
             <p>Eigi Singularity Club is a community for that mindset. For people who want to build boldly, learn together, and help this technology better our society.</p>
           </div>

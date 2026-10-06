@@ -24,8 +24,8 @@ ol, ul { padding: 0; list-style: none; }
 
 .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
 .section { padding-block: clamp(72px, 8vw, 120px); }
-/* every landing section sits on the same faintly dotted paper */
-main[data-parallax] > section { background-image: var(--dots); background-size: 18px 18px; }
+/* every section of the light pages sits on the same faintly dotted paper */
+main[data-paper] > section { background-image: var(--dots); background-size: 18px 18px; }
 
 h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
 h2 { font-size: clamp(38px, 5.2vw, 72px); line-height: 0.98; letter-spacing: -0.045em; font-weight: 600; }

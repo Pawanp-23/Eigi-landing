@@ -20,7 +20,7 @@ export function App() {
   return <>
     <Nav />
     <ChapterBar />
-    <main id="top" data-parallax>
+    <main id="top" data-parallax data-paper>
       <Hero />
       <Why />
       <Trap />

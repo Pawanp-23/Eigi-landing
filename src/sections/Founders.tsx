@@ -13,8 +13,8 @@ export function Founders() {
       <div className={`wrap ${styles.peopleGrid}`}>
         <div className={styles.intro}>
           <p className="eyebrow dot">Our senior leadership</p>
-          <h2 id="people-title">Sensie. <span className="serif">Guiding the tribe.</span></h2>
-          <p className="lede">Our Sensie bring the direction and care that guide our technical tribe. Together with our Sherpas, they’re building towards one mission: making AI work for everyone.</p>
+          <h2 id="people-title">Sensei. <span className="serif">Guiding the tribe.</span></h2>
+          <p className="lede">Our Sensei bring the direction and care that guide our technical tribe. Together with our Sherpas, they’re building towards one mission: making AI work for everyone.</p>
           <a className="btn ghost" href={LINKS.email}>Say hello to the team ↗</a>
         </div>
         <ul className={styles.founders}>
