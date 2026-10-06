@@ -18,7 +18,7 @@ const PANELS = [
   '508,308 988,322 988,588 494,588',
 ]
 /** Once all three are in, the gutters stitch together in gold, from each edge of the page into the middle. */
-const SEAMS = ['M515 0 L500 300', 'M0 285 L500 300', 'M485 600 L500 300', 'M1000 315 L500 300']
+const SEAMS = ['M514 12 L500 300', 'M12 285 L500 300', 'M486 588 L500 300', 'M988 315 L500 300']
 
 const WIDE = '(min-width: 901px)'
 const subscribe = (cb: () => void) => { const q = matchMedia(WIDE); q.addEventListener('change', cb); return () => q.removeEventListener('change', cb) }
