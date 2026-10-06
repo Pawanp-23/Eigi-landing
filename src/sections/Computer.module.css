@@ -1,4 +1,4 @@
-.section { background: var(--paper); border-top: 1px solid var(--line); overflow: hidden; }
+.section { background: var(--paper); border-top: 1px solid var(--line); overflow-x: clip; } /* clip, not hidden: hidden would stop the computer holding still */
 .head { display: grid; gap: 14px; justify-items: center; text-align: center; max-width: 860px; margin: 0 auto 36px; }
 
 /* "The platform to ___." */
