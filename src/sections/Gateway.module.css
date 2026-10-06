@@ -8,8 +8,8 @@
 .stage {
   --d: 1; --k: 0; --b: 0;
   --S: min(560px, 100svh - var(--nav-h) - 72px, 46vw);  /* the field, a square */
-  --D: calc(var(--S) * 0.5);                             /* a circle */
-  --R: calc(var(--S) * 0.34);                            /* how far a circle starts from the centre */
+  --D: calc(var(--S) * 0.47);                            /* a circle */
+  --R: calc(var(--S) * 0.31);                            /* how far a circle starts from the centre */
   position: sticky; top: var(--nav-h); height: calc(100svh - var(--nav-h));
   display: grid; align-items: center; overflow: clip;
 }
@@ -45,7 +45,8 @@
   /* tinted glass: where circles overlap the colours deepen, like ink on paper */
   background: color-mix(in srgb, var(--c) 26%, transparent); mix-blend-mode: multiply;
   border: 1.5px solid color-mix(in srgb, var(--c) 55%, transparent);
-  translate: calc(var(--x) * var(--R) * var(--d)) calc(var(--y) * var(--R) * var(--d));
+  /* the triangle is top-heavy, so it sits a little lower while apart, to look centred */
+  translate: calc(var(--x) * var(--R) * var(--d)) calc((var(--y) * var(--R) + var(--S) * 0.075) * var(--d));
   scale: calc(1 - var(--k) * 0.97);
   opacity: calc(1 - var(--k) * 0.6);
   will-change: translate, scale;
