@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Sherpie } from '../components/brand/Sherpie.tsx'
 import { buddy } from '../content/site.ts'
-import { STORIES, STORIES_PAGE, type StoryArt, type StoryCard } from '../content/stories.ts'
+import { STORIES, STORIES_PAGE, STORY_FILM, type StoryArt, type StoryCard } from '../content/stories.ts'
+import { StoryFilm } from './StoryFilm.tsx'
 import styles from './Stories.module.css'
 
 /** One thin line icon per card, drawn on a 24-unit grid. */
@@ -74,10 +75,15 @@ export function Stories() {
       <svg className={styles.contours} viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
         {[0, 1, 2, 3, 4, 5].map(i => <path key={i} transform={`translate(${-i * 26} ${i * 22})`} d="M-150 520C80 560 175 410 110 300S75 150 220 120 305-40 240-80M1180 760C1080 560 1430 590 1340 380S1330 210 1520 160" />)}
       </svg>
-      <div className={`wrap ${styles.heroInner}`}>
-        <p className="eyebrow dot">{STORIES_PAGE.eyebrow}</p>
-        <h1 id="stories-title">{STORIES_PAGE.heading[0]} <span className="serif">{STORIES_PAGE.heading[1]}</span></h1>
-        <p className="lede">{STORIES_PAGE.lede}</p>
+      <div className={`wrap ${styles.heroGrid}`}>
+        <div className={styles.heroInner}>
+          <p className="eyebrow dot">{STORIES_PAGE.eyebrow}</p>
+          <h1 id="stories-title">{STORIES_PAGE.heading[0]} <span className="serif">{STORIES_PAGE.heading[1]}</span></h1>
+          <p className="lede">{STORIES_PAGE.lede}</p>
+          <p className={styles.filmLine}>{STORY_FILM.line}</p>
+        </div>
+        {/* Story 00: ours, as a film */}
+        <StoryFilm />
       </div>
     </section>
 
