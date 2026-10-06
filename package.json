@@ -17,6 +17,7 @@
     "check:intake": "npm --prefix registration test"
   },
   "dependencies": {
+    "motion": "^12.43.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },
