@@ -93,8 +93,8 @@
   .tagCard { padding: 7px 11px; }
   .tagName { font-size: 13px; }
   .steps { grid-template-columns: minmax(0, 1fr); }
-  .steps li { border-top: 0; padding-top: 0; text-align: center; justify-items: center; grid-template-columns: auto auto; justify-content: center; }
+  .steps li { border-top: 0; padding-top: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 2px 8px; text-align: center; max-width: 36ch; margin-inline: auto; }
   .steps li:not([data-state='now']) { display: none; }
-  .text { max-width: 34ch; }
+  .text { flex-basis: 100%; }
   .stats { grid-template-columns: 1fr; }
 }
