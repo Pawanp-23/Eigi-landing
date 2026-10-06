@@ -11,7 +11,12 @@
   position: sticky; top: var(--nav-h); height: calc(100svh - var(--nav-h)); overflow: clip;
   background: radial-gradient(ellipse 80% 70% at 50% 62%, #1f2d2a 0%, #141d1b 55%, #0e1514 100%);
 }
-.canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  /* the sheet fades into the dark at the far edge and the near edge, so it has no hard borders */
+  -webkit-mask-image: linear-gradient(transparent 12%, #000 38%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(transparent 12%, #000 38%, #000 82%, transparent 100%);
+}
 
 /* ---------- the headline, and what each part is ---------- */
 .head {

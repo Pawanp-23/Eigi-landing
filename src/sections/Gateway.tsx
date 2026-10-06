@@ -25,7 +25,7 @@ function scene(p: number, t: number) {
   const merge = phase(p, 0.5, 0.6)                   // and meet
   const wave = clamp((p - 0.58) / 0.28)              // the shockwave travels out
   const r = 0.78 * (1 - come)
-  const spin = come * 2.1 * Math.PI + come * come * Math.PI + t * 0.08
+  const spin = come * 2.1 * Math.PI + come * come * Math.PI + Math.sin(t * 0.3) * 0.12  // a gentle sway at rest
   const bodies: Body[] = BODIES.map(b => ({
     x: Math.cos(b.angle + spin) * r * (1 + Math.sin(t * 0.9 + b.angle) * 0.02),
     z: Math.sin(b.angle + spin) * r * 0.85,
