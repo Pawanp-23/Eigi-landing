@@ -37,13 +37,13 @@
 
 .card {
   position: relative; z-index: 2;
-  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card), 0 0 0 6px color-mix(in srgb, var(--role) 0%, transparent);
+  background: var(--paper); border: var(--ink-line); border-radius: var(--radius-lg);
+  box-shadow: var(--pop-lg);
   overflow: hidden; transition: box-shadow 0.4s ease;
 }
 .chrome {
   display: flex; align-items: center; gap: 12px; padding: 12px 16px;
-  border-bottom: 1px solid var(--line); background: var(--snow);
+  border-bottom: var(--ink-line); background: var(--snow);
   font: 500 12px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2);
 }
 .lights { display: flex; gap: 6px; }

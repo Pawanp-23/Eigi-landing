@@ -24,6 +24,8 @@ ol, ul { padding: 0; list-style: none; }
 
 .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
 .section { padding-block: clamp(72px, 8vw, 120px); }
+/* every landing section sits on the same faintly dotted paper */
+main[data-parallax] > section { background-image: var(--dots); background-size: 18px 18px; }
 
 h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
 h2 { font-size: clamp(38px, 5.2vw, 72px); line-height: 0.98; letter-spacing: -0.045em; font-weight: 600; }
@@ -43,12 +45,15 @@ h3 { font-size: clamp(20px, 2.1vw, 26px); line-height: 1.15; letter-spacing: -0.
   display: inline-flex; align-items: center; gap: 10px;
   border-radius: 999px; padding: 13px 22px;
   font-weight: 500; font-size: 15px; text-decoration: none;
-  border: 1.5px solid var(--ink); background: none; cursor: pointer;
-  transition: transform 0.2s ease, background 0.2s ease;
+  border: var(--ink-line); background: none; cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
 }
-.btn:hover { transform: translateY(-1px); }
+/* buttons press like the comic pages' pills: lift on hover, press flat on click */
+.btn:hover { transform: translate(-1px, -1px); box-shadow: var(--pop-sm); }
+.btn:active { transform: translate(1px, 1px); box-shadow: none; }
 .btn.ink { background: var(--ink); color: var(--snow); }
-.btn.ghost { background: var(--paper); border-color: var(--line-2); }
+.btn.ink:hover { box-shadow: 3px 3px 0 var(--yellow); }
+.btn.ghost { background: var(--paper); }
 
 /* a play hint: tells visitors a thing is touchable */
 .hint {

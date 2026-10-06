@@ -31,13 +31,13 @@
   grid-area: 1 / 1; display: flex; flex-direction: column; gap: 12px; padding: 18px;
   border-radius: var(--radius); backface-visibility: hidden; -webkit-backface-visibility: hidden;
 }
-.front { background: var(--snow); border: 1px solid var(--line); transition: border-color 0.2s, transform 0.2s; }
-.back { background: var(--ink); color: var(--snow); transform: rotateY(180deg); }
+.front { background: var(--paper); border: var(--ink-line); box-shadow: var(--pop); transition: border-color 0.2s, transform 0.2s; }
+.back { background: var(--ink); color: var(--snow); border: var(--ink-line); box-shadow: 4px 4px 0 var(--green); transform: rotateY(180deg); }
 .area { font: 500 11.5px var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
 .back .area { color: #9fd3b6; }
 .ask { font: 600 19px/1.25 var(--font-display); letter-spacing: -0.02em; flex: 1; }
 .answer { font-size: 15px; line-height: 1.45; flex: 1; }
-.tap { align-self: flex-start; font: 500 12.5px var(--font-body); padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line-2); }
+.tap { align-self: flex-start; font: 600 12.5px var(--font-body); padding: 5px 11px; border-radius: 999px; border: var(--ink-line); }
 .back .tap { border-color: rgba(255,255,255,.3); transition: background 0.2s, border-color 0.2s; }
 .card[aria-pressed='true'] .back .tap { border-color: var(--green); background: var(--green); color: #fff; }
 

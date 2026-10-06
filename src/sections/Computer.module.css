@@ -11,17 +11,13 @@
 .device { max-width: 980px; margin-inline: auto; display: grid; justify-items: center; }
 .bezel {
   position: relative; width: 100%; padding: 14px; border-radius: 30px;
-  background: linear-gradient(160deg, #2b3533, #121917 60%);
-  box-shadow: 0 50px 80px -50px rgba(23,33,31,.75), inset 0 1px 0 rgba(255,255,255,.12), inset 0 0 0 1px rgba(255,255,255,.04);
+  /* drawn flat in ink, like the rest of the page; dark things get a gold offset shadow */
+  background: var(--ink); border: var(--ink-line); box-shadow: 6px 6px 0 var(--yellow);
 }
 .camera { position: absolute; top: 5px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #3d4946; box-shadow: inset 0 0 1px #8fa; }
 .display { border-radius: 18px; overflow: hidden; background: var(--paper); position: relative; }
-.display::after { /* a faint glass reflection */
-  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 9;
-  background: linear-gradient(115deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,0) 28%);
-}
-.neck { width: 120px; height: 46px; background: linear-gradient(90deg, #c9ccc7, #e9ebe7 45%, #b9bdb7); clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%); }
-.base { width: 260px; height: 12px; border-radius: 0 0 14px 14px; background: linear-gradient(#e2e4df, #b6bab4); box-shadow: 0 14px 22px -12px rgba(23,33,31,.5); }
+.neck { width: 110px; height: 40px; background: var(--snow); border-inline: var(--ink-line); }
+.base { width: 260px; height: 14px; border-radius: 10px; background: var(--paper); border: var(--ink-line); box-shadow: var(--pop-sm); }
 @media (max-width: 640px) {
   .bezel { padding: 8px; border-radius: 20px; }
   .display { border-radius: 13px; }
@@ -31,7 +27,7 @@
 
 .menubar {
   display: flex; align-items: center; gap: 14px; padding: 7px 14px;
-  background: color-mix(in srgb, var(--paper) 88%, transparent); border-bottom: 1px solid var(--line);
+  background: var(--paper); border-bottom: var(--ink-line);
   font: 500 12.5px var(--font-body); color: var(--ink-2); white-space: nowrap;
 }
 .menubar b { color: var(--ink); }
@@ -44,7 +40,7 @@
 
 .screen {
   position: relative; height: clamp(380px, 40vw, 430px); overflow: hidden;
-  background: radial-gradient(120% 90% at 20% 0%, #eef3f1 0%, #e3e9e6 45%, #d6dfdb 100%);
+  background: var(--dots) 0 0 / 18px 18px, var(--blue-t);
 }
 .contours { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: rgba(23,33,31,.08); stroke-width: 1.2; }
 
@@ -52,8 +48,7 @@
 .window {
   position: absolute; left: 50%; top: 20px; width: min(640px, calc(100% - 28px)); height: calc(100% - 124px);
   transform: translateX(-50%) translateY(40px) scale(0.55); opacity: 0; transform-origin: 50% 100%;
-  background: var(--paper); border-radius: 14px; border: 1px solid rgba(23,33,31,.1);
-  box-shadow: 0 40px 70px -36px rgba(23,33,31,.55), 0 2px 6px rgba(23,33,31,.06);
+  background: var(--paper); border-radius: 14px; border: var(--ink-line); box-shadow: var(--pop);
   transition: transform 0.5s cubic-bezier(.2,1.15,.4,1), opacity 0.3s ease;
   display: flex; flex-direction: column; overflow: hidden;
 }
@@ -138,8 +133,8 @@
 .board span { font: 500 11.5px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
 .deal {
   position: absolute; top: 44px; left: 10px; width: calc((100% - 20px) / 3 - 20px);
-  padding: 10px 12px; border-radius: 10px; background: var(--paper); border: 1px solid var(--line-2); font-weight: 600; font-size: 13px;
-  box-shadow: 0 10px 20px -14px rgba(23,33,31,.6);
+  padding: 10px 12px; border-radius: 10px; background: var(--paper); border: var(--ink-line); font-weight: 600; font-size: 13px;
+  box-shadow: var(--pop-sm);
   animation: deal 2.4s cubic-bezier(.6,0,.3,1) 0.3s forwards;
 }
 
@@ -164,8 +159,7 @@
 .dock {
   position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 4;
   display: flex; gap: 4px; padding: 7px; border-radius: 22px;
-  background: rgba(255,255,255,.55); backdrop-filter: blur(14px) saturate(1.4);
-  border: 1px solid rgba(255,255,255,.7); box-shadow: 0 16px 36px -18px rgba(23,33,31,.55);
+  background: var(--paper); border: var(--ink-line); box-shadow: var(--pop);
 }
 .dock button {
   position: relative; display: grid; justify-items: center; gap: 3px; padding: 3px 4px 7px; border: 0;
@@ -174,8 +168,7 @@
 .dock button:hover { transform: translateY(-8px) scale(1.12); }
 .tile {
   width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center;
-  background: linear-gradient(160deg, color-mix(in srgb, var(--app) 82%, #fff), var(--app));
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 4px 10px -4px rgba(23,33,31,.5);
+  background: var(--app); border: var(--ink-line);
 }
 .tile svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .label {

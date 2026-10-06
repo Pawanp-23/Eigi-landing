@@ -88,7 +88,14 @@ export function Climb() {
                   camp card sits below inside .mountain, and must not change what those percentages mean. */}
               <div className={styles.scene}>
                 <svg viewBox={`0 0 ${W} ${H}`} className={styles.svg} aria-hidden="true">
-                  <path className={styles.far} d="M0 420 L120 250 L210 300 L330 150 L420 230 L540 90 L640 170 L800 60 L800 420 Z" />
+                  {/* the sky: a sun and two clouds, drawn in ink like the rest of the page */}
+              <g className={styles.sky}>
+                <circle className={styles.sun} cx="470" cy="70" r="30" />
+                {[0, 1, 2, 3, 4, 5, 6, 7].map(i => <line key={i} className={styles.ray} x1="470" y1="70" x2={470 + Math.cos(i * Math.PI / 4) * 46} y2={70 + Math.sin(i * Math.PI / 4) * 46} />)}
+                <path className={styles.cloud} transform="translate(440 -52)" d="M120 92a18 18 0 0 1 34-8 14 14 0 0 1 24 10 12 12 0 0 1-2 24h-52a14 14 0 0 1-4-26z" />
+                <path className={styles.cloud} d="M610 150a14 14 0 0 1 26-6 11 11 0 0 1 19 8 9 9 0 0 1-2 19h-40a11 11 0 0 1-3-21z" />
+              </g>
+              <path className={styles.far} d="M0 420 L120 250 L210 300 L330 150 L420 230 L540 90 L640 170 L800 60 L800 420 Z" />
                   <polygon className={styles.near} points={`0,420 ${line} 800,140 800,420`} />
                   <path className={styles.snow} d="M655 112 L722 46 L790 120 L760 112 L735 128 L705 105 L680 122 Z" />
                   <polyline className={styles.rope} points={line} />

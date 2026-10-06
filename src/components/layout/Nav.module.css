@@ -19,7 +19,7 @@
 .mobileMenu summary::-webkit-details-marker { display: none; }
 .mobileMenu summary::after { content: ' +'; }
 .mobileMenu[open] summary::after { content: ' −'; }
-.mobileMenu nav { position: absolute; right: 0; top: calc(100% + 12px); width: 230px; padding: 10px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-card); }
+.mobileMenu nav { position: absolute; right: 0; top: calc(100% + 12px); width: 230px; padding: 10px; background: var(--paper); border: var(--ink-line); border-radius: var(--radius); box-shadow: var(--pop); }
 .mobileMenu ul { display: grid; }
 @media (max-width: 1340px) {
   .desktopMenu, .studio { display: none; }
