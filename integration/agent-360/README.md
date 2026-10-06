@@ -1,9 +1,3 @@
-> Production reference snapshot from agent-360 commit
-> `e6a2c4ec5d43c132e4304e60c16a13478bdf5ee7`.
-> The paths and commands below refer to that production integration. For local
-> development in this dedicated repository, follow the root README. These files
-> do not activate deployment from this repository.
-
 # Landing revamp integration
 
 Imported from `eigi-ai/Eigi-Landing-Revamp` at commit
@@ -30,15 +24,31 @@ restart other services. The workflow logs the previous image for rollback.
 ## Singularity Club registrations
 
 The launch invitation opens on the homepage and links to `/singularity-club/`.
-All five registration fields are saved by the landing container's local Node service.
-The agent backend is unchanged. Success appears only after a durable write; retrying
+All five registration fields are saved by the landing container's Node service in
+`singularity_registrations` in the existing MongoDB database. Records include the
+event, registration ID and timestamp. The agent backend is unchanged. Success
+appears only after an acknowledged majority database write; retrying
 with the same email does not add another entry. No registration data is readable
 through a public endpoint. The API process runs as the unprivileged nginx user.
 
-Production records live in the Docker volume `eigi-singularity-registrations`,
-mounted at `/var/lib/eigi/singularity-registrations`. Preserve and back up this
-volume; do not remove it when redeploying or rolling back the marketing image.
-Rolling back to the previous image preserves records but disables the API.
+Historical JSON registrations are migrated from the Docker volume
+`eigi-singularity-registrations`, mounted at `/var/lib/eigi/singularity-registrations`.
+Deployment validates all source files before migration, preserves IDs, original
+registration times and details, then verifies every historical record in MongoDB.
+Migration runs before and after cutover to catch registrations submitted while
+the old image is still serving. It is repeatable and never rewrites or removes
+the original files. Preserve the volume as a historical archive, including on
+rollback. New signups are stored only in MongoDB; database backups must include
+`singularity_registrations` and `career_applications`.
+
+To repeat historical migration using existing SSH access:
+
+```sh
+docker exec vaani-lp node /opt/eigi-registration/migrate-registrations.mjs
+```
+
+The command prints source and verified counts without personal details. A
+verification failure stops deployment; the original files remain intact.
 
 Export from the landing host using existing SSH access:
 
@@ -46,13 +56,16 @@ Export from the landing host using existing SSH access:
 docker exec vaani-lp node /opt/eigi-registration/export.mjs > singularity-club-registrations.csv
 ```
 
-The CSV includes registration time, name, contact, email, workplace and position.
+The CSV is read from MongoDB and includes registration time, name, contact,
+email, workplace and position.
 Keep exported personal details private. Only collect launch-related contact details.
 The frontend shows a notice explaining their use. No email or WhatsApp messages are
 sent automatically. The allowed production origins are `https://eigi.ai` and
 `https://www.eigi.ai`; set `REGISTRATION_ORIGINS` explicitly for local browser tests.
 
-Run storage and HTTP checks with `node --test ../registration/server.test.mjs`.
+Run storage, migration and HTTP checks with `npm test` in `registration/`.
+Set `TEST_MONGODB_URL` to a disposable local MongoDB instance to include real
+persistence, reconnection, concurrent retry and historical migration checks.
 
 
 ## Hiring page research (6 October 2026)

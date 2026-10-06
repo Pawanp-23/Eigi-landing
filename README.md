@@ -2,7 +2,7 @@
 
 The dedicated source repository for Eigi's current marketing pages. Synced on
 6 October 2026 from `eigi-ai/agent-360`, branch `landing-revamp`, commit
-`e6a2c4ec5d43c132e4304e60c16a13478bdf5ee7`.
+`2da395585102795070b5bed36e2354484852e346`.
 
 React 19, Vite 8, TypeScript, CSS Modules, Vitest and oxlint. Marketing source is
 at the repository root; the landing-only Node intake service is in `registration/`.
@@ -62,10 +62,15 @@ status and the uploaded PDF (BSON Binary, maximum 5 MiB). The API confirms succe
 only after an acknowledged write. Unchanged request retries do not add duplicate
 applications. Files are private; there is no public applicant-list or résumé API.
 
-Singularity Club registrations currently use durable JSON files in a persistent
-landing-service volume, one registration per event/email. They are **not stored
-in MongoDB**. Production uses `eigi-singularity-registrations`; preserve and back
-up that volume. No automatic messages are sent by either form.
+Singularity Club registrations use `singularity_registrations` in the same
+existing MongoDB database. Each record includes name, contact, email, workplace,
+position, event, registration ID and time. An acknowledged majority write is
+required before success, and the event/email key deduplicates retries.
+Historical JSON registrations in `eigi-singularity-registrations` are migrated
+and verified before and after deployment; original files remain untouched.
+Preserve the volume as an archive and include both collections in database
+backups. The administrator CSV export now reads MongoDB. No automatic messages
+are sent by either form.
 
 Administrative export commands are documented in
 [`integration/agent-360/README.md`](integration/agent-360/README.md).

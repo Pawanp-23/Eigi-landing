@@ -95,6 +95,10 @@ jobs:
           # Confirm the existing database is reachable before replacing the landing image.
           docker run --rm --network container:vaani-lp -e MONGODB_URL -e DATABASE_NAME \
             --entrypoint node "cliniq360/vaani-lp:${IMAGE_TAG}" /opt/eigi-registration/check-database.mjs
+          # Copy and verify existing registrations before cutover; preserve the volume.
+          docker run --rm --network container:vaani-lp -e MONGODB_URL -e DATABASE_NAME \
+            -v eigi-singularity-registrations:/var/lib/eigi/singularity-registrations:ro \
+            --entrypoint node "cliniq360/vaani-lp:${IMAGE_TAG}" /opt/eigi-registration/migrate-registrations.mjs
           # Roll back only our landing replacement if startup or verification fails.
           rollback_landing() {
             status=$?
@@ -118,6 +122,9 @@ jobs:
                curl --fail --silent http://127.0.0.1:3000/careers/ | grep -q 'We are hiring' && \
                docker exec vaani-lp node /opt/eigi-registration/check-database.mjs && \
                test "$(curl --silent -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/api/singularity-registrations)" = 405; then
+              # A second migration catches records saved while the old image was serving.
+              docker exec vaani-lp node /opt/eigi-registration/migrate-registrations.mjs
+              docker exec vaani-lp node /opt/eigi-registration/verify-registration.mjs
               docker exec vaani-lp node /opt/eigi-registration/verify-application.mjs
               echo "Landing page deployed successfully: $DEPLOYED_SHA"
               exit 0

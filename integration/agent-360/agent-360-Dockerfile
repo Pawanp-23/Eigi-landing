@@ -23,7 +23,7 @@ COPY registration/ ./
 RUN npm test
 
 FROM nginx
-# Registrations stay within the landing service and its persistent volume.
+# Intake stays within the landing service; records use the existing database.
 RUN apt-get update && apt-get install -y --no-install-recommends nodejs && rm -rf /var/lib/apt/lists/*
 COPY --from=intake /opt/eigi-registration/ /opt/eigi-registration/
 STOPSIGNAL SIGTERM
