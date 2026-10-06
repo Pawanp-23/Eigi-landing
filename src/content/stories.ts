@@ -31,6 +31,17 @@ export const STORIES_PAGE = {
   outro: ['Yours could be', 'the next story.'],
 }
 
+/** Story 00: our own, as a short film in the stories hero. It started as a spark; it's becoming a volcano. */
+export const STORY_FILM = {
+  label: 'Story 00 · Ours',
+  length: '0:52',
+  hook: ['It started as a spark.', 'It’s becoming a volcano.'],
+  line: 'Every story on this page started where you are. So did ours.',
+  watch: 'Watch with sound',
+  fuse: ['Spark', 'Singularity'],
+  alt: 'The Eigi story: our founder on why we started, our mission, and the team at work. A short black-and-white film with subtitles.',
+}
+
 /** Real client and community work. */
 export const STORIES: StoryCard[] = [
   {
