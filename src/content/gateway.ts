@@ -1,5 +1,6 @@
 /**
- * What Eigi is: three parts that, as you scroll, come together until they meet in a single point.
+ * What Eigi is: three parts, drawn as three bodies in a field of contour lines, that come together as you scroll
+ * until they meet in a single point.
  * Each part on its own falls short (from "what you've probably tried"); all three as one is the gateway.
  */
 export const GATEWAY = {
