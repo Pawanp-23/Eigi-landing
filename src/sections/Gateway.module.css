@@ -49,7 +49,7 @@
   translate: calc(var(--x) * var(--R) * var(--d)) calc((var(--y) * var(--R) + var(--S) * 0.075) * var(--d));
   scale: calc(1 - var(--k) * 0.97);
   /* the tint softens as they meet, so the one circle they make reads as light, not grey */
-  opacity: calc(0.4 + var(--d) * 0.6 - var(--k) * 0.25);
+  opacity: calc(0.14 + var(--d) * 0.86);
   will-change: translate, scale;
 }
 .part {
