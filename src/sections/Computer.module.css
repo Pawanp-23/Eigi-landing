@@ -202,3 +202,10 @@
   .in, .type { opacity: 1; width: auto; }
   .deal { left: calc((100% - 20px) / 3 * 2 + 30px); }
 }
+
+/* ---------- the pause: on wide screens the computer holds still while the scroll walks through the apps ---------- */
+@media (min-width: 901px) {
+  .pin { height: 340svh; }
+  .stage { position: sticky; top: calc(var(--nav-h) + 2svh); }
+  .screen { height: min(430px, calc(100svh - var(--nav-h) - 250px)); }
+}

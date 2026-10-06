@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { AnimatePresence, domAnimation, LazyMotion, m, MotionConfig, useInView, useMotionValueEvent, useScroll } from 'motion/react'
 import { GATEWAY } from '../content/gateway.ts'
 import { buddy } from '../content/site.ts'
 import { track } from '../lib/analytics.ts'
 import { Approval, Door, Setup, Tools } from './GatewayArt.tsx'
+import { useWide } from '../lib/useWide.ts'
 import styles from './Gateway.module.css'
 
 /** Where in the pinned scroll each panel switches on: you, the sherpas, your Eigis, then the gateway. */
@@ -20,10 +21,6 @@ const PANELS = [
 /** Once all three are in, the gutters stitch together in gold, from each edge of the page into the middle. */
 const SEAMS = ['M514 12 L500 300', 'M12 285 L500 300', 'M486 588 L500 300', 'M988 315 L500 300']
 
-const WIDE = '(min-width: 901px)'
-const subscribe = (cb: () => void) => { const q = matchMedia(WIDE); q.addEventListener('change', cb); return () => q.removeEventListener('change', cb) }
-/** True on screens wide enough for the pinned comic page; phones get a stack of panels instead. */
-const useWide = () => useSyncExternalStore(subscribe, () => matchMedia(WIDE).matches, () => true)
 
 /** One panel: its number and title always show; the words and the art come in when it switches on. */
 function Panel({ on, title, n, body, color, tint, art, children }: {

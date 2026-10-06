@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { AnimatePresence, domAnimation, LazyMotion, m, MotionConfig, useMotionValueEvent, useScroll } from 'motion/react'
 import { Sherpie } from '../components/brand/Sherpie.tsx'
 import { buddy, ROLE_ORDER, ROLES } from '../content/site.ts'
 import { appsFor, CUSTOMER_STOPS as CUSTOMERS, CUSTOMERS_PER_EIGI, eigisFor, WHY } from '../content/why.ts'
 import { track } from '../lib/analytics.ts'
+import { useWide } from '../lib/useWide.ts'
 import styles from './Trap.module.css'
 
 const T = WHY.trap
@@ -13,9 +14,6 @@ const pop = { type: 'spring', stiffness: 320, damping: 20 } as const
 /** The comic page on a 1000 x 600 grid: customers across the top, then the two roads, split by slanted gutters. */
 const PANELS = ['12,12 988,12 988,168 12,150', '12,166 468,174 448,588 12,588', '486,175 988,184 988,588 466,588']
 
-const WIDE = '(min-width: 901px)'
-const subscribe = (cb: () => void) => { const q = matchMedia(WIDE); q.addEventListener('change', cb); return () => q.removeEventListener('change', cb) }
-const useWide = () => useSyncExternalStore(subscribe, () => matchMedia(WIDE).matches, () => true)
 
 /** The things you juggle doing it yourself: apps, chat tabs, sheets, inboxes. Simple marks, not anyone's logo. */
 const JUGGLE = [

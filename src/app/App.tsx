@@ -1,3 +1,4 @@
+import { ChapterBar } from '../components/layout/ChapterBar.tsx'
 import { Footer } from '../components/layout/Footer.tsx'
 import { Nav } from '../components/layout/Nav.tsx'
 import { useLookAt } from '../lib/useLookAt.ts'
@@ -18,6 +19,7 @@ export function App() {
   useLookAt()
   return <>
     <Nav />
+    <ChapterBar />
     <main id="top" data-parallax>
       <Hero />
       <Why />
