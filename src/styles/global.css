@@ -1,4 +1,5 @@
 @import './tokens.css';
+@import './parallax.css';
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: var(--nav-h); }

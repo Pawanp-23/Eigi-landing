@@ -18,7 +18,7 @@ export function App() {
   useLookAt()
   return <>
     <Nav />
-    <main id="top">
+    <main id="top" data-parallax>
       <Hero />
       <Why />
       <Trap />

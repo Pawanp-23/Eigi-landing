@@ -1,5 +1,6 @@
 .nav {
   position: sticky; top: 0; z-index: 30;
+  view-transition-name: site-nav; /* holds still while the page beneath changes */
   height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding-inline: var(--gutter);
   background: color-mix(in srgb, var(--snow) 82%, transparent);

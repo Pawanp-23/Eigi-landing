@@ -1,0 +1,43 @@
+/*
+ * Parallax, without a library: the browser drives these animations from the scroll position itself,
+ * so they stay smooth and cost no JavaScript. Browsers that can't do it simply skip the effect.
+ */
+
+/* ---------- between sections (landing page): the section you leave sinks back, the next slides over it ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* each section is its own layer, later ones on top, solid so what sinks behind it stays hidden */
+    main[data-parallax] > section { position: relative; z-index: 0; background-color: var(--snow); }
+
+    /* the content is the near layer: it rises in as the section arrives, and sinks slower than the page as it leaves */
+    main[data-parallax] > section > * {
+      animation: section-rise linear both, section-sink linear forwards;
+      animation-timeline: view(), view();
+      animation-range: entry 0% entry 60%, exit 25% exit 100%;
+    }
+    /* the first section is already in place when the page opens */
+    main[data-parallax] > section:first-child > * { animation: section-sink linear forwards; animation-timeline: view(); animation-range: exit 25% exit 100%; }
+    /* the drawn backgrounds (contour lines) are the far layer: they barely move */
+    main[data-parallax] > section > svg, main[data-parallax] > section:first-child > svg {
+      animation: section-drift linear forwards; animation-timeline: view(); animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+@keyframes section-rise { from { translate: 0 9vh; opacity: 0.35; } }
+@keyframes section-sink { to { translate: 0 26vh; scale: 0.96; opacity: 0.2; } }
+@keyframes section-drift { to { translate: 0 10vh; } }
+
+/* ---------- between pages: the old page lifts away, the new one rises into place; the menu stays put ---------- */
+@view-transition { navigation: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: page-out 0.4s cubic-bezier(.4, 0, .2, 1) both; }
+  ::view-transition-new(root) { animation: page-in 0.6s cubic-bezier(.2, .8, .2, 1) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
+}
+
+@keyframes page-out { to { translate: 0 -8vh; scale: 0.98; opacity: 0; } }
+@keyframes page-in { from { translate: 0 14vh; opacity: 0; } }
