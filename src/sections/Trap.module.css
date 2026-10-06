@@ -1,49 +1,117 @@
-.trapSection { background: var(--snow); border-top: 1px solid var(--line); }
-
-/* ---------- the trap: two roads ---------- */
-.trap {
-  display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 56px); align-items: center;
+/*
+ * The trap, as a comic page (the same ink-panel language as the gateway): customers across the top,
+ * the two roads below. Wide screens pin the page while scrolling grows the customers; phones stack the panels.
+ */
+.trapSection {
+  background-color: var(--snow);
+  background-image: radial-gradient(var(--line) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+  border-top: 1px solid var(--line);
+  padding-bottom: clamp(56px, 7vw, 96px);
 }
-@media (max-width: 900px) { .trap { grid-template-columns: minmax(0, 1fr); } }
-.trapCopy { display: grid; gap: 18px; }
 
-.scale { display: grid; gap: 6px; margin-top: 6px; }
-.scale > span:first-child { font-size: 14px; color: var(--ink-2); }
-.scale b { font: 600 26px var(--font-display); color: var(--ink); margin-left: 6px; }
-.scale input { width: 100%; accent-color: var(--ink); height: 26px; cursor: grab; }
-.ticks { display: flex; justify-content: space-between; font: 500 11px var(--font-mono); color: var(--ink-3); }
-.ticks i { font-style: normal; }
+.track { height: 340svh; }
+.stage {
+  --fh: min(620px, calc(100svh - var(--nav-h) - 190px));   /* the comic page's height */
+  position: sticky; top: var(--nav-h); height: calc(100svh - var(--nav-h));
+  display: grid; align-items: center;
+}
+.inner { width: 100%; }
 
-.roads { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+/* ---------- header and strip ---------- */
+.top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 12px 40px; align-items: end; margin-bottom: 16px; }
+.top > div { display: grid; gap: 10px; }
+.top h2 { font-size: clamp(30px, min(3.8vw, 6svh), 54px); }
+.lede { font-size: 15.5px; line-height: 1.5; color: var(--ink-2); max-width: 48ch; }
 
-.roads :global(.fine) { grid-column: 1 / -1; }
-.customers { grid-column: 1 / -1; display: grid; gap: 8px; padding: 14px 18px; border-radius: var(--radius); border: 1px dashed var(--line-2); }
-.customers > span { font-size: 13px; color: var(--ink-2); }
-.customers b { font: 600 18px var(--font-display); color: var(--ink); margin-left: 4px; }
-.customers > div { display: flex; flex-wrap: wrap; gap: 5px; min-height: 24px; }
-.customers i { width: 10px; height: 10px; border-radius: 50%; background: var(--ink-3); }
-.count { font-size: 13px; color: var(--ink-2); }
-.count b { font: 600 17px var(--font-display); color: var(--ink); }
-.road { display: grid; gap: 14px; align-content: start; padding: 20px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--snow); }
-.road[data-kind='eigi'] { background: var(--green-t); border-color: color-mix(in srgb, var(--green) 25%, transparent); }
-.roadName { font: 600 18px var(--font-display); letter-spacing: -0.02em; }
-.roadLine { font-size: 14px; color: var(--ink-2); }
+.strip { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; font: 600 11.5px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.strip b { flex: 0 0 auto; background: var(--ink); color: var(--snow); padding: 5px 10px; letter-spacing: 0.1em; transition: background 0.3s; }
+.strip b[data-done='true'] { background: var(--green); }
 
-.crowd { display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; min-height: 84px; }
-.person { width: 20px; height: 24px; fill: var(--ink); }
-.road[data-kind='hire'] .person { fill: var(--ink-2); }
-.pop { display: inline-block; animation: pop 0.35s cubic-bezier(.3,1.6,.5,1) both; }
-.eigi { width: 22px; height: 22px; border-radius: 7px; margin-top: 2px; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 0%, transparent); }
-@keyframes pop { from { opacity: 0; transform: scale(0.3); } }
+/* ---------- the page ---------- */
+.page { position: relative; height: var(--fh); }
+.frame { position: absolute; inset: 0; width: 100%; height: 100%; }
+.frame polygon {
+  fill: var(--paper); stroke: var(--ink); stroke-width: 2.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke;
+  transition: fill 0.6s ease;
+}
+.frame polygon[data-kind='eigi'] { fill: var(--green-t); }
+.frame polygon[data-hurt='true'] { fill: var(--red-t); }
 
-.bar { display: grid; gap: 6px; font-size: 12.5px; color: var(--ink-2); }
-.bar i { height: 8px; border-radius: 99px; background: var(--paper); border: 1px solid var(--line); position: relative; overflow: hidden; }
-.bar i::after { content: ''; position: absolute; inset: 0; width: var(--w); background: var(--c); border-radius: inherit; transition: width 0.5s cubic-bezier(.2,.8,.2,1); }
+.slot { position: absolute; z-index: 1; }
+.slotCustomers { left: 2.5%; top: 3.5%; width: 95%; height: 20%; }
+.slotHire { left: 2.4%; top: 30.5%; width: 41.5%; height: 66%; }
+.slotEigi { left: 49.4%; top: 34.5%; width: 48.2%; height: 62%; }
+
+/* your customers */
+.customers { height: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: center; padding: 0 10px; }
+.count { display: grid; gap: 2px; min-width: 150px; }
+.label { font: 600 11.5px var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+.count b { font: 700 clamp(40px, min(4.4vw, 8svh), 64px)/1 var(--font-display); letter-spacing: -0.04em; }
+.dots { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 7px; }
+.dots li { aspect-ratio: 1; max-width: 16px; border-radius: 50%; border: 2px solid var(--ink); }
+
+/* the two roads */
+.road { height: 100%; display: grid; gap: 10px; align-content: start; padding: 4px 8px; }
+.roadHead { display: flex; align-items: center; gap: 10px; font: 700 clamp(18px, min(1.9vw, 3.6svh), 26px)/1 var(--font-display); letter-spacing: -0.02em; text-transform: uppercase; }
+.n { width: 26px; height: 26px; display: grid; place-items: center; background: var(--ink); color: var(--snow); font: 700 13px var(--font-mono); }
+.small { font-size: 13px; color: var(--ink-2); }
+.small b { font: 700 17px var(--font-display); color: var(--ink); }
+.crowd { display: flex; flex-wrap: wrap; gap: 5px; min-height: 52px; align-content: flex-start; }
+.person { width: 18px; height: 22px; fill: var(--ink-2); transition: fill 0.4s; }
+.road[data-hurt='true'] .person { fill: var(--red); }
+.chores { display: flex; flex-wrap: wrap; gap: 6px; }
+.chores li { padding: 3px 10px; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); font: 600 12px var(--font-body); }
+.chores b { font-weight: 800; }
+
+.bar { display: grid; gap: 5px; font-size: 12px; color: var(--ink-2); }
+.bar i { height: 10px; border-radius: 99px; background: var(--paper); border: 2px solid var(--ink); position: relative; overflow: hidden; }
+.bar i::after { content: ''; position: absolute; inset: 0; width: var(--w); background: var(--c); transition: width 0.6s cubic-bezier(.2,.8,.2,1); }
+
+/* speech: you, the sherpa, and the bubble in the middle */
+.said {
+  display: inline-block; padding: 6px 12px; border-radius: 14px 14px 14px 4px;
+  background: var(--paper); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+  font: 600 13px/1.35 var(--font-body);
+}
+.you { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
+.youFace { flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: var(--snow); display: grid; place-items: center; font: 700 10px var(--font-mono); text-transform: uppercase; }
+
+.sherpa { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; }
+.sherpa > div:last-child { display: grid; gap: 6px; justify-items: start; }
+.sherpie { width: clamp(46px, 4.4vw, 60px); }
+.role { font: 700 11px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); }
+.sherpaSaid { background: var(--paper); }
+
+.eigis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; min-height: 84px; }
+.eigis li {
+  display: grid; gap: 3px; align-content: start; padding: 8px; border-radius: 12px;
+  background: var(--t); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+}
+.mark { width: 26px; height: 26px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; font: 700 13px var(--font-display); }
+.eigiName { font: 700 14px var(--font-display); }
+.eigiLoad { font: 500 10.5px var(--font-mono); color: var(--ink-2); }
+
+.bubbles { position: absolute; left: 46.5%; top: 26%; translate: -50% -50%; z-index: 5; pointer-events: none; }
+.bubble {
+  border-radius: 50%; padding: 14px 22px; min-width: 170px; max-width: 230px; text-align: center; box-shadow: 4px 4px 0 var(--ink);
+  font: 700 12.5px/1.35 var(--font-mono); letter-spacing: 0.05em; text-transform: uppercase; rotate: -3deg;
+}
+
+/* short laptop screens: tighter */
+@media (max-height: 760px) and (min-width: 901px) {
+  .lede { display: none; }
+  .crowd { min-height: 46px; }
+  .person { width: 15px; height: 19px; }
+  .road { gap: 7px; }
+  .eigis { min-height: 70px; }
+  .eigiLoad { display: none; }
+}
 
 /* ---------- the promise: one compact band ---------- */
 .promise {
   margin-top: clamp(44px, 5vw, 64px); padding: clamp(22px, 3vw, 34px);
-  border-radius: var(--radius-lg); background: var(--ink); color: var(--snow);
+  border-radius: var(--radius-lg); background: var(--ink); color: var(--snow); box-shadow: 6px 6px 0 var(--yellow);
   display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr); gap: 20px 40px; align-items: start;
 }
 @media (max-width: 960px) { .promise { grid-template-columns: minmax(0, 1fr); } }
@@ -57,18 +125,21 @@
 .close p { font: 400 italic clamp(18px, 1.8vw, 22px)/1.3 var(--font-serif); }
 .close :global(.btn.ink) { background: var(--snow); color: var(--ink); border-color: var(--snow); }
 
-@media (max-width: 560px) {
-  .trap { gap: 24px; }
-  .road { padding: 14px; gap: 10px; }
-  .roadName { font-size: 15px; }
-  .roadLine, .rule { display: none; }
-  .crowd { min-height: 60px; gap: 4px; }
-  .person { width: 15px; height: 18px; }
-  .eigi { width: 18px; height: 18px; }
-  .customers i { width: 7px; height: 7px; }
-  .points span { font-size: 13.5px; }
+/* ---------- phones and tablets: a stack of comic panels, grown by scrolling past them ---------- */
+@media (max-width: 900px) {
+  .track { height: auto; }
+  .stage { position: static; height: auto; padding-top: clamp(56px, 9vw, 88px); }
+  .frame, .bubbles { display: none; }
+  .top { grid-template-columns: minmax(0, 1fr); margin-bottom: 22px; }
+  .lede { display: block; }
+  .page { height: auto; display: grid; gap: 18px; }
+  .slot { position: static; width: auto; height: auto; padding: 18px; border: 2.5px solid var(--ink); border-radius: 14px; box-shadow: 5px 5px 0 var(--ink); background: var(--paper); }
+  .slotHire { rotate: -0.6deg; }
+  .slotEigi { rotate: 0.6deg; background: var(--green-t); }
+  .slotHire:has([data-hurt='true']) { background: var(--red-t); }
+  .customers { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 0; }
+  .dots { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
+  .road { padding: 0; }
+  .eigis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .strip { flex-direction: column; align-items: start; }
 }
-
-/* the rule under the Eigi road */
-.rule { display: flex; align-items: center; gap: 8px; font: 500 12.5px var(--font-mono); color: var(--green); }
-.rule i { width: 14px; height: 14px; border-radius: 4px; background: var(--green); }

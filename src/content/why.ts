@@ -28,6 +28,13 @@ export const WHY = {
     hire: { name: 'Grow by hiring', line: 'Hire, onboard, manage. Repeat. Your days fill with running the team.' },
     eigi: { name: 'Grow with Eigi', line: 'No new hires. Your Eigis take the extra work, and your days go back to building.' },
     note: 'Illustrative. Every business is different; your sherpa maps yours.',
+    /** What the comic page says at 10, 20, 30 and 40 customers. */
+    bubbles: ['10 customers. All good.', 'Customers doubled!', '30 and climbing…', '40! Which road are you on?'],
+    you: ['Manageable.', 'Time to hire someone.', 'Hiring again. Who owns this?', 'I run the team now, not the company.'],
+    sherpa: ['I set up your first Eigi.', 'New work? I’ve set up a Support Eigi.', 'Sales Eigi set up and tuned.', 'Finance Eigi live. I keep tuning all four.'],
+    chores: ['Open roles', 'Onboarding', '1:1s a week'],
+    roles: { sherpa: 'The sherpa sets it up', eigis: 'Your Eigis do the work' },
+    hint: 'Scroll to grow',
   },
 
   promise: {
