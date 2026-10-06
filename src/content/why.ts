@@ -23,17 +23,18 @@ export const WHY = {
 
   trap: {
     eyebrow: 'The trap',
-    title: ['Growing by hiring?', 'So is everyone else.'],
-    lede: 'Adding one person for every new pile of work is the slowest way to grow, and every competitor can do it too. It isn’t an edge. Speed is.',
-    hire: { name: 'Grow by hiring', line: 'Hire, onboard, manage. Repeat. Your days fill with running the team.' },
-    eigi: { name: 'Grow with Eigi', line: 'No new hires. Your Eigis take the extra work, and your days go back to building.' },
+    title: ['Doing it all yourself?', 'So is everyone else.'],
+    lede: 'Another app, another chatbot, another login for every new pile of work. Anyone can stack tools. It isn’t an edge. Speed is.',
+    diy: { name: 'Do it yourself', line: 'More apps, more chat tabs, more copy-paste. You become the glue.' },
+    eigi: { name: 'Eigi + sherpas', line: 'One Eigi takes ten customers’ worth of work. Your sherpa sets each one up and keeps it tuned.' },
     note: 'Illustrative. Every business is different; your sherpa maps yours.',
     /** What the comic page says at 10, 20, 30 and 40 customers. */
     bubbles: ['10 customers. All good.', 'Customers doubled!', '30 and climbing…', '40! Which road are you on?'],
-    you: ['Manageable.', 'Time to hire someone.', 'Hiring again. Who owns this?', 'I run the team now, not the company.'],
+    you: ['Manageable.', 'Another app for that.', 'Which tab was that in?', 'I’m the glue between 40 tabs.'],
     sherpa: ['I set up your first Eigi.', 'New work? I’ve set up a Support Eigi.', 'Sales Eigi set up and tuned.', 'Finance Eigi live. I keep tuning all four.'],
-    chores: ['Open roles', 'Onboarding', '1:1s a week'],
-    roles: { sherpa: 'The sherpa sets it up', eigis: 'Your Eigis do the work' },
+    chores: ['Prompts a day', 'Copy-pastes', 'Logins'],
+    roles: { sherpa: 'Your sherpa sets it up', eigis: 'Your Eigis do the work' },
+    stamp: '10× less to juggle',
     hint: 'Scroll to grow',
   },
 
@@ -48,8 +49,8 @@ export const WHY = {
   },
 }
 
-/** The trap's numbers, a simple model: hiring adds a person every few customers; one Eigi covers ten. */
+/** The trap's numbers, a simple model: doing it yourself adds an app or chat tab per customer; one Eigi covers ten. */
 export const CUSTOMER_STOPS = [10, 20, 30, 40]
 export const CUSTOMERS_PER_EIGI = 10
 export const eigisFor = (customers: number) => Math.ceil(customers / CUSTOMERS_PER_EIGI)
-export const hiresFor = (customers: number) => 1 + Math.ceil(customers / 4)
+export const appsFor = (customers: number) => customers

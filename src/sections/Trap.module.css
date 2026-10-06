@@ -52,14 +52,15 @@
 .dots li { aspect-ratio: 1; max-width: 16px; border-radius: 50%; border: 2px solid var(--ink); }
 
 /* the two roads */
-.road { height: 100%; display: grid; gap: 10px; align-content: start; padding: 4px 8px; }
+.road { position: relative; height: 100%; display: grid; gap: 10px; align-content: start; padding: 4px 8px; }
 .roadHead { display: flex; align-items: center; gap: 10px; font: 700 clamp(18px, min(1.9vw, 3.6svh), 26px)/1 var(--font-display); letter-spacing: -0.02em; text-transform: uppercase; }
 .n { width: 26px; height: 26px; display: grid; place-items: center; background: var(--ink); color: var(--snow); font: 700 13px var(--font-mono); }
 .small { font-size: 13px; color: var(--ink-2); }
 .small b { font: 700 17px var(--font-display); color: var(--ink); }
-.crowd { display: flex; flex-wrap: wrap; gap: 5px; min-height: 52px; align-content: flex-start; }
-.person { width: 18px; height: 22px; fill: var(--ink-2); transition: fill 0.4s; }
-.road[data-hurt='true'] .person { fill: var(--red); }
+/* the pile of apps and chat tabs, growing one per customer */
+.pile { display: flex; flex-wrap: wrap; gap: 4px; min-height: 72px; align-content: flex-start; }
+.pile li { width: 21px; height: 21px; border-radius: 6px; border: 1.5px solid var(--ink); display: grid; place-items: center; }
+.pile svg { width: 13px; height: 13px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .chores { display: flex; flex-wrap: wrap; gap: 6px; }
 .chores li { padding: 3px 10px; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); font: 600 12px var(--font-body); }
 .chores b { font-weight: 800; }
@@ -67,6 +68,13 @@
 .bar { display: grid; gap: 5px; font-size: 12px; color: var(--ink-2); }
 .bar i { height: 10px; border-radius: 99px; background: var(--paper); border: 2px solid var(--ink); position: relative; overflow: hidden; }
 .bar i::after { content: ''; position: absolute; inset: 0; width: var(--w); background: var(--c); transition: width 0.6s cubic-bezier(.2,.8,.2,1); }
+
+/* the verdict at 40 customers, stamped on road B */
+.stamp {
+  position: absolute; right: 14px; top: 6px; padding: 6px 12px; border: 3px solid var(--green); border-radius: 6px;
+  color: var(--green); background: color-mix(in srgb, var(--paper) 88%, transparent);
+  font: 800 14px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; pointer-events: none;
+}
 
 /* speech: you, the sherpa, and the bubble in the middle */
 .said {
@@ -101,8 +109,9 @@
 /* short laptop screens: tighter */
 @media (max-height: 760px) and (min-width: 901px) {
   .lede { display: none; }
-  .crowd { min-height: 46px; }
-  .person { width: 15px; height: 19px; }
+  .pile { min-height: 60px; gap: 3px; }
+  .pile li { width: 18px; height: 18px; }
+  .pile svg { width: 11px; height: 11px; }
   .road { gap: 7px; }
   .eigis { min-height: 70px; }
   .eigiLoad { display: none; }
