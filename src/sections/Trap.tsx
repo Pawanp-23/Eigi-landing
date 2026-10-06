@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties }
 import { AnimatePresence, domAnimation, LazyMotion, m, MotionConfig, useMotionValueEvent, useScroll } from 'motion/react'
 import { Sherpie } from '../components/brand/Sherpie.tsx'
 import { buddy, ROLE_ORDER, ROLES } from '../content/site.ts'
-import { CUSTOMER_STOPS as CUSTOMERS, CUSTOMERS_PER_EIGI, eigisFor, hiresFor, WHY } from '../content/why.ts'
+import { appsFor, CUSTOMER_STOPS as CUSTOMERS, CUSTOMERS_PER_EIGI, eigisFor, WHY } from '../content/why.ts'
 import { track } from '../lib/analytics.ts'
 import styles from './Trap.module.css'
 
@@ -17,8 +17,16 @@ const WIDE = '(min-width: 901px)'
 const subscribe = (cb: () => void) => { const q = matchMedia(WIDE); q.addEventListener('change', cb); return () => q.removeEventListener('change', cb) }
 const useWide = () => useSyncExternalStore(subscribe, () => matchMedia(WIDE).matches, () => true)
 
-/** A tiny person, for headcount. */
-const Person = () => <svg viewBox="0 0 20 24" className={styles.person} aria-hidden="true"><circle cx="10" cy="6" r="5" /><path d="M1 24c0-6 4-10 9-10s9 4 9 10Z" /></svg>
+/** The things you juggle doing it yourself: apps, chat tabs, sheets, inboxes. Simple marks, not anyone's logo. */
+const JUGGLE = [
+  { bg: '#3a62c2', d: 'M5 18l1.2-3.4A7 7 0 1 1 9 17.4z' },
+  { bg: '#d45b42', d: 'M4 7h16v10H4zM4 7l8 6 8-6' },
+  { bg: '#2e855c', d: 'M5 5h14v14H5zM5 10h14M5 14.5h14M10 5v14' },
+  { bg: '#6b4fbb', d: 'M9 4l-2 16M17 4l-2 16M4 9h16M3 15h16' },
+  { bg: '#e2a630', d: 'M12 3l2.5 6 6.5.5-5 4.3 1.6 6.4L12 17l-5.6 3.2L8 13.8 3 9.5 9.5 9z' },
+  { bg: '#17211f', d: 'M6 4h9l3 3v13H6zM9 11h6M9 15h6' },
+]
+const tilt = (i: number) => ((i * 37) % 15) - 7
 
 /** A comic speech bubble whose words swap with a little pop when they change. */
 function Said({ text, className }: { text: string; className?: string }) {
@@ -29,9 +37,9 @@ function Said({ text, className }: { text: string; className?: string }) {
 
 /**
  * The trap, as a comic page. On wide screens the page holds still while you scroll, and scrolling grows your
- * customers from 10 to 40. Growing by hiring, the team and its chores pile up and your week goes to running it.
- * Growing with Eigi, the sherpa sets up one more Eigi for every ten customers and your Eigis do the work,
- * so your week stays on building. Then the promise.
+ * customers from 10 to 40. Doing it yourself, one more app or chat tab piles up for every customer, and your week
+ * goes to being the glue. With Eigi + sherpas, the sherpa sets up one Eigi for every ten customers and your Eigis
+ * do the work: ten times less to juggle, and your week stays on building. Then the promise.
  */
 export function Trap() {
   const isWide = useWide()
@@ -45,13 +53,14 @@ export function Trap() {
   useEffect(() => { if (step > last.current) { last.current = step; track('trap_slider', { customers: CUSTOMERS[step] }) } }, [step])
 
   const customers = CUSTOMERS[step]
-  const hired = hiresFor(customers)
+  const apps = appsFor(customers)
   const eigis = eigisFor(customers)
-  const running = 15 + step * 25
+  const juggling = 15 + step * 25
   const building = 72 + step * 6
   const hurting = step >= 2
-  // open roles, people onboarding, and your 1:1s a week, all growing with the team
-  const chores = [step + 1, step * 2, hired - 1]
+  const done = step === CUSTOMERS.length - 1
+  // prompts a day, copy-pastes, logins: all growing with the apps
+  const chores = [apps * 3, apps * 5, apps]
 
   return (
     <LazyMotion features={domAnimation} strict>
@@ -90,28 +99,34 @@ export function Trap() {
                     </div>
                   </div>
 
-                  {/* road A: growing by hiring */}
+                  {/* road A: doing it yourself */}
                   <div className={`${styles.slot} ${styles.slotHire}`}>
                     <article className={styles.road} data-kind="hire" data-hurt={hurting}>
-                      <p className={styles.roadHead}><span className={styles.n}>A</span>{T.hire.name}</p>
-                      <p className={styles.small}>Team <b>{hired}</b> people</p>
-                      <div className={styles.crowd} aria-label={`${hired} people`}>
+                      <p className={styles.roadHead}><span className={styles.n}>A</span>{T.diy.name}</p>
+                      <p className={styles.small}>You juggle <b>{apps}</b> apps and chat tabs</p>
+                      <ul className={styles.pile} aria-label={`${apps} apps and chat tabs`}>
                         <AnimatePresence initial={false}>
-                          {Array.from({ length: hired }, (_, i) => <m.span key={i} initial={{ scale: 0, y: -10 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0 }} transition={{ ...pop, delay: (i % 3) * 0.06 }}><Person /></m.span>)}
+                          {Array.from({ length: apps }, (_, i) => {
+                            const j = JUGGLE[i % JUGGLE.length]
+                            return <m.li key={i} style={{ backgroundColor: j.bg }} initial={{ scale: 0, y: -24, rotate: tilt(i) * 3 }} animate={{ scale: 1, y: 0, rotate: tilt(i) }} exit={{ scale: 0 }} transition={{ ...pop, delay: (i % 10) * 0.035 }}>
+                              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={j.d} /></svg>
+                            </m.li>
+                          })}
                         </AnimatePresence>
-                      </div>
+                      </ul>
                       <ul className={styles.chores}>
                         {T.chores.map((c, i) => <li key={c}>{c} <b>{chores[i]}</b></li>)}
                       </ul>
-                      <p className={styles.bar}><span>Your week on running the team</span><i style={{ '--w': `${running}%`, '--c': 'var(--red)' } as CSSProperties} /></p>
+                      <p className={styles.bar}><span>Your week on being the glue</span><i style={{ '--w': `${juggling}%`, '--c': 'var(--red)' } as CSSProperties} /></p>
                       <div className={styles.you}><span className={styles.youFace} aria-hidden="true">You</span><Said text={T.you[step]} /></div>
                     </article>
                   </div>
 
-                  {/* road B: growing with Eigi, the sherpa sets it up and your Eigis do the work */}
+                  {/* road B: Eigi + sherpas, the sherpa sets it up and your Eigis do the work */}
                   <div className={`${styles.slot} ${styles.slotEigi}`}>
                     <article className={styles.road} data-kind="eigi">
                       <p className={styles.roadHead}><span className={styles.n}>B</span>{T.eigi.name}</p>
+                      <p className={styles.small}>You manage <b>{eigis}</b> {eigis === 1 ? 'Eigi' : 'Eigis'}</p>
                       <div className={styles.sherpa}>
                         <div className={styles.sherpie}><Sherpie cheek="#2e855c" /></div>
                         <div>
@@ -131,6 +146,10 @@ export function Trap() {
                         </AnimatePresence>
                       </ul>
                       <p className={styles.bar}><span>Your week on building</span><i style={{ '--w': `${building}%`, '--c': 'var(--green)' } as CSSProperties} /></p>
+                      {/* at 40 customers, the verdict lands like a rubber stamp */}
+                      <AnimatePresence>
+                        {done && <m.p className={styles.stamp} initial={{ scale: 2.2, opacity: 0, rotate: -18 }} animate={{ scale: 1, opacity: 1, rotate: -8 }} exit={{ opacity: 0 }} transition={{ type: 'spring', stiffness: 420, damping: 16 }}>{T.stamp}</m.p>}
+                      </AnimatePresence>
                     </article>
                   </div>
 
@@ -140,7 +159,7 @@ export function Trap() {
 
                 <footer className={styles.strip}>
                   <span>{T.note}</span>
-                  <b data-done={step === CUSTOMERS.length - 1}>{step === CUSTOMERS.length - 1 ? `${customers} customers ✓` : `${T.hint} · ${customers}/${CUSTOMERS[CUSTOMERS.length - 1]}`}</b>
+                  <b data-done={done}>{done ? `${customers} customers ✓` : `${T.hint} · ${customers}/${CUSTOMERS[CUSTOMERS.length - 1]}`}</b>
                 </footer>
               </div>
             </div>

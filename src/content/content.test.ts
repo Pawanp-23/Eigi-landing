@@ -11,7 +11,7 @@ import * as why from './why.ts'
 import { roleFor, SCRIPTS, scriptFor } from './hero.ts'
 import { JOBS, WAVES } from './plate.ts'
 import { buddy } from './site.ts'
-import { CUSTOMER_STOPS, eigisFor, hiresFor } from './why.ts'
+import { appsFor, CUSTOMER_STOPS, eigisFor } from './why.ts'
 
 /** Every string in the page copy, wherever it's nested. */
 function strings(value: unknown): string[] {
@@ -41,8 +41,8 @@ describe('the trap: one Eigi for every ten customers', () => {
     expect(CUSTOMER_STOPS.map(eigisFor)).toEqual([1, 2, 3, 4])
   })
 
-  it('hiring grows faster than Eigis at every stop', () => {
-    for (const c of CUSTOMER_STOPS) expect(hiresFor(c)).toBeGreaterThan(eigisFor(c))
+  it('doing it yourself piles up ten times faster than Eigis at every stop', () => {
+    for (const c of CUSTOMER_STOPS) expect(appsFor(c)).toBe(10 * eigisFor(c))
   })
 })
 
