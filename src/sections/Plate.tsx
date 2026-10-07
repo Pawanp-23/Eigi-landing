@@ -143,7 +143,7 @@ export function Plate() {
             })}
           </ul>
         </div>
-        <p className="fine">Illustrative first jobs. Your Eigi checks with you before anything goes out in your name.</p>
+        <p className="fine">Your Eigi checks with you before anything goes out in your name.</p>
       </div>
     </section>
   )
