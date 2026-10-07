@@ -32,12 +32,14 @@
 .peeker[data-side='right'] b { left: 100%; margin-left: 2px; border-bottom-left-radius: 2px; }
 .peeker[data-side='left'] b { right: 100%; margin-right: 2px; border-bottom-right-radius: 2px; }
 .peeker[data-near='true'] b { left: 100%; right: auto; margin-left: 2px; border-radius: 10px 10px 10px 2px; animation: none; }
-/* up from behind the button, a lean outwards, a beat, then back down */
+/* up from behind the button, a lean outwards, a beat, then all the way back down out of sight */
 @keyframes popup {
-  0% { transform: translateY(22px) rotate(0); }
+  0% { transform: translateY(34px) rotate(0); opacity: 0; }
+  6% { opacity: 1; }
   14% { transform: translateY(-3px) rotate(var(--lean)); }
   20%, 78% { transform: translateY(0) rotate(var(--lean)); }
-  92%, 100% { transform: translateY(22px) rotate(0); }
+  88% { opacity: 1; }
+  94%, 100% { transform: translateY(34px) rotate(0); opacity: 0; }
 }
 @keyframes say { 0%, 14% { opacity: 0; transform: scale(0.7); } 24%, 76% { opacity: 1; transform: none; } 86%, 100% { opacity: 0; transform: scale(0.9); } }
 @media (prefers-reduced-motion: reduce) { .peeker { animation: none; } .peeker b { animation: none; } }
