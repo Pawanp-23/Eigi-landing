@@ -6,8 +6,12 @@
 .story a { justify-self: start; font-size: 14px; color: var(--ink); text-underline-offset: 4px; }
 .roleNav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 56px; }
 .roleCard { display: grid; gap: 12px; padding: 24px; background: var(--paper); border: var(--ink-line); border-radius: var(--radius); box-shadow: var(--pop); text-decoration: none; transition: transform .15s, box-shadow .15s; }
-.roleCard:hover { transform: translate(-2px, -2px); box-shadow: var(--pop-lg); }
-.roleCard:first-child { background: var(--yellow-t); }
+.roleCard { --tint: var(--yellow-t); --tone: var(--yellow); transition: transform .15s, box-shadow .15s, background-color .25s; }
+.roleCard:nth-child(2) { --tint: var(--blue-t); --tone: var(--blue); }
+.roleCard:nth-child(3) { --tint: var(--green-t); --tone: var(--green); }
+/* all three look the same at rest; the one you point at (or tab to) fills with its own colour */
+.roleCard:hover, .roleCard:focus-visible { transform: translate(-2px, -2px); box-shadow: var(--pop-lg); background: var(--tint); }
+.roleCard:hover h2 span, .roleCard:focus-visible h2 span { color: var(--tone); }
 .roleCard h2 { display: flex; justify-content: space-between; gap: 12px; font-size: 30px; line-height: 1.05; letter-spacing: -.035em; }
 .roleCard h2 span { color: var(--green); font-size: 24px; }
 .number { font: 500 10px/1.4 var(--font-mono); color: var(--ink-2); text-transform: uppercase; letter-spacing: .06em; }

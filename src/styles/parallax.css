@@ -13,10 +13,10 @@
     main[data-parallax] > section > * {
       animation: section-rise linear both, section-sink linear forwards;
       animation-timeline: view(), view();
-      animation-range: entry 0% entry 60%, exit 25% exit 100%;
+      animation-range: entry 0% entry 50%, exit 45% exit 100%;
     }
     /* the first section is already in place when the page opens */
-    main[data-parallax] > section:first-child > * { animation: section-sink linear forwards; animation-timeline: view(); animation-range: exit 25% exit 100%; }
+    main[data-parallax] > section:first-child > * { animation: section-sink linear forwards; animation-timeline: view(); animation-range: exit 45% exit 100%; }
     /* the drawn backgrounds (contour lines) are the far layer: they barely move */
     main[data-parallax] > section > svg, main[data-parallax] > section:first-child > svg {
       animation: section-drift linear forwards; animation-timeline: view(); animation-range: exit 0% exit 100%;
@@ -24,9 +24,9 @@
   }
 }
 
-@keyframes section-rise { from { translate: 0 9vh; opacity: 0.35; } }
-@keyframes section-sink { to { translate: 0 26vh; scale: 0.96; opacity: 0.2; } }
-@keyframes section-drift { to { translate: 0 10vh; } }
+@keyframes section-rise { from { translate: 0 4vh; opacity: 0.6; } }
+@keyframes section-sink { to { translate: 0 8vh; scale: 0.985; opacity: 0.55; } }
+@keyframes section-drift { to { translate: 0 5vh; } }
 
 /* ---------- between pages: the old page lifts away, the new one rises into place; the menu stays put ---------- */
 @view-transition { navigation: auto; }
