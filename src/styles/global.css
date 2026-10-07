@@ -1,3 +1,8 @@
+/* the four typefaces ship with the site (no request to Google): each file only loads for the characters a page uses */
+@import '@fontsource-variable/bricolage-grotesque/opsz.css';
+@import '@fontsource-variable/geist/wght.css';
+@import '@fontsource-variable/geist-mono/wght.css';
+@import '@fontsource/instrument-serif/400-italic.css';
 @import './tokens.css';
 @import './parallax.css';
 

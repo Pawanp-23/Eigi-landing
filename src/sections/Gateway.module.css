@@ -52,9 +52,9 @@
 
 .panel { height: 100%; display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 16px; align-items: center; padding: 4px 10px; }
 .words { display: grid; gap: 6px; align-content: center; justify-items: start; }
-.n { font: 600 11.5px var(--font-mono); letter-spacing: 0.1em; color: var(--c); }
+.n { font: 600 11.5px var(--font-mono); letter-spacing: 0.1em; color: color-mix(in srgb, var(--c) 55%, var(--ink)); }  /* the panel's colour, deep enough to read */
 .title { font: 700 clamp(20px, min(2.1vw, 4svh), 30px)/1 var(--font-display); letter-spacing: -0.03em; text-transform: uppercase; transition: color 0.4s, opacity 0.4s; }
-.panel[data-on='false'] .title { color: var(--ink-3); opacity: 0.5; }
+.panel[data-on='false'] .title { color: var(--ink-3); }  /* not reached yet: quieter, still readable */
 .body { font: 400 12.5px/1.5 var(--font-mono); color: var(--ink-2); max-width: 30ch; }
 .sub { font-size: clamp(18px, 1.7vw, 24px); color: var(--ink-2); }
 .go { padding: 9px 16px; font-size: 13.5px; margin-top: 4px; }

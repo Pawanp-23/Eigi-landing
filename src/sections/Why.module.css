@@ -31,6 +31,15 @@
   grid-area: 1 / 1; display: flex; flex-direction: column; gap: 12px; padding: 18px;
   border-radius: var(--radius); backface-visibility: hidden; -webkit-backface-visibility: hidden;
 }
+/* the face turned away is hidden outright (not only backface-hidden), so it can't be read or flagged
+   until the card turns; it swaps at the half-way point of the 0.7s turn */
+.back { visibility: hidden; transition: visibility 0s 0.35s; }
+.card[aria-pressed='true'] .back, .card:focus-visible .back { visibility: visible; }
+.card[aria-pressed='true'] .front, .card:focus-visible .front { visibility: hidden; transition: visibility 0s 0.35s; }
+@media (hover: hover) and (pointer: fine) {
+  .questions li:hover .back { visibility: visible; }
+  .questions li:hover .front { visibility: hidden; transition: visibility 0s 0.35s; }
+}
 .front { background: var(--paper); border: var(--ink-line); box-shadow: var(--pop); transition: border-color 0.2s, transform 0.2s; }
 .back { background: var(--ink); color: var(--snow); border: var(--ink-line); box-shadow: 4px 4px 0 var(--green); transform: rotateY(180deg); }
 .area { font: 500 11.5px var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }

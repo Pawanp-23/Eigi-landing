@@ -175,7 +175,7 @@ export function Computer() {
                 <span className={styles.camera} aria-hidden="true" />
                 <div className={styles.display}>
                   <div className={styles.menubar}>
-                    <span className={styles.mark} style={{ '--logo': `url(${logo})` } as CSSProperties} aria-label="eigi" />
+                    <span className={styles.mark} style={{ '--logo': `url(${logo})` } as CSSProperties} role="img" aria-label="eigi" />
                     <b>{app.name}</b>
                     <span className={styles.menus} aria-hidden="true">File&nbsp;&nbsp;Edit&nbsp;&nbsp;View</span>
                     <span className={styles.status} data-on={open}>{open ? 'Eigi is working' : 'Opening…'}</span>
