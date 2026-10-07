@@ -11,7 +11,7 @@ const SHERPIE_SAYS = ['Hand me something boring.', 'I set them up. They do the w
 const pad = (n: number) => String(n).padStart(2, '0')
 const DWELL_MS = 2800   // how long each part stays before the next one takes over
 const RESUME_MS = 6000  // after a click, how long the card waits before it carries on by itself
-const GREET_MS = 1000   // Sherpie swaps sides, and greetings, once a second
+const GREET_MS = 2500   // each greeting: up, a moment to read it, back down, then the other side
 
 /**
  * Sherpie hides behind Talk to Buddy and pops up to greet you: left, then right, a new hello each time,
@@ -30,7 +30,8 @@ function Greeter({ children }: { children: React.ReactNode }) {
   return (
     <span className={styles.sneak} onPointerEnter={() => setNear(true)} onPointerLeave={() => setNear(false)}
       onFocus={() => setNear(true)} onBlur={() => setNear(false)}>
-      <span key={`${side}${n}${near}`} className={styles.peeker} data-side={side} data-near={near} aria-hidden="true">
+      <span key={`${side}${n}${near}`} className={styles.peeker} data-side={side} data-near={near} aria-hidden="true"
+        style={{ '--greet': `${GREET_MS}ms` } as CSSProperties}>
         <Sherpie /><b>{said}</b>
       </span>
       {children}

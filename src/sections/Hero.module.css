@@ -18,16 +18,16 @@
 .proof img { border-radius: 8px; }
 .proof :global(.btn) { padding: 11px 20px; position: relative; z-index: 1; }
 
-/* Sherpie hides behind Talk to Buddy and pops up to greet you, left then right, once a second */
+/* Sherpie hides behind Talk to Buddy and pops up to greet you, left then right, one greeting at a time */
 .sneak { position: relative; display: inline-flex; padding-top: 6px; }
-.peeker { position: absolute; z-index: 0; top: -26px; width: 42px; pointer-events: none; animation: popup 1s cubic-bezier(.3,1.5,.5,1) both; }
+.peeker { position: absolute; z-index: 0; top: -26px; width: 42px; pointer-events: none; animation: popup var(--greet) ease-in-out both; }
 .peeker[data-side='right'] { right: 14px; --lean: 9deg; }
 .peeker[data-side='left'] { left: 14px; --lean: -9deg; }
 .peeker[data-near='true'] { right: 14px; left: auto; --lean: 0deg; animation: rise 0.3s ease both; transform: translateY(-4px); }
 .peeker b {
   position: absolute; top: -12px; padding: 3px 9px; border-radius: 10px; white-space: nowrap;
   background: var(--paper); border: 1.5px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
-  font: 700 12px var(--font-display); animation: say 1s ease both;
+  font: 700 12px var(--font-display); animation: say var(--greet) ease both;
 }
 .peeker[data-side='right'] b { left: 100%; margin-left: 2px; border-bottom-left-radius: 2px; }
 .peeker[data-side='left'] b { right: 100%; margin-right: 2px; border-bottom-right-radius: 2px; }
@@ -35,11 +35,11 @@
 /* up from behind the button, a lean outwards, a beat, then back down */
 @keyframes popup {
   0% { transform: translateY(22px) rotate(0); }
-  22% { transform: translateY(0) rotate(var(--lean)); }
-  75% { transform: translateY(0) rotate(var(--lean)); }
-  100% { transform: translateY(22px) rotate(0); }
+  14% { transform: translateY(-3px) rotate(var(--lean)); }
+  20%, 78% { transform: translateY(0) rotate(var(--lean)); }
+  92%, 100% { transform: translateY(22px) rotate(0); }
 }
-@keyframes say { 0%, 12% { opacity: 0; transform: scale(0.6); } 26%, 74% { opacity: 1; transform: none; } 90%, 100% { opacity: 0; transform: scale(0.9); } }
+@keyframes say { 0%, 14% { opacity: 0; transform: scale(0.7); } 24%, 76% { opacity: 1; transform: none; } 86%, 100% { opacity: 0; transform: scale(0.9); } }
 @media (prefers-reduced-motion: reduce) { .peeker { animation: none; } .peeker b { animation: none; } }
 
 /* ---------- the card: Eigi, the whole picture ---------- */
