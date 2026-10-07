@@ -18,17 +18,29 @@
 .proof img { border-radius: 8px; }
 .proof :global(.btn) { padding: 11px 20px; position: relative; z-index: 1; }
 
-/* Sherpie hides behind Talk to Buddy and pops up to say hi, twice a second */
+/* Sherpie hides behind Talk to Buddy and pops up to greet you, left then right, once a second */
 .sneak { position: relative; display: inline-flex; padding-top: 6px; }
-.peeker { position: absolute; z-index: 0; right: 16px; top: -24px; width: 42px; pointer-events: none; animation: peek 1s steps(1) infinite; }
+.peeker { position: absolute; z-index: 0; top: -26px; width: 42px; pointer-events: none; animation: popup 1s cubic-bezier(.3,1.5,.5,1) both; }
+.peeker[data-side='right'] { right: 14px; --lean: 9deg; }
+.peeker[data-side='left'] { left: 14px; --lean: -9deg; }
+.peeker[data-near='true'] { right: 14px; left: auto; --lean: 0deg; animation: rise 0.3s ease both; transform: translateY(-4px); }
 .peeker b {
-  position: absolute; left: 100%; top: -10px; margin-left: 2px; padding: 3px 8px; border-radius: 10px 10px 10px 2px;
-  background: var(--paper); border: 1.5px solid var(--ink); font: 700 12px var(--font-display); white-space: nowrap;
-  animation: hi 1s steps(1) infinite;
+  position: absolute; top: -12px; padding: 3px 9px; border-radius: 10px; white-space: nowrap;
+  background: var(--paper); border: 1.5px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
+  font: 700 12px var(--font-display); animation: say 1s ease both;
 }
-@keyframes peek { 0% { transform: translateY(0); } 50% { transform: translateY(16px); } }
-@keyframes hi { 0% { opacity: 1; } 50% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .peeker, .peeker b { animation: none; } }
+.peeker[data-side='right'] b { left: 100%; margin-left: 2px; border-bottom-left-radius: 2px; }
+.peeker[data-side='left'] b { right: 100%; margin-right: 2px; border-bottom-right-radius: 2px; }
+.peeker[data-near='true'] b { left: 100%; right: auto; margin-left: 2px; border-radius: 10px 10px 10px 2px; animation: none; }
+/* up from behind the button, a lean outwards, a beat, then back down */
+@keyframes popup {
+  0% { transform: translateY(22px) rotate(0); }
+  22% { transform: translateY(0) rotate(var(--lean)); }
+  75% { transform: translateY(0) rotate(var(--lean)); }
+  100% { transform: translateY(22px) rotate(0); }
+}
+@keyframes say { 0%, 12% { opacity: 0; transform: scale(0.6); } 26%, 74% { opacity: 1; transform: none; } 90%, 100% { opacity: 0; transform: scale(0.9); } }
+@media (prefers-reduced-motion: reduce) { .peeker { animation: none; } .peeker b { animation: none; } }
 
 /* ---------- the card: Eigi, the whole picture ---------- */
 .stage { position: relative; padding-top: 70px; margin-top: -36px; }

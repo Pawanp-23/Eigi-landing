@@ -5,6 +5,9 @@ export const HERO = {
   title: ['Everyone sold you AI.', 'Nobody', 'showed you how.'],
   sub: 'AI teammates that do the real work, and a real engineer who sets them up and stays.',
   proof: 'Buddy is our Eigi.',
+  /** what Sherpie says, popping up either side of Talk to Buddy */
+  greetings: ['hii!', 'hello!', 'hey there!', 'namaste!', 'yo!', 'howdy!'],
+  greetingHover: 'say hi to Buddy!',
   note: 'Your real Eigi checks with you before anything goes out in your name.',
 }
 

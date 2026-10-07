@@ -5,11 +5,38 @@ import { HERO, PARTS } from '../content/hero.ts'
 import { buddy, ROLE_ORDER, ROLES } from '../content/site.ts'
 import styles from './Hero.module.css'
 import { track } from '../lib/analytics.ts'
+import { prefersReducedMotion } from '../lib/motion.ts'
 
 const SHERPIE_SAYS = ['Hand me something boring.', 'I set them up. They do the work.', 'Four parts. One team.', 'I don’t send anything without you.']
 const pad = (n: number) => String(n).padStart(2, '0')
 const DWELL_MS = 2800   // how long each part stays before the next one takes over
 const RESUME_MS = 6000  // after a click, how long the card waits before it carries on by itself
+const GREET_MS = 1000   // Sherpie swaps sides, and greetings, once a second
+
+/**
+ * Sherpie hides behind Talk to Buddy and pops up to greet you: left, then right, a new hello each time,
+ * leaning out towards its side. Hovering or focusing the button keeps it up with an invitation.
+ */
+function Greeter({ children }: { children: React.ReactNode }) {
+  const [n, setN] = useState(0)
+  const [near, setNear] = useState(false)
+  useEffect(() => {
+    if (near || prefersReducedMotion()) return
+    const t = setInterval(() => setN(v => v + 1), GREET_MS)
+    return () => clearInterval(t)
+  }, [near])
+  const side = n % 2 ? 'left' : 'right'
+  const said = near ? HERO.greetingHover : HERO.greetings[n % HERO.greetings.length]
+  return (
+    <span className={styles.sneak} onPointerEnter={() => setNear(true)} onPointerLeave={() => setNear(false)}
+      onFocus={() => setNear(true)} onBlur={() => setNear(false)}>
+      <span key={`${side}${n}${near}`} className={styles.peeker} data-side={side} data-near={near} aria-hidden="true">
+        <Sherpie /><b>{said}</b>
+      </span>
+      {children}
+    </span>
+  )
+}
 
 type Part = (typeof PARTS.items)[number]
 
@@ -82,10 +109,9 @@ export function Hero() {
           <p className="lede">{HERO.sub}</p>
           <div className={styles.proof}>
             <p>{HERO.proof}</p>
-            <span className={styles.sneak}>
-              <span className={styles.peeker} aria-hidden="true"><Sherpie /><b>hii!</b></span>
+            <Greeter>
               <a className="btn ink" href={buddy('I would like to meet my Eigi and hand over a first job.', 'hero')} target="_blank" rel="noopener noreferrer">Talk to Buddy ↗</a>
-            </span>
+            </Greeter>
           </div>
         </div>
 
