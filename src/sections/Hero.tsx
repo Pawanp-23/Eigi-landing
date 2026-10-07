@@ -1,4 +1,4 @@
-import { useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import mark from '../assets/brand/eigi-mark.jpg'
 import { Sherpie } from '../components/brand/Sherpie.tsx'
 import { HERO, PARTS } from '../content/hero.ts'
@@ -8,6 +8,8 @@ import { track } from '../lib/analytics.ts'
 
 const SHERPIE_SAYS = ['Hand me something boring.', 'I set them up. They do the work.', 'Four parts. One team.', 'I don’t send anything without you.']
 const pad = (n: number) => String(n).padStart(2, '0')
+const DWELL_MS = 2800   // how long each part stays before the next one takes over
+const RESUME_MS = 6000  // after a click, how long the card waits before it carries on by itself
 
 type Part = (typeof PARTS.items)[number]
 
@@ -42,13 +44,20 @@ function Show({ part }: { part: Part }) {
 /**
  * The hero: the promise on the left; on the right, Eigi as a whole in four tabs (the AI teammates, the
  * engineers who set them up, who it's for, how to start). The tabs advance on their own, pausing while the
- * pointer rests on the card, and stop for good once the visitor picks one.
+ * pointer rests on the card; a click pauses them for a few seconds before they carry on.
  */
 export function Hero() {
   const [active, setActive] = useState(0)
   const [auto, setAuto] = useState(true)
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
   const count = PARTS.items.length
+
+  // a click hands the visitor the wheel for a moment, then the card carries on by itself
+  useEffect(() => {
+    if (auto) return
+    const t = setTimeout(() => setAuto(true), RESUME_MS)
+    return () => clearTimeout(t)
+  }, [auto, active])
 
   const choose = (i: number, focus = false) => {
     setAuto(false); setActive(i)
@@ -72,14 +81,17 @@ export function Hero() {
           <h1 id="hero-title">{HERO.title[0]}<br />{HERO.title[1]} <span className="serif">{HERO.title[2]}</span></h1>
           <p className="lede">{HERO.sub}</p>
           <div className={styles.proof}>
-            <p><img src={mark} alt="" width="28" height="28" />{HERO.proof}</p>
-            <a className="btn ink" href={buddy('I would like to meet my Eigi and hand over a first job.', 'hero')} target="_blank" rel="noopener noreferrer">Talk to Buddy ↗</a>
+            <p>{HERO.proof}</p>
+            <span className={styles.sneak}>
+              <span className={styles.peeker} aria-hidden="true"><Sherpie /><b>hii!</b></span>
+              <a className="btn ink" href={buddy('I would like to meet my Eigi and hand over a first job.', 'hero')} target="_blank" rel="noopener noreferrer">Talk to Buddy ↗</a>
+            </span>
           </div>
         </div>
 
         <div className={styles.stage}>
           <Sherpie hands className={styles.peek} lines={SHERPIE_SAYS} />
-          <div className={styles.card}>
+          <div className={styles.card} style={{ '--dwell': `${DWELL_MS}ms` } as CSSProperties}>
             <div className={styles.chrome}>
               <span className={styles.lights} aria-hidden="true"><i /><i /><i /></span>
               <span className={styles.label}>{PARTS.label}</span>

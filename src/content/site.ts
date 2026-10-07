@@ -17,6 +17,8 @@ export const ROLE_ORDER: readonly Role[] = ['ops', 'support', 'sales', 'finance'
 export const LINKS = {
   studio: import.meta.env.VITE_APP_STUDIO_BASE_URL || 'https://studio.eigi.ai/',
   docs: 'https://docs.eigi.ai/',
+  /** our forward-deployed engineers, the sherpas, on their own site */
+  fde: 'https://fde.eigi.ai/',
   email: 'mailto:buddy@eigi.ai',
 }
 

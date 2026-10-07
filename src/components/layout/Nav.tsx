@@ -7,7 +7,7 @@ import { LaunchAnnouncement } from './LaunchAnnouncement.tsx'
 const TALK = buddy('I would like to meet my Eigi and hand over a first job.', 'nav')
 
 /**
- * The menu bar keeps only what you need at a glance: the logo, the hiring call-out, Studio, Talk to Buddy,
+ * The menu bar keeps only what you need at a glance: the logo, the hiring call-out, our engineers, Studio, Talk to Buddy,
  * and a Menu toggle. Everything else sits in the menu, grouped: the home page's chapters, the company's
  * pages, and ways to get started. Esc, a click outside, or picking a link closes it.
  */
@@ -33,6 +33,7 @@ export function Nav({ page = 'home' }: { page?: Page }) {
 
       <div className={styles.actions}>
         <a className={styles.hiring} href="/careers/" aria-label="We are hiring" aria-current={current('hiring')}><span>We are hiring</span></a>
+        <a className={styles.studio} href={LINKS.fde} target="_blank" rel="noopener noreferrer">Engineers</a>
         <a className={styles.studio} href={LINKS.studio}>Studio</a>
         <a className={`btn ink ${styles.talk}`} href={TALK} target="_blank" rel="noopener noreferrer">Talk to Buddy</a>
         <button ref={toggle} type="button" className={styles.toggle} aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(o => !o)}>
@@ -47,7 +48,10 @@ export function Nav({ page = 'home' }: { page?: Page }) {
         </div>
         <div className={styles.group}>
           <p className={styles.groupName}>Company</p>
-          <ul>{SITE_NAV.company.map(c => <li key={c.href}><a href={c.href} aria-current={current(c.page)}>{c.label}</a></li>)}</ul>
+          <ul>
+            {SITE_NAV.company.map(c => <li key={c.href}><a href={c.href} aria-current={current(c.page)}>{c.label}</a></li>)}
+            <li><a href={LINKS.fde} target="_blank" rel="noopener noreferrer">Our engineers (FDE) ↗</a></li>
+          </ul>
         </div>
         <div className={`${styles.group} ${styles.start}`}>
           <p className={styles.groupName}>Get started</p>
