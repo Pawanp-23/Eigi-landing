@@ -84,3 +84,37 @@ export function scriptFor(task: string): Script {
     draft: 'Here is a first draft, written in your tone. Nothing goes out until you tap approve.',
   }
 }
+
+/**
+ * The hero card: Eigi as a whole, in four parts. The AI teammates, the engineers who set them up, who it is
+ * for, and how to start. The tabs advance on their own until the visitor picks one.
+ */
+export const PARTS = {
+  label: 'Meet Eigi',
+  status: 'Four parts, one team',
+  foot: 'AI teammates, real engineers, and you in charge.',
+  items: [
+    {
+      id: 'eigis', tab: 'AI teammates', title: ['Eigis', 'do the work.'],
+      body: 'AI teammates for ops, support, sales and admin. They work where your team already does: your inbox, sheets, chats and calls.',
+      traits: ['Its own computer', 'Remembers your business', 'Asks before it acts'],
+    },
+    {
+      id: 'sherpas', tab: 'Engineers', title: ['Sherpas', 'set it up.'],
+      body: 'Our forward‑deployed engineers learn how your business works, build your first workflow in your real tools, and stay to improve it.',
+      steps: ['Map', 'Build', 'Test', 'Stay'],
+      quote: { from: 'Where do we start?', to: 'How did we work without this?' },
+      link: { label: 'Meet the engineers', href: 'https://fde.eigi.ai/' },
+    },
+    {
+      id: 'you', tab: 'For you', title: ['Built for', 'lean founders.'],
+      body: 'Pre‑seed to Series A, solo or a team under ten. You would rather hand the repeat work to an Eigi than hire for it yet.',
+      signals: ['Just raised, or got into an accelerator', 'Just launched', 'Hiring your first ops, support or engineering role', 'Going AI‑native from day one'],
+    },
+    {
+      id: 'buddy', tab: 'Start', title: ['Say hi', 'to Buddy.'],
+      body: 'Buddy is our own Eigi, on WhatsApp. Tell it the job you would hand over first. No AI roadmap needed.',
+      chat: { you: 'Hi Buddy, I’m about to hire someone for support. Could an Eigi take it first?', buddy: 'Yes. Tell me how support works today and I’ll bring in a sherpa to map it with you.' },
+    },
+  ],
+}

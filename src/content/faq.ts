@@ -14,7 +14,7 @@ export const FAQ = {
     },
     {
       q: 'Who is Eigi for?',
-      a: 'Founders doing ten jobs at once, and small teams of two to ten with more work than hours. If you’re hiring for repeat work, Eigi is worth a look first.',
+      a: 'Founders from pre‑seed to Series A, solo or with a team under ten, who want to stay lean. Especially if you just raised, just launched, or are about to hire your first ops, support or engineering person. Non‑technical founders and service businesses get the most from it.',
     },
     {
       q: 'Will my Eigi send things without asking me?',

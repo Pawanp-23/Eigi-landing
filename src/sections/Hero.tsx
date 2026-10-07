@@ -1,49 +1,64 @@
-import { useEffect, useMemo, useState, type CSSProperties, type FormEvent } from 'react'
+import { useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import mark from '../assets/brand/eigi-mark.jpg'
 import { Sherpie } from '../components/brand/Sherpie.tsx'
-import { BEATS, HERO, MEMORIES, roleFor, SCRIPTS, scriptFor, type Script } from '../content/hero.ts'
-import { buddy, ROLES } from '../content/site.ts'
+import { HERO, PARTS } from '../content/hero.ts'
+import { buddy, ROLE_ORDER, ROLES } from '../content/site.ts'
 import styles from './Hero.module.css'
 import { track } from '../lib/analytics.ts'
 
-type Tab = 'Browser' | 'Memory' | 'Files'
-const TABS: Tab[] = ['Browser', 'Memory', 'Files']
-const STEP_MS = 650
+const SHERPIE_SAYS = ['Hand me something boring.', 'I set them up. They do the work.', 'Four parts. One team.', 'I don’t send anything without you.']
+const pad = (n: number) => String(n).padStart(2, '0')
 
-const SHERPIE_SAYS = ['Hand me something boring.', 'I set them up. They do the work.', 'Psst. Try the invoices one.', 'I don’t send anything without you.']
+type Part = (typeof PARTS.items)[number]
 
-/** The hero is the demo: type a job, watch an Eigi do it on its computer, then approve it yourself. */
+/** What each part shows under its words: the four Eigis, the sherpa's path, who it's for, the first message. */
+function Show({ part }: { part: Part }) {
+  if (part.traits) return (
+    <div className={styles.stack}>
+      <ul className={styles.roles}>
+        {ROLE_ORDER.map(r => <li key={r} style={{ '--role': ROLES[r].color, '--role-t': ROLES[r].tint } as CSSProperties}><i aria-hidden="true">{ROLES[r].mark}</i>{ROLES[r].short}</li>)}
+      </ul>
+      <ul className={styles.traits}>{part.traits.map(t => <li key={t}>{t}</li>)}</ul>
+    </div>
+  )
+  if (part.steps && part.link) return (
+    <div className={styles.path}>
+      <ol>{part.steps.map(s => <li key={s}>{s}</li>)}</ol>
+      {part.quote && <p className={styles.quote}><span>“{part.quote.from}”</span> to “{part.quote.to}”</p>}
+      <a href={part.link.href} target="_blank" rel="noopener noreferrer">{part.link.label} ↗</a>
+    </div>
+  )
+  if (part.signals) return <ul className={styles.signals}>{part.signals.map(s => <li key={s}>{s}</li>)}</ul>
+  if (part.chat) return (
+    <div className={styles.chat}>
+      <p className={styles.me}>{part.chat.you}</p>
+      <p className={styles.bot}><img src={mark} alt="" width="22" height="22" />{part.chat.buddy}</p>
+      <a className="btn ink" href={buddy('I would like to meet my Eigi and hand over a first job.', 'hero-parts')} target="_blank" rel="noopener noreferrer">Talk to Buddy ↗</a>
+    </div>
+  )
+  return null
+}
+
+/**
+ * The hero: the promise on the left; on the right, Eigi as a whole in four tabs (the AI teammates, the
+ * engineers who set them up, who it's for, how to start). The tabs advance on their own, pausing while the
+ * pointer rests on the card, and stop for good once the visitor picks one.
+ */
 export function Hero() {
-  const [draft, setDraft] = useState('')
-  const [script, setScript] = useState<Script | null>(null)
-  const [tick, setTick] = useState(0)
-  const [decision, setDecision] = useState<'pending' | 'editing' | 'sent'>('pending')
-  const [message, setMessage] = useState('')
-  const [tab, setTab] = useState<Tab | null>(null)
+  const [active, setActive] = useState(0)
+  const [auto, setAuto] = useState(true)
+  const tabs = useRef<(HTMLButtonElement | null)[]>([])
+  const count = PARTS.items.length
 
-  const steps = script?.steps.length ?? 0
-  const total = steps + MEMORIES.length
-  const beat = !script ? 0 : tick < steps ? 1 : tick < total ? 2 : 3
-  const shownTab: Tab = tab ?? (beat === 2 ? 'Memory' : beat === 3 ? 'Files' : 'Browser')
-  const role = ROLES[script?.role ?? roleFor(draft)]
-
-  useEffect(() => {
-    if (!script || tick >= total) return
-    const t = setTimeout(() => setTick(v => v + 1), STEP_MS)
-    return () => clearTimeout(t)
-  }, [script, tick, total])
-
-  const run = (task: string) => {
-    const s = scriptFor(task.trim())
-    track('hand_over_job', { role: s.role, example: SCRIPTS.some(x => x.ask === s.ask) ? 1 : 0 })
-    setScript(s); setTick(0); setDecision('pending'); setMessage(s.draft); setTab(null); setDraft('')
+  const choose = (i: number, focus = false) => {
+    setAuto(false); setActive(i)
+    if (focus) tabs.current[i]?.focus()
+    track('hero_tab', { part: PARTS.items[i].id })
   }
-  const reset = () => { setScript(null); setTick(0); setDecision('pending'); setTab(null) }
-  const submit = (e: FormEvent) => { e.preventDefault(); if (draft.trim()) run(draft) }
-
-  const confetti = useMemo(() => Array.from({ length: 22 }, (_, i) => ({
-    left: `${(i * 37) % 100}%`, delay: `${(i % 7) * 40}ms`, rot: `${(i * 53) % 360}deg`, dx: `${((i * 29) % 80) - 40}px`,
-  })), [])
+  const onKey = (e: KeyboardEvent) => {
+    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
+    if (step) { e.preventDefault(); choose((active + step + count) % count, true) }
+  }
 
   return (
     <section id="try" className={styles.hero} aria-labelledby="hero-title">
@@ -63,69 +78,35 @@ export function Hero() {
         </div>
 
         <div className={styles.stage}>
-          <Sherpie hands className={styles.peek} lines={SHERPIE_SAYS} cheek={script ? role.color : undefined} />
-          <div className={styles.card} style={{ '--role': role.color, '--role-t': role.tint } as CSSProperties}>
+          <Sherpie hands className={styles.peek} lines={SHERPIE_SAYS} />
+          <div className={styles.card}>
             <div className={styles.chrome}>
               <span className={styles.lights} aria-hidden="true"><i /><i /><i /></span>
-              <span>Your Eigi’s computer</span>
-              <span className={styles.who}>{script ? role.name : 'Waiting for a job'}</span>
+              <span className={styles.label}>{PARTS.label}</span>
+              <span className={styles.status}>{PARTS.status}</span>
             </div>
-            <ol className={styles.beats} aria-label="How an Eigi works">
-              {BEATS.map((b, i) => <li key={b.id} title={b.title} data-state={i < beat || decision === 'sent' ? 'done' : i === beat ? 'now' : 'next'}>
-                <i aria-hidden="true">{i < beat || decision === 'sent' ? '✓' : i + 1}</i>{b.short}<span className="sr-only">: {b.title}</span>
-              </li>)}
-            </ol>
 
-            {!script ? (
-              <form className={styles.ask} onSubmit={submit}>
-                <label htmlFor="job">What would you hand over today?</label>
-                <div className={styles.field}>
-                  <input id="job" value={draft} onChange={e => setDraft(e.target.value)} placeholder="e.g. Chase every unpaid invoice" autoComplete="off" />
-                  <button type="submit" className="btn ink" disabled={!draft.trim()}>Hand it over</button>
-                </div>
-                <p className={styles.route} aria-live="polite">
-                  {draft.trim() ? <>Goes to <b style={{ color: role.color }}>● {role.name}</b></> : 'Or pick one:'}
-                </p>
-                <ul className={styles.chips}>
-                  {SCRIPTS.map(s => <li key={s.ask}><button type="button" onClick={() => run(s.ask)} style={{ '--chip': ROLES[s.role].color } as CSSProperties}>{s.ask}</button></li>)}
-                </ul>
-              </form>
-            ) : (
-              <div className={styles.work}>
-                <p className={styles.you}><span>You</span>{script.ask}</p>
-                <div className={styles.tabs} role="tablist" aria-label="Eigi’s computer">
-                  {TABS.map(t => <button key={t} role="tab" type="button" aria-selected={shownTab === t} onClick={() => setTab(t)}>{t}</button>)}
-                </div>
-                <div className={styles.panel} role="tabpanel" aria-live="polite">
-                  {shownTab === 'Browser' && <ul className={styles.log}>
-                    {script.steps.map((s, i) => <li key={s} data-on={i < tick}>{i < tick ? '✓' : '·'} {s}</li>)}
-                  </ul>}
-                  {shownTab === 'Memory' && <ul className={styles.log}>
-                    {MEMORIES.map((m, i) => <li key={m} data-on={tick > steps + i}>{tick > steps + i ? '◆' : '◇'} {m}</li>)}
-                  </ul>}
-                  {shownTab === 'Files' && (beat < 3 ? <p className={styles.wait}>Drafts land here when the work is done…</p> : (
-                    <div className={styles.approval}>
-                      <p className={styles.ask2}>{decision === 'sent' ? 'Sent. Every step is logged.' : script.approval}</p>
-                      {decision === 'editing'
-                        ? <textarea aria-label="Edit the draft" value={message} onChange={e => setMessage(e.target.value)} rows={3} />
-                        : <blockquote>{message}</blockquote>}
-                      {decision !== 'sent' ? <div className={styles.buttons}>
-                        <button type="button" className={styles.approve} onClick={() => { setDecision('sent'); track('approve_draft', { role: script.role }) }}>Approve</button>
-                        <button type="button" onClick={() => setDecision(d => d === 'editing' ? 'pending' : 'editing')}>{decision === 'editing' ? 'Done editing' : 'Edit'}</button>
-                        <button type="button" onClick={reset}>Not now</button>
-                      </div> : <div className={styles.buttons}>
-                        <button type="button" onClick={reset}>Hand over another</button>
-                        <a href={buddy(`I would like an Eigi to do this for real: ${script.ask}`, 'hero-try')} target="_blank" rel="noopener noreferrer">Do this for real with Buddy ↗</a>
-                      </div>}
-                    </div>
-                  ))}
-                </div>
-                {decision === 'sent' && <div className={styles.confetti} aria-hidden="true">
-                  {confetti.map((c, i) => <i key={i} style={{ left: c.left, animationDelay: c.delay, '--rot': c.rot, '--dx': c.dx } as CSSProperties} />)}
-                </div>}
-              </div>
-            )}
-            <p className={styles.note}>{HERO.note}</p>
+            <div className={styles.tabs} role="tablist" aria-label={PARTS.label} onKeyDown={onKey}>
+              {PARTS.items.map((p, i) => <button key={p.id} ref={el => { tabs.current[i] = el }} type="button" role="tab"
+                id={`part-tab-${p.id}`} aria-controls={`part-${p.id}`} aria-selected={i === active} tabIndex={i === active ? 0 : -1}
+                onClick={() => choose(i)}>
+                <span className={styles.num}>{pad(i + 1)}</span>{p.tab}
+                {i === active && <i className={styles.bar} data-auto={auto} aria-hidden="true"
+                  onAnimationEnd={() => { if (auto) setActive((active + 1) % count) }} />}
+              </button>)}
+            </div>
+
+            <div className={styles.panels}>
+              {PARTS.items.map((p, i) => <div key={p.id} id={`part-${p.id}`} role="tabpanel" aria-labelledby={`part-tab-${p.id}`}
+                className={styles.panel} data-on={i === active} inert={i !== active}>
+                <p className={styles.count}><b>{pad(i + 1)}</b> / {pad(count)}</p>
+                <h2 className={styles.big}>{p.title[0]} <span className="serif">{p.title[1]}</span></h2>
+                <p className={styles.body}>{p.body}</p>
+                <Show part={p} />
+              </div>)}
+            </div>
+
+            <p className={styles.foot}><i aria-hidden="true" />{PARTS.foot}</p>
           </div>
         </div>
       </div>
