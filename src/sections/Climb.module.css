@@ -10,7 +10,7 @@
  * The climb: a tall track, and a stage (mountain + camp buttons) that holds still under the menu while
  * the track scrolls past. The extra height is how much scrolling the climb takes.
  */
-.climb { height: calc(var(--stage-h, 640px) + 170svh); }
+.climb { height: calc(var(--stage-h, 640px) + 320svh); }
 .stage { position: sticky; top: calc(var(--nav-h) + max(16px, (100svh - var(--nav-h) - var(--stage-h, 640px)) / 2)); }
 /* the mountain shrinks on short screens, so the whole stage always fits */
 .mountain { max-width: min(980px, (100svh - var(--nav-h) - 120px) * 1.9); }
