@@ -24,7 +24,7 @@
   }
 }
 
-@keyframes section-rise { from { translate: 0 4vh; opacity: 0.6; } }
+@keyframes section-rise { from { translate: 0 4vh; } }
 @keyframes section-sink { to { translate: 0 8vh; scale: 0.985; opacity: 0.55; } }
 @keyframes section-drift { to { translate: 0 5vh; } }
 

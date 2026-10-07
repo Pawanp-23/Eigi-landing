@@ -87,7 +87,8 @@ export function Stories() {
       </div>
     </section>
 
-    <section id="real-stories" className={`section ${styles.real}`} aria-label="Real stories">
+    <section id="real-stories" className={`section ${styles.real}`} aria-labelledby="real-stories-title">
+      <h2 id="real-stories-title" className="sr-only">Real stories</h2>
       <div className={`wrap ${styles.rows}`}>
         {STORIES.map((s, i) => <StoryRow key={s.title} story={s} number={i + 1} flip={i % 2 === 1} />)}
       </div>
