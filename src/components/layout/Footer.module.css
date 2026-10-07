@@ -1,11 +1,52 @@
-.end { position: relative; background: var(--ink); color: var(--snow); padding: clamp(80px, 9vw, 120px) 0 36px; }
-.peek { position: absolute; top: 0; left: 50%; width: 96px; transform: translate(-50%, -84%); }
-.endInner { display: grid; gap: 22px; justify-items: center; text-align: center; }
-.end :global(.eyebrow) { color: #b9c0bd; }
-.endLede { color: #b9c0bd; font-size: 18px; max-width: 46ch; }
-.ctas { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: center; }
-.ctas :global(.btn) { background: var(--snow); color: var(--ink); border-color: var(--snow); }
-.alt { color: var(--snow); text-underline-offset: 4px; }
-.links { margin-top: 48px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12); width: 100%; display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: center; font-size: 14px; color: #8f9895; }
-.links a { color: #b9c0bd; text-decoration: none; }
-.links a:hover { color: var(--snow); }
+/* The footer in Summit ink: a dark inked CTA card with a gold offset shadow, then the site map and a strip, on dotted paper */
+.footer {
+  background-color: var(--snow); background-image: var(--dots); background-size: 18px 18px;
+  border-top: 1px solid var(--line); padding-block: clamp(72px, 8vw, 112px) 28px;
+}
+
+/* ---------- one last ask ---------- */
+.cta {
+  position: relative; display: grid; gap: 18px; justify-items: center; text-align: center;
+  padding: clamp(48px, 6vw, 72px) clamp(20px, 4vw, 56px) clamp(36px, 5vw, 56px);
+  background: var(--ink); color: var(--snow); border: var(--ink-line); border-radius: var(--radius-lg); box-shadow: 6px 6px 0 var(--yellow);
+}
+.peek { position: absolute; top: 0; left: 50%; width: 92px; transform: translate(-50%, -78%); }
+.eyebrow { font: 500 12px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: #b9c0bd; }
+.cta h2 { color: #fffaf0; }
+.cta h2 :global(.serif) { color: var(--yellow); }
+.lede { color: #b9c0bd; font-size: clamp(16px, 1.4vw, 18px); max-width: 46ch; }
+.ctas { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; justify-content: center; margin-top: 6px; }
+.whatsapp {
+  display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px;
+  background: var(--yellow); color: var(--ink); border: var(--ink-line); box-shadow: 3px 3px 0 var(--snow);
+  font: 600 15px var(--font-body); text-decoration: none; transition: transform 0.15s, box-shadow 0.15s;
+}
+.whatsapp:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--snow); }
+.whatsapp:active { transform: translate(1px, 1px); box-shadow: none; }
+.mail { color: var(--snow); font: 500 15px var(--font-mono); text-underline-offset: 5px; user-select: all; }
+
+/* ---------- the site map: the same groups as the menu ---------- */
+.map { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr)); gap: 32px 28px; margin-top: clamp(48px, 6vw, 72px); }
+@media (max-width: 1000px) { .map { grid-template-columns: repeat(2, minmax(0, 1fr)); } .brand { grid-column: 1 / -1; } }
+@media (max-width: 480px) { .map { grid-template-columns: minmax(0, 1fr); } }
+.brand { display: grid; gap: 14px; align-content: start; max-width: 32ch; }
+.logo { display: block; width: 104px; height: 28px; background: var(--ink); -webkit-mask: var(--logo) left center / contain no-repeat; mask: var(--logo) left center / contain no-repeat; }
+.brand p { font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
+.group { display: grid; gap: 10px; align-content: start; }
+.groupName { font: 600 11px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); padding-bottom: 8px; border-bottom: var(--ink-line); }
+.group ul { display: grid; gap: 2px; }
+.group a { display: inline-block; padding: 5px 0; font-size: 14.5px; color: var(--ink); text-decoration: none; }
+.group a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.group a[aria-current='page'] { font-weight: 600; }
+.group a[aria-current='page']::after { content: ' ●'; font-size: 9px; color: var(--green); }
+
+/* ---------- the strip ---------- */
+.strip {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line);
+  font: 600 11.5px var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2);
+}
+.top { padding: 6px 12px; background: var(--ink); color: var(--snow); text-decoration: none; transition: background 0.2s; }
+.top:hover { background: var(--green); }
+
+@media (prefers-reduced-motion: reduce) { .whatsapp { transition: none; } }

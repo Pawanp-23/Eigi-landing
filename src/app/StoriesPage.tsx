@@ -11,6 +11,6 @@ export function StoriesPage() {
     <main id="top" data-paper>
       <Stories />
     </main>
-    <Footer />
+    <Footer page="stories" />
   </>
 }
