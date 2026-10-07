@@ -64,7 +64,7 @@
 .lights i:nth-child(2) { background: var(--yellow); }
 .lights i:nth-child(3) { background: var(--green); }
 .label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.status { margin-left: auto; white-space: nowrap; text-transform: none; letter-spacing: 0; font: 600 13px var(--font-body); color: var(--green); }
+.status { margin-left: auto; white-space: nowrap; text-transform: none; letter-spacing: 0; font: 600 13px var(--font-body); color: color-mix(in srgb, var(--green) 72%, var(--ink)); }
 
 /* four numbered tabs; the open one carries a bar that fills while it waits to move on */
 .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
@@ -77,11 +77,12 @@
 .tabs button:hover { background: var(--snow); color: var(--ink); }
 .tabs button[aria-selected='true'] { background: var(--snow); color: var(--ink); font-weight: 600; }
 .tabs button:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
-.num { font: 500 11px var(--font-mono); letter-spacing: 0.06em; color: var(--ink-3); }
-.tabs button[aria-selected='true'] .num { color: var(--red); }
+.num { font: 500 11px var(--font-mono); letter-spacing: 0.06em; color: var(--ink-2); }
+.tabs button[aria-selected='true'] .num { color: color-mix(in srgb, var(--red) 75%, var(--ink)); }
 .bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--ink); transform-origin: left; }
 .bar[data-auto='true'] { animation: fill var(--dwell) linear forwards; }
-.card:hover .bar, .card:focus-within .bar { animation-play-state: paused; }
+/* pause while the pointer rests on the card, or while someone is moving through it with the keyboard */
+.card:hover .bar, .card:has(:focus-visible) .bar { animation-play-state: paused; }
 @keyframes fill { from { transform: scaleX(0); } }
 
 /* the panels share one cell, so the card keeps the height of the tallest and never jumps */
@@ -102,8 +103,8 @@
 .panel[data-on='true'] li:nth-child(4) { animation-delay: 460ms; }
 .panel[data-on='true'] li:nth-child(1) { animation-delay: 220ms; }
 @keyframes pop { from { opacity: 0; transform: translateY(6px) scale(0.92); } }
-.count { font: 500 12px var(--font-mono); letter-spacing: 0.06em; color: var(--ink-3); }
-.count b { color: var(--red); font-weight: 500; }
+.count { font: 500 12px var(--font-mono); letter-spacing: 0.06em; color: var(--ink-2); }
+.count b { color: color-mix(in srgb, var(--red) 75%, var(--ink)); font-weight: 500; }
 .big { font: 600 clamp(34px, 3.6vw, 52px)/0.98 var(--font-display); letter-spacing: -0.045em; }
 .big :global(.serif) { letter-spacing: -0.02em; }
 .body { font-size: 15.5px; line-height: 1.5; color: var(--ink-2); max-width: 46ch; }
@@ -135,7 +136,7 @@
 .path li:last-child { background: var(--ink); color: var(--snow); }
 .path li:last-child::before { color: color-mix(in srgb, var(--snow) 60%, transparent); }
 .quote { font: 400 22px/1.2 var(--font-serif); font-style: italic; letter-spacing: -0.01em; }
-.quote span { color: var(--ink-3); }
+.quote span { color: var(--ink-2); }
 .path a, .chat a:not(:global(.btn)) { justify-self: start; font: 600 14px var(--font-body); color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
 
 /* 03: who it's for */
