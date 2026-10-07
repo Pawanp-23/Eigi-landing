@@ -15,16 +15,16 @@ const pop = { type: 'spring', stiffness: 320, damping: 20 } as const
 const PANELS = ['12,12 988,12 988,168 12,150', '12,166 468,174 448,588 12,588', '486,175 988,184 988,588 466,588']
 
 
-/** The things you juggle doing it yourself: apps, chat tabs, sheets, inboxes. Simple marks, not anyone's logo. */
+/** The things you juggle doing it yourself: apps, chat tabs, sheets, inboxes. Simple marks, not anyone's logo, drawn alike: the amount is the point. */
 const JUGGLE = [
-  { bg: '#3a62c2', d: 'M5 18l1.2-3.4A7 7 0 1 1 9 17.4z' },
-  { bg: '#d45b42', d: 'M4 7h16v10H4zM4 7l8 6 8-6' },
-  { bg: '#2e855c', d: 'M5 5h14v14H5zM5 10h14M5 14.5h14M10 5v14' },
-  { bg: '#6b4fbb', d: 'M9 4l-2 16M17 4l-2 16M4 9h16M3 15h16' },
-  { bg: '#e2a630', d: 'M12 3l2.5 6 6.5.5-5 4.3 1.6 6.4L12 17l-5.6 3.2L8 13.8 3 9.5 9.5 9z' },
-  { bg: '#17211f', d: 'M6 4h9l3 3v13H6zM9 11h6M9 15h6' },
+  { d: 'M5 18l1.2-3.4A7 7 0 1 1 9 17.4z' },
+  { d: 'M4 7h16v10H4zM4 7l8 6 8-6' },
+  { d: 'M5 5h14v14H5zM5 10h14M5 14.5h14M10 5v14' },
+  { d: 'M9 4l-2 16M17 4l-2 16M4 9h16M3 15h16' },
+  { d: 'M12 3l2.5 6 6.5.5-5 4.3 1.6 6.4L12 17l-5.6 3.2L8 13.8 3 9.5 9.5 9z' },
+  { d: 'M6 4h9l3 3v13H6zM9 11h6M9 15h6' },
 ]
-const tilt = (i: number) => ((i * 37) % 15) - 7
+const tilt = (i: number) => (((i * 37) % 15) - 7) / 2
 
 /** A comic speech bubble whose words swap with a little pop when they change. */
 function Said({ text, className }: { text: string; className?: string }) {
@@ -89,11 +89,16 @@ export function Trap() {
                           <m.b key={customers} initial={{ y: 18, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -18, opacity: 0 }} transition={pop}>{customers}</m.b>
                         </AnimatePresence>
                       </div>
-                      <ol className={styles.dots} aria-label={`${customers} customers`}>
-                        {Array.from({ length: CUSTOMERS[CUSTOMERS.length - 1] }, (_, i) => <m.li key={i} initial={false}
-                          animate={i < customers ? { scale: 1, backgroundColor: '#17211f' } : { scale: 0.7, backgroundColor: '#e3e2dc' }}
-                          transition={{ ...pop, delay: i < customers ? (i % 10) * 0.025 : 0 }} />)}
-                      </ol>
+                      <div className={styles.growth}>
+                        <AnimatePresence mode="popLayout" initial={false}>
+                          <m.p key={step} className={styles.react} aria-live="polite" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>“{T.bubbles[step]}”</m.p>
+                        </AnimatePresence>
+                        <ol className={styles.dots} aria-label={`${customers} customers`}>
+                          {Array.from({ length: CUSTOMERS[CUSTOMERS.length - 1] }, (_, i) => <m.li key={i} initial={false}
+                            animate={i < customers ? { scale: 1, backgroundColor: '#17211f' } : { scale: 0.8, backgroundColor: '#e3e2dc' }}
+                            transition={{ ...pop, delay: i < customers ? (i % 10) * 0.025 : 0 }} />)}
+                        </ol>
+                      </div>
                     </div>
                   </div>
 
@@ -106,15 +111,13 @@ export function Trap() {
                         <AnimatePresence initial={false}>
                           {Array.from({ length: apps }, (_, i) => {
                             const j = JUGGLE[i % JUGGLE.length]
-                            return <m.li key={i} style={{ backgroundColor: j.bg }} initial={{ scale: 0, y: -24, rotate: tilt(i) * 3 }} animate={{ scale: 1, y: 0, rotate: tilt(i) }} exit={{ scale: 0 }} transition={{ ...pop, delay: (i % 10) * 0.035 }}>
+                            return <m.li key={i} initial={{ scale: 0, y: -24, rotate: tilt(i) * 3 }} animate={{ scale: 1, y: 0, rotate: tilt(i) }} exit={{ scale: 0 }} transition={{ ...pop, delay: (i % 10) * 0.035 }}>
                               <svg viewBox="0 0 24 24" aria-hidden="true"><path d={j.d} /></svg>
                             </m.li>
                           })}
                         </AnimatePresence>
                       </ul>
-                      <ul className={styles.chores}>
-                        {T.chores.map((c, i) => <li key={c}>{c} <b>{chores[i]}</b></li>)}
-                      </ul>
+                      <p className={styles.chores}>{T.chores.map((c, i) => <span key={c}><b>{chores[i]}</b> {c.toLowerCase()}</span>)}</p>
                       <p className={styles.bar}><span>Your week on being the glue</span><i style={{ '--w': `${juggling}%`, '--c': 'var(--red)' } as CSSProperties} /></p>
                       <div className={styles.you}><span className={styles.youFace} aria-hidden="true">You</span><Said text={T.you[step]} /></div>
                     </article>
@@ -124,7 +127,13 @@ export function Trap() {
                   <div className={`${styles.slot} ${styles.slotEigi}`}>
                     <article className={styles.road} data-kind="eigi">
                       <p className={styles.roadHead}><span className={styles.n}>B</span>{T.eigi.name}</p>
-                      <p className={styles.small}>You manage <b>{eigis}</b> {eigis === 1 ? 'Eigi' : 'Eigis'}</p>
+                      <div className={styles.manage}>
+                        <p className={styles.small}>You manage <b>{eigis}</b> {eigis === 1 ? 'Eigi' : 'Eigis'}</p>
+                        {/* at 40 customers, the verdict lands like a rubber stamp */}
+                        <AnimatePresence>
+                          {done && <m.p className={styles.stamp} initial={{ scale: 1.8, opacity: 0, rotate: -14 }} animate={{ scale: 1, opacity: 1, rotate: -4 }} exit={{ opacity: 0 }} transition={{ type: 'spring', stiffness: 420, damping: 18 }}>{T.stamp}</m.p>}
+                        </AnimatePresence>
+                      </div>
                       <div className={styles.sherpa}>
                         <div className={styles.sherpie}><Sherpie cheek="#2e855c" /></div>
                         <div>
@@ -139,20 +148,14 @@ export function Trap() {
                             initial={{ scale: 0.5, rotate: -8, opacity: 0 }} animate={{ scale: 1, rotate: 0, opacity: 1 }} exit={{ scale: 0.5, opacity: 0 }} transition={pop}>
                             <span className={styles.mark} aria-hidden="true">{ROLES[role].mark}</span>
                             <span className={styles.eigiName}>{ROLES[role].short}</span>
-                            <span className={styles.eigiLoad}>{CUSTOMERS_PER_EIGI} customers · 24/7</span>
                           </m.li>)}
                         </AnimatePresence>
                       </ul>
+                      <p className={styles.caption}>Each Eigi takes {CUSTOMERS_PER_EIGI} customers’ worth of work, around the clock.</p>
                       <p className={styles.bar}><span>Your week on building</span><i style={{ '--w': `${building}%`, '--c': 'var(--green)' } as CSSProperties} /></p>
-                      {/* at 40 customers, the verdict lands like a rubber stamp */}
-                      <AnimatePresence>
-                        {done && <m.p className={styles.stamp} initial={{ scale: 2.2, opacity: 0, rotate: -18 }} animate={{ scale: 1, opacity: 1, rotate: -8 }} exit={{ opacity: 0 }} transition={{ type: 'spring', stiffness: 420, damping: 16 }}>{T.stamp}</m.p>}
-                      </AnimatePresence>
                     </article>
                   </div>
 
-                  {/* the bubble where the gutters meet */}
-                  <div className={styles.bubbles} aria-live="polite"><Said text={T.bubbles[step]} className={styles.bubble} /></div>
                 </div>
 
                 <footer className={styles.strip}>
