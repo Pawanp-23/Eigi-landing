@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Sherpie } from '../components/brand/Sherpie.tsx'
 import { CLIMB } from '../content/climb.ts'
-import { buddy } from '../content/site.ts'
+import { buddy, LINKS } from '../content/site.ts'
 import { AT, CAMP_AT, H, line, pointAt, ROUTE, W } from '../lib/route.ts'
 import styles from './Climb.module.css'
 import { track } from '../lib/analytics.ts'
@@ -78,6 +78,7 @@ export function Climb() {
           <div>
             <p className="lede">{CLIMB.lede}</p>
             <ul className={styles.principles}>{CLIMB.principles.map(p => <li key={p}>{p}</li>)}</ul>
+            <a className={styles.more} href={LINKS.fde} target="_blank" rel="noopener noreferrer">{CLIMB.more} ↗</a>
           </div>
         </div>
 

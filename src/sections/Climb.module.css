@@ -75,3 +75,7 @@
 .jumps button[aria-pressed='true'] { background: var(--ink); color: var(--snow); box-shadow: 3px 3px 0 var(--yellow); }
 
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+/* the way out to the engineers' own site */
+.more { display: inline-block; margin-top: 14px; font: 600 15px var(--font-body); color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+.more:hover { color: var(--green); }

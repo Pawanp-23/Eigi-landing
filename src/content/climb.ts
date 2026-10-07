@@ -10,4 +10,5 @@ export const CLIMB = {
     { name: 'Camp IV', title: 'Keep moving forward.', body: 'We stay close, improve what’s working, and help you take on the next opportunity.', output: 'Support as your business grows' },
   ],
   principles: ['Embedded, not outsourced', 'Moves at AI speed', 'Built for teams of two to ten'],
+  more: 'See how our engineers work',
 }

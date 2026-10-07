@@ -221,7 +221,7 @@ export function Computer() {
 
             <div className={styles.caption} aria-live="polite">
               <p>{open ? <><b style={{ color: app.color }}>✓</b> {app.job}</> : <span className="hint">{COMPUTER.hint}</span>}</p>
-              <p className="fine">{COMPUTER.approval} Illustrative example.</p>
+              <p className="fine">{COMPUTER.approval}</p>
             </div>
           </div>
         </div>

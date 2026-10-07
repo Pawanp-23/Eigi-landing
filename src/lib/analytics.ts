@@ -16,6 +16,7 @@ const ID = import.meta.env.VITE_GA_ID as string | undefined
 export type EventName =
   | 'hand_over_job' | 'approve_draft' | 'why_question' | 'trap_slider'
   | 'computer_app' | 'plate_cleared' | 'gateway_opened' | 'climb_summit' | 'talk_to_buddy' | 'story_film'
+  | 'hero_tab'
 
 export function track(name: EventName, params: Record<string, string | number> = {}) {
   window.gtag?.('event', name, params)

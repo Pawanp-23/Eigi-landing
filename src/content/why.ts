@@ -27,7 +27,7 @@ export const WHY = {
     lede: 'Another app, another chatbot, another login for every new pile of work. Anyone can stack tools. It isn’t an edge. Speed is.',
     diy: { name: 'Do it yourself', line: 'More apps, more chat tabs, more copy-paste. You become the glue.' },
     eigi: { name: 'Eigi + sherpas', line: 'One Eigi takes ten customers’ worth of work. Your sherpa sets each one up and keeps it tuned.' },
-    note: 'Illustrative. Every business is different; your sherpa maps yours.',
+    note: 'Every business is different; your sherpa maps yours.',
     /** What the comic page says at 10, 20, 30 and 40 customers. */
     bubbles: ['10 customers. All good.', 'Customers doubled!', '30 and climbing…', '40! Which road are you on?'],
     you: ['Manageable.', 'Another app for that.', 'Which tab was that in?', 'I’m the glue between 40 tabs.'],
