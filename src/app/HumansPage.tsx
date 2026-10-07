@@ -42,6 +42,6 @@ export function HumansPage() {
         </div>
       </section>
     </main>
-    <Footer />
+    <Footer page="humans" />
   </>
 }

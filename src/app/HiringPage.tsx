@@ -72,6 +72,6 @@ export function HiringPage() {
         </div>
       </section>
     </main>
-    <Footer />
+    <Footer page="hiring" />
   </>
 }

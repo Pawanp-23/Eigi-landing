@@ -10,6 +10,7 @@ const CHAPTERS = [
   ['plate', 'Your plate'],
   ['gateway', 'What Eigi is'],
   ['climb', 'Your sherpas'],
+  ['faq', 'Questions'],
 ] as const
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n))

@@ -20,6 +20,35 @@ export const LINKS = {
   email: 'mailto:buddy@eigi.ai',
 }
 
+/** The pages a link can mark as current. */
+export type Page = 'home' | 'stories' | 'humans' | 'club' | 'hiring'
+
+/** The site's map, shared by the menu and the footer so the two never drift apart. */
+export const SITE_NAV = {
+  /** the home page's chapters, in the order you scroll through them */
+  explore: [
+    { href: '#why', label: 'Why Eigi' },
+    { href: '#trap', label: 'The trap' },
+    { href: '#computer', label: 'The Eigi computer' },
+    { href: '#plate', label: 'Your plate' },
+    { href: '#gateway', label: 'What Eigi is' },
+    { href: '#climb', label: 'Your sherpas' },
+    { href: '#faq', label: 'Questions' },
+  ],
+  company: [
+    { href: '/stories/', label: 'Success stories', page: 'stories' },
+    { href: '/humans/', label: 'Humans at Eigi', page: 'humans' },
+    { href: '/careers/', label: 'We are hiring', page: 'hiring' },
+    { href: '/singularity-club/', label: 'Singularity Club', page: 'club' },
+  ] as { href: string; label: string; page: Page }[],
+  /** served by the main eigi.ai site */
+  legal: [
+    { href: '/privacy-policy', label: 'Privacy policy' },
+    { href: '/terms-of-service', label: 'Terms of service' },
+    { href: '/data-deletion', label: 'Data deletion' },
+  ],
+}
+
 const BUDDY_NUMBER = '919225299611'
 /** A wa.me link that opens a chat with Buddy, first message already typed. */
 export const buddy = (text: string, ref = 'play') =>
