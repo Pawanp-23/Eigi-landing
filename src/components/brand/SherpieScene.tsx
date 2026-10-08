@@ -6,63 +6,130 @@ const LINE = { stroke: INK, strokeWidth: 3, strokeLinecap: 'round' as const, str
 
 /** What a teammate's Sherpie is up to on the back of their card. */
 export type Activity = 'coffee' | 'call' | 'football' | 'bike' | 'elder' | 'laptop' | 'music' | 'gaming'
+type Who = Activity | 'runner'
 
-/** Each character's outfit: a puffer jacket (or jersey, cardigan, hoodie) and a scarf. */
-const OUTFIT: Record<Activity | 'runner', { coat: string; scarf: string }> = {
-  coffee: { coat: '#2f8a5e', scarf: '#e2a630' },
-  call: { coat: '#3a62c2', scarf: '#e2a630' },
-  football: { coat: '#d45b42', scarf: '#ffffff' },
-  bike: { coat: '#e2a630', scarf: '#2f8a5e' },
-  elder: { coat: '#9a6a3c', scarf: '#d45b42' },
-  laptop: { coat: '#2a7f86', scarf: '#e2a630' },
-  music: { coat: '#3a62c2', scarf: '#d45b42' },
-  gaming: { coat: '#6b3a80', scarf: '#9fd3b6' },
-  runner: { coat: '#2f8a5e', scarf: '#e2a630' },
+type Hat = 'beanie' | 'fisher' | 'capBack' | 'helmet' | 'flatcap' | 'hood' | 'stripe' | 'snapback'
+type Eyewear = 'none' | 'round' | 'square'
+
+/** Each character's own look: headwear, eyewear, coat and scarf. No two alike; the runner wears the brand look. */
+const LOOK: Record<Who, { hat: Hat; hatColor: string; eyes: Eyewear; coat: string; scarf?: string; jersey?: boolean }> = {
+  runner: { hat: 'beanie', hatColor: INK, eyes: 'none', coat: '#2f8a5e', scarf: '#e2a630' },
+  coffee: { hat: 'beanie', hatColor: INK, eyes: 'none', coat: '#2f8a5e', scarf: '#e2a630' },
+  call: { hat: 'fisher', hatColor: '#3a62c2', eyes: 'none', coat: '#5b7fd6', scarf: '#e2a630' },
+  football: { hat: 'capBack', hatColor: '#d45b42', eyes: 'none', coat: '#d45b42', jersey: true },
+  bike: { hat: 'helmet', hatColor: '#e2a630', eyes: 'none', coat: '#f0c04a', scarf: '#2f8a5e' },
+  elder: { hat: 'flatcap', hatColor: '#7a5230', eyes: 'round', coat: '#9a6a3c', scarf: '#d45b42' },
+  laptop: { hat: 'hood', hatColor: '#2a7f86', eyes: 'square', coat: '#2a7f86' },
+  music: { hat: 'stripe', hatColor: '#d45b42', eyes: 'none', coat: '#2b3a67', scarf: '#e2a630' },
+  gaming: { hat: 'snapback', hatColor: '#6b3a80', eyes: 'none', coat: '#7d4a92', scarf: '#9fd3b6' },
 }
 
-/**
- * Sherpie's face, exactly the mascot's (oval eyes with one shine, warm cheeks, no mouth), with a fluffy pom-pom.
- * The eyes follow the pointer (useLookAt moves [data-eyes]) and blink.
- */
-function Face({ pompom = INK, children }: { pompom?: string; children?: ReactNode }) {
-  const fluff = pompom === INK ? '#2b3532' : '#ffffff'
+/* the head, in scene units: centre (80, 52), radius 26 */
+const HX = 80, HY = 52, HR = 26
+
+/** A fluffy pom-pom: a cluster of puffs, outlined when it's light. */
+function Pompom({ color, y = 16 }: { color: string; y?: number }) {
+  const puffs: [number, number, number][] = [[0, 0, 6], [-4.7, 2.4, 4.4], [4.7, 2.4, 4.4], [-3.1, -3.2, 4], [3.1, -3.2, 4]]
+  const light = color !== INK
+  return (
+    <g className={s.pompom}>
+      {light && <g fill={color} stroke={INK} strokeWidth="2.4">{puffs.map(([dx, dy, r], i) => <circle key={i} cx={HX + dx} cy={y + dy} r={r} />)}</g>}
+      {puffs.map(([dx, dy, r], i) => <circle key={i} cx={HX + dx} cy={y + dy} r={r} fill={color} />)}
+      <circle cx={HX - 2} cy={y - 2} r="1.5" fill={light ? '#fff' : '#2b3532'} opacity=".8" />
+    </g>
+  )
+}
+
+/** Headwear, drawn over the head. */
+function HatFront({ hat, color }: { hat: Hat; color: string }) {
+  const dome = `M${HX - 25} 43 C${HX - 25} 13 ${HX + 25} 13 ${HX + 25} 43 Z`
+  switch (hat) {
+    case 'beanie': return <>
+      <path d={dome} fill={color} />
+      <rect x={HX - 28} y="36.5" width="56" height="10" rx="4.5" fill={color} />
+      <path d={`M${HX - 24} 41.5 H${HX + 24}`} stroke="#fff" strokeWidth="1.3" strokeDasharray="2.5 2.5" />
+      <Pompom color={color} />
+    </>
+    case 'fisher': return <>
+      <path d={`M${HX - 25} 40 C${HX - 25} 16 ${HX + 25} 16 ${HX + 25} 40 Z`} fill={color} stroke={INK} strokeWidth="2.6" />
+      {[-14, -5, 4, 13].map(dx => <path key={dx} d={`M${HX + dx} 24 v12`} stroke={INK} strokeWidth="1.4" opacity=".35" />)}
+      <rect x={HX - 28} y="36" width="56" height="12" rx="5" fill={color} stroke={INK} strokeWidth="2.6" />
+      <path d={`M${HX - 24} 42 H${HX + 24}`} stroke="#fff" strokeWidth="1.3" strokeDasharray="2.5 2.5" opacity=".9" />
+    </>
+    case 'capBack': return <>
+      <path d={`M${HX - 26} 42 C${HX - 26} 15 ${HX + 26} 15 ${HX + 26} 42 Z`} fill={color} stroke={INK} strokeWidth="2.6" />
+      <path d={`M${HX - 24} 38 q-14 -2 -18 6 q8 3 18 0 z`} fill={color} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <circle cx={HX} cy="18" r="2.6" fill={INK} />
+      <path d={`M${HX + 4} 22 C${HX + 12} 24 ${HX + 18} 30 ${HX + 20} 38`} stroke="#fff" strokeWidth="1.6" fill="none" opacity=".6" />
+      {/* the sweatband */}
+      <rect x={HX - 26} y="40" width="52" height="6" rx="3" fill="#fff" stroke={INK} strokeWidth="2" />
+    </>
+    case 'helmet': return <>
+      <path d={`M${HX - 28} 44 C${HX - 28} 10 ${HX + 28} 10 ${HX + 28} 44 Z`} fill={color} stroke={INK} strokeWidth="2.6" />
+      {[-10, 0, 10].map(dx => <path key={dx} d={`M${HX + dx - 2} 18 q2 -1 4 0 v8 q-2 1 -4 0 z`} fill={INK} opacity=".75" />)}
+      <path d={`M${HX - 28} 44 H${HX + 28}`} stroke={INK} strokeWidth="3" strokeLinecap="round" />
+      {/* goggles pushed up on the helmet */}
+      <path d={`M${HX - 22} 36 H${HX + 22}`} stroke={INK} strokeWidth="2.4" />
+      <rect x={HX - 16} y="31" width="13" height="9" rx="4.5" fill="#9fd3e8" stroke={INK} strokeWidth="2.2" />
+      <rect x={HX + 3} y="31" width="13" height="9" rx="4.5" fill="#9fd3e8" stroke={INK} strokeWidth="2.2" />
+      {/* chin straps down the sides */}
+      <path d={`M${HX - 26} 44 L${HX - 21} 70 M${HX + 26} 44 L${HX + 21} 70`} stroke={INK} strokeWidth="1.8" strokeLinecap="round" opacity=".6" />
+    </>
+    case 'flatcap': return <>
+      <path d={`M${HX - 26} 40 C${HX - 26} 22 ${HX + 24} 16 ${HX + 30} 34 L${HX + 34} 40 Z`} fill={color} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <path d={`M${HX + 12} 40 q12 -2 22 0`} stroke={INK} strokeWidth="2.6" fill="none" />
+      <path d={`M${HX - 20} 32 q20 -10 40 -4`} stroke="#fff" strokeWidth="1.4" fill="none" opacity=".35" />
+      <circle cx={HX - 2} cy="22" r="2" fill={INK} />
+    </>
+    case 'hood': return <>
+      <path d={`M${HX - 27} 54 C${HX - 27} 26 ${HX - 14} 22 ${HX} 22 C${HX + 14} 22 ${HX + 27} 26 ${HX + 27} 54`} stroke={color} strokeWidth="9" fill="none" strokeLinecap="round" />
+      <path d={`M${HX - 31} 56 C${HX - 32} 22 ${HX + 32} 22 ${HX + 31} 56`} stroke={INK} strokeWidth="2.4" fill="none" />
+      <path d={`M${HX - 22.5} 56 C${HX - 22} 31 ${HX + 22} 31 ${HX + 22.5} 56`} stroke={INK} strokeWidth="2" fill="none" opacity=".6" />
+      <path d={`M${HX - 8} 77 v10 M${HX + 8} 77 v10`} stroke="#fff" strokeWidth="2" strokeLinecap="round" />
+      <circle cx={HX - 8} cy="88" r="1.8" fill="#fff" stroke={INK} strokeWidth="1" /><circle cx={HX + 8} cy="88" r="1.8" fill="#fff" stroke={INK} strokeWidth="1" />
+    </>
+    case 'stripe': return <>
+      <path d={dome} fill={color} stroke={INK} strokeWidth="2.6" />
+      <path d={`M${HX - 22} 30 Q${HX} 24 ${HX + 22} 30 M${HX - 25} 37 Q${HX} 31 ${HX + 25} 37`} stroke="#fff" strokeWidth="3.4" fill="none" />
+      <rect x={HX - 28} y="36.5" width="56" height="10" rx="4.5" fill={color} stroke={INK} strokeWidth="2.4" />
+      <Pompom color="#ffffff" y={15} />
+    </>
+    case 'snapback': return <>
+      <path d={`M${HX - 26} 42 C${HX - 26} 15 ${HX + 26} 15 ${HX + 26} 42 Z`} fill={color} stroke={INK} strokeWidth="2.6" />
+      <path d={`M${HX - 8} 40 q20 -6 38 2 q-2 6 -10 6 h-28 z`} fill={INK} />
+      <path d={`M${HX - 6} 27 l2.2 4.5 l5 .7 l-3.6 3.5 l.9 5 l-4.5 -2.4 l-4.5 2.4 l.9 -5 l-3.6 -3.5 l5 -.7 z`} fill="#e2a630" stroke={INK} strokeWidth="1.2" strokeLinejoin="round" />
+      <circle cx={HX} cy="17" r="2.6" fill={INK} />
+    </>
+  }
+}
+
+/** Sherpie's face, the mascot's own (oval eyes with one shine, warm cheeks, no mouth). Eyes follow the pointer and blink. */
+function Head({ who, children }: { who: Who; children?: ReactNode }) {
+  const { hat, hatColor, eyes } = LOOK[who]
+  const ex = [HX - 9.5, HX + 9.5], ey = HY + 4
   return (
     <g className={s.head}>
-      <g transform="translate(40 2) scale(0.62)">
-        <circle cx="64" cy="80" r="42" fill="#fff" stroke={INK} strokeWidth="4.5" />
-        <path d="M24 66 C24 18 104 18 104 66 Z" fill={INK} />
-        <rect x="19" y="56" width="90" height="16" rx="7" fill={INK} />
-        <path d="M26 64 H102" stroke="#fff" strokeWidth="2" strokeDasharray="4 4" />
-        <g data-eyes>
-          <g className={s.lid}>
-            <ellipse cx="49" cy="86" rx="5.5" ry="7" fill={INK} />
-            <ellipse cx="79" cy="86" rx="5.5" ry="7" fill={INK} />
-            <circle cx="51" cy="83" r="1.8" fill="#fff" />
-            <circle cx="81" cy="83" r="1.8" fill="#fff" />
-          </g>
+      {hat === 'hood' && <path d={`M${HX - 31} 58 C${HX - 33} 18 ${HX + 33} 18 ${HX + 31} 58 Q${HX} 74 ${HX - 31} 58 Z`} fill={hatColor} stroke={INK} strokeWidth="2.6" />}
+      <circle cx={HX} cy={HY} r={HR} fill="#fff" stroke={INK} strokeWidth="2.8" />
+      <g data-eyes>
+        <g className={s.lid}>
+          {ex.map(x => <ellipse key={x} cx={x} cy={ey} rx="3.4" ry="4.3" fill={INK} />)}
+          {ex.map(x => <circle key={x} cx={x + 1.2} cy={ey - 1.9} r="1.15" fill="#fff" />)}
         </g>
-        <circle cx="38" cy="98" r="5" fill="#e2a630" opacity=".55" />
-        <circle cx="90" cy="98" r="5" fill="#e2a630" opacity=".55" />
       </g>
-      {/* the fluffy pom-pom, wobbling on top */}
-      <g className={s.pompom}>
-        {/* a light pom-pom gets an ink outline: the same puffs drawn underneath with a stroke */}
-        {pompom !== INK && <g fill={pompom} stroke={INK} strokeWidth="2.4">
-          <circle cx="79.7" cy="16" r="6" /><circle cx="75" cy="18.4" r="4.4" /><circle cx="84.4" cy="18.4" r="4.4" /><circle cx="76.6" cy="12.8" r="4" /><circle cx="82.8" cy="12.8" r="4" />
-        </g>}
-        <circle cx="79.7" cy="16" r="6" fill={pompom} />
-        <circle cx="75" cy="18.4" r="4.4" fill={pompom} /><circle cx="84.4" cy="18.4" r="4.4" fill={pompom} />
-        <circle cx="76.6" cy="12.8" r="4" fill={pompom} /><circle cx="82.8" cy="12.8" r="4" fill={pompom} />
-        <circle cx="77.8" cy="14.2" r="1.5" fill={fluff} opacity=".7" /><circle cx="82.4" cy="17.6" r="1.1" fill={fluff} opacity=".7" />
-      </g>
-      {/* glasses, headphones: whatever sits on the head moves with it */}
+      <circle cx={HX - 16} cy={HY + 11} r="3.1" fill="#e2a630" opacity=".55" />
+      <circle cx={HX + 16} cy={HY + 11} r="3.1" fill="#e2a630" opacity=".55" />
+      {eyes === 'round' && <g fill="none" stroke={INK} strokeWidth="2"><circle cx={ex[0]} cy={ey} r="6.6" /><circle cx={ex[1]} cy={ey} r="6.6" /><path d={`M${ex[0] + 6.6} ${ey} h${19 - 13.2} M${ex[0] - 6.6} ${ey - 1} l-4 -2 M${ex[1] + 6.6} ${ey - 1} l4 -2`} /></g>}
+      {eyes === 'square' && <g fill="#fff" fillOpacity=".25" stroke={INK} strokeWidth="2.2"><rect x={ex[0] - 6.5} y={ey - 5.5} width="13" height="11" rx="2.5" /><rect x={ex[1] - 6.5} y={ey - 5.5} width="13" height="11" rx="2.5" /><path d={`M${ex[0] + 6.5} ${ey - 1} h6`} /></g>}
+      <HatFront hat={hat} color={hatColor} />
       {children}
     </g>
   )
 }
 
-/** The puffer: a quilted jacket with a zip, little sneakers, and a scarf (drawn after the head, round the neck). */
-function Body({ coat, feet = true, footClass, jersey = false }: { coat: string; feet?: boolean; footClass?: [string, string]; jersey?: boolean }) {
+/** The coat: a quilted puffer (or a jersey, or a hoodie with a pocket), little sneakers below. */
+function Body({ who, feet = true, footClass }: { who: Who; feet?: boolean; footClass?: [string, string] }) {
+  const { coat, jersey, hat } = LOOK[who]
   const sneaker = (x: number, cls?: string) => (
     <g className={cls}>
       <path d={`M${x} 108 v12`} stroke={INK} strokeWidth="5" strokeLinecap="round" />
@@ -74,12 +141,13 @@ function Body({ coat, feet = true, footClass, jersey = false }: { coat: string; 
     {feet && <>{sneaker(71, footClass?.[0])}{sneaker(89, footClass?.[1])}</>}
     <rect x="58" y="72" width="44" height="40" rx="18" fill={coat} stroke={INK} strokeWidth="3" />
     {jersey
-      ? <text x="80" y="102" textAnchor="middle" fill="#fff" style={{ font: '800 15px var(--font-display, sans-serif)' }}>10</text>
-      : <>
-          <path d="M60 89 Q80 94 100 89 M60 101 Q80 106 100 101" stroke={INK} strokeWidth="1.8" opacity=".35" fill="none" />
-          <path d="M80 80 V111" stroke={INK} strokeWidth="1.6" opacity=".45" />
-          <circle cx="80" cy="84" r="1.6" fill="#fff" opacity=".8" />
-        </>}
+      ? <><text x="80" y="102" textAnchor="middle" fill="#fff" style={{ font: '800 15px var(--font-display, sans-serif)' }}>10</text><path d="M60 82 h40" stroke="#fff" strokeWidth="2" opacity=".5" /></>
+      : hat === 'hood'
+        ? <path d="M66 98 h28 v7 q-14 5 -28 0 z" fill="none" stroke={INK} strokeWidth="1.8" opacity=".5" />
+        : <>
+            <path d="M60 89 Q80 94 100 89 M60 101 Q80 106 100 101" stroke={INK} strokeWidth="1.8" opacity=".35" fill="none" />
+            <path d="M80 80 V111" stroke={INK} strokeWidth="1.6" opacity=".45" />
+          </>}
   </>
 }
 
@@ -90,7 +158,7 @@ function Scarf({ color, className }: { color: string; className?: string }) {
   </>
 }
 
-/** A puffy sleeve in the jacket's colour, ending in a round mitten. */
+/** A puffy sleeve in the coat's colour, ending in a round mitten. */
 const Arm = ({ d, hand, coat, className }: { d: string; hand: [number, number]; coat: string; className?: string }) => (
   <g className={className}>
     <path d={d} stroke={INK} strokeWidth="9.5" strokeLinecap="round" fill="none" />
@@ -114,10 +182,10 @@ const Wheel = ({ x }: { x: number }) => (
 )
 
 type SceneOpts = { footClass?: [string, string]; ballClass?: string; armClass?: [string, string]; scarfClass?: string }
-type Scene = { under: ReactNode; over?: ReactNode; jersey?: boolean; feet?: boolean }
+type Scene = { under: ReactNode; onHead?: ReactNode; feet?: boolean }
 
-/** Each scene: arms and props behind the head (under) and, for a few, in front of it (over). */
-const SCENES: Record<Activity | 'runner', (coat: string, o: SceneOpts) => Scene> = {
+/** Each scene: arms and props behind the head, and (onHead) what moves with the head. */
+const SCENES: Record<Who, (coat: string, o: SceneOpts) => Scene> = {
   coffee: coat => ({
     under: <>
       <Arm coat={coat} d="M62 88 Q54 96 58 104" hand={[58, 105]} />
@@ -133,17 +201,22 @@ const SCENES: Record<Activity | 'runner', (coat: string, o: SceneOpts) => Scene>
   call: coat => ({
     under: <>
       <Arm coat={coat} d="M62 88 Q54 96 58 104" hand={[58, 105]} />
-      <Arm coat={coat} d="M98 86 Q110 78 108 64" hand={[108, 62]} />
-      <rect x="102" y="40" width="11" height="22" rx="3.5" fill={INK} transform="rotate(14 107 51)" />
-      <g className={s.waves}><path d="M120 38 q6 6 0 14" /><path d="M126 33 q10 11 0 24" /></g>
-      <g transform="translate(14 22)">
+      <Arm coat={coat} d="M98 88 Q106 96 102 104" hand={[102, 105]} />
+      <g className={s.waves}><path d="M118 44 q6 6 0 14" /><path d="M124 39 q10 11 0 24" /></g>
+      <g transform="translate(12 18)">
         <rect width="34" height="19" rx="9.5" fill="#fff" stroke={INK} strokeWidth="2.6" />
         <g className={s.typing}><circle cx="10" cy="9.5" r="2.2" /><circle cx="17" cy="9.5" r="2.2" /><circle cx="24" cy="9.5" r="2.2" /></g>
       </g>
     </>,
+    // a headset: band over the beanie, an ear cup and a mic reaching for the mouth
+    onHead: <>
+      <path d="M53 46 Q53 24 80 22 Q107 24 107 46" fill="none" stroke={INK} strokeWidth="3.4" strokeLinecap="round" />
+      <rect x="101" y="42" width="10" height="16" rx="5" fill={INK} />
+      <path d="M106 57 Q104 70 92 70" fill="none" stroke={INK} strokeWidth="2.4" strokeLinecap="round" />
+      <circle cx="91" cy="70" r="3" fill="#d45b42" stroke={INK} strokeWidth="1.6" />
+    </>,
   }),
   football: coat => ({
-    jersey: true,
     under: <>
       <Arm coat={coat} className={s.wave} d="M62 86 Q52 78 51 66" hand={[51, 64]} />
       <Arm coat={coat} d="M98 88 Q106 96 104 104" hand={[104, 105]} />
@@ -167,10 +240,7 @@ const SCENES: Record<Activity | 'runner', (coat: string, o: SceneOpts) => Scene>
       <path d="M112 98 L118 132 M112 98 q-2 -8 6 -8" fill="none" stroke="#6b4423" strokeWidth="3.6" strokeLinecap="round" />
       <Arm coat={coat} d="M98 88 Q106 94 110 99" hand={[111, 100]} />
     </>,
-    over: <>
-      <g fill="none" stroke={INK} strokeWidth="2.2"><circle cx="70.4" cy="55.3" r="7" /><circle cx="89" cy="55.3" r="7" /><path d="M77.4 55 h4.6 M63.4 54 l-5 -2 M96 54 l5 -2" /></g>
-      <path d="M69 67 q5.5 6 10.7 0 q5.2 6 10.7 0" fill="#fff" stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
-    </>,
+    onHead: <path d="M70.5 67 q4.75 5.4 9.5 0 q4.75 5.4 9.5 0" fill="#fff" stroke={INK} strokeWidth="2" strokeLinejoin="round" />,
   }),
   laptop: coat => ({
     under: <>
@@ -191,15 +261,15 @@ const SCENES: Record<Activity | 'runner', (coat: string, o: SceneOpts) => Scene>
         <g><path d="M136 46 v12" stroke={INK} strokeWidth="2.4" /><ellipse cx="133" cy="59" rx="4" ry="3" fill={INK} /><path d="M136 46 l6 3" stroke={INK} strokeWidth="2.4" strokeLinecap="round" /></g>
       </g>
     </>,
-    over: <>
-      <path d="M52 50 Q52 14 80 14 Q108 14 108 50" fill="none" stroke={INK} strokeWidth="4.2" strokeLinecap="round" />
-      <rect x="45" y="43" width="11" height="19" rx="5.5" fill="#3a62c2" stroke={INK} strokeWidth="2.6" />
-      <rect x="104" y="43" width="11" height="19" rx="5.5" fill="#3a62c2" stroke={INK} strokeWidth="2.6" />
+    onHead: <>
+      <path d="M51 50 Q51 18 80 18 Q109 18 109 50" fill="none" stroke={INK} strokeWidth="4.2" strokeLinecap="round" />
+      <rect x="44" y="42" width="11" height="19" rx="5.5" fill="#9fd3b6" stroke={INK} strokeWidth="2.6" />
+      <rect x="105" y="42" width="11" height="19" rx="5.5" fill="#9fd3b6" stroke={INK} strokeWidth="2.6" />
     </>,
   }),
   gaming: coat => ({
     under: <>
-      <path d="M58 98 q-9 0 -9 11 q0 9 9 7 l6 -4 h32 l6 4 q9 2 9 -7 q0 -11 -9 -11 z" fill="#4a2559" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <path d="M58 98 q-9 0 -9 11 q0 9 9 7 l6 -4 h32 l6 4 q9 2 9 -7 q0 -11 -9 -11 z" fill="#2b3532" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
       <path d="M62 104 v6 M59 107 h6" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" />
       <circle className={s.blinkA} cx="96" cy="104" r="2.3" fill="#e2a630" />
       <circle className={s.blinkB} cx="101.5" cy="108" r="2.3" fill="#d45b42" />
@@ -218,18 +288,18 @@ const SCENES: Record<Activity | 'runner', (coat: string, o: SceneOpts) => Scene>
   }),
 }
 
-/** Sherpie doing a thing, in a puffer and a scarf: a coffee break, a call, football, a ride, the wise one, late-night shipping, lo-fi, gaming. */
-export function SherpieScene({ activity, className, footClass, ballClass, armClass, scarfClass }: { activity: Activity | 'runner'; className?: string } & SceneOpts) {
-  const { coat, scarf } = OUTFIT[activity]
-  const scene = SCENES[activity](coat, { footClass, ballClass, armClass })
+/** Sherpie doing a thing, each in their own hat, glasses and coat: a coffee break, a call, football, a ride, the wise one, late-night shipping, lo-fi, gaming. */
+export function SherpieScene({ activity, className, footClass, ballClass, armClass, scarfClass }: { activity: Who; className?: string } & SceneOpts) {
+  const look = LOOK[activity]
+  const scene = SCENES[activity](look.coat, { footClass, ballClass, armClass })
   return (
     <svg viewBox="0 0 160 150" className={`${s.svg} ${className ?? ''}`} data-activity={activity} aria-hidden="true">
       <ellipse className={s.shadow} cx="80" cy="134" rx="32" ry="5" fill={INK} opacity=".1" />
       <g className={activity === 'runner' ? undefined : s.bob}>
-        <Body coat={coat} feet={scene.feet !== false} footClass={footClass} jersey={scene.jersey} />
+        <Body who={activity} feet={scene.feet !== false} footClass={footClass} />
         {scene.under}
-        <Face pompom={activity === 'elder' ? '#e4e6e3' : INK}>{scene.over}</Face>
-        <Scarf color={scarf} className={scarfClass ?? s.scarfTail} />
+        <Head who={activity}>{scene.onHead}</Head>
+        {look.scarf && <Scarf color={look.scarf} className={scarfClass ?? s.scarfTail} />}
       </g>
     </svg>
   )
