@@ -135,7 +135,7 @@
   .frame { display: none; }
   .top { grid-template-columns: minmax(0, 1fr); margin-bottom: 22px; }
   .lede { display: block; }
-  .page { height: auto; display: grid; gap: 18px; }
+  .page { height: auto; max-height: none; display: grid; gap: 18px; }  /* the desktop cap of 640px would let the stacked panels spill over the promise below */
   .slot { position: static; width: auto; height: auto; padding: 18px; border: 2.5px solid var(--ink); border-radius: 14px; box-shadow: 5px 5px 0 var(--ink); background: var(--paper); }
   .slotHire { rotate: -0.6deg; }
   .slotEigi { rotate: 0.6deg; background: var(--green-t); }

@@ -4,14 +4,10 @@
 /* ---------- the questions: flip on hover (or tap on touch screens) ---------- */
 .questions { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 1080px) { .questions { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* phones: one card under another, each one whole (no half-cards to swipe); a tap still turns a card over */
 @media (max-width: 680px) {
-  .questions {
-    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px;
-    margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) 10px; scrollbar-width: none;
-  }
-  .questions::-webkit-scrollbar { display: none; }
-  .questions li { flex: 0 0 78%; scroll-snap-align: start; }
-  .card { min-height: 190px; }
+  .questions { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .card { min-height: 150px; }
 }
 .questions li { perspective: 1000px; }
 
