@@ -51,7 +51,7 @@ export const SITE_NAV = {
   ],
 }
 
-const BUDDY_NUMBER = '919225299611'
+const BUDDY_NUMBER = '918956086025'   // +91 89560 86025
 /** A wa.me link that opens a chat with Buddy, first message already typed. */
 export const buddy = (text: string, ref = 'play') =>
   `https://wa.me/${BUDDY_NUMBER}?text=${encodeURIComponent(`Hi Buddy, ${text}\n\nref: ${ref}`)}`
