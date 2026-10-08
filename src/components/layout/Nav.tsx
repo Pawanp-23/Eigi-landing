@@ -56,7 +56,7 @@ export function Nav({ page = 'home' }: { page?: Page }) {
         <div className={`${styles.group} ${styles.start}`}>
           <p className={styles.groupName}>Get started</p>
           <ul>
-            <li><a href={TALK} target="_blank" rel="noopener noreferrer">Talk to Buddy on WhatsApp ↗</a></li>
+            <li><a href={buddy('I would like to meet my Eigi and hand over a first job.', 'menu')} target="_blank" rel="noopener noreferrer">Talk to Buddy on WhatsApp ↗</a></li>
             <li><a href={LINKS.email}>buddy@eigi.ai</a></li>
             <li><a href={LINKS.studio}>Studio ↗</a></li>
             <li><a href={LINKS.docs} target="_blank" rel="noopener noreferrer">Docs ↗</a></li>
