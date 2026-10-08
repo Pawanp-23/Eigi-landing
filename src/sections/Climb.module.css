@@ -2,36 +2,54 @@
 .head > div { display: grid; gap: 18px; }
 @media (max-width: 900px) { .head { grid-template-columns: 1fr; } }
 .principles { display: flex; flex-wrap: wrap; gap: 8px; }
-.principles li { font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--paper); }
+.principles li { font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 999px; border: var(--ink-line); background: var(--paper); box-shadow: var(--pop-sm); }
 
-.mountain, .slider, .jumps { max-width: 980px; margin-inline: auto; }
+.mountain, .jumps { max-width: 980px; margin-inline: auto; }
+
+/*
+ * The climb: a tall track, and a stage (mountain + camp buttons) that holds still under the menu while
+ * the track scrolls past. The extra height is how much scrolling the climb takes.
+ */
+.climb { height: calc(var(--stage-h, 640px) + 320svh); }
+.stage { position: sticky; top: calc(var(--nav-h) + max(16px, (100svh - var(--nav-h) - var(--stage-h, 640px)) / 2)); }
+/* the mountain shrinks on short screens, so the whole stage always fits */
+.mountain { max-width: min(980px, (100svh - var(--nav-h) - 120px) * 1.9); }
+.jumps { max-width: min(980px, (100svh - var(--nav-h) - 120px) * 1.9); }
 .mountain {
   position: relative; border-radius: var(--radius-lg); overflow: hidden;
-  background: linear-gradient(#eef1ef, var(--snow) 70%); border: 1px solid var(--line);
+  /* an inked comic panel: warm sky over dotted paper */
+  background: var(--dots) 0 0 / 18px 18px, linear-gradient(#e8eef8, var(--yellow-t) 78%);
+  border: var(--ink-line); box-shadow: var(--pop-lg);
 }
+.scene { position: relative; }
 .svg { display: block; width: 100%; height: auto; }
-.far { fill: #e1e5e2; }
-.near { fill: #d2d8d4; }
-.snow { fill: #fff; }
-.rope { fill: none; stroke: var(--ink-3); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; }
-.climbed { fill: none; stroke: var(--red); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; transition: stroke-dasharray 0.35s ease; }
-.flag line { stroke: var(--ink-3); stroke-width: 2; }
-.flag path { fill: var(--line-2); transition: fill 0.3s; }
-.flag text { font: 600 12px var(--font-mono); fill: var(--ink-3); letter-spacing: 0.04em; paint-order: stroke; stroke: #e4e9e6; stroke-width: 5px; stroke-linejoin: round; }
+.sun { fill: var(--yellow); stroke: var(--ink); stroke-width: 2.5; }
+.ray { stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 0 34 12; }
+.cloud { fill: #fff; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+/* the mountains, outlined in ink and tinted in our colours */
+.far { fill: var(--blue-t); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+.near { fill: var(--green-t); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.snow { fill: #fff; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+.rope { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; opacity: 0.55; }
+.climbed { fill: none; stroke: var(--red); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.flag line { stroke: var(--ink); stroke-width: 2.5; }
+.flag path { fill: var(--paper); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; transition: fill 0.3s; }
+/* camp names as little inked tags */
+.flag text { font: 700 12px var(--font-mono); fill: var(--ink-2); letter-spacing: 0.04em; paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round; }
 .flag[data-on='true'] path { fill: var(--red); }
 .flag[data-on='true'] text { fill: var(--ink); }
 
 .climber {
   position: absolute; width: clamp(44px, 7vw, 68px); transform: translate(-50%, -88%);
-  transition: left 0.35s ease, top 0.35s ease; pointer-events: none;
+  pointer-events: none; will-change: left, top;
 }
 .climber[data-summit='true'] { animation: cheer 0.6s ease 2; }
 @keyframes cheer { 50% { transform: translate(-50%, -110%) rotate(-8deg); } }
 
 .camp {
   position: absolute; left: 20px; top: 20px; max-width: min(360px, 52%);
-  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 16px 18px; display: grid; gap: 6px; box-shadow: var(--shadow-card);
+  background: var(--paper); border: var(--ink-line); border-radius: var(--radius);
+  padding: 16px 18px; display: grid; gap: 6px; box-shadow: var(--pop);
 }
 .camp h3 { font-size: 20px; }
 .camp p { font-size: 14px; color: var(--ink-2); }
@@ -46,15 +64,18 @@
 .summit p { font: 400 italic 26px/1.2 var(--font-serif); text-align: right; }
 
 @media (max-width: 700px) {
-  .camp { position: static; max-width: none; margin: 12px; }
+  .camp { position: static; max-width: none; margin: 12px; min-height: 168px; align-content: start; } /* steady height, so the pinned stage doesn't jump between camps */
   .summit { position: static; justify-items: start; margin: 0 12px 16px; }
   .summit p { text-align: left; }
 }
 
-.slider { display: block; margin-top: 20px; }
-.slider input { width: 100%; accent-color: var(--red); height: 28px; cursor: grab; }
-.jumps { display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; }
-.jumps button { border: 1px solid var(--line-2); background: var(--paper); border-radius: 999px; padding: 6px 12px; font: 500 12.5px var(--font-mono); cursor: pointer; }
-.jumps button[aria-pressed='true'] { background: var(--ink); color: var(--snow); border-color: var(--ink); }
+.jumps { display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; margin-top: 16px; }
+.jumps button { border: var(--ink-line); background: var(--paper); border-radius: 999px; padding: 6px 12px; font: 600 12.5px var(--font-mono); cursor: pointer; box-shadow: var(--pop-sm); transition: transform 0.15s, box-shadow 0.15s, background 0.2s; }
+.jumps button:hover { transform: translate(-1px, -1px); box-shadow: var(--pop); }
+.jumps button[aria-pressed='true'] { background: var(--ink); color: var(--snow); box-shadow: 3px 3px 0 var(--yellow); }
 
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+/* the way out to the engineers' own site */
+.more { display: inline-block; margin-top: 14px; font: 600 15px var(--font-body); color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+.more:hover { color: var(--green); }

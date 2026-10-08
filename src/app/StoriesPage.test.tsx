@@ -19,3 +19,16 @@ it('has one headline, marks itself in the menu, and links home sections back to 
   expect(html).toContain('href="/#why"')
   for (const [tag] of html.matchAll(/<a [^>]*target="_blank"[^>]*>/g)) expect(tag).toContain('noopener')
 })
+
+it('opens with our own story as a film, quiet until the visitor chooses to watch', () => {
+  const hero = html.slice(0, html.indexOf('id="real-stories"'))
+  const video = /<video\b[^>]*>/.exec(hero)?.[0] ?? ''
+  expect(video).not.toBe('')
+  expect(video).toMatch(/\bmuted\b/)
+  expect(video).toMatch(/\bplaysinline\b/i)
+  expect(video).toMatch(/\bposter="/)
+  expect(video).toMatch(/aria-label="The Eigi story/)
+  expect(video).not.toMatch(/\bautoplay\b/i)   // it plays only once it's on screen, or when asked
+  expect(hero).toContain('Watch with sound')
+  expect(hero).toContain('Story 00')
+})

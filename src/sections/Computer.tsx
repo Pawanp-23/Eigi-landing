@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useMotionValueEvent, useScroll } from 'motion/react'
 import logo from '../assets/brand/logo.png'
 import { COMPUTER, type AppKind } from '../content/computer.ts'
 import styles from './Computer.module.css'
 import { track } from '../lib/analytics.ts'
 import { prefersReducedMotion } from '../lib/motion.ts'
+import { useWide } from '../lib/useWide.ts'
 
 /** Simple line icons, drawn white on each app's coloured tile. Generic shapes, not brand logos. */
 const ICONS: Record<AppKind, string> = {
@@ -96,7 +98,11 @@ function Window({ kind, items }: { kind: AppKind; items: string[] }) {
   }
 }
 
-/** A desktop the Eigi drives on its own. It cycles through apps while in view; tapping an app takes over. */
+/**
+ * A desktop the Eigi drives. On wide screens the computer holds still while you scroll, and scrolling walks
+ * the Eigi through the apps one by one, like the other chapters that pause. On phones it cycles on its own
+ * while in view. Tapping an app plays it either way.
+ */
 export function Computer() {
   const [active, setActive] = useState(0)
   /** bumps on every tap, so tapping the open app replays it */
@@ -109,6 +115,17 @@ export function Computer() {
   const dock = useRef<(HTMLButtonElement | null)[]>([])
   const reduced = prefersReducedMotion()
   const app = COMPUTER.apps[active]
+
+  // wide screens: the scroll through the pinned computer picks the app
+  const isWide = useWide()
+  const pin = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({ target: pin, offset: ['start start', 'end end'] })
+  useMotionValueEvent(scrollYProgress, 'change', p => {
+    if (!isWide) return
+    const n = COMPUTER.apps.length
+    const next = Math.min(n - 1, Math.floor(p * n))
+    setActive(a => (a === next ? a : next))
+  })
 
   // Start only once the computer is on screen.
   useEffect(() => {
@@ -132,12 +149,12 @@ export function Computer() {
     return () => { clearTimeout(t1); clearTimeout(t2) }
   }, [active, run, reduced])
 
-  // Auto-play the next app while visible, until the visitor takes over.
+  // Phones: auto-play the next app while visible, until the visitor takes over.
   useEffect(() => {
-    if (!auto || !visible || reduced) return
+    if (isWide || !auto || !visible || reduced) return
     const t = setTimeout(() => setActive(a => (a + 1) % COMPUTER.apps.length), OPEN_MS + DWELL_MS)
     return () => clearTimeout(t)
-  }, [active, auto, visible, reduced])
+  }, [active, auto, visible, reduced, isWide])
 
   const pick = (i: number) => { track('computer_app', { app: COMPUTER.apps[i].name }); setAuto(false); setActive(i); setRun(r => r + 1) }
 
@@ -151,58 +168,62 @@ export function Computer() {
           <p className="lede">{COMPUTER.lede}</p>
         </div>
 
-        <div className={styles.device}>
-          <div className={styles.bezel}>
-            <span className={styles.camera} aria-hidden="true" />
-            <div className={styles.display}>
-              <div className={styles.menubar}>
-                <span className={styles.mark} style={{ '--logo': `url(${logo})` } as CSSProperties} aria-label="eigi" />
-                <b>{app.name}</b>
-                <span className={styles.menus} aria-hidden="true">File&nbsp;&nbsp;Edit&nbsp;&nbsp;View</span>
-                <span className={styles.status} data-on={open}>{open ? 'Eigi is working' : 'Opening…'}</span>
-                <Clock />
+        <div className={styles.pin} ref={pin}>
+          <div className={styles.stage}>
+            <div className={styles.device}>
+              <div className={styles.bezel}>
+                <span className={styles.camera} aria-hidden="true" />
+                <div className={styles.display}>
+                  <div className={styles.menubar}>
+                    <span className={styles.mark} style={{ '--logo': `url(${logo})` } as CSSProperties} role="img" aria-label="eigi" />
+                    <b>{app.name}</b>
+                    <span className={styles.menus} aria-hidden="true">File&nbsp;&nbsp;Edit&nbsp;&nbsp;View</span>
+                    <span className={styles.status} data-on={open}>{open ? 'Eigi is working' : 'Opening…'}</span>
+                    <Clock />
+                  </div>
+
+                  <div className={styles.screen} ref={screen}>
+                    <svg className={styles.contours} viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                      {[0, 1, 2, 3, 4, 5].map(i => <path key={i} d={`M-50 ${300 - i * 34}C150 ${250 - i * 30} 260 ${360 - i * 36} 420 ${280 - i * 32}S700 ${200 - i * 30} 860 ${250 - i * 34}`} />)}
+                    </svg>
+
+                    <div key={`${active}-${run}`} className={styles.window} data-open={open} style={{ '--app': app.color } as CSSProperties}>
+                      <p className={styles.title}>
+                        <span className={styles.lights} aria-hidden="true"><i /><i /><i /></span>
+                        <span className={styles.tileSm} aria-hidden="true"><svg viewBox="0 0 24 24"><path d={ICONS[app.kind]} /></svg></span>
+                        {app.name}
+                      </p>
+                      <div className={styles.body}>{open && <Window kind={app.kind} items={app.items} />}</div>
+                    </div>
+
+                    <div className={styles.cursor} data-click={!open} style={{ left: `${cursor.x}%`, top: `${cursor.y}%` }} aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" /></svg>
+                      <span>Eigi</span>
+                    </div>
+
+                    <div className={styles.dock} role="group" aria-label="Apps on the Eigi computer">
+                      {COMPUTER.apps.map((a, i) => <button
+                        key={a.kind} type="button" ref={el => { dock.current[i] = el }}
+                        aria-pressed={i === active} aria-label={`${a.name}: ${a.job}`} title={a.name}
+                        style={{ '--app': a.color } as CSSProperties}
+                        onClick={() => pick(i)}
+                      >
+                        <span className={styles.tile}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[a.kind]} /></svg></span>
+                        <span className={styles.label}>{a.name}</span>
+                      </button>)}
+                    </div>
+                  </div>
+                </div>
               </div>
+              <span className={styles.neck} aria-hidden="true" />
+              <span className={styles.base} aria-hidden="true" />
+            </div>
 
-              <div className={styles.screen} ref={screen}>
-                <svg className={styles.contours} viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                  {[0, 1, 2, 3, 4, 5].map(i => <path key={i} d={`M-50 ${300 - i * 34}C150 ${250 - i * 30} 260 ${360 - i * 36} 420 ${280 - i * 32}S700 ${200 - i * 30} 860 ${250 - i * 34}`} />)}
-                </svg>
-
-                <div key={`${active}-${run}`} className={styles.window} data-open={open} style={{ '--app': app.color } as CSSProperties}>
-                  <p className={styles.title}>
-                    <span className={styles.lights} aria-hidden="true"><i /><i /><i /></span>
-                    <span className={styles.tileSm} aria-hidden="true"><svg viewBox="0 0 24 24"><path d={ICONS[app.kind]} /></svg></span>
-                    {app.name}
-                  </p>
-                  <div className={styles.body}>{open && <Window kind={app.kind} items={app.items} />}</div>
-                </div>
-
-                <div className={styles.cursor} data-click={!open} style={{ left: `${cursor.x}%`, top: `${cursor.y}%` }} aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" /></svg>
-                  <span>Eigi</span>
-                </div>
-
-                <div className={styles.dock} role="group" aria-label="Apps on the Eigi computer">
-                  {COMPUTER.apps.map((a, i) => <button
-                    key={a.kind} type="button" ref={el => { dock.current[i] = el }}
-                    aria-pressed={i === active} aria-label={`${a.name}: ${a.job}`} title={a.name}
-                    style={{ '--app': a.color } as CSSProperties}
-                    onClick={() => pick(i)}
-                  >
-                    <span className={styles.tile}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[a.kind]} /></svg></span>
-                    <span className={styles.label}>{a.name}</span>
-                  </button>)}
-                </div>
-              </div>
+            <div className={styles.caption} aria-live="polite">
+              <p>{open ? <><b style={{ color: app.color }}>✓</b> {app.job}</> : <span className="hint">{COMPUTER.hint}</span>}</p>
+              <p className="fine">{COMPUTER.approval}</p>
             </div>
           </div>
-          <span className={styles.neck} aria-hidden="true" />
-          <span className={styles.base} aria-hidden="true" />
-        </div>
-
-        <div className={styles.caption} aria-live="polite">
-          <p>{open ? <><b style={{ color: app.color }}>✓</b> {app.job}</> : <span className="hint">{COMPUTER.hint}</span>}</p>
-          <p className="fine">{COMPUTER.approval} Illustrative example.</p>
         </div>
       </div>
     </section>

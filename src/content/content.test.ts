@@ -3,15 +3,16 @@ import * as climb from './climb.ts'
 import * as computer from './computer.ts'
 import * as gateway from './gateway.ts'
 import * as hero from './hero.ts'
+import * as hiring from './hiring.ts'
 import * as people from './people.ts'
 import * as plate from './plate.ts'
 import * as site from './site.ts'
 import * as stories from './stories.ts'
 import * as why from './why.ts'
 import { roleFor, SCRIPTS, scriptFor } from './hero.ts'
-import { JOBS } from './plate.ts'
+import { JOBS, WAVES } from './plate.ts'
 import { buddy } from './site.ts'
-import { CUSTOMER_STOPS, eigisFor, hiresFor } from './why.ts'
+import { appsFor, CUSTOMER_STOPS, eigisFor } from './why.ts'
 
 /** Every string in the page copy, wherever it's nested. */
 function strings(value: unknown): string[] {
@@ -21,7 +22,7 @@ function strings(value: unknown): string[] {
   return []
 }
 
-const copy = [climb, computer, gateway, hero, people, plate, site, stories, why].flatMap(m => strings(Object.values(m)))
+const copy = [climb, computer, gateway, hero, hiring, people, plate, site, stories, why].flatMap(m => strings(Object.values(m)))
 
 describe('page copy', () => {
   it('has copy to check', () => expect(copy.length).toBeGreaterThan(150))
@@ -41,8 +42,8 @@ describe('the trap: one Eigi for every ten customers', () => {
     expect(CUSTOMER_STOPS.map(eigisFor)).toEqual([1, 2, 3, 4])
   })
 
-  it('hiring grows faster than Eigis at every stop', () => {
-    for (const c of CUSTOMER_STOPS) expect(hiresFor(c)).toBeGreaterThan(eigisFor(c))
+  it('doing it yourself piles up ten times faster than Eigis at every stop', () => {
+    for (const c of CUSTOMER_STOPS) expect(appsFor(c)).toBe(10 * eigisFor(c))
   })
 })
 
@@ -69,6 +70,11 @@ describe('handing a job to an Eigi', () => {
   it('gives every Eigi exactly three first jobs on the plate', () => {
     const count = (r: string) => JOBS.filter(j => j.role === r).length
     expect(['ops', 'support', 'sales', 'finance'].map(count)).toEqual([3, 3, 3, 3])
+  })
+
+  it('hands every job off exactly once, in one group per Eigi', () => {
+    expect(WAVES.flat().sort((a, b) => a - b)).toEqual(JOBS.map((_, i) => i))
+    expect(WAVES.map(wave => new Set(wave.map(i => JOBS[i].role)).size)).toEqual([1, 1, 1, 1])
   })
 })
 

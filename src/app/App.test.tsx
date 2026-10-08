@@ -7,7 +7,7 @@ const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1])
 
 it('renders every section in story order', () => {
   const sections = [...html.matchAll(/<section id="([^"]+)"/g)].map(m => m[1])
-  expect(sections).toEqual(['try', 'why', 'trap', 'computer', 'plate', 'gateway', 'climb'])
+  expect(sections).toEqual(['try', 'why', 'trap', 'computer', 'plate', 'gateway', 'climb', 'faq'])
   expect(html).toContain('<footer')
 })
 

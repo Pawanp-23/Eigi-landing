@@ -1,23 +1,40 @@
-/** What Eigi is: three parts, and what you get with only some of them (from "what you've probably tried"). */
+/**
+ * What Eigi is, as a comic page: three panels switch on one by one (you, the sherpas, your Eigis),
+ * then all three join in the fourth, the gateway to singularity.
+ */
 export const GATEWAY = {
   eyebrow: 'What Eigi is',
-  title: 'Your gateway to singularity.',
-  lede: 'Three parts, working as one. Switch them on and see what opens.',
+  title: ['It takes', 'all three.'],
   parts: [
-    { id: 'you', title: 'You', note: 'Your judgment. The final say.' },
-    { id: 'sherpa', title: 'Forward-deployed engineers', note: 'Your sherpas. They set it up and stay.' },
-    { id: 'eigi', title: 'Your Eigis', note: 'AI teammates that do the work.' },
+    {
+      id: 'you', n: '01', title: 'You', color: 'var(--red)', tint: 'var(--red-t)',
+      body: 'Your judgment and the final say. Nothing goes out in your name until you approve it.',
+    },
+    {
+      id: 'sherpa', n: '02', title: 'The sherpas', color: 'var(--green)', tint: 'var(--green-t)',
+      body: 'Forward-deployed engineers who learn how you work, set your Eigis up, and stay.',
+    },
+    {
+      id: 'eigi', n: '03', title: 'Your Eigis', color: 'var(--blue)', tint: 'var(--blue-t)',
+      body: 'AI teammates that do the work, inside the tools you already use.',
+    },
   ],
-  outcomes: {
-    '': 'Pick the pieces. See what opens.',
-    you: 'Just you, doing ten jobs. The door stays shut.',
-    sherpa: 'Consultants. Thorough, at enterprise prices and enterprise pace.',
-    eigi: 'An AI subscription. Powerful, and a blank chat box.',
-    'you+eigi': 'Working out where AI fits is still your job.',
-    'you+sherpa': 'Good advice. Still your hands doing the work.',
-    'sherpa+eigi': 'An agency builds it and leaves. It breaks the week your process changes.',
-    'you+sherpa+eigi': 'Gateway to singularity. Your business, AI-first.',
-  } as Record<string, string>,
+  gateway: {
+    n: '04', title: 'Gateway to singularity', sub: 'Your business, AI-first.',
+    cta: 'Talk to Buddy', text: 'I want my business to be AI-first. Where do we start?', ref: 'gateway',
+  },
+  /** What the speech bubbles say at each step: nothing on yet, then each part, then all three. */
+  bubbles: [
+    ['Three parts…', 'scroll to meet them'],
+    ['First, you.', ''],
+    ['+ the sherpas.', ''],
+    ['+ your Eigis.', ''],
+    ['All three, as one…', '…it’s the gateway!!!'],
+  ],
+  approval: { draft: 'Eigi drafted 6 payment reminders', approve: 'Approve', edit: 'Edit' },
+  setup: ['Map how you work', 'First Eigi goes live', 'Tune it every week'],
+  done: ['Replied to 14 new leads', 'Chased 6 unpaid invoices', 'Booked tomorrow’s calls'],
+  hint: 'Scroll to assemble',
   vision: 'Our vision of singularity: the distance between an idea and making it happen gets smaller, every day.',
   stats: [
     { figure: '<20%', claim: 'of US businesses with four or fewer employees use AI.', source: 'US Census Bureau, BTOS, May 2026', href: 'https://www.census.gov/library/stories/2026/05/ai-use-businesses.html' },

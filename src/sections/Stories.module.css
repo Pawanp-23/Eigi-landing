@@ -8,7 +8,11 @@
 /* one spacing rhythm: every block has the same space above and below */
 .hero { position: relative; overflow: hidden; padding-block: clamp(48px, 7vw, 96px); }
 .contours { position: absolute; inset: 0; width: 100%; height: 100%; stroke: var(--line-2); stroke-width: 1.2; opacity: 0.55; pointer-events: none; }
+.heroGrid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+@media (max-width: 960px) { .heroGrid { grid-template-columns: minmax(0, 1fr); } }
 .heroInner { position: relative; display: grid; gap: 22px; justify-items: start; }
+/* a pointer from the headline to the film: our own story comes first */
+.filmLine { padding-left: 14px; border-left: 3px solid var(--yellow); font: 400 italic clamp(18px, 1.6vw, 22px)/1.35 var(--font-serif); color: var(--ink); }
 .heroInner h1 { font-size: clamp(40px, 5.2vw, 78px); line-height: 0.98; letter-spacing: -0.045em; font-weight: 600; }
 /* two lines: the statement, then the answer in serif italic */
 .heroInner h1 :global(.serif) { display: block; }
@@ -30,12 +34,12 @@
 /* the window: same chrome as the hero's "Your Eigi's computer" */
 .window {
   position: relative; z-index: 2; height: 100%;
-  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card); overflow: hidden;
+  background: var(--paper); border: var(--ink-line); border-radius: var(--radius-lg);
+  box-shadow: var(--pop-lg); overflow: hidden;
 }
 .chrome {
   display: flex; align-items: center; gap: 12px; padding: 12px 18px;
-  border-bottom: 1px solid var(--line); background: var(--snow);
+  border-bottom: var(--ink-line); background: var(--snow);
   font: 500 12px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2);
 }
 .lights { display: flex; gap: 6px; }
@@ -72,15 +76,16 @@
 .jobs { display: grid; gap: 8px; }
 .jobs li {
   display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 12px;
-  background: var(--paper); border: 1px solid var(--line); font: 500 14.5px var(--font-body);
-  box-shadow: 0 10px 18px -16px rgba(23, 33, 31, 0.5);
-  opacity: 0; transform: translateY(14px) rotate(-1.5deg);
-  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(.3,1.4,.5,1);
+  background: var(--paper); border: var(--ink-line); font: 500 14.5px var(--font-body);
+  box-shadow: var(--pop-sm);
+  /* they drop in by moving, not fading, so the text is always fully readable (mid-fade text fails contrast) */
+  transform: translateY(14px) rotate(-1.5deg);
+  transition: transform 0.6s cubic-bezier(.3,1.4,.5,1);
   transition-delay: calc(var(--i) * 120ms + 150ms);
 }
 .jobs li:nth-child(even) { transform: translateY(14px) rotate(1.5deg); }
 .jobs li span { color: var(--c); font-weight: 700; }
-.row[data-arrived='true'] .jobs li { opacity: 1; transform: none; }
+.row[data-arrived='true'] .jobs li { transform: none; }
 .jobs li:hover { transform: translateX(4px); }
 
 .icon { display: block; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -91,5 +96,5 @@
 .nextLine { font: 600 clamp(30px, 3.6vw, 52px)/1 var(--font-display); letter-spacing: -0.04em; }
 
 @media (prefers-reduced-motion: reduce) {
-  .jobs li { opacity: 1; transform: none; }
+  .jobs li { transform: none; }
 }

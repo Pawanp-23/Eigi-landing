@@ -17,7 +17,7 @@ export function HiringPage() {
   }, [])
   return <>
     <Nav page="hiring" />
-    <main id="top">
+    <main id="top" data-paper>
       <section className={`section ${styles.hero}`} aria-labelledby="hiring-title">
         <div className="wrap">
           <div className={styles.intro}>
@@ -72,6 +72,6 @@ export function HiringPage() {
         </div>
       </section>
     </main>
-    <Footer />
+    <Footer page="hiring" />
   </>
 }

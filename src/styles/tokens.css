@@ -9,7 +9,7 @@
   --paper: #ffffff;
   --ink: #17211f;
   --ink-2: #4e5956;
-  --ink-3: #848c89;
+  --ink-3: #616966;   /* 4.8:1 or better on paper, snow and the role tints */
   --line: #e3e2dc;
   --line-2: #cbcbc3;
 
@@ -17,20 +17,27 @@
   --blue-t: #e8edf9;
   --red: #d45b42;
   --red-t: #fae8e2;
-  --green: #2e855c;
+  --green: #27744f;   /* 5.3:1 on snow as text; white on it 5.7:1 */
   --green-t: #e3f1e8;
   --yellow: #e2a630;
   --yellow-t: #fbf0d6;
 
-  --font-display: 'Bricolage Grotesque', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
   --font-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-  --font-body: 'Geist', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --font-body: 'Geist Variable', 'Geist', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
 
   --wrap: 1200px;
   --gutter: clamp(16px, 4vw, 40px);
   --radius: 18px;
   --radius-lg: 28px;
-  --shadow-card: 0 30px 60px -44px rgba(23, 33, 31, 0.5);
+  /* Summit ink: one look for the whole site. Cards and panels get an ink outline and a crisp offset
+     shadow (the comic pages' line), drawn in our palette and type, on faintly dotted paper. */
+  --ink-line: 2px solid var(--ink);
+  --pop-sm: 3px 3px 0 var(--ink);
+  --pop: 4px 4px 0 var(--ink);
+  --pop-lg: 6px 6px 0 var(--ink);
+  --shadow-card: var(--pop);
+  --dots: radial-gradient(var(--line) 1px, transparent 1.2px);
   --nav-h: 66px;
 }
