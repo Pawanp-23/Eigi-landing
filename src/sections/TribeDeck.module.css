@@ -1,5 +1,5 @@
 /* ---------- the tribe deck: one teammate in front, the rest fanned out behind ---------- */
-.deck { display: grid; justify-items: stretch; gap: 10px; margin-top: clamp(48px, 7vw, 88px); --w: clamp(230px, 24vw, 280px); --step: calc(var(--w) * 0.62); }
+.deck { isolation: isolate; display: grid; justify-items: stretch; gap: 10px; margin-top: clamp(48px, 7vw, 88px); --w: clamp(230px, 24vw, 280px); --step: calc(var(--w) * 0.62); }
 .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; width: 100%; }
 .counter { font: 500 13px var(--font-mono); letter-spacing: 0.08em; color: var(--ink-2); }
 .counter b { color: var(--ink); font-weight: 600; }
