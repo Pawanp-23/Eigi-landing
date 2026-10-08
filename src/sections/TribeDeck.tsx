@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import { SherpieScene } from '../components/brand/SherpieScene.tsx'
-import { ACTIVITY_LABEL, TEAM_LABEL, TRIBE, TRIBE_FILTERS, TRICK_LINES, type Teammate } from '../content/people.ts'
+import { ACTIVITY_LABEL, TEAM_LABEL, TRIBE, TRIBE_COLORS, TRIBE_FILTERS, TRICK_LINES, type Teammate } from '../content/people.ts'
 import { LINKS } from '../content/site.ts'
 import { prefersReducedMotion } from '../lib/motion.ts'
 import styles from './TribeDeck.module.css'
@@ -12,6 +12,8 @@ const PHOTOS = Object.fromEntries(
 )
 const slug = (name: string) => name.toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-')
 const pad = (n: number) => String(n).padStart(2, '0')
+/** a teammate keeps their colour whichever chip is picked */
+const colorOf = (p: Teammate) => TRIBE_COLORS[TRIBE.indexOf(p) % TRIBE_COLORS.length]
 
 const STAY_MS = 4200     // how long each teammate stays in front before the next one comes forward
 const RESUME_MS = 7000   // after the visitor steers, how long before the deck carries on by itself
@@ -36,7 +38,7 @@ function Front({ person }: { person: Teammate }) {
       </span>
       <span className={styles.tag}>{TEAM_LABEL[person.team]}</span>
       {person.name ? <b>{person.name}</b> : <b className={styles.pending}>Name coming soon</b>}
-      <span className={styles.role}>{person.role}</span>
+      <span className={styles.role}><mark>{person.role}</mark></span>
       {person.hook && <span className={styles.hook}>“{person.hook}”</span>}
       <span className={styles.flipHint} aria-hidden="true">Flip me ↻</span>
     </span>
@@ -170,7 +172,7 @@ export function TribeDeck() {
             if (k < -n / 2) k += n
             const front = k === 0
             return <li key={`${filter}-${i}`} className={styles.slot} data-team={p.team} data-front={front} data-far={Math.abs(k) > 2}
-              style={{ '--k': k, '--abs': Math.abs(k) } as CSSProperties} aria-hidden={!front}>
+              style={{ '--k': k, '--abs': Math.abs(k), '--c': colorOf(p), '--on': colorOf(p) === '#e2a630' ? 'var(--ink)' : '#fff' } as CSSProperties} aria-hidden={!front}>
               <button type="button" className={styles.card} tabIndex={front ? 0 : -1}
                 aria-pressed={front ? flipped : undefined}
                 aria-label={front ? `${p.name ?? 'Teammate'}, ${p.role}. Turn the card over` : undefined}
@@ -201,7 +203,7 @@ export function TribeDeck() {
 
       <div className={styles.dots} role="group" aria-label="Choose a teammate">
         {people.map((p, i) => <button key={`${filter}-${i}`} type="button" aria-label={`${p.name ?? `Teammate ${i + 1}`}, ${p.role}`} aria-current={i === at}
-          data-team={p.team} onClick={() => steer(i)} />)}
+          style={{ '--c': colorOf(p) } as CSSProperties} onClick={() => steer(i)} />)}
       </div>
       {/* when the next teammate comes forward */}
       <div className={styles.progress} aria-hidden="true"><i key={`${move.n}-${running}`} data-run={running} style={{ '--stay': `${STAY_MS}ms` } as CSSProperties} /></div>

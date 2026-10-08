@@ -6,7 +6,7 @@ export const FOUNDERS = [
   { name: 'Mrunmay Chichkhede', role: 'Co-founder & CTO', line: 'Building the real-time systems that turn that possibility into practice.' },
 ]
 
-export type Team = 'fde' | 'eigi'
+export type Team = 'sherpa' | 'sensei'
 
 /**
  * The tribe deck on the Humans page: everyone at Eigi, our FDE Sherpas and the Eigi team.
@@ -32,16 +32,16 @@ export interface Teammate {
 
 /* Specialities, tools and 'Say hi' links still to come; hooks are drafts to confirm with each teammate. */
 export const TRIBE: Teammate[] = [
-  { name: 'Yash Pagade', role: 'Operations', team: 'eigi', activity: 'call', hook: 'Blazer on, chaos off.' },
-  { name: 'Rashmin Chaudhari', role: 'Chief of Staff · Sherpa', team: 'fde', activity: 'coffee', hook: 'Keeps the tribe moving. Knows where everything is.' },
-  { name: 'Sanket Routel', role: 'Senior FDE', team: 'fde', activity: 'sleepy', hook: 'Debugs best with an ocean view.' },
-  { name: 'Aryan Seth', role: 'FDE', team: 'fde', activity: 'gaming', hook: 'The future’s so bright, he ships in shades.' },
-  { name: 'Aarsh Mishra', role: 'Senior FDE', team: 'fde', activity: 'music', hook: 'Calm voice, clean deploys, zero panic.' },
-  { name: 'Devansh Palaspure', role: 'FDE', team: 'fde', activity: 'laptop', hook: 'Spotted at every hackathon worth going to.' },
-  { name: 'Rushi Daulatkar', role: 'Research', team: 'eigi', activity: 'research', hook: 'Most likely to read the paper. All of it.' },
-  { name: 'Joe Francis', role: 'Marketing', team: 'eigi', activity: 'football', hook: 'Smile first, then the story.' },
-  { name: 'Pawan Patil', role: 'FDE', team: 'fde', activity: 'paint', badge: 'Made this page', hook: 'Built this page, then taught Sherpie to jump.' },
-  { name: 'Rachit Khandelwal', role: 'Sensei · Advisor', team: 'fde', activity: 'elder', hook: 'The calm voice behind the big calls.' },
+  { name: 'Yash Pagade', role: 'Operations', team: 'sherpa', activity: 'call', hook: 'Blazer on, chaos off.' },
+  { name: 'Rashmin Chaudhari', role: 'Chief of Staff', team: 'sherpa', activity: 'coffee', hook: 'Keeps the tribe moving. Knows where everything is.' },
+  { name: 'Sanket Routel', role: 'Senior FDE', team: 'sherpa', activity: 'sleepy', hook: 'Debugs best with an ocean view.' },
+  { name: 'Aryan Seth', role: 'FDE', team: 'sherpa', activity: 'gaming', hook: 'The future’s so bright, he ships in shades.' },
+  { name: 'Aarsh Mishra', role: 'Senior FDE', team: 'sherpa', activity: 'music', hook: 'Calm voice, clean deploys, zero panic.' },
+  { name: 'Devansh Palaspure', role: 'FDE', team: 'sherpa', activity: 'laptop', hook: 'Spotted at every hackathon worth going to.' },
+  { name: 'Rushi Daulatkar', role: 'Research', team: 'sherpa', activity: 'research', hook: 'Most likely to read the paper. All of it.' },
+  { name: 'Joe Francis', role: 'Marketing', team: 'sherpa', activity: 'football', hook: 'Smile first, then the story.' },
+  { name: 'Pawan Patil', role: 'FDE', team: 'sherpa', activity: 'paint', badge: 'Made this page', hook: 'Built this page, then taught Sherpie to jump.' },
+  { name: 'Rachit Khandelwal', role: 'Advisor', team: 'sensei', activity: 'elder', hook: 'The calm voice behind the big calls.' },
 ]
 
 /** The caption under each teammate's Sherpie scene. */
@@ -58,10 +58,14 @@ export const ACTIVITY_LABEL: Record<Activity, string> = {
   gaming: 'One more game',
 }
 
-export const TEAM_LABEL: Record<Team, string> = { fde: 'FDE', eigi: 'Eigi team' }
+export const TEAM_LABEL: Record<Team, string> = { sherpa: 'Sherpa', sensei: '✦ Sensei' }
+
+/** Each teammate's colour, in deck order: their tag, the highlight on their role, their card's tint and shadow. */
+/* all deep enough for white text on the tag (4.7:1 or more), except Pawan's yellow, which takes ink text */
+export const TRIBE_COLORS = ['#27744f', '#3a62c2', '#c0442c', '#6b3a80', '#1f6b72', '#a83f68', '#8a5520', '#4a6fcf', '#e2a630', '#17211f']
 
 /** What Sherpie shouts when you tap him for a trick. */
 export const TRICK_LINES = ['Goal! ⚽', 'Nutmeg!', 'Keepy-uppy 100!', 'Pass it to the team!', 'Say hi to the tribe!', 'Top bins!']
 
 /** The filter chips over the deck. */
-export const TRIBE_FILTERS = [{ id: 'all', label: 'All' }, { id: 'fde', label: 'FDE' }, { id: 'eigi', label: 'Eigi team' }] as const
+export const TRIBE_FILTERS = [{ id: 'all', label: 'All' }, { id: 'sherpa', label: 'Sherpas' }, { id: 'sensei', label: 'Sensei' }] as const
