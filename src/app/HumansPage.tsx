@@ -1,10 +1,12 @@
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Footer } from '../components/layout/Footer.tsx'
 import { Nav } from '../components/layout/Nav.tsx'
 import { useLookAt } from '../lib/useLookAt.ts'
 import { Founders } from '../sections/Founders.tsx'
-import { TribeDeck } from '../sections/TribeDeck.tsx'
 import { LINKS } from '../content/site.ts'
 import styles from './HumansPage.module.css'
+
+const TribeDeck = lazy(() => import('../sections/TribeDeck.tsx').then(m => ({ default: m.TribeDeck })))
 
 export function HumansPage() {
   useLookAt()
@@ -41,9 +43,28 @@ export function HumansPage() {
             <a className="btn ghost" href={LINKS.email}>Say hello to the tribe ↗</a>
           </div>
         </div>
-        <TribeDeck />
+        <DeckWhenNear />
       </section>
     </main>
     <Footer page="humans" />
   </>
+}
+
+/**
+ * The tribe deck is the heaviest thing on the page (twelve cards, photos and animated Sherpies), so its code loads
+ * and it renders only when the visitor scrolls near it. Its space is held in the meantime, so nothing jumps.
+ */
+function DeckWhenNear() {
+  const [near, setNear] = useState(false)
+  const hold = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = hold.current
+    if (!el || typeof IntersectionObserver === 'undefined') { setNear(true); return }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect() } }, { rootMargin: '1200px 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  return <div ref={hold} style={{ minHeight: near ? undefined : 'clamp(560px, 70vw, 760px)' }}>
+    {near && <Suspense fallback={null}><TribeDeck /></Suspense>}
+  </div>
 }

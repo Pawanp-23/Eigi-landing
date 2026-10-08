@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react'
+import { memo, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import { SherpieScene } from '../components/brand/SherpieScene.tsx'
 import { ACTIVITY_LABEL, TEAM_LABEL, TRIBE, TRIBE_COLORS, TRIBE_FILTERS, TRICK_LINES, type Teammate } from '../content/people.ts'
 import { LINKS } from '../content/site.ts'
@@ -23,7 +23,7 @@ const TILT = 7           // degrees the front card leans towards the pointer
 type Filter = (typeof TRIBE_FILTERS)[number]['id']
 
 /** The front: a full-bleed portrait (or, until a photo arrives, their own Sherpie), name, role and hook over a soft fade. */
-function Front({ person }: { person: Teammate }) {
+const Front = memo(function Front({ person }: { person: Teammate }) {
   const key = person.photo ?? (person.name ? slug(person.name) : undefined)
   const photo = key ? PHOTOS[key] : undefined
   return (
@@ -44,10 +44,11 @@ function Front({ person }: { person: Teammate }) {
       </span>
     </span>
   )
-}
+})
 
 /** A teammate's profile as a little JSON file, keys and strings coloured like an editor, a cursor blinking at the end. */
-function Back({ person }: { person: Teammate }) {
+/* only the front card draws its Sherpie: eleven animated drawings nobody can see would make every flip stutter */
+const Back = memo(function Back({ person, live }: { person: Teammate; live: boolean }) {
   const rows: [string, string][] = [
     ['name', person.name ?? 'coming soon'],
     ['role', person.role],
@@ -58,7 +59,7 @@ function Back({ person }: { person: Teammate }) {
   return (
     <span className={styles.back}>
       <span className={styles.scene}>
-        <SherpieScene activity={person.activity} className={styles.sceneArt} />
+        {live ? <SherpieScene activity={person.activity} className={styles.sceneArt} /> : <span className={styles.sceneArt} />}
         <span className={styles.sceneLabel}>{ACTIVITY_LABEL[person.activity]}</span>
       </span>
       <span className={styles.file}><i aria-hidden="true" />{slug(person.name ?? 'teammate')}.json</span>
@@ -72,7 +73,7 @@ function Back({ person }: { person: Teammate }) {
       </code>
     </span>
   )
-}
+})
 
 /**
  * The tribe as a deck: one teammate in front, the rest fanned out behind. Sherpie stands on the front card
@@ -190,7 +191,7 @@ export function TribeDeck() {
                 onClick={() => { if (performance.now() - swipedAt.current < 350) return; if (front) setFlipped(f => !f); else steer(i, k > 0 ? 1 : -1) }}>
                 <span className={styles.inner} data-flipped={front && flipped}>
                   <Front person={p} />
-                  <Back person={p} />
+                  <Back person={p} live={front} />
                 </span>
               </button>
               {/* outside the card button, so it's its own link: shown on the turned front card */}

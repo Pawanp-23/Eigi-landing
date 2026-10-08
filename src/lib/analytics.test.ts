@@ -13,7 +13,7 @@ describe('which section a WhatsApp click came from', () => {
   })
 
   it('falls back to "unknown" instead of failing', () => {
-    expect(refFrom('https://wa.me/919225299611')).toBe('unknown')
+    expect(refFrom('https://wa.me/918956086025')).toBe('unknown')
     expect(refFrom('not a url')).toBe('unknown')
   })
 })

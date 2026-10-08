@@ -53,7 +53,8 @@
 .card { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer; border-radius: 18px; transform-style: preserve-3d; }
 /* the front card leans towards the pointer (vars set from script, mice only) */
 .slot[data-front='true'] .card { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.3s cubic-bezier(.2,.8,.2,1); }
-.inner { display: grid; transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(.22,.8,.24,1); }
+/* an evenly paced turn: edge-on at exactly half time (0.3s), when the faces swap, so there's never a blank frame */
+.inner { display: grid; transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(.45,.05,.55,.95); }
 .inner[data-flipped='true'] { transform: rotateY(180deg); }
 
 .front, .back {
@@ -78,7 +79,7 @@
 /* the top: a frosted tribe chip, a round flip button */
 .tag {
   position: absolute; left: 12px; top: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px 5px 9px; border-radius: 999px;
-  background: rgba(255,255,255,.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--ink);
+  background: rgba(255,255,255,.92); color: var(--ink);
   font: 700 10.5px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; box-shadow: 0 2px 8px rgba(0,0,0,.12);
 }
 .tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
@@ -86,7 +87,7 @@
 .slot[data-team='sensei'] .tag i { background: var(--yellow); }
 .flip {
   position: absolute; right: 12px; top: 12px; z-index: 2; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
-  background: rgba(255,255,255,.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font: 600 15px var(--font-body); color: var(--ink);
+  background: rgba(255,255,255,.92); font: 600 15px var(--font-body); color: var(--ink);
   transition: rotate 0.4s cubic-bezier(.2,.8,.2,1);
 }
 .slot[data-front='true'] .card:hover .flip { rotate: 180deg; }
@@ -109,7 +110,7 @@
 .slot[data-team='sensei'] .back { box-shadow: 6px 6px 0 var(--yellow); }
 .scene { align-self: stretch; display: grid; justify-items: center; gap: 2px; padding: 8px 6px 6px; margin-bottom: 4px; border-radius: 12px; background: var(--dots) 0 0 / 14px 14px, var(--snow); color: var(--ink); }
 .scene { background: var(--dots) 0 0 / 14px 14px, color-mix(in srgb, var(--c) 14%, var(--paper)); }
-.sceneArt { width: 46%; height: auto; display: block; }
+.sceneArt { width: 46%; aspect-ratio: 160 / 150; height: auto; display: block; }
 .sceneLabel { font: 600 11px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
 /* the profile, as a JSON file */
 .file { display: flex; align-items: center; gap: 7px; font: 500 11px var(--font-mono); color: #9aa39f; letter-spacing: 0.02em; }
@@ -136,8 +137,6 @@
 .hello:hover { transform: translate(-1px, -1px); box-shadow: 2px 2px 0 var(--yellow); }
 @keyframes helloIn { from { opacity: 0; transform: scale(0.8); } }
 
-/* a card's Sherpie only moves while its back is showing */
-.inner:not([data-flipped='true']) .sceneArt :where(*) { animation-play-state: paused; }
 
 /* the face turned away is hidden outright until the card turns, so it can't be read or flagged */
 .back { visibility: hidden; transition: visibility 0s 0.3s; }
@@ -240,7 +239,7 @@
 .dots button[aria-current='true'] { background: var(--c); }
 
 @media (max-width: 640px) {
-  .deck { --w: 220px; --step: calc(var(--w) * 0.5); }
+  .deck { --w: min(262px, 68vw); --step: calc(var(--w) * 0.46); }
   .stage { height: calc(var(--w) * 1.4 + 130px); }
   .arrow { display: none; }   /* phones swipe, or use the dots */
   .dots { margin-top: 8px; }
@@ -253,3 +252,16 @@
   .slot, .inner { transition: none; }
   .footL, .footR, .armL, .armR, .ball, .runner .runnerArt, .runner .ball, .progress i { animation: none !important; }
 }
+
+/* the back on small cards: the JSON never shrinks (its rows were squeezing into each other); the Sherpie panel
+   above it gives up the space instead, and its drawing scales down with it */
+.json, .file { flex-shrink: 0; }
+.row { min-height: 1.5em; }
+.scene { flex: 1 1 auto; min-height: 0; overflow: hidden; align-content: center; }
+.sceneArt { width: auto; max-width: 46%; height: auto; max-height: calc(100% - 18px); min-height: 0; }
+/* the JSON text follows the card's width, so narrow cards keep room for the Sherpie (which never drops below 76px) */
+.back { container-type: inline-size; }
+.json { font-size: clamp(9px, 4.4cqi, 12px); padding: 8px 10px; }
+.row { padding-left: 1.1em; }
+.scene { min-height: 76px; }
+.sceneArt { min-height: 52px; }
