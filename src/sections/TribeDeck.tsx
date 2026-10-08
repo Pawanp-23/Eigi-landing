@@ -38,28 +38,37 @@ function Front({ person }: { person: Teammate }) {
       </span>
       <span className={styles.tag}>{TEAM_LABEL[person.team]}</span>
       {person.name ? <b>{person.name}</b> : <b className={styles.pending}>Name coming soon</b>}
-      <span className={styles.role}><mark>{person.role}</mark></span>
+      <span className={styles.role}><i aria-hidden="true" />{person.role}</span>
       {person.hook && <span className={styles.hook}>“{person.hook}”</span>}
       <span className={styles.flipHint} aria-hidden="true">Flip me ↻</span>
     </span>
   )
 }
 
+/** A teammate's profile as a little JSON file, keys and strings coloured like an editor, a cursor blinking at the end. */
 function Back({ person }: { person: Teammate }) {
-  const tools = person.tools ?? ['Tool', 'Tool', 'Tool']
+  const rows: [string, string][] = [
+    ['name', person.name ?? 'coming soon'],
+    ['role', person.role],
+    ['tribe', person.team],
+    ['status', person.status ?? 'always on'],
+    ['blood_type', person.bloodType ?? 'coffee'],
+  ]
   return (
     <span className={styles.back}>
       <span className={styles.scene}>
         <SherpieScene activity={person.activity} className={styles.sceneArt} />
         <span className={styles.sceneLabel}>{ACTIVITY_LABEL[person.activity]}</span>
       </span>
-      <span className={styles.backLabel}>Speciality</span>
-      <span className={styles.backText}>{person.speciality ?? 'What they’re brilliant at goes here.'}</span>
-      <span className={styles.backLabel}>Ask me about</span>
-      <span className={styles.backSmall}>{person.askMe ?? 'Something they love talking about.'}</span>
-      <span className={styles.backLabel}>Favourite tools</span>
-      <span className={styles.tools}>{tools.map((t, i) => <i key={i} data-pending={!person.tools}>{t}</i>)}</span>
-      <span className={styles.backName}>{person.name ?? 'Name'}<i>{TEAM_LABEL[person.team]}</i></span>
+      <span className={styles.file}><i aria-hidden="true" />{slug(person.name ?? 'teammate')}.json</span>
+      <code className={styles.json}>
+        <span className={styles.brace}>{'{'}</span>
+        {rows.map(([k, v], i) => <span key={k} className={styles.row}>
+          <span className={styles.key}>"{k}"</span><span className={styles.punct}>: </span>
+          <span className={styles.str}>"{v}"</span>{i < rows.length - 1 && <span className={styles.punct}>,</span>}
+        </span>)}
+        <span className={styles.brace}>{'}'}<span className={styles.cursor} aria-hidden="true" /></span>
+      </code>
     </span>
   )
 }
@@ -69,7 +78,7 @@ function Back({ person }: { person: Teammate }) {
  * keeping a ball up; when the deck moves on, the front card slides back and Sherpie jumps onto the next one,
  * and a tap on him gets a trick. It moves on by itself (a line under the dots shows when), pausing while you
  * point at it; arrows, dots, swipes, arrow keys, the cards behind and "Surprise me" steer it. The front card
- * leans towards the pointer and turns over to that teammate's Sherpie, speciality, tools and a "Say hi".
+ * leans towards the pointer and turns over to that teammate's Sherpie, their profile as JSON and a "Say hi".
  */
 export function TribeDeck() {
   const [filter, setFilter] = useState<Filter>('all')

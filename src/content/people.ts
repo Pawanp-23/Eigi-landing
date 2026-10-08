@@ -13,7 +13,7 @@ export type Team = 'sherpa' | 'sensei'
  * Photos live in src/assets/team/ (4:5 portraits, webp). `photo` is the file name without the extension; when it's
  * left out, the name in lower case with dashes is used (Riya Sharma -> riya-sharma.webp). No photo: an empty frame.
  * The front shows the photo, role and a one-line hook; the back shows their Sherpie doing their thing (activity:
- * coffee, call, football, sleepy, research, paint, elder, laptop, music or gaming), speciality, tools and a 'Say hi' link.
+ * coffee, call, football, sleepy, research, paint, elder, laptop, music or gaming), their profile as JSON and a 'Say hi' link.
  */
 export interface Teammate {
   name?: string; role: string; team: Team; activity: Activity
@@ -23,14 +23,13 @@ export interface Teammate {
   hook?: string
   /** a little sticker on the photo (e.g. 'Made this page') */
   badge?: string
-  speciality?: string; askMe?: string
-  /** up to three tools they reach for first */
-  tools?: string[]
+  /** the JSON on the back of the card: defaults to 'always on' and 'coffee' */
+  status?: string; bloodType?: string
   /** where 'Say hi' goes: their email (mailto:) or LinkedIn; defaults to buddy@eigi.ai */
   hello?: string
 }
 
-/* Specialities, tools and 'Say hi' links still to come; hooks are drafts to confirm with each teammate. */
+/* 'Say hi' links still to come; hooks are drafts to confirm with each teammate. */
 export const TRIBE: Teammate[] = [
   { name: 'Yash Pagade', role: 'Operations', team: 'sherpa', activity: 'call', hook: 'Blazer on, chaos off.' },
   { name: 'Rashmin Chaudhari', role: 'Chief of Staff', team: 'sherpa', activity: 'coffee', hook: 'Keeps the tribe moving. Knows where everything is.' },

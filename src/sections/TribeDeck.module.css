@@ -60,14 +60,14 @@
   grid-area: 1 / 1; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 12px 16px;
   border: var(--ink-line); border-radius: 18px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
 }
-.front { background: color-mix(in srgb, var(--c) 9%, var(--paper)); box-shadow: var(--pop); }
-.slot[data-front='true'] .front { box-shadow: var(--pop-lg); }
+.front { background: var(--paper); box-shadow: 5px 5px 0 var(--c); padding: 9px 9px 16px; }
+.slot[data-front='true'] .front { box-shadow: 8px 8px 0 var(--c); }
 .badge {
   position: absolute; right: 8px; top: 10px; rotate: 6deg; padding: 4px 10px; border-radius: 999px;
   background: var(--yellow); color: var(--ink); border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
   font: 700 12px var(--font-display); white-space: nowrap;
 }
-.photo { position: relative; align-self: stretch; margin-bottom: 6px; aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; border: 2px solid var(--ink); background: var(--snow); }
+.photo { position: relative; align-self: stretch; margin-bottom: 8px; aspect-ratio: 4 / 5; border-radius: 11px; overflow: hidden; background: var(--snow); }
 .photo img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .empty { display: grid; place-items: center; align-content: center; gap: 6px; width: 100%; height: 100%; background: var(--dots) 0 0 / 14px 14px, var(--snow); color: var(--ink-3); }
 .empty svg { width: 64px; height: 64px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
@@ -78,29 +78,38 @@
 .slot[data-team='sensei'] .tag { background: var(--ink); color: var(--yellow); }
 .front b { font: 600 19px/1.15 var(--font-display); letter-spacing: -0.02em; }
 .front .pending { color: var(--ink-3); font-style: italic; font-weight: 500; }
-.role { font: 600 14.5px var(--font-body); color: var(--ink); }
-.role mark { color: inherit; padding: 0 3px; background: linear-gradient(transparent 52%, color-mix(in srgb, var(--c) 42%, transparent) 50% 94%, transparent 92%); }
-.slot[data-team='sensei'] .role mark { background: linear-gradient(transparent 52%, color-mix(in srgb, var(--yellow) 55%, transparent) 52% 92%, transparent 92%); }
+.role { display: inline-flex; align-items: center; gap: 7px; font: 600 14px var(--font-body); color: color-mix(in srgb, var(--c) 78%, var(--ink)); }
+.role i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent); }
+.slot[data-team='sensei'] .role { color: var(--ink); }
+.slot[data-team='sensei'] .role i { background: var(--yellow); box-shadow: 0 0 0 3px color-mix(in srgb, var(--yellow) 30%, transparent); }
 .hook { font: 400 italic 17px/1.25 var(--font-serif); color: var(--ink); padding-right: 64px; }
 .front .pending { font-size: 15px; }
 .flipHint { position: absolute; right: 14px; bottom: 14px; font: 500 11px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); opacity: 0; transition: opacity 0.3s; }
 .slot[data-front='true'] .flipHint { opacity: 1; }
 
 /* the back: inked, the teammate's Sherpie up top, their speciality below */
-.back { transform: rotateY(180deg); background: var(--ink); color: var(--snow); box-shadow: 6px 6px 0 var(--c); }
+.back { transform: rotateY(180deg); background: var(--ink); color: var(--snow); box-shadow: 6px 6px 0 var(--c); padding-bottom: 58px; }  /* room for Say hi */
 .slot[data-team='sensei'] .back { box-shadow: 6px 6px 0 var(--yellow); }
 .scene { align-self: stretch; display: grid; justify-items: center; gap: 2px; padding: 8px 6px 6px; margin-bottom: 4px; border-radius: 12px; background: var(--dots) 0 0 / 14px 14px, var(--snow); color: var(--ink); }
 .scene { background: var(--dots) 0 0 / 14px 14px, color-mix(in srgb, var(--c) 14%, var(--paper)); }
 .sceneArt { width: 62%; height: auto; display: block; }
 .sceneLabel { font: 600 11px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
-.backLabel { font: 500 10.5px var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: color-mix(in srgb, var(--c) 45%, #fff); margin-top: 4px; }
-.backText { font: 400 italic 19px/1.2 var(--font-serif); }
-.backSmall { font-size: 13.5px; line-height: 1.4; color: #c9d0cd; }
-.backName { align-self: stretch; display: flex; justify-content: flex-start; align-items: baseline; gap: 8px; margin-top: auto; padding: 10px 92px 0 0; border-top: 1px solid rgba(255,255,255,.18); font: 600 15px var(--font-display); }
-/* favourite tools, as little chips */
-.tools { display: flex; flex-wrap: wrap; gap: 5px; }
-.tools i { font-style: normal; padding: 2px 9px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.35); font: 500 12px var(--font-body); }
-.tools i[data-pending='true'] { color: #9aa39f; border-style: dashed; }
+/* the profile, as a JSON file */
+.file { display: flex; align-items: center; gap: 7px; font: 500 11px var(--font-mono); color: #9aa39f; letter-spacing: 0.02em; }
+.file i { width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
+.json {
+  align-self: stretch; display: grid; gap: 1px; padding: 10px 12px; border-radius: 10px; background: #0f1615; border: 1px solid rgba(255,255,255,.08);
+  font: 500 12.5px/1.55 var(--font-mono); white-space: nowrap; overflow: hidden;
+}
+.row { padding-left: 14px; overflow: hidden; text-overflow: ellipsis; }
+.brace, .punct { color: #9aa39f; }
+.key { color: color-mix(in srgb, var(--c) 55%, #fff); }
+.str { color: #f2cf7d; }
+.slot[data-team='sensei'] .key { color: #f2cf7d; }
+.slot[data-team='sensei'] .str { color: #9fd3b6; }
+.cursor { display: inline-block; width: 7px; height: 13px; margin-left: 4px; vertical-align: -2px; background: color-mix(in srgb, var(--c) 60%, #fff); animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
 /* "Say hi" sits over the turned card's corner, as its own link */
 .hello {
   position: absolute; right: 14px; bottom: 12px; z-index: 6; padding: 6px 12px; border-radius: 999px;
@@ -109,7 +118,6 @@
 }
 .hello:hover { transform: translate(-1px, -1px); box-shadow: 2px 2px 0 var(--yellow); }
 @keyframes helloIn { from { opacity: 0; transform: scale(0.8); } }
-.backName i { font: 500 10.5px var(--font-mono); font-style: normal; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--c) 45%, #fff); }
 
 /* a card's Sherpie only moves while its back is showing */
 .inner:not([data-flipped='true']) .sceneArt :where(*) { animation-play-state: paused; }
@@ -199,7 +207,7 @@
   .stage { height: calc(var(--w) * 1.9 + 140px); }
   .arrow { display: none; }   /* phones swipe, or use the dots */
   .dots { margin-top: 8px; }
-  .backText { font-size: 17px; }
+  .json { font-size: 11.5px; }
 }
 
 /* less motion: the deck only moves when steered, without the glide; Sherpie stands still */
