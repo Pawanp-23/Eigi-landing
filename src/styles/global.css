@@ -74,3 +74,7 @@ h3 { font-size: clamp(20px, 2.1vw, 26px); line-height: 1.15; letter-spacing: -0.
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* every link is at least 24px tall to tap (WCAG 2.5.8); zero specificity, so components can still size their own */
+:where(a) { min-height: 24px; }
+:where(a[class=""], a:not([class])) { padding-block: 2px; }
