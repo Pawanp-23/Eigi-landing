@@ -40,7 +40,8 @@ export const TRIBE: Teammate[] = [
   { name: 'Rushi Daulatkar', role: 'Research', team: 'sherpa', activity: 'research', hook: 'Most likely to read the paper. All of it.' },
   { name: 'Joe Francis', role: 'Marketing', team: 'sherpa', activity: 'football', hook: 'Smile first, then the story.' },
   { name: 'Pawan Patil', role: 'FDE', team: 'sherpa', activity: 'paint', badge: 'Made this page', status: 'shipping vibes', bloodType: 'cold brew', hook: 'Built this page. Taught Sherpie to jump. Still not done.' },
-  { name: 'Chaitanya Pawan', role: 'FDE', team: 'sherpa', activity: 'cricket', hook: 'Arms crossed, problem solved.' },
+  { name: 'Chaitanya Pawar', role: 'FDE', team: 'sherpa', activity: 'cricket', hook: 'Arms crossed, problem solved.' },
+  { name: 'Sanchal Dongre', role: 'FDE', team: 'sherpa', activity: 'coffee', hook: 'Suit on, systems up.' },
   { name: 'Rachit Khandelwal', role: 'Advisor', team: 'sensei', activity: 'elder', hook: 'The calm voice behind the big calls.' },
 ]
 
@@ -66,7 +67,7 @@ export const TEAM_LABEL: Record<Team, string> = { sherpa: 'Sherpa', sensei: 'Sen
 
 /** Each teammate's colour, in deck order: their tag, the highlight on their role, their card's tint and shadow. */
 /* all deep enough for white text on the tag (4.7:1 or more), except Pawan's yellow, which takes ink text */
-export const TRIBE_COLORS = ['#27744f', '#3a62c2', '#c0442c', '#6b3a80', '#1f6b72', '#a83f68', '#8a5520', '#4a6fcf', '#e2a630', '#3f8f6b', '#17211f']
+export const TRIBE_COLORS = ['#27744f', '#3a62c2', '#c0442c', '#6b3a80', '#1f6b72', '#a83f68', '#8a5520', '#4a6fcf', '#e2a630', '#3f8f6b', '#2e5f86', '#17211f']
 
 /** What Sherpie shouts when you tap him for a trick. */
 export const TRICK_LINES = ['Goal! ⚽', 'Nutmeg!', 'Keepy-uppy 100!', 'Pass it to the team!', 'Say hi to the tribe!', 'Top bins!']
