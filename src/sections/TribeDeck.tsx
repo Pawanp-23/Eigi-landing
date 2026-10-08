@@ -21,7 +21,8 @@ const TILT = 7           // degrees the front card leans towards the pointer
 type Filter = (typeof TRIBE_FILTERS)[number]['id']
 
 function Front({ person }: { person: Teammate }) {
-  const photo = person.name ? PHOTOS[slug(person.name)] : undefined
+  const key = person.photo ?? (person.name ? slug(person.name) : undefined)
+  const photo = key ? PHOTOS[key] : undefined
   return (
     <span className={styles.front}>
       <span className={styles.photo}>
@@ -33,8 +34,9 @@ function Front({ person }: { person: Teammate }) {
             </span>}
       </span>
       <span className={styles.tag}>{TEAM_LABEL[person.team]}</span>
-      <b className={person.name ? undefined : styles.pending}>{person.name ?? 'Name'}</b>
+      {person.name ? <b>{person.name}</b> : <b className={styles.pending}>Name coming soon</b>}
       <span className={styles.role}>{person.role}</span>
+      {person.hook && <span className={styles.hook}>“{person.hook}”</span>}
       <span className={styles.flipHint} aria-hidden="true">Flip me ↻</span>
     </span>
   )

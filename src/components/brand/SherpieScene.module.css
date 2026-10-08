@@ -2,6 +2,8 @@
 .svg { display: block; overflow: visible; }
 /* (not on parts that carry their own transform attribute, like the scaled face: fill-box would move them) */
 .svg :where(g, path, circle, ellipse, rect, text):not([transform]) { transform-box: fill-box; }
+/* everything turns and scales around its own middle unless a rule says otherwise (SVG's default is the top-left corner) */
+:where(.svg :is(g, path, circle, ellipse, rect, text):not([transform])) { transform-origin: center; }
 
 /* breathing: the whole character bobs gently, the shadow breathes with it */
 .bob { transform-origin: 50% 100%; animation: bob 2.6s cubic-bezier(.45,0,.55,1) infinite; }
@@ -44,15 +46,14 @@
 .roll { animation: roll 2.4s cubic-bezier(.45,0,.55,1) infinite; }
 @keyframes roll { 0%, 100% { transform: translateX(0) rotate(0); } 50% { transform: translateX(-5px) rotate(-120deg); } }
 
-/* bike: wheels spinning, a little road bounce, speed lines */
-.spin { animation: spin 0.9s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.ride { animation: ride 0.45s ease-in-out infinite alternate; }
-@keyframes ride { to { transform: translateY(-1.5px); } }
-.whoosh path { fill: none; stroke: #17211f; stroke-width: 2.4; stroke-linecap: round; opacity: 0.5; animation: whoosh 0.9s ease-in-out infinite; }
-.whoosh path:nth-child(2) { animation-delay: 0.3s; }
-.whoosh path:nth-child(3) { animation-delay: 0.6s; }
-@keyframes whoosh { 0% { transform: translateX(6px); opacity: 0; } 50% { opacity: 0.5; } 100% { transform: translateX(-8px); opacity: 0; } }
+/* napping: a slow, deep breath and Zzz drifting up one after another */
+.svg[data-activity='sleepy'] .bob { animation-duration: 3.8s; }
+.svg[data-activity='sleepy'] .head { animation: doze 3.8s cubic-bezier(.45,0,.55,1) infinite; }
+@keyframes doze { 50% { transform: rotate(6deg) translateY(1.5px); } }
+.zzz text { fill: #17211f; font: 800 12px var(--font-display, sans-serif); opacity: 0; animation: zzz 3s ease-out infinite; }
+.zzz text:nth-child(2) { font-size: 14px; animation-delay: 1s; }
+.zzz text:nth-child(3) { font-size: 17px; animation-delay: 2s; }
+@keyframes zzz { 0% { opacity: 0; transform: translate(-4px, 6px) scale(0.6); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(6px, -8px) scale(1.1); } }
 
 /* the wise one: a slower, gentler sway */
 .svg[data-activity='elder'] .bob { animation-duration: 3.6s; }
@@ -81,5 +82,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .svg *, .svg :where(g) { animation: none !important; }
-  .steam path, .notes > g, .plusOne { opacity: 0.55; }
+  .steam path, .notes > g, .plusOne, .zzz text { opacity: 0.55; }
 }

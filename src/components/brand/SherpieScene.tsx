@@ -2,22 +2,21 @@ import type { ReactNode } from 'react'
 import s from './SherpieScene.module.css'
 
 const INK = '#17211f'
-const LINE = { stroke: INK, strokeWidth: 3, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, fill: 'none' }
 
 /** What a teammate's Sherpie is up to on the back of their card. */
-export type Activity = 'coffee' | 'call' | 'football' | 'bike' | 'elder' | 'laptop' | 'music' | 'gaming'
+export type Activity = 'coffee' | 'call' | 'football' | 'sleepy' | 'elder' | 'laptop' | 'music' | 'gaming'
 type Who = Activity | 'runner'
 
-type Hat = 'beanie' | 'fisher' | 'capBack' | 'helmet' | 'flatcap' | 'hood' | 'stripe' | 'snapback'
-type Eyewear = 'none' | 'round' | 'square'
+type Hat = 'beanie' | 'fisher' | 'capBack' | 'nightcap' | 'flatcap' | 'hood' | 'stripe' | 'snapback'
+type Eyewear = 'none' | 'round' | 'square' | 'closed'
 
 /** Each character's own look: headwear, eyewear, coat and scarf. No two alike; the runner wears the brand look. */
-const LOOK: Record<Who, { hat: Hat; hatColor: string; eyes: Eyewear; coat: string; scarf?: string; jersey?: boolean }> = {
+const LOOK: Record<Who, { hat: Hat; hatColor: string; eyes: Eyewear; coat: string; scarf?: string; jersey?: boolean; pyjamas?: boolean }> = {
   runner: { hat: 'beanie', hatColor: INK, eyes: 'none', coat: '#2f8a5e', scarf: '#e2a630' },
   coffee: { hat: 'beanie', hatColor: INK, eyes: 'none', coat: '#2f8a5e', scarf: '#e2a630' },
   call: { hat: 'fisher', hatColor: '#3a62c2', eyes: 'none', coat: '#5b7fd6', scarf: '#e2a630' },
   football: { hat: 'capBack', hatColor: '#d45b42', eyes: 'none', coat: '#d45b42', jersey: true },
-  bike: { hat: 'helmet', hatColor: '#e2a630', eyes: 'none', coat: '#f0c04a', scarf: '#2f8a5e' },
+  sleepy: { hat: 'nightcap', hatColor: '#8fb3e8', eyes: 'closed', coat: '#c9daf5', pyjamas: true },
   elder: { hat: 'flatcap', hatColor: '#7a5230', eyes: 'round', coat: '#9a6a3c', scarf: '#d45b42' },
   laptop: { hat: 'hood', hatColor: '#2a7f86', eyes: 'square', coat: '#2a7f86' },
   music: { hat: 'stripe', hatColor: '#d45b42', eyes: 'none', coat: '#2b3a67', scarf: '#e2a630' },
@@ -64,16 +63,12 @@ function HatFront({ hat, color }: { hat: Hat; color: string }) {
       {/* the sweatband */}
       <rect x={HX - 26} y="40" width="52" height="6" rx="3" fill="#fff" stroke={INK} strokeWidth="2" />
     </>
-    case 'helmet': return <>
-      <path d={`M${HX - 28} 44 C${HX - 28} 10 ${HX + 28} 10 ${HX + 28} 44 Z`} fill={color} stroke={INK} strokeWidth="2.6" />
-      {[-10, 0, 10].map(dx => <path key={dx} d={`M${HX + dx - 2} 18 q2 -1 4 0 v8 q-2 1 -4 0 z`} fill={INK} opacity=".75" />)}
-      <path d={`M${HX - 28} 44 H${HX + 28}`} stroke={INK} strokeWidth="3" strokeLinecap="round" />
-      {/* goggles pushed up on the helmet */}
-      <path d={`M${HX - 22} 36 H${HX + 22}`} stroke={INK} strokeWidth="2.4" />
-      <rect x={HX - 16} y="31" width="13" height="9" rx="4.5" fill="#9fd3e8" stroke={INK} strokeWidth="2.2" />
-      <rect x={HX + 3} y="31" width="13" height="9" rx="4.5" fill="#9fd3e8" stroke={INK} strokeWidth="2.2" />
-      {/* chin straps down the sides */}
-      <path d={`M${HX - 26} 44 L${HX - 21} 70 M${HX + 26} 44 L${HX + 21} 70`} stroke={INK} strokeWidth="1.8" strokeLinecap="round" opacity=".6" />
+    case 'nightcap': return <>
+      {/* a floppy nightcap flopping over to one side, with a pom-pom on its tip */}
+      <path d={`M${HX - 26} 42 C${HX - 24} 18 ${HX + 6} 8 ${HX + 26} 22 C${HX + 38} 30 ${HX + 40} 44 ${HX + 36} 52 L${HX + 30} 50 C${HX + 30} 44 ${HX + 26} 38 ${HX + 22} 38 L${HX + 26} 42 Z`} fill={color} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <path d={`M${HX - 14} 26 l3 5 M${HX - 2} 20 l2 5 M${HX + 12} 18 l1 5`} stroke="#fff" strokeWidth="2.2" strokeLinecap="round" opacity=".8" />
+      <rect x={HX - 28} y="37" width="56" height="9" rx="4.5" fill="#fff" stroke={INK} strokeWidth="2.4" />
+      <g className={s.pompom}><circle cx={HX + 36} cy="56" r="5.5" fill="#fff" stroke={INK} strokeWidth="2.2" /></g>
     </>
     case 'flatcap': return <>
       <path d={`M${HX - 26} 40 C${HX - 26} 22 ${HX + 24} 16 ${HX + 30} 34 L${HX + 34} 40 Z`} fill={color} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
@@ -112,10 +107,12 @@ function Head({ who, children }: { who: Who; children?: ReactNode }) {
       {hat === 'hood' && <path d={`M${HX - 31} 58 C${HX - 33} 18 ${HX + 33} 18 ${HX + 31} 58 Q${HX} 74 ${HX - 31} 58 Z`} fill={hatColor} stroke={INK} strokeWidth="2.6" />}
       <circle cx={HX} cy={HY} r={HR} fill="#fff" stroke={INK} strokeWidth="2.8" />
       <g data-eyes>
-        <g className={s.lid}>
-          {ex.map(x => <ellipse key={x} cx={x} cy={ey} rx="3.4" ry="4.3" fill={INK} />)}
-          {ex.map(x => <circle key={x} cx={x + 1.2} cy={ey - 1.9} r="1.15" fill="#fff" />)}
-        </g>
+        {eyes === 'closed'
+          ? ex.map(x => <path key={x} d={`M${x - 4} ${ey} q4 3.6 8 0`} fill="none" stroke={INK} strokeWidth="2.4" strokeLinecap="round" />)
+          : <g className={s.lid}>
+              {ex.map(x => <ellipse key={x} cx={x} cy={ey} rx="3.4" ry="4.3" fill={INK} />)}
+              {ex.map(x => <circle key={x} cx={x + 1.2} cy={ey - 1.9} r="1.15" fill="#fff" />)}
+            </g>}
       </g>
       <circle cx={HX - 16} cy={HY + 11} r="3.1" fill="#e2a630" opacity=".55" />
       <circle cx={HX + 16} cy={HY + 11} r="3.1" fill="#e2a630" opacity=".55" />
@@ -129,7 +126,7 @@ function Head({ who, children }: { who: Who; children?: ReactNode }) {
 
 /** The coat: a quilted puffer (or a jersey, or a hoodie with a pocket), little sneakers below. */
 function Body({ who, feet = true, footClass }: { who: Who; feet?: boolean; footClass?: [string, string] }) {
-  const { coat, jersey, hat } = LOOK[who]
+  const { coat, jersey, hat, pyjamas } = LOOK[who]
   const sneaker = (x: number, cls?: string) => (
     <g className={cls}>
       <path d={`M${x} 108 v12`} stroke={INK} strokeWidth="5" strokeLinecap="round" />
@@ -140,7 +137,9 @@ function Body({ who, feet = true, footClass }: { who: Who; feet?: boolean; footC
   return <>
     {feet && <>{sneaker(71, footClass?.[0])}{sneaker(89, footClass?.[1])}</>}
     <rect x="58" y="72" width="44" height="40" rx="18" fill={coat} stroke={INK} strokeWidth="3" />
-    {jersey
+    {pyjamas
+      ? <><path d="M66 74 v37 M74 72 v40 M86 72 v40 M94 74 v37" stroke="#8fb3e8" strokeWidth="3" opacity=".9" /><circle cx="80" cy="92" r="1.6" fill={INK} /><circle cx="80" cy="102" r="1.6" fill={INK} /></>
+      : jersey
       ? <><text x="80" y="102" textAnchor="middle" fill="#fff" style={{ font: '800 15px var(--font-display, sans-serif)' }}>10</text><path d="M60 82 h40" stroke="#fff" strokeWidth="2" opacity=".5" /></>
       : hat === 'hood'
         ? <path d="M66 98 h28 v7 q-14 5 -28 0 z" fill="none" stroke={INK} strokeWidth="1.8" opacity=".5" />
@@ -171,13 +170,6 @@ const Ball = ({ x, y, r = 9, className }: { x: number; y: number; r?: number; cl
   <g className={className}>
     <circle cx={x} cy={y} r={r} fill="#fff" stroke={INK} strokeWidth="2.6" />
     <path d={`M${x} ${y - r * 0.45} l${r * 0.43} ${r * 0.31} l${-r * 0.16} ${r * 0.5} h${-r * 0.54} l${-r * 0.16} ${-r * 0.5} z`} fill={INK} />
-  </g>
-)
-
-const Wheel = ({ x }: { x: number }) => (
-  <g className={s.spin}>
-    <circle cx={x} cy="126" r="17" {...LINE} />
-    <path d={`M${x - 17} 126 H${x + 17} M${x} 109 V143 M${x - 12} 114 L${x + 12} 138 M${x + 12} 114 L${x - 12} 138`} stroke={INK} strokeWidth="1.4" opacity=".5" />
   </g>
 )
 
@@ -223,15 +215,16 @@ const SCENES: Record<Who, (coat: string, o: SceneOpts) => Scene> = {
       <Ball x={110} y={124} r={10} className={s.roll} />
     </>,
   }),
-  bike: coat => ({
-    feet: false,
+  sleepy: coat => ({
     under: <>
-      <g className={s.whoosh}><path d="M8 114 h16" /><path d="M2 124 h14" /><path d="M10 134 h12" /></g>
-      <Wheel x={46} /><Wheel x={114} />
-      <path d="M46 126 L70 106 L100 106 L114 126 M70 106 L82 126 L100 106 M100 106 L104 90 L116 88" {...LINE} />
-      <path d="M71 110 L82 126 M89 110 L82 126" stroke={INK} strokeWidth="5" strokeLinecap="round" />
-      <Arm coat={coat} d="M98 88 Q108 84 114 88" hand={[115, 88]} />
-      <Arm coat={coat} d="M62 88 Q70 94 78 92" hand={[79, 92]} />
+      {/* hugging a pillow, drifting off; Zzz float up */}
+      <rect x="54" y="90" width="52" height="22" rx="11" fill="#fff" stroke={INK} strokeWidth="2.6" />
+      <path d="M62 94 q-3 7 0 14 M98 94 q3 7 0 14" fill="none" stroke={INK} strokeWidth="1.6" opacity=".4" />
+      <Arm coat={coat} d="M62 88 Q58 96 66 100" hand={[67, 100]} />
+      <Arm coat={coat} d="M98 88 Q102 96 94 100" hand={[93, 100]} />
+      <g className={s.zzz}>
+        <text x="112" y="40">z</text><text x="121" y="28">z</text><text x="131" y="15">Z</text>
+      </g>
     </>,
   }),
   elder: coat => ({
@@ -288,7 +281,7 @@ const SCENES: Record<Who, (coat: string, o: SceneOpts) => Scene> = {
   }),
 }
 
-/** Sherpie doing a thing, each in their own hat, glasses and coat: a coffee break, a call, football, a ride, the wise one, late-night shipping, lo-fi, gaming. */
+/** Sherpie doing a thing, each in their own hat, glasses and coat: a coffee break, a call, football, a nap, the wise one, late-night shipping, lo-fi, gaming. */
 export function SherpieScene({ activity, className, footClass, ballClass, armClass, scarfClass }: { activity: Who; className?: string } & SceneOpts) {
   const look = LOOK[activity]
   const scene = SCENES[activity](look.coat, { footClass, ballClass, armClass })

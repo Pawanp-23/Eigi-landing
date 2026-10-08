@@ -69,6 +69,8 @@
 .front b { font: 600 19px/1.15 var(--font-display); letter-spacing: -0.02em; }
 .front .pending { color: var(--ink-3); font-style: italic; font-weight: 500; }
 .role { font-size: 14px; color: var(--ink-2); }
+.hook { font: 400 italic 17px/1.25 var(--font-serif); color: var(--ink); padding-right: 64px; }
+.front .pending { font-size: 15px; }
 .flipHint { position: absolute; right: 14px; bottom: 14px; font: 500 11px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); opacity: 0; transition: opacity 0.3s; }
 .slot[data-front='true'] .flipHint { opacity: 1; }
 
@@ -184,7 +186,7 @@
 
 @media (max-width: 640px) {
   .deck { --w: 220px; --step: calc(var(--w) * 0.5); }
-  .stage { height: calc(var(--w) * 1.9 + 120px); }
+  .stage { height: calc(var(--w) * 1.9 + 140px); }
   .arrow { display: none; }   /* phones swipe, or use the dots */
   .dots { margin-top: 8px; }
   .backText { font-size: 17px; }
