@@ -22,6 +22,7 @@ const TILT = 7           // degrees the front card leans towards the pointer
 
 type Filter = (typeof TRIBE_FILTERS)[number]['id']
 
+/** The front: a full-bleed portrait (or, until a photo arrives, their own Sherpie), name, role and hook over a soft fade. */
 function Front({ person }: { person: Teammate }) {
   const key = person.photo ?? (person.name ? slug(person.name) : undefined)
   const photo = key ? PHOTOS[key] : undefined
@@ -29,18 +30,18 @@ function Front({ person }: { person: Teammate }) {
     <span className={styles.front}>
       <span className={styles.photo}>
         {photo
-          ? <img src={photo} alt="" width="280" height="350" loading="lazy" decoding="async" draggable={false} />
-          : <span className={styles.empty} aria-hidden="true">
-              <svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="8" /><path d="M9 42c1.5-8.5 7.5-13 15-13s13.5 4.5 15 13" /></svg>
-              <small>Photo</small>
-            </span>}
-        {person.badge && <span className={styles.badge}>✦ {person.badge}</span>}
+          ? <img src={photo} alt="" width="300" height="400" loading="lazy" decoding="async" draggable={false} />
+          : <span className={styles.stand} aria-hidden="true"><SherpieScene activity={person.activity} /></span>}
       </span>
-      <span className={styles.tag}>{TEAM_LABEL[person.team]}</span>
-      {person.name ? <b>{person.name}</b> : <b className={styles.pending}>Name coming soon</b>}
-      <span className={styles.role}><i aria-hidden="true" />{person.role}</span>
-      {person.hook && <span className={styles.hook}>“{person.hook}”</span>}
-      <span className={styles.flipHint} aria-hidden="true">Flip me ↻</span>
+      <span className={styles.fade} aria-hidden="true" />
+      <span className={styles.tag}><i aria-hidden="true" />{TEAM_LABEL[person.team]}</span>
+      {person.badge && <span className={styles.badge}>✦ {person.badge}</span>}
+      <span className={styles.flip} aria-hidden="true">↻</span>
+      <span className={styles.caption}>
+        <b>{person.name ?? 'Name coming soon'}</b>
+        <span className={styles.role}><i aria-hidden="true" />{person.role}</span>
+        {person.hook && <span className={styles.hook}>“{person.hook}”</span>}
+      </span>
     </span>
   )
 }

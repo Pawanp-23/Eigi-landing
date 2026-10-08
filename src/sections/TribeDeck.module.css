@@ -31,7 +31,7 @@
   background: radial-gradient(closest-side, color-mix(in srgb, var(--yellow-t) 90%, transparent), transparent);
 }
 /* sideways the fan is clipped at the screen's edge; upwards Sherpie can jump freely */
-.stage { position: relative; height: calc(var(--w) * 1.66 + 160px); overflow-x: clip; overflow-y: visible; touch-action: pan-y; user-select: none; }
+.stage { position: relative; height: calc(var(--w) * 1.4 + 125px); overflow-x: clip; overflow-y: visible; touch-action: pan-y; user-select: none; }
 .cards { position: absolute; left: 50%; top: 116px; width: var(--w); }
 
 /* ---------- a card in the fan: placed by its distance from the front (--k) ---------- */
@@ -58,48 +58,65 @@
 
 .front, .back {
   grid-area: 1 / 1; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 12px 16px;
-  border: var(--ink-line); border-radius: 18px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border: 2px solid var(--ink); border-radius: 20px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
 }
-.front { background: var(--paper); box-shadow: 5px 5px 0 var(--c); padding: 9px 9px 16px; }
-.slot[data-front='true'] .front { box-shadow: 8px 8px 0 var(--c); }
-.badge {
-  position: absolute; right: 8px; top: 10px; rotate: 6deg; padding: 4px 10px; border-radius: 999px;
-  background: var(--yellow); color: var(--ink); border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
-  font: 700 12px var(--font-display); white-space: nowrap;
-}
-.photo { position: relative; align-self: stretch; margin-bottom: 8px; aspect-ratio: 4 / 5; border-radius: 11px; overflow: hidden; background: var(--snow); }
-.photo img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-.empty { display: grid; place-items: center; align-content: center; gap: 6px; width: 100%; height: 100%; background: var(--dots) 0 0 / 14px 14px, var(--snow); color: var(--ink-3); }
-.empty svg { width: 64px; height: 64px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-.empty small { font: 500 11px var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
 
-/* each teammate's colour (--c): a filled tag, a highlighter stroke on the role, a tint on the card */
-.tag { padding: 3px 10px; border-radius: 999px; border: 2px solid var(--ink); background: var(--c); color: var(--on, #fff); box-shadow: 2px 2px 0 var(--ink); font: 700 11px var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+/* ---------- the front: a full-bleed portrait, the name over a soft fade at the bottom ---------- */
+.front {
+  position: relative; padding: 0; overflow: hidden; aspect-ratio: 3 / 4; background: var(--ink);
+  box-shadow: 0 18px 40px -22px rgba(23,33,31,.55), 0 4px 10px -6px rgba(23,33,31,.3);
+}
+.slot[data-front='true'] .front { box-shadow: 0 30px 60px -24px rgba(23,33,31,.6), 0 6px 14px -8px rgba(23,33,31,.35); }
+.photo { position: absolute; inset: 0; overflow: hidden; background: color-mix(in srgb, var(--c) 18%, var(--paper)); }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: scale 0.6s cubic-bezier(.2,.8,.2,1); }
+.slot[data-front='true'] .card:hover .photo img { scale: 1.04; }
+/* no photo yet: their own Sherpie, on a tint of their colour */
+.stand { display: grid; place-items: center; width: 100%; height: 100%; padding-bottom: 34%; background: var(--dots) 0 0 / 16px 16px, color-mix(in srgb, var(--c) 16%, var(--paper)); }
+.stand svg { width: 78%; height: auto; }
+.fade { position: absolute; inset: auto 0 0 0; height: 62%; pointer-events: none; background: linear-gradient(to top, rgba(12,17,16,.92) 0%, rgba(12,17,16,.62) 45%, transparent 100%); }
+
+/* the top: a frosted tribe chip, a round flip button */
+.tag {
+  position: absolute; left: 12px; top: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px 5px 9px; border-radius: 999px;
+  background: rgba(255,255,255,.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--ink);
+  font: 700 10.5px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; box-shadow: 0 2px 8px rgba(0,0,0,.12);
+}
+.tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
 .slot[data-team='sensei'] .tag { background: var(--ink); color: var(--yellow); }
-.front b { font: 600 19px/1.15 var(--font-display); letter-spacing: -0.02em; }
-.front .pending { color: var(--ink-3); font-style: italic; font-weight: 500; }
-.role { display: inline-flex; align-items: center; gap: 7px; font: 600 14px var(--font-body); color: color-mix(in srgb, var(--c) 78%, var(--ink)); }
-.role i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent); }
-.slot[data-team='sensei'] .role { color: var(--ink); }
-.slot[data-team='sensei'] .role i { background: var(--yellow); box-shadow: 0 0 0 3px color-mix(in srgb, var(--yellow) 30%, transparent); }
-.hook { font: 400 italic 17px/1.25 var(--font-serif); color: var(--ink); padding-right: 64px; }
-.front .pending { font-size: 15px; }
-.flipHint { position: absolute; right: 14px; bottom: 14px; font: 500 11px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); opacity: 0; transition: opacity 0.3s; }
-.slot[data-front='true'] .flipHint { opacity: 1; }
+.slot[data-team='sensei'] .tag i { background: var(--yellow); }
+.flip {
+  position: absolute; right: 12px; top: 12px; z-index: 2; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(255,255,255,.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font: 600 15px var(--font-body); color: var(--ink);
+  transition: rotate 0.4s cubic-bezier(.2,.8,.2,1);
+}
+.slot[data-front='true'] .card:hover .flip { rotate: 180deg; }
+.slot[data-front='false'] .flip { opacity: 0; }
+.badge {
+  position: absolute; right: 50px; top: 14px; z-index: 2; rotate: 4deg; padding: 4px 10px; border-radius: 999px;
+  background: var(--yellow); color: var(--ink); font: 700 11.5px var(--font-display); white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+
+/* the bottom: name, role and hook, white over the fade */
+.caption { position: absolute; inset: auto 0 0 0; z-index: 2; display: grid; gap: 5px; padding: 16px 16px 18px; color: #fff; }
+.caption b { font: 650 22px/1.1 var(--font-display); letter-spacing: -0.02em; }
+.role { display: inline-flex; align-items: center; gap: 8px; font: 600 11.5px var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,.85); }
+.role i { width: 18px; height: 3px; border-radius: 3px; background: var(--c); }
+.slot[data-team='sensei'] .role i { background: var(--yellow); }
+.hook { margin-top: 4px; font: 400 italic 16.5px/1.3 var(--font-serif); color: rgba(255,255,255,.92); }
 
 /* the back: inked, the teammate's Sherpie up top, their speciality below */
-.back { transform: rotateY(180deg); background: var(--ink); color: var(--snow); box-shadow: 6px 6px 0 var(--c); padding-bottom: 58px; }  /* room for Say hi */
+.back { transform: rotateY(180deg); background: var(--ink); color: var(--snow); box-shadow: 0 30px 60px -24px rgba(23,33,31,.6); aspect-ratio: 3 / 4; overflow: hidden; gap: 5px; padding: 10px 10px 50px; }  /* same shape as the front; room for Say hi */
 .slot[data-team='sensei'] .back { box-shadow: 6px 6px 0 var(--yellow); }
 .scene { align-self: stretch; display: grid; justify-items: center; gap: 2px; padding: 8px 6px 6px; margin-bottom: 4px; border-radius: 12px; background: var(--dots) 0 0 / 14px 14px, var(--snow); color: var(--ink); }
 .scene { background: var(--dots) 0 0 / 14px 14px, color-mix(in srgb, var(--c) 14%, var(--paper)); }
-.sceneArt { width: 62%; height: auto; display: block; }
+.sceneArt { width: 46%; height: auto; display: block; }
 .sceneLabel { font: 600 11px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
 /* the profile, as a JSON file */
 .file { display: flex; align-items: center; gap: 7px; font: 500 11px var(--font-mono); color: #9aa39f; letter-spacing: 0.02em; }
 .file i { width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
 .json {
   align-self: stretch; display: grid; gap: 1px; padding: 10px 12px; border-radius: 10px; background: #0f1615; border: 1px solid rgba(255,255,255,.08);
-  font: 500 12.5px/1.55 var(--font-mono); white-space: nowrap; overflow: hidden;
+  font: 500 12px/1.5 var(--font-mono); white-space: nowrap; overflow: hidden;
 }
 .row { padding-left: 14px; overflow: hidden; text-overflow: ellipsis; }
 .brace, .punct { color: #9aa39f; }
@@ -133,21 +150,41 @@
   translate: 0 -82%;   /* feet on the top edge of the front card */
 }
 .runnerArt { display: block; width: 100%; height: auto; }
-/* idle: pattering on the spot, arms swinging, keeping the ball up with little squashes */
+/* idle: real keepy-uppy, three seconds round. Two kicks off the right foot, a high one he heads off his beanie,
+   and back to the foot. The ball slows as it rises and speeds up as it falls; the body dips into each touch. */
 .runner :where(g, circle, path, ellipse):not([transform]) { transform-box: fill-box; }
-.footL, .footR { transform-origin: 50% 0; animation: patter 0.5s cubic-bezier(.45,0,.55,1) infinite alternate; }
-.footR { animation-delay: -0.5s; }
-@keyframes patter { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(-3px) rotate(6deg); } }
-.armL, .armR { transform-origin: 100% 100%; animation: swing 1s cubic-bezier(.45,0,.55,1) infinite alternate; }
-.armR { transform-origin: 0 50%; animation-delay: -0.5s; }
-@keyframes swing { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }
-.ball { transform-origin: 50% 100%; animation: keepy 1s infinite; }
-@keyframes keepy {
-  0% { transform: translateY(0) scale(1.14, 0.86); animation-timing-function: cubic-bezier(.2,.7,.4,1); }
-  12% { transform: translateY(-4px) scale(0.94, 1.06); animation-timing-function: cubic-bezier(.2,.7,.4,1); }
-  50% { transform: translateY(-30px) rotate(180deg) scale(1); animation-timing-function: cubic-bezier(.6,0,.8,.3); }
-  100% { transform: translateY(0) rotate(360deg) scale(1.14, 0.86); }
+.footL { transform-origin: 50% 0; }
+.footR { transform-origin: 50% 0; animation: kick 3s infinite; }
+@keyframes kick {
+  0%, 33.3%, 66.6% { transform: rotate(-30deg) translateY(-3px); animation-timing-function: cubic-bezier(.3,.7,.4,1); }
+  10%, 43%, 76%, 100% { transform: rotate(0) translateY(0); }
 }
+.armL { transform-origin: 100% 100%; animation: balanceL 3s cubic-bezier(.45,0,.55,1) infinite; }
+.armR { transform-origin: 0 50%; animation: balanceR 3s cubic-bezier(.45,0,.55,1) infinite; }
+@keyframes balanceL { 0%, 33.3%, 66.6%, 100% { transform: rotate(-14deg); } 16%, 50% { transform: rotate(4deg); } 82% { transform: rotate(-26deg); } }
+@keyframes balanceR { 0%, 33.3%, 66.6%, 100% { transform: rotate(12deg); } 16%, 50% { transform: rotate(-4deg); } 82% { transform: rotate(18deg); } }
+.ball { transform-origin: 50% 50%; animation: keepy 3s infinite; }
+@keyframes keepy {
+  0% { transform: translate(0, 0) rotate(0); animation-timing-function: cubic-bezier(.2,.6,.35,1); }
+  16.6% { transform: translate(-2px, -34px) rotate(160deg); animation-timing-function: cubic-bezier(.65,0,.8,.4); }
+  33.3% { transform: translate(0, 0) rotate(320deg); animation-timing-function: cubic-bezier(.2,.6,.35,1); }
+  50% { transform: translate(-3px, -38px) rotate(480deg); animation-timing-function: cubic-bezier(.65,0,.8,.4); }
+  66.6% { transform: translate(0, 0) rotate(640deg); animation-timing-function: cubic-bezier(.2,.6,.35,1); }
+  80% { transform: translate(-30px, -108px) rotate(820deg); animation-timing-function: cubic-bezier(.3,0,.6,1); }
+  82% { transform: translate(-30px, -104px) rotate(840deg); animation-timing-function: cubic-bezier(.3,.6,.45,1); }
+  100% { transform: translate(0, 0) rotate(1080deg); }
+}
+/* the body dips into each touch and pops up for the header */
+.runnerArt { transform-origin: 50% 90%; animation: touch 3s infinite; }
+@keyframes touch {
+  0%, 33.3%, 66.6% { transform: translateY(1px) scale(1.04, 0.96); animation-timing-function: cubic-bezier(.3,.7,.4,1); }
+  8%, 41%, 74% { transform: translateY(0) scale(1, 1); }
+  78% { transform: translateY(-3px) scale(0.97, 1.03); }
+  81% { transform: translateY(-9px) rotate(-5deg); animation-timing-function: cubic-bezier(.3,.7,.4,1); }
+  88%, 100% { transform: translateY(0) rotate(0) scale(1); }
+}
+.shout { left: 70%; }
+
 /* on every move: a little crouch, a stretchy leap off the card going back, a soft squash on the next one, a settle */
 .runnerArt { transform-origin: 50% 90%; }
 .runner[data-move='hop'] .runnerArt { animation: hop 1s both; }
@@ -204,10 +241,11 @@
 
 @media (max-width: 640px) {
   .deck { --w: 220px; --step: calc(var(--w) * 0.5); }
-  .stage { height: calc(var(--w) * 1.9 + 140px); }
+  .stage { height: calc(var(--w) * 1.4 + 130px); }
   .arrow { display: none; }   /* phones swipe, or use the dots */
   .dots { margin-top: 8px; }
-  .json { font-size: 11.5px; }
+  .json { font-size: 10.5px; padding: 7px 9px; }
+  .sceneArt { width: 34%; }
 }
 
 /* less motion: the deck only moves when steered, without the glide; Sherpie stands still */
