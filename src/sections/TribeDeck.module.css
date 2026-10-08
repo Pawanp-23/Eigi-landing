@@ -25,6 +25,11 @@
 .chips button:focus-visible, .surprise:focus-visible, .runner:focus-visible, .hello:focus-visible, .arrow:focus-visible, .dots button:focus-visible, .card:focus-visible { outline: 2.5px solid var(--blue); outline-offset: 4px; }
 
 /* the stage: room above the front card for Sherpie, the deck centred under it */
+/* a soft warm spotlight behind the deck, on the page's paper */
+.stage::before {
+  content: ''; position: absolute; left: 50%; top: 52%; width: min(1100px, 120%); height: 82%; translate: -50% -50%; z-index: 0; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--yellow-t) 90%, transparent), transparent);
+}
 /* sideways the fan is clipped at the screen's edge; upwards Sherpie can jump freely */
 .stage { position: relative; height: calc(var(--w) * 1.66 + 160px); overflow-x: clip; overflow-y: visible; touch-action: pan-y; user-select: none; }
 .cards { position: absolute; left: 50%; top: 116px; width: var(--w); }
