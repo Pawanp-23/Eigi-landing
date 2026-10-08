@@ -4,10 +4,10 @@ import s from './SherpieScene.module.css'
 const INK = '#17211f'
 
 /** What a teammate's Sherpie is up to on the back of their card. */
-export type Activity = 'coffee' | 'call' | 'football' | 'sleepy' | 'research' | 'paint' | 'cricket' | 'elder' | 'laptop' | 'music' | 'gaming'
+export type Activity = 'coffee' | 'call' | 'football' | 'sleepy' | 'research' | 'paint' | 'cricket' | 'elder' | 'laptop' | 'blocks' | 'music' | 'gaming'
 type Who = Activity | 'runner'
 
-type Hat = 'beanie' | 'fisher' | 'capBack' | 'nightcap' | 'flatcap' | 'hood' | 'stripe' | 'snapback' | 'mortar' | 'beret' | 'sunhat'
+type Hat = 'beanie' | 'fisher' | 'capBack' | 'nightcap' | 'flatcap' | 'hood' | 'stripe' | 'snapback' | 'mortar' | 'beret' | 'sunhat' | 'hardhat'
 type Eyewear = 'none' | 'round' | 'square' | 'closed'
 
 /** Each character's own look: headwear, eyewear, coat and scarf. No two alike; the runner wears the brand look. */
@@ -21,6 +21,7 @@ const LOOK: Record<Who, { hat: Hat; hatColor: string; eyes: Eyewear; coat: strin
   paint: { hat: 'beret', hatColor: '#d45b42', eyes: 'none', coat: '#f3efe4', scarf: '#3a62c2' },
   cricket: { hat: 'sunhat', hatColor: '#f3efe4', eyes: 'none', coat: '#f3efe4', scarf: '#2f8a5e' },
   elder: { hat: 'flatcap', hatColor: '#7a5230', eyes: 'round', coat: '#9a6a3c', scarf: '#d45b42' },
+  blocks: { hat: 'hardhat', hatColor: '#f2b632', eyes: 'none', coat: '#e07a3a' },
   laptop: { hat: 'hood', hatColor: '#2a7f86', eyes: 'square', coat: '#2a7f86' },
   music: { hat: 'stripe', hatColor: '#d45b42', eyes: 'none', coat: '#2b3a67', scarf: '#e2a630' },
   gaming: { hat: 'snapback', hatColor: '#6b3a80', eyes: 'none', coat: '#7d4a92', scarf: '#9fd3b6' },
@@ -111,6 +112,13 @@ function HatFront({ hat, color }: { hat: Hat; color: string }) {
       <path d={`M${HX - 24} 41 C${HX - 24} 16 ${HX + 24} 16 ${HX + 24} 41 Z`} fill={color} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
       <path d={`M${HX - 24} 37 H${HX + 24}`} stroke="#2f8a5e" strokeWidth="4.5" />
       <path d={`M${HX - 12} 24 q8 -4 16 -2`} fill="none" stroke={INK} strokeWidth="1.4" opacity=".3" />
+    </>
+    case 'hardhat': return <>
+      {/* a builder's hard hat with a ridge and a little headlamp for the night shift */}
+      <path d={`M${HX - 25} 41 C${HX - 25} 15 ${HX + 25} 15 ${HX + 25} 41 Z`} fill={color} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <path d={`M${HX} 17 V40`} stroke={INK} strokeWidth="2" opacity=".35" />
+      <rect x={HX - 31} y="38" width="62" height="7" rx="3.5" fill={color} stroke={INK} strokeWidth="2.4" />
+      <circle cx={HX} cy="31" r="4.2" fill="#fff6c8" stroke={INK} strokeWidth="1.8" />
     </>
     case 'snapback': return <>
       <path d={`M${HX - 26} 42 C${HX - 26} 15 ${HX + 26} 15 ${HX + 26} 42 Z`} fill={color} stroke={INK} strokeWidth="2.6" />
@@ -302,6 +310,12 @@ const SCENES: Record<Who, (coat: string, o: SceneOpts) => Scene> = {
     </>,
     onHead: <path d="M70.5 67 q4.75 5.4 9.5 0 q4.75 5.4 9.5 0" fill="#fff" stroke={INK} strokeWidth="2" strokeLinejoin="round" />,
   }),
+  blocks: coat => ({
+    under: <>
+      <Arm coat={coat} d="M62 88 Q52 84 50 76" hand={[50, 74]} />
+      <Arm coat={coat} className={s.wave} d="M98 86 Q108 78 109 66" hand={[109, 64]} />
+    </>,
+  }),
   laptop: coat => ({
     under: <>
       <path d="M118 30 a10 10 0 1 0 8 14 a8 8 0 1 1 -8 -14 z" fill="#e2a630" stroke={INK} strokeWidth="2" className={s.twinkle} />
@@ -350,9 +364,42 @@ const SCENES: Record<Who, (coat: string, o: SceneOpts) => Scene> = {
 }
 
 /** Sherpie doing a thing, each in their own hat, glasses and coat: a coffee break, a call, football, a nap, research, painting, the wise one, late-night shipping, lo-fi, gaming. */
+/** The blocks he builds with, left to right, bottom up: [x, y, colour]. Three steps, the way up. */
+const BLOCKS: [number, number, string][] = [
+  [62, 112, '#4f9a5c'], [84, 112, '#3a62c2'], [106, 112, '#d45b42'],
+  [84, 90, '#e2a630'], [106, 90, '#e07a3a'], [106, 68, '#7d4a92'],
+]
+
+/** The Midnight Architect: a moonlit night, a small Sherpie tossing up a staircase of blocks, then climbing it. */
+function Architect({ children }: { children: ReactNode }) {
+  return <>
+    <path d="M22 22 a9 9 0 1 0 8 13 a7 7 0 1 1 -8 -13 z" fill="#e2a630" stroke={INK} strokeWidth="1.6" className={s.twinkle} />
+    <g fill={INK} opacity=".55"><circle cx="46" cy="16" r="1.4" /><circle cx="138" cy="24" r="1.6" /><circle cx="122" cy="10" r="1.1" /></g>
+    <path d="M14 134 H146" stroke={INK} strokeWidth="2.4" strokeLinecap="round" />
+    {BLOCKS.map(([x, y, c], i) => (
+      <g key={i} className={s.block} data-i={i}>
+        <rect x={x} y={y} width="22" height="22" rx="3" fill={c} stroke={INK} strokeWidth="2.2" />
+        <path d={`M${x + 4} ${y + 6} h14 M${x + 4} ${y + 12} h9`} stroke="#fff" strokeWidth="1.6" strokeLinecap="round" opacity=".35" />
+      </g>
+    ))}
+    <g className={s.climber}><g transform="scale(0.5)">{children}</g></g>
+  </>
+}
+
 export function SherpieScene({ activity, className, footClass, ballClass, armClass, scarfClass }: { activity: Who; className?: string } & SceneOpts) {
   const look = LOOK[activity]
   const scene = SCENES[activity](look.coat, { footClass, ballClass, armClass })
+  if (activity === 'blocks') return (
+    <svg viewBox="0 0 160 150" className={`${s.svg} ${className ?? ''}`} data-activity={activity} aria-hidden="true">
+      <Architect>
+        <g className={s.bob}>
+          <Body who={activity} />
+          {scene.under}
+          <Head who={activity} />
+        </g>
+      </Architect>
+    </svg>
+  )
   return (
     <svg viewBox="0 0 160 150" className={`${s.svg} ${className ?? ''}`} data-activity={activity} aria-hidden="true">
       <ellipse className={s.shadow} cx="80" cy="134" rx="32" ry="5" fill={INK} opacity=".1" />

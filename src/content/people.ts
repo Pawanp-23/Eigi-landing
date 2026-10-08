@@ -36,7 +36,7 @@ export const TRIBE: Teammate[] = [
   { name: 'Sanket Routel', role: 'Senior FDE', team: 'sherpa', activity: 'sleepy', hook: 'Debugs best with an ocean view.' },
   { name: 'Aryan Seth', role: 'FDE', team: 'sherpa', activity: 'gaming', hook: 'The future’s so bright, he ships in shades.' },
   { name: 'Aarsh Mishra', role: 'Senior FDE', team: 'sherpa', activity: 'music', hook: 'Calm voice, clean deploys, zero panic.' },
-  { name: 'Devansh Palaspure', role: 'FDE', team: 'sherpa', activity: 'laptop', hook: 'Spotted at every hackathon worth going to.' },
+  { name: 'Devansh Palaspure', role: 'FDE', team: 'sherpa', activity: 'blocks', hook: 'Spotted at every hackathon worth going to.' },
   { name: 'Rushi Daulatkar', role: 'Research', team: 'sherpa', activity: 'research', hook: 'Most likely to read the paper. All of it.' },
   { name: 'Joe Francis', role: 'Marketing', team: 'sherpa', activity: 'football', hook: 'Smile first, then the story.' },
   { name: 'Pawan Patil', role: 'FDE', team: 'sherpa', activity: 'paint', badge: 'Made this page', hook: 'Built this page, then taught Sherpie to jump.' },
@@ -55,6 +55,7 @@ export const ACTIVITY_LABEL: Record<Activity, string> = {
   cricket: 'Weekend cricketer',
   elder: 'The wise one',
   laptop: 'Ships at midnight',
+  blocks: 'The Midnight Architect',
   music: 'Codes to lo-fi',
   gaming: 'One more game',
 }

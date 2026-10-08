@@ -77,6 +77,36 @@
   50% { transform: translateY(-26px) scale(1); animation-timing-function: cubic-bezier(.65,0,.8,.4); }
 }
 
+/* the Midnight Architect: six blocks tossed up from his hands into a staircase, then the climb to the top, 7s round */
+.block { opacity: 0; }
+.climber { transform: translate(77px, 3px); animation: climb 7s infinite; }
+.block[data-i='0'] { animation: b0 7s infinite; }
+@keyframes b0 { 0%, 2% { opacity: 0; transform: translate(-43px, -17px) scale(.55); } 3% { opacity: 1; transform: translate(-43px, -17px) scale(.55); animation-timing-function: cubic-bezier(.2,.6,.4,1); } 5.5% { transform: translate(-19px, -34px) rotate(-120deg) scale(.85); animation-timing-function: cubic-bezier(.6,0,.8,.4); } 8% { transform: translate(0, 0) rotate(-360deg) scale(1.1, .88); } 9.5% { transform: rotate(-360deg) scale(.96, 1.04); } 11%, 93% { opacity: 1; transform: rotate(-360deg); } 97%, 100% { opacity: 0; transform: rotate(-360deg); } }
+.block[data-i='1'] { animation: b1 7s infinite; }
+@keyframes b1 { 0%, 9% { opacity: 0; transform: translate(-65px, -17px) scale(.55); } 10% { opacity: 1; transform: translate(-65px, -17px) scale(.55); animation-timing-function: cubic-bezier(.2,.6,.4,1); } 12.5% { transform: translate(-29px, -34px) rotate(-120deg) scale(.85); animation-timing-function: cubic-bezier(.6,0,.8,.4); } 15% { transform: translate(0, 0) rotate(-360deg) scale(1.1, .88); } 16.5% { transform: rotate(-360deg) scale(.96, 1.04); } 18%, 93% { opacity: 1; transform: rotate(-360deg); } 97%, 100% { opacity: 0; transform: rotate(-360deg); } }
+.block[data-i='2'] { animation: b2 7s infinite; }
+@keyframes b2 { 0%, 16% { opacity: 0; transform: translate(-87px, -17px) scale(.55); } 17% { opacity: 1; transform: translate(-87px, -17px) scale(.55); animation-timing-function: cubic-bezier(.2,.6,.4,1); } 19.5% { transform: translate(-39px, -34px) rotate(-120deg) scale(.85); animation-timing-function: cubic-bezier(.6,0,.8,.4); } 22% { transform: translate(0, 0) rotate(-360deg) scale(1.1, .88); } 23.5% { transform: rotate(-360deg) scale(.96, 1.04); } 25%, 93% { opacity: 1; transform: rotate(-360deg); } 97%, 100% { opacity: 0; transform: rotate(-360deg); } }
+.block[data-i='3'] { animation: b3 7s infinite; }
+@keyframes b3 { 0%, 23% { opacity: 0; transform: translate(-65px, 5px) scale(.55); } 24% { opacity: 1; transform: translate(-65px, 5px) scale(.55); animation-timing-function: cubic-bezier(.2,.6,.4,1); } 26.5% { transform: translate(-29px, -26px) rotate(-120deg) scale(.85); animation-timing-function: cubic-bezier(.6,0,.8,.4); } 29% { transform: translate(0, 0) rotate(-360deg) scale(1.1, .88); } 30.5% { transform: rotate(-360deg) scale(.96, 1.04); } 32%, 93% { opacity: 1; transform: rotate(-360deg); } 97%, 100% { opacity: 0; transform: rotate(-360deg); } }
+.block[data-i='4'] { animation: b4 7s infinite; }
+@keyframes b4 { 0%, 30% { opacity: 0; transform: translate(-87px, 5px) scale(.55); } 31% { opacity: 1; transform: translate(-87px, 5px) scale(.55); animation-timing-function: cubic-bezier(.2,.6,.4,1); } 33.5% { transform: translate(-39px, -26px) rotate(-120deg) scale(.85); animation-timing-function: cubic-bezier(.6,0,.8,.4); } 36% { transform: translate(0, 0) rotate(-360deg) scale(1.1, .88); } 37.5% { transform: rotate(-360deg) scale(.96, 1.04); } 39%, 93% { opacity: 1; transform: rotate(-360deg); } 97%, 100% { opacity: 0; transform: rotate(-360deg); } }
+.block[data-i='5'] { animation: b5 7s infinite; }
+@keyframes b5 { 0%, 37% { opacity: 0; transform: translate(-87px, 27px) scale(.55); } 38% { opacity: 1; transform: translate(-87px, 27px) scale(.55); animation-timing-function: cubic-bezier(.2,.6,.4,1); } 40.5% { transform: translate(-39px, -26px) rotate(-120deg) scale(.85); animation-timing-function: cubic-bezier(.6,0,.8,.4); } 43% { transform: translate(0, 0) rotate(-360deg) scale(1.1, .88); } 44.5% { transform: rotate(-360deg) scale(.96, 1.04); } 46%, 93% { opacity: 1; transform: rotate(-360deg); } 97%, 100% { opacity: 0; transform: rotate(-360deg); } }
+@keyframes climb {
+  0%, 47% { transform: translate(-10px, 69px); opacity: 1; animation-timing-function: cubic-bezier(.2,.6,.4,1); }
+  51% { transform: translate(10px, 36px); animation-timing-function: cubic-bezier(.6,0,.8,.4); }
+  55% { transform: translate(33px, 47px); animation-timing-function: cubic-bezier(.2,.6,.4,1); }
+  59% { transform: translate(44px, 14px); animation-timing-function: cubic-bezier(.6,0,.8,.4); }
+  63% { transform: translate(55px, 25px); animation-timing-function: cubic-bezier(.2,.6,.4,1); }
+  67% { transform: translate(66px, -8px); animation-timing-function: cubic-bezier(.6,0,.8,.4); }
+  71%, 94% { transform: translate(77px, 3px); opacity: 1; }
+  97% { transform: translate(77px, 3px); opacity: 0; }
+  98% { transform: translate(-10px, 69px); opacity: 0; }
+  100% { transform: translate(-10px, 69px); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .block { opacity: 1; } .climber { animation: none; } }
+
+
 /* the wise one: a slower, gentler sway */
 .svg[data-activity='elder'] .bob { animation-duration: 3.6s; }
 .svg[data-activity='elder'] .head { animation-duration: 7s; }
