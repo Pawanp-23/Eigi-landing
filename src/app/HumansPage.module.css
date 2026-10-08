@@ -6,7 +6,7 @@
 .promise { max-width: 26ch; font-size: clamp(24px, 2.8vw, 36px); line-height: 1.25; letter-spacing: -0.025em; }
 .story { display: grid; gap: 20px; font-size: clamp(16px, 1.4vw, 19px); color: var(--ink-2); }
 .story a { justify-self: start; color: var(--ink); }
-.sherpas { background-color: var(--green-t); border-top: 1px solid var(--line); }
+.sherpas { background-color: var(--snow); border-top: 1px solid var(--line); }  /* the same dotted paper as the rest of the page */
 .sherpasGrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
 .team { display: grid; gap: 20px; padding: clamp(24px, 4vw, 48px); background: var(--paper); border: var(--ink-line); border-radius: var(--radius-lg); box-shadow: var(--pop-lg); }
 .team a { justify-self: start; }

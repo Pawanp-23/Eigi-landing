@@ -2,6 +2,7 @@ import { Footer } from '../components/layout/Footer.tsx'
 import { Nav } from '../components/layout/Nav.tsx'
 import { useLookAt } from '../lib/useLookAt.ts'
 import { Founders } from '../sections/Founders.tsx'
+import { TribeDeck } from '../sections/TribeDeck.tsx'
 import { LINKS } from '../content/site.ts'
 import styles from './HumansPage.module.css'
 
@@ -40,6 +41,7 @@ export function HumansPage() {
             <a className="btn ghost" href={LINKS.email}>Say hello to the tribe ↗</a>
           </div>
         </div>
+        <TribeDeck />
       </section>
     </main>
     <Footer page="humans" />
