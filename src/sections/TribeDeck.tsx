@@ -156,7 +156,7 @@ export function TribeDeck() {
 
         {/* Sherpie, keeping the ball up on the front card, and jumping across whenever the deck moves */}
         {n > 0 && <div key={hop} className={styles.runner} data-hop={hop > 0} style={{ '--dir': dir } as CSSProperties} aria-hidden="true">
-          <SherpieScene activity="runner" className={styles.runnerArt} legClass={[styles.legL, styles.legR]} ballClass={styles.ball} />
+          <SherpieScene activity="runner" className={styles.runnerArt} footClass={[styles.footL, styles.footR]} armClass={[styles.armL, styles.armR]} ballClass={styles.ball} />
         </div>}
 
         <button type="button" className={`${styles.arrow} ${styles.prev}`} aria-label="Previous teammate" onClick={() => steer(at - 1, -1)}>←</button>

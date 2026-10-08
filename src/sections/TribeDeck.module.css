@@ -78,6 +78,9 @@
 .backName { align-self: stretch; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: auto; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.18); font: 600 15px var(--font-display); }
 .backName i { font: 500 10.5px var(--font-mono); font-style: normal; letter-spacing: 0.08em; text-transform: uppercase; color: #9fd3b6; }
 
+/* a card's Sherpie only moves while its back is showing */
+.inner:not([data-flipped='true']) .sceneArt :where(*) { animation-play-state: paused; }
+
 /* the face turned away is hidden outright until the card turns, so it can't be read or flagged */
 .back { visibility: hidden; transition: visibility 0s 0.3s; }
 .inner[data-flipped='true'] .back { visibility: visible; transition-delay: 0s; }
@@ -89,20 +92,32 @@
   translate: 0 -82%;   /* feet on the top edge of the front card */
 }
 .runnerArt { display: block; width: 100%; height: auto; }
-/* idle: running on the spot, keeping the ball up */
-.legL { animation: stride 0.36s ease-in-out infinite alternate; }
-.legR { animation: stride 0.36s ease-in-out infinite alternate-reverse; }
-@keyframes stride { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
-.ball { animation: keepy 0.72s cubic-bezier(.3,0,.7,1) infinite; transform-box: fill-box; transform-origin: center; }
-@keyframes keepy { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-34px) rotate(200deg); } }
-/* on every move: a jump off the card going back, a spin in the air, and a landing on the one coming forward */
-.runner[data-hop='true'] { animation: hop 0.85s cubic-bezier(.3,.7,.3,1); }
+/* idle: pattering on the spot, arms swinging, keeping the ball up with little squashes */
+.runner :where(g, circle, path, ellipse):not([transform]) { transform-box: fill-box; }
+.footL, .footR { transform-origin: 50% 0; animation: patter 0.5s cubic-bezier(.45,0,.55,1) infinite alternate; }
+.footR { animation-delay: -0.5s; }
+@keyframes patter { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(-3px) rotate(6deg); } }
+.armL, .armR { transform-origin: 100% 100%; animation: swing 1s cubic-bezier(.45,0,.55,1) infinite alternate; }
+.armR { transform-origin: 0 50%; animation-delay: -0.5s; }
+@keyframes swing { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }
+.ball { transform-origin: 50% 100%; animation: keepy 1s infinite; }
+@keyframes keepy {
+  0% { transform: translateY(0) scale(1.14, 0.86); animation-timing-function: cubic-bezier(.2,.7,.4,1); }
+  12% { transform: translateY(-4px) scale(0.94, 1.06); animation-timing-function: cubic-bezier(.2,.7,.4,1); }
+  50% { transform: translateY(-30px) rotate(180deg) scale(1); animation-timing-function: cubic-bezier(.6,0,.8,.3); }
+  100% { transform: translateY(0) rotate(360deg) scale(1.14, 0.86); }
+}
+/* on every move: a little crouch, a stretchy leap off the card going back, a soft squash on the next one, a settle */
+.runnerArt { transform-origin: 50% 90%; }
+.runner[data-hop='true'] .runnerArt { animation: hop 1s both; }
 @keyframes hop {
-  0% { transform: translate(0, 0) rotate(0); }
-  28% { transform: translate(calc(var(--dir) * -46px), -70px) rotate(calc(var(--dir) * -160deg)); }
-  55% { transform: translate(calc(var(--dir) * 14px), -86px) rotate(calc(var(--dir) * -340deg)); }
-  82% { transform: translate(0, 6px) rotate(calc(var(--dir) * -360deg)) scale(1.08, 0.9); }
-  100% { transform: translate(0, 0) rotate(calc(var(--dir) * -360deg)); }
+  0% { transform: translate(0, 0) scale(1, 1); animation-timing-function: cubic-bezier(.3,0,.6,1); }
+  12% { transform: translate(0, 4px) scale(1.12, 0.86); animation-timing-function: cubic-bezier(.2,.7,.35,1); }
+  42% { transform: translate(calc(var(--dir) * -22px), -70px) scale(0.92, 1.1) rotate(calc(var(--dir) * -8deg)); animation-timing-function: cubic-bezier(.45,0,.55,1); }
+  62% { transform: translate(calc(var(--dir) * 6px), -56px) scale(1, 1) rotate(calc(var(--dir) * 6deg)); animation-timing-function: cubic-bezier(.6,0,.9,.5); }
+  82% { transform: translate(0, 3px) scale(1.14, 0.86) rotate(0); animation-timing-function: cubic-bezier(.2,.7,.4,1); }
+  92% { transform: translate(0, -4px) scale(0.97, 1.04); }
+  100% { transform: translate(0, 0) scale(1, 1); }
 }
 
 /* ---------- steering: arrows either side, dots below ---------- */
@@ -132,5 +147,5 @@
 /* less motion: the deck only moves when steered, without the glide; Sherpie stands still */
 @media (prefers-reduced-motion: reduce) {
   .slot, .inner { transition: none; }
-  .legL, .legR, .ball, .runner[data-hop='true'] { animation: none; }
+  .footL, .footR, .armL, .armR, .ball, .runner[data-hop='true'] .runnerArt { animation: none; }
 }

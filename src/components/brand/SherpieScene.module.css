@@ -1,0 +1,85 @@
+/* Chibi Sherpie: soft, continuous motion. Every moving part turns around its own centre. */
+.svg { display: block; overflow: visible; }
+/* (not on parts that carry their own transform attribute, like the scaled face: fill-box would move them) */
+.svg :where(g, path, circle, ellipse, rect, text):not([transform]) { transform-box: fill-box; }
+
+/* breathing: the whole character bobs gently, the shadow breathes with it */
+.bob { transform-origin: 50% 100%; animation: bob 2.6s cubic-bezier(.45,0,.55,1) infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(-2.5px) scale(1.012, 0.988); } }
+.shadow { transform-origin: center; animation: shadow 2.6s cubic-bezier(.45,0,.55,1) infinite; }
+@keyframes shadow { 50% { transform: scaleX(0.9); opacity: 0.07; } }
+
+/* the head tilts now and then; the pom-pom wobbles after it; the eyes blink */
+.head { transform-origin: 50% 90%; animation: tilt 5.2s cubic-bezier(.45,0,.55,1) infinite; }
+@keyframes tilt { 0%, 30%, 100% { transform: rotate(0); } 42% { transform: rotate(-5deg); } 58% { transform: rotate(4deg); } 70% { transform: rotate(0); } }
+.pompom { transform-origin: 50% 100%; animation: wobble 5.2s cubic-bezier(.45,0,.55,1) infinite; }
+@keyframes wobble { 0%, 32%, 100% { transform: rotate(0); } 46% { transform: rotate(14deg); } 62% { transform: rotate(-10deg); } 74% { transform: rotate(3deg); } }
+.lid { transform-origin: center; animation: blink 4.6s infinite; }
+@keyframes blink { 0%, 44%, 50%, 100% { transform: scaleY(1); } 47% { transform: scaleY(0.08); } }
+
+/* the scarf's tail flutters; on the runner it flaps */
+.scarfTail { transform-origin: 30% 0; animation: flutter 2.2s cubic-bezier(.45,0,.55,1) infinite; }
+@keyframes flutter { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-14deg); } }
+.svg[data-activity='runner'] .scarfTail { animation-duration: 0.5s; }
+
+/* coffee: a slow sip, steam curling up and fading */
+.sip { transform-origin: 30% 80%; animation: sip 4s cubic-bezier(.45,0,.55,1) infinite; }
+@keyframes sip { 0%, 60%, 100% { transform: rotate(0); } 72%, 84% { transform: rotate(-9deg) translateY(-2px); } }
+.steam path { fill: none; stroke: #17211f; stroke-width: 2.2; stroke-linecap: round; opacity: 0; animation: steam 2.8s ease-out infinite; }
+.steam path:nth-child(2) { animation-delay: 1.4s; }
+@keyframes steam { 0% { opacity: 0; transform: translateY(4px) scaleY(0.8); } 30% { opacity: 0.55; } 100% { opacity: 0; transform: translateY(-10px) scaleY(1.15); } }
+
+/* call: sound waves pulse out, the bubble types */
+.waves path { fill: none; stroke: #17211f; stroke-width: 2.6; stroke-linecap: round; animation: pulse 1.6s ease-out infinite; }
+.waves path:nth-child(2) { animation-delay: 0.25s; }
+@keyframes pulse { 0% { opacity: 0; transform: translateX(-3px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateX(3px); } }
+.typing circle { fill: #17211f; animation: dot 1.2s ease-in-out infinite; }
+.typing circle:nth-child(2) { animation-delay: 0.15s; }
+.typing circle:nth-child(3) { animation-delay: 0.3s; }
+@keyframes dot { 0%, 60%, 100% { transform: translateY(0); opacity: 0.4; } 30% { transform: translateY(-2.5px); opacity: 1; } }
+
+/* football: a happy wave, the ball rocking at his feet */
+.wave { transform-origin: 90% 90%; animation: wave 1.6s cubic-bezier(.45,0,.55,1) infinite; }
+@keyframes wave { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-16deg); } 75% { transform: rotate(10deg); } }
+.roll { animation: roll 2.4s cubic-bezier(.45,0,.55,1) infinite; }
+@keyframes roll { 0%, 100% { transform: translateX(0) rotate(0); } 50% { transform: translateX(-5px) rotate(-120deg); } }
+
+/* bike: wheels spinning, a little road bounce, speed lines */
+.spin { animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.ride { animation: ride 0.45s ease-in-out infinite alternate; }
+@keyframes ride { to { transform: translateY(-1.5px); } }
+.whoosh path { fill: none; stroke: #17211f; stroke-width: 2.4; stroke-linecap: round; opacity: 0.5; animation: whoosh 0.9s ease-in-out infinite; }
+.whoosh path:nth-child(2) { animation-delay: 0.3s; }
+.whoosh path:nth-child(3) { animation-delay: 0.6s; }
+@keyframes whoosh { 0% { transform: translateX(6px); opacity: 0; } 50% { opacity: 0.5; } 100% { transform: translateX(-8px); opacity: 0; } }
+
+/* the wise one: a slower, gentler sway */
+.svg[data-activity='elder'] .bob { animation-duration: 3.6s; }
+.svg[data-activity='elder'] .head { animation-duration: 7s; }
+
+/* laptop: two hands tapping away, the moon twinkling */
+.tapL, .tapR { animation: tap 0.36s ease-in-out infinite alternate; }
+.tapR { animation-delay: 0.18s; }
+@keyframes tap { to { transform: translateY(-2.5px); } }
+.twinkle { transform-origin: center; animation: twinkle 3s ease-in-out infinite; }
+@keyframes twinkle { 50% { transform: rotate(-12deg) scale(1.08); } }
+
+/* music: nodding along, notes floating up */
+.svg[data-activity='music'] .head { animation: nod 0.9s cubic-bezier(.45,0,.55,1) infinite; }
+@keyframes nod { 50% { transform: rotate(4deg) translateY(1px); } }
+.notes > g { animation: float 2.6s ease-out infinite; opacity: 0; }
+.notes > g:nth-child(2) { animation-delay: 1.3s; }
+@keyframes float { 0% { opacity: 0; transform: translate(0, 6px) rotate(-6deg); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(6px, -14px) rotate(8deg); } }
+
+/* gaming: buttons flashing, a +1 popping */
+.blinkA { animation: flash 0.7s steps(1) infinite; }
+.blinkB { animation: flash 0.7s steps(1) 0.35s infinite; }
+@keyframes flash { 50% { opacity: 0.3; } }
+.plusOne { animation: plus 1.8s cubic-bezier(.2,1.4,.4,1) infinite; transform-origin: center; }
+@keyframes plus { 0% { opacity: 0; transform: translateY(6px) scale(0.6); } 20%, 70% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .svg *, .svg :where(g) { animation: none !important; }
+  .steam path, .notes > g, .plusOne { opacity: 0.55; }
+}
