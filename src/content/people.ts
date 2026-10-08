@@ -31,15 +31,15 @@ export interface Teammate {
 
 /* 'Say hi' links still to come; hooks are drafts to confirm with each teammate. */
 export const TRIBE: Teammate[] = [
-  { name: 'Yash Pagade', role: 'Operations', team: 'sherpa', activity: 'call', hook: 'Blazer on, chaos off.' },
-  { name: 'Rashmin Chaudhari', role: 'Chief of Staff', team: 'sherpa', activity: 'coffee', hook: 'Keeps the tribe moving. Knows where everything is.' },
-  { name: 'Sanket Routel', role: 'Senior FDE', team: 'sherpa', activity: 'sleepy', hook: 'Debugs best with an ocean view.' },
+  { name: 'Yash Pagade', role: 'Operations', team: 'sherpa', activity: 'running', status: 'running 24/7', hook: 'Blazer on, chaos off.' },
+  { name: 'Rashmin Chaudhari', role: 'Chief of Staff', team: 'sherpa', activity: 'yap', status: 'still talking', hook: 'Keeps the tribe moving. Knows where everything is.' },
+  { name: 'Sanket Routel', role: 'Senior FDE', team: 'sherpa', activity: 'call', status: 'always on call', hook: 'Debugs best with an ocean view.' },
   { name: 'Aryan Seth', role: 'FDE', team: 'sherpa', activity: 'gaming', hook: 'The future’s so bright, he ships in shades.' },
   { name: 'Aarsh Mishra', role: 'Senior FDE', team: 'sherpa', activity: 'music', hook: 'Calm voice, clean deploys, zero panic.' },
   { name: 'Devansh Palaspure', role: 'FDE', team: 'sherpa', activity: 'blocks', hook: 'Spotted at every hackathon worth going to.' },
   { name: 'Rushi Daulatkar', role: 'Research', team: 'sherpa', activity: 'research', hook: 'Most likely to read the paper. All of it.' },
   { name: 'Joe Francis', role: 'Marketing', team: 'sherpa', activity: 'football', hook: 'Smile first, then the story.' },
-  { name: 'Pawan Patil', role: 'FDE', team: 'sherpa', activity: 'paint', badge: 'Made this page', hook: 'Built this page, then taught Sherpie to jump.' },
+  { name: 'Pawan Patil', role: 'FDE', team: 'sherpa', activity: 'paint', badge: 'Made this page', status: 'shipping vibes', bloodType: 'cold brew', hook: 'Built this page. Taught Sherpie to jump. Still not done.' },
   { name: 'Chaitanya Pawan', role: 'FDE', team: 'sherpa', activity: 'cricket', hook: 'Arms crossed, problem solved.' },
   { name: 'Rachit Khandelwal', role: 'Advisor', team: 'sensei', activity: 'elder', hook: 'The calm voice behind the big calls.' },
 ]
@@ -56,6 +56,8 @@ export const ACTIVITY_LABEL: Record<Activity, string> = {
   elder: 'The wise one',
   laptop: 'Ships at midnight',
   blocks: 'The Midnight Architect',
+  running: 'Running 24/7',
+  yap: 'Yaps a lot!',
   music: 'Codes to lo-fi',
   gaming: 'One more game',
 }

@@ -4,10 +4,10 @@ import s from './SherpieScene.module.css'
 const INK = '#17211f'
 
 /** What a teammate's Sherpie is up to on the back of their card. */
-export type Activity = 'coffee' | 'call' | 'football' | 'sleepy' | 'research' | 'paint' | 'cricket' | 'elder' | 'laptop' | 'blocks' | 'music' | 'gaming'
+export type Activity = 'coffee' | 'call' | 'football' | 'sleepy' | 'research' | 'paint' | 'cricket' | 'elder' | 'laptop' | 'blocks' | 'running' | 'yap' | 'music' | 'gaming'
 type Who = Activity | 'runner'
 
-type Hat = 'beanie' | 'fisher' | 'capBack' | 'nightcap' | 'flatcap' | 'hood' | 'stripe' | 'snapback' | 'mortar' | 'beret' | 'sunhat' | 'hardhat'
+type Hat = 'beanie' | 'fisher' | 'capBack' | 'nightcap' | 'flatcap' | 'hood' | 'stripe' | 'snapback' | 'mortar' | 'beret' | 'sunhat' | 'hardhat' | 'headband'
 type Eyewear = 'none' | 'round' | 'square' | 'closed'
 
 /** Each character's own look: headwear, eyewear, coat and scarf. No two alike; the runner wears the brand look. */
@@ -22,6 +22,8 @@ const LOOK: Record<Who, { hat: Hat; hatColor: string; eyes: Eyewear; coat: strin
   cricket: { hat: 'sunhat', hatColor: '#f3efe4', eyes: 'none', coat: '#f3efe4', scarf: '#2f8a5e' },
   elder: { hat: 'flatcap', hatColor: '#7a5230', eyes: 'round', coat: '#9a6a3c', scarf: '#d45b42' },
   blocks: { hat: 'hardhat', hatColor: '#f2b632', eyes: 'none', coat: '#e07a3a' },
+  running: { hat: 'headband', hatColor: '#d45b42', eyes: 'none', coat: '#3a62c2', jersey: true },
+  yap: { hat: 'beanie', hatColor: '#a83f68', eyes: 'none', coat: '#f0c04a', scarf: '#a83f68' },
   laptop: { hat: 'hood', hatColor: '#2a7f86', eyes: 'square', coat: '#2a7f86' },
   music: { hat: 'stripe', hatColor: '#d45b42', eyes: 'none', coat: '#2b3a67', scarf: '#e2a630' },
   gaming: { hat: 'snapback', hatColor: '#6b3a80', eyes: 'none', coat: '#7d4a92', scarf: '#9fd3b6' },
@@ -120,6 +122,11 @@ function HatFront({ hat, color }: { hat: Hat; color: string }) {
       <rect x={HX - 31} y="38" width="62" height="7" rx="3.5" fill={color} stroke={INK} strokeWidth="2.4" />
       <circle cx={HX} cy="31" r="4.2" fill="#fff6c8" stroke={INK} strokeWidth="1.8" />
     </>
+    case 'headband': return <>
+      {/* a sweatband, ends flying out behind */}
+      <rect x={HX - 27} y="34" width="54" height="9" rx="4.5" fill={color} stroke={INK} strokeWidth="2.4" />
+      <g className={s.tails}><path d={`M${HX - 26} 38 q-12 -2 -18 -8 M${HX - 26} 41 q-12 4 -20 2`} fill="none" stroke={color} strokeWidth="4" strokeLinecap="round" /></g>
+    </>
     case 'snapback': return <>
       <path d={`M${HX - 26} 42 C${HX - 26} 15 ${HX + 26} 15 ${HX + 26} 42 Z`} fill={color} stroke={INK} strokeWidth="2.6" />
       <path d={`M${HX - 8} 40 q20 -6 38 2 q-2 6 -10 6 h-28 z`} fill={INK} />
@@ -171,7 +178,7 @@ function Body({ who, feet = true, footClass }: { who: Who; feet?: boolean; footC
     {pyjamas
       ? <><path d="M66 74 v37 M74 72 v40 M86 72 v40 M94 74 v37" stroke="#8fb3e8" strokeWidth="3" opacity=".9" /><circle cx="80" cy="92" r="1.6" fill={INK} /><circle cx="80" cy="102" r="1.6" fill={INK} /></>
       : jersey
-      ? <><text x="80" y="102" textAnchor="middle" fill="#fff" style={{ font: '800 15px var(--font-display, sans-serif)' }}>10</text><path d="M60 82 h40" stroke="#fff" strokeWidth="2" opacity=".5" /></>
+      ? <><text x="80" y="102" textAnchor="middle" fill="#fff" style={{ font: `800 ${who === 'running' ? 11 : 15}px var(--font-display, sans-serif)` }}>{who === 'running' ? '24/7' : '10'}</text><path d="M60 82 h40" stroke="#fff" strokeWidth="2" opacity=".5" /></>
       : hat === 'hood'
         ? <path d="M66 98 h28 v7 q-14 5 -28 0 z" fill="none" stroke={INK} strokeWidth="1.8" opacity=".5" />
         : <>
@@ -316,6 +323,26 @@ const SCENES: Record<Who, (coat: string, o: SceneOpts) => Scene> = {
       <Arm coat={coat} className={s.wave} d="M98 86 Q108 78 109 66" hand={[109, 64]} />
     </>,
   }),
+  running: coat => ({
+    under: <>
+      <g className={s.speed}><path d="M10 92 h18" /><path d="M4 106 h20" /><path d="M12 120 h14" /></g>
+      <Arm coat={coat} className={s.pumpL} d="M62 88 Q52 94 54 104" hand={[54, 105]} />
+      <Arm coat={coat} className={s.pumpR} d="M98 88 Q108 82 110 74" hand={[110, 72]} />
+    </>,
+  }),
+  yap: coat => ({
+    under: <>
+      <Arm coat={coat} className={s.wave} d="M62 86 Q52 78 51 68" hand={[51, 66]} />
+      <Arm coat={coat} className={s.gesture} d="M98 88 Q108 86 112 80" hand={[113, 78]} />
+      <g className={s.bubbles}>
+        <g><rect x="100" y="14" width="44" height="18" rx="9" fill="#fff" stroke={INK} strokeWidth="2" /><text x="122" y="27" textAnchor="middle" fill={INK} style={{ font: '700 9.5px var(--font-display, sans-serif)' }}>so basically</text></g>
+        <g><rect x="8" y="22" width="40" height="18" rx="9" fill="#fff" stroke={INK} strokeWidth="2" /><text x="28" y="35" textAnchor="middle" fill={INK} style={{ font: '700 9.5px var(--font-display, sans-serif)' }}>and also…</text></g>
+        <g><rect x="112" y="44" width="30" height="18" rx="9" fill="#a83f68" stroke={INK} strokeWidth="2" /><text x="127" y="57" textAnchor="middle" fill="#fff" style={{ font: '800 10px var(--font-display, sans-serif)' }}>!!</text></g>
+      </g>
+    </>,
+    // a mouth that won't stop
+    onHead: <ellipse className={s.mouth} cx="80" cy="69" rx="3.4" ry="2.6" fill={INK} />,
+  }),
   laptop: coat => ({
     under: <>
       <path d="M118 30 a10 10 0 1 0 8 14 a8 8 0 1 1 -8 -14 z" fill="#e2a630" stroke={INK} strokeWidth="2" className={s.twinkle} />
@@ -404,7 +431,7 @@ export function SherpieScene({ activity, className, footClass, ballClass, armCla
     <svg viewBox="0 0 160 150" className={`${s.svg} ${className ?? ''}`} data-activity={activity} aria-hidden="true">
       <ellipse className={s.shadow} cx="80" cy="134" rx="32" ry="5" fill={INK} opacity=".1" />
       <g className={activity === 'runner' ? undefined : s.bob}>
-        <Body who={activity} feet={scene.feet !== false} footClass={footClass} />
+        <Body who={activity} feet={scene.feet !== false} footClass={activity === 'running' ? [s.runL, s.runR] : footClass} />
         {scene.under}
         <Head who={activity}>{scene.onHead}</Head>
         {look.scarf && <Scarf color={look.scarf} className={scarfClass ?? s.scarfTail} />}

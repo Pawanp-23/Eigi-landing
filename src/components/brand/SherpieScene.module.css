@@ -107,6 +107,32 @@
 @media (prefers-reduced-motion: reduce) { .block { opacity: 1; } .climber { animation: none; } }
 
 
+/* running 24/7: legs stride, arms pump, a quick bob, speed lines streaming past, the headband flapping */
+.svg[data-activity='running'] .bob { animation: runBob 0.36s ease-in-out infinite alternate; }
+@keyframes runBob { from { transform: translateY(0) rotate(6deg); } to { transform: translateY(-4px) rotate(6deg); } }
+.runL, .runR { transform-origin: 50% 0; animation: stride 0.36s ease-in-out infinite alternate; }
+.runR { animation-direction: alternate-reverse; }
+@keyframes stride { from { transform: rotate(-32deg); } to { transform: rotate(32deg); } }
+.pumpL, .pumpR { transform-origin: 90% 10%; animation: pump 0.36s ease-in-out infinite alternate; }
+.pumpR { transform-origin: 10% 90%; animation-direction: alternate-reverse; }
+@keyframes pump { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
+.speed path { fill: none; stroke: #17211f; stroke-width: 2.6; stroke-linecap: round; animation: whoosh 0.6s linear infinite; }
+.speed path:nth-child(2) { animation-delay: 0.2s; }
+.speed path:nth-child(3) { animation-delay: 0.4s; }
+@keyframes whoosh { 0% { transform: translateX(14px); opacity: 0; } 40% { opacity: 0.55; } 100% { transform: translateX(-12px); opacity: 0; } }
+.tails { transform-origin: 100% 50%; animation: flap 0.3s ease-in-out infinite alternate; }
+@keyframes flap { from { transform: rotate(-8deg); } to { transform: rotate(10deg); } }
+
+/* yaps a lot: the mouth keeps going, the hands gesture, bubbles pop one after another */
+.mouth { animation: yap 0.24s steps(1) infinite; }
+@keyframes yap { 50% { transform: scaleY(0.35); } }
+.gesture { transform-origin: 0% 100%; animation: gesture 0.9s cubic-bezier(.45,0,.55,1) infinite alternate; }
+@keyframes gesture { from { transform: rotate(-10deg); } to { transform: rotate(14deg); } }
+.bubbles > g { opacity: 0; animation: pop 3s cubic-bezier(.2,1.4,.4,1) infinite; }
+.bubbles > g:nth-child(2) { animation-delay: 1s; }
+.bubbles > g:nth-child(3) { animation-delay: 2s; }
+@keyframes pop { 0% { opacity: 0; transform: scale(0.4); } 10%, 55% { opacity: 1; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(0.9); } }
+
 /* the wise one: a slower, gentler sway */
 .svg[data-activity='elder'] .bob { animation-duration: 3.6s; }
 .svg[data-activity='elder'] .head { animation-duration: 7s; }
@@ -135,4 +161,5 @@
 @media (prefers-reduced-motion: reduce) {
   .svg *, .svg :where(g) { animation: none !important; }
   .steam path, .notes > g, .plusOne, .zzz text { opacity: 0.55; }
+  .bubbles > g { opacity: 1; }
 }
