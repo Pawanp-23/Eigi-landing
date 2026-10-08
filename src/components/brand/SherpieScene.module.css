@@ -55,6 +55,18 @@
 .zzz text:nth-child(3) { font-size: 17px; animation-delay: 2s; }
 @keyframes zzz { 0% { opacity: 0; transform: translate(-4px, 6px) scale(0.6); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(6px, -8px) scale(1.1); } }
 
+/* research: the tassel swings, the magnifier peers about */
+.tassel { transform-origin: 0 0; animation: tassel 2.6s cubic-bezier(.45,0,.55,1) infinite; }
+@keyframes tassel { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(10deg); } }
+.peer { transform-origin: 0% 100%; animation: peer 3.2s cubic-bezier(.45,0,.55,1) infinite; }
+@keyframes peer { 0%, 100% { transform: translate(0, 0); } 30% { transform: translate(-4px, 3px); } 65% { transform: translate(2px, -2px); } }
+
+/* painting: the brush dabs, a stroke draws itself in the air */
+.brush { transform-origin: 0% 100%; animation: dab 1.1s cubic-bezier(.45,0,.55,1) infinite alternate; }
+@keyframes dab { from { transform: rotate(-8deg); } to { transform: rotate(10deg) translateY(-2px); } }
+.stroke path { fill: none; stroke: #3a62c2; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 48; stroke-dashoffset: 48; animation: paint 2.8s ease-in-out infinite; }
+@keyframes paint { 0% { stroke-dashoffset: 48; opacity: 1; } 55% { stroke-dashoffset: 0; opacity: 1; } 85%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+
 /* the wise one: a slower, gentler sway */
 .svg[data-activity='elder'] .bob { animation-duration: 3.6s; }
 .svg[data-activity='elder'] .head { animation-duration: 7s; }

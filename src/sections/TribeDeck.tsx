@@ -32,6 +32,7 @@ function Front({ person }: { person: Teammate }) {
               <svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="8" /><path d="M9 42c1.5-8.5 7.5-13 15-13s13.5 4.5 15 13" /></svg>
               <small>Photo</small>
             </span>}
+        {person.badge && <span className={styles.badge}>✦ {person.badge}</span>}
       </span>
       <span className={styles.tag}>{TEAM_LABEL[person.team]}</span>
       {person.name ? <b>{person.name}</b> : <b className={styles.pending}>Name coming soon</b>}

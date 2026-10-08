@@ -4,10 +4,10 @@ import s from './SherpieScene.module.css'
 const INK = '#17211f'
 
 /** What a teammate's Sherpie is up to on the back of their card. */
-export type Activity = 'coffee' | 'call' | 'football' | 'sleepy' | 'elder' | 'laptop' | 'music' | 'gaming'
+export type Activity = 'coffee' | 'call' | 'football' | 'sleepy' | 'research' | 'paint' | 'elder' | 'laptop' | 'music' | 'gaming'
 type Who = Activity | 'runner'
 
-type Hat = 'beanie' | 'fisher' | 'capBack' | 'nightcap' | 'flatcap' | 'hood' | 'stripe' | 'snapback'
+type Hat = 'beanie' | 'fisher' | 'capBack' | 'nightcap' | 'flatcap' | 'hood' | 'stripe' | 'snapback' | 'mortar' | 'beret'
 type Eyewear = 'none' | 'round' | 'square' | 'closed'
 
 /** Each character's own look: headwear, eyewear, coat and scarf. No two alike; the runner wears the brand look. */
@@ -17,6 +17,8 @@ const LOOK: Record<Who, { hat: Hat; hatColor: string; eyes: Eyewear; coat: strin
   call: { hat: 'fisher', hatColor: '#3a62c2', eyes: 'none', coat: '#5b7fd6', scarf: '#e2a630' },
   football: { hat: 'capBack', hatColor: '#d45b42', eyes: 'none', coat: '#d45b42', jersey: true },
   sleepy: { hat: 'nightcap', hatColor: '#8fb3e8', eyes: 'closed', coat: '#c9daf5', pyjamas: true },
+  research: { hat: 'mortar', hatColor: INK, eyes: 'none', coat: '#b0476a', scarf: '#e2a630' },
+  paint: { hat: 'beret', hatColor: '#d45b42', eyes: 'none', coat: '#f3efe4', scarf: '#3a62c2' },
   elder: { hat: 'flatcap', hatColor: '#7a5230', eyes: 'round', coat: '#9a6a3c', scarf: '#d45b42' },
   laptop: { hat: 'hood', hatColor: '#2a7f86', eyes: 'square', coat: '#2a7f86' },
   music: { hat: 'stripe', hatColor: '#d45b42', eyes: 'none', coat: '#2b3a67', scarf: '#e2a630' },
@@ -88,6 +90,19 @@ function HatFront({ hat, color }: { hat: Hat; color: string }) {
       <path d={`M${HX - 22} 30 Q${HX} 24 ${HX + 22} 30 M${HX - 25} 37 Q${HX} 31 ${HX + 25} 37`} stroke="#fff" strokeWidth="3.4" fill="none" />
       <rect x={HX - 28} y="36.5" width="56" height="10" rx="4.5" fill={color} stroke={INK} strokeWidth="2.4" />
       <Pompom color="#ffffff" y={15} />
+    </>
+    case 'mortar': return <>
+      {/* a graduation cap: skull cap, flat board, a tassel that swings */}
+      <path d={`M${HX - 24} 42 C${HX - 24} 28 ${HX + 24} 28 ${HX + 24} 42 Z`} fill={color} />
+      <path d={`M${HX - 36} 27 L${HX} 15 L${HX + 36} 27 L${HX} 39 Z`} fill={color} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <g className={s.tassel}><path d={`M${HX} 27 L${HX + 27} 31 V45`} fill="none" stroke="#e2a630" strokeWidth="2.4" strokeLinecap="round" /><circle cx={HX + 27} cy="47" r="3" fill="#e2a630" stroke={INK} strokeWidth="1.4" /></g>
+      <circle cx={HX} cy="27" r="2.2" fill="#e2a630" />
+    </>
+    case 'beret': return <>
+      {/* an artist's beret, slouched to one side, with a little stalk */}
+      <path d={`M${HX - 29} 42 C${HX - 32} 22 ${HX + 18} 12 ${HX + 33} 28 C${HX + 37} 34 ${HX + 31} 42 ${HX + 22} 42 Z`} fill={color} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <path d={`M${HX - 2} 17 q1 -5 4 -6`} fill="none" stroke={INK} strokeWidth="3" strokeLinecap="round" />
+      <path d={`M${HX - 18} 30 q14 -9 30 -6`} fill="none" stroke="#fff" strokeWidth="1.6" opacity=".45" />
     </>
     case 'snapback': return <>
       <path d={`M${HX - 26} 42 C${HX - 26} 15 ${HX + 26} 15 ${HX + 26} 42 Z`} fill={color} stroke={INK} strokeWidth="2.6" />
@@ -227,6 +242,37 @@ const SCENES: Record<Who, (coat: string, o: SceneOpts) => Scene> = {
       </g>
     </>,
   }),
+  research: coat => ({
+    under: <>
+      {/* an open book held up, a magnifying glass in the other hand */}
+      <path d="M56 96 q12 -7 24 0 q12 -7 24 0 v17 q-12 -7 -24 0 q-12 -7 -24 0 z" fill="#fff" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <path d="M80 96 v17 M61 101 q7 -3 14 0 M61 106 q7 -3 14 0 M85 101 q7 -3 14 0 M85 106 q7 -3 14 0" fill="none" stroke={INK} strokeWidth="1.4" opacity=".45" />
+      <Arm coat={coat} d="M62 88 Q56 96 60 102" hand={[60, 103]} />
+      <g className={s.peer}>
+        <Arm coat={coat} d="M98 88 Q110 84 112 74" hand={[112, 72]} />
+        <path d="M114 70 L119 63" stroke="#6b4423" strokeWidth="3.4" strokeLinecap="round" />
+        <circle cx="123" cy="57" r="8" fill="#cfe7f5" fillOpacity=".7" stroke={INK} strokeWidth="2.6" />
+        <path d="M119 54 q2 -3 5 -3" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
+      </g>
+    </>,
+  }),
+  paint: coat => ({
+    under: <>
+      {/* paint on the smock, a palette in one hand, a brush in the other, a stroke being painted in the air */}
+      <circle cx="68" cy="100" r="2.6" fill="#d45b42" /><circle cx="90" cy="96" r="2.2" fill="#3a62c2" /><circle cx="84" cy="106" r="2" fill="#e2a630" />
+      <g transform="rotate(-12 52 104)">
+        <ellipse cx="52" cy="104" rx="14" ry="9.5" fill="#e8c79a" stroke={INK} strokeWidth="2.4" />
+        <circle cx="46" cy="101" r="2.6" fill="#d45b42" /><circle cx="53" cy="99" r="2.6" fill="#3a62c2" /><circle cx="59" cy="102" r="2.6" fill="#2f8a5e" /><circle cx="56" cy="108" r="2.4" fill="#e2a630" />
+      </g>
+      <Arm coat={coat} d="M62 88 Q56 96 58 102" hand={[58, 103]} />
+      <g className={s.brush}>
+        <Arm coat={coat} d="M98 88 Q108 86 112 80" hand={[112, 79]} />
+        <path d="M113 78 L124 62" stroke="#6b4423" strokeWidth="3" strokeLinecap="round" />
+        <path d="M124 62 l3 -5 q1 -2 -1 -3 l-3 2 z" fill="#d45b42" stroke={INK} strokeWidth="1.4" strokeLinejoin="round" />
+      </g>
+      <g className={s.stroke}><path d="M112 40 q10 -10 22 -2 t18 -4" /></g>
+    </>,
+  }),
   elder: coat => ({
     under: <>
       <Arm coat={coat} d="M62 88 Q55 96 60 104" hand={[60, 105]} />
@@ -281,7 +327,7 @@ const SCENES: Record<Who, (coat: string, o: SceneOpts) => Scene> = {
   }),
 }
 
-/** Sherpie doing a thing, each in their own hat, glasses and coat: a coffee break, a call, football, a nap, the wise one, late-night shipping, lo-fi, gaming. */
+/** Sherpie doing a thing, each in their own hat, glasses and coat: a coffee break, a call, football, a nap, research, painting, the wise one, late-night shipping, lo-fi, gaming. */
 export function SherpieScene({ activity, className, footClass, ballClass, armClass, scarfClass }: { activity: Who; className?: string } & SceneOpts) {
   const look = LOOK[activity]
   const scene = SCENES[activity](look.coat, { footClass, ballClass, armClass })

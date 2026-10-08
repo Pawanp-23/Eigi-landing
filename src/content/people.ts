@@ -13,7 +13,7 @@ export type Team = 'fde' | 'eigi'
  * Photos live in src/assets/team/ (4:5 portraits, webp). `photo` is the file name without the extension; when it's
  * left out, the name in lower case with dashes is used (Riya Sharma -> riya-sharma.webp). No photo: an empty frame.
  * The front shows the photo, role and a one-line hook; the back shows their Sherpie doing their thing (activity:
- * coffee, call, football, sleepy, elder, laptop, music or gaming), speciality, tools and a 'Say hi' link.
+ * coffee, call, football, sleepy, research, paint, elder, laptop, music or gaming), speciality, tools and a 'Say hi' link.
  */
 export interface Teammate {
   name?: string; role: string; team: Team; activity: Activity
@@ -21,6 +21,8 @@ export interface Teammate {
   photo?: string
   /** one playful line on the front of the card */
   hook?: string
+  /** a little sticker on the photo (e.g. 'Made this page') */
+  badge?: string
   speciality?: string; askMe?: string
   /** up to three tools they reach for first */
   tools?: string[]
@@ -28,16 +30,18 @@ export interface Teammate {
   hello?: string
 }
 
-/* Names, specialities and tools still to come; hooks are drafts to confirm with each teammate. */
+/* Specialities, tools and 'Say hi' links still to come; hooks are drafts to confirm with each teammate. */
 export const TRIBE: Teammate[] = [
-  { role: 'Chief of Staff', team: 'eigi', activity: 'coffee', photo: 'chief-of-staff', hook: 'Keeps the tribe moving. Knows where everything is.' },
-  { role: 'Sherpa · FDE', team: 'fde', activity: 'call', photo: 'fde-1', hook: 'Blazer on, bugs off.' },
-  { role: 'Sherpa · FDE', team: 'fde', activity: 'sleepy', photo: 'fde-2', hook: 'Debugs best with an ocean view.' },
-  { role: 'Sherpa · FDE', team: 'fde', activity: 'gaming', photo: 'fde-3', hook: 'The future’s so bright, he ships in shades.' },
-  { role: 'Sherpa · FDE', team: 'fde', activity: 'laptop', photo: 'fde-4', hook: 'Spotted at every hackathon worth going to.' },
-  { role: 'Sherpa · FDE', team: 'fde', activity: 'football', photo: 'fde-5', hook: 'Smile first, then the fix.' },
-  { role: 'Sherpa · FDE', team: 'fde', activity: 'elder', photo: 'fde-6', hook: 'Most likely to read the docs. All of them.' },
-  { role: 'Sherpa · FDE', team: 'fde', activity: 'music', photo: 'fde-7', hook: 'Calm voice, clean deploys, zero panic.' },
+  { name: 'Yash Pagade', role: 'Operations', team: 'eigi', activity: 'call', hook: 'Blazer on, chaos off.' },
+  { name: 'Rashmin Chaudhari', role: 'Chief of Staff · Sherpa', team: 'fde', activity: 'coffee', hook: 'Keeps the tribe moving. Knows where everything is.' },
+  { name: 'Sanket Routel', role: 'Senior FDE', team: 'fde', activity: 'sleepy', hook: 'Debugs best with an ocean view.' },
+  { name: 'Aryan Seth', role: 'FDE', team: 'fde', activity: 'gaming', hook: 'The future’s so bright, he ships in shades.' },
+  { name: 'Aarsh Mishra', role: 'Senior FDE', team: 'fde', activity: 'music', hook: 'Calm voice, clean deploys, zero panic.' },
+  { name: 'Devansh Palaspure', role: 'FDE', team: 'fde', activity: 'laptop', hook: 'Spotted at every hackathon worth going to.' },
+  { name: 'Rushi Daulatkar', role: 'Research', team: 'eigi', activity: 'research', hook: 'Most likely to read the paper. All of it.' },
+  { name: 'Joe Francis', role: 'Marketing', team: 'eigi', activity: 'football', hook: 'Smile first, then the story.' },
+  { name: 'Pawan Patil', role: 'FDE', team: 'fde', activity: 'paint', badge: 'Made this page', hook: 'Built this page, then taught Sherpie to jump.' },
+  { name: 'Rachit Khandelwal', role: 'Sensei · Advisor', team: 'fde', activity: 'elder', hook: 'The calm voice behind the big calls.' },
 ]
 
 /** The caption under each teammate's Sherpie scene. */
@@ -46,6 +50,8 @@ export const ACTIVITY_LABEL: Record<Activity, string> = {
   call: 'Always on a call',
   football: 'Sunday footballer',
   sleepy: 'Chill guy, elite napper',
+  research: 'Reads the whole paper',
+  paint: 'Paints in pixels',
   elder: 'The wise one',
   laptop: 'Ships at midnight',
   music: 'Codes to lo-fi',
