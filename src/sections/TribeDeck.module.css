@@ -252,3 +252,16 @@
   .slot, .inner { transition: none; }
   .footL, .footR, .armL, .armR, .ball, .runner .runnerArt, .runner .ball, .progress i { animation: none !important; }
 }
+
+/* the back on small cards: the JSON never shrinks (its rows were squeezing into each other); the Sherpie panel
+   above it gives up the space instead, and its drawing scales down with it */
+.json, .file { flex-shrink: 0; }
+.row { min-height: 1.5em; }
+.scene { flex: 1 1 auto; min-height: 0; overflow: hidden; align-content: center; }
+.sceneArt { width: auto; max-width: 46%; height: auto; max-height: calc(100% - 18px); min-height: 0; }
+/* the JSON text follows the card's width, so narrow cards keep room for the Sherpie (which never drops below 76px) */
+.back { container-type: inline-size; }
+.json { font-size: clamp(9px, 4.4cqi, 12px); padding: 8px 10px; }
+.row { padding-left: 1.1em; }
+.scene { min-height: 76px; }
+.sceneArt { min-height: 52px; }
