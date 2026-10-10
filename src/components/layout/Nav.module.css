@@ -3,8 +3,9 @@
   view-transition-name: site-nav; /* holds still while the page beneath changes */
   height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding-inline: var(--gutter);
-  background: color-mix(in srgb, var(--snow) 86%, transparent);
-  backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+  /* solid, not frosted: a see-through blurred bar smudged whatever slid under it (the page arriving, content
+     scrolling past); a solid bar always reads crisp and is cheaper to draw on phones */
+  background: var(--snow); border-bottom: 1px solid var(--line);
 }
 /* logo.png is white on transparent, so it's a mask that takes the ink colour */
 .brand { flex-shrink: 0; display: block; width: 100px; height: 28px; background: var(--ink); -webkit-mask: var(--logo) left center / contain no-repeat; mask: var(--logo) left center / contain no-repeat; }
