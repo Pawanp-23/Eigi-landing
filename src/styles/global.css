@@ -79,19 +79,15 @@ h3 { font-size: clamp(20px, 2.1vw, 26px); line-height: 1.15; letter-spacing: -0.
 :where(a) { min-height: 24px; }
 :where(a[class=""], a:not([class])) { padding-block: 2px; }
 
-/* ---------- the scrollbar: a rope to climb, and Sherpie riding up and down it ---------- */
-/* Chrome, Edge, Safari: a dashed rope down the middle of the track; the thumb is a gold, ink-edged pill carrying Sherpie */
-::-webkit-scrollbar { width: 18px; height: 18px; }
-::-webkit-scrollbar-track {
-  background: repeating-linear-gradient(to bottom, var(--line-2) 0 7px, transparent 7px 13px) center / 2px 100% no-repeat, var(--snow);
-  border-left: 1px solid var(--line);
-}
+/* ---------- the scrollbar: slim and quiet, a thin ink bar that darkens under the pointer ---------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  min-height: 64px; border-radius: 999px; border: 2px solid var(--snow); box-shadow: inset 0 0 0 2px var(--ink);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Ccircle cx='12' cy='15' r='9' fill='%23fff' stroke='%2317211f' stroke-width='1.6'/%3E%3Cpath d='M3.5 13 C3.5 3 20.5 3 20.5 13 Z' fill='%2317211f'/%3E%3Crect x='2.5' y='10.5' width='19' height='3.6' rx='1.6' fill='%2317211f'/%3E%3Ccircle cx='12' cy='3.2' r='2.2' fill='%2317211f'/%3E%3Cellipse cx='9' cy='17' rx='1.3' ry='1.7' fill='%2317211f'/%3E%3Cellipse cx='15' cy='17' rx='1.3' ry='1.7' fill='%2317211f'/%3E%3Ccircle cx='6.6' cy='19.6' r='1.2' fill='%23e2a630' opacity='.6'/%3E%3Ccircle cx='17.4' cy='19.6' r='1.2' fill='%23e2a630' opacity='.6'/%3E%3C/svg%3E") center / 13px auto no-repeat, var(--yellow);
+  border-radius: 999px; border: 2px solid transparent; background-clip: padding-box;
+  background-color: color-mix(in srgb, var(--ink) 35%, transparent);
 }
-::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--yellow) 70%, #fff); }
-::-webkit-scrollbar-thumb:active { background-color: var(--green); }
-::-webkit-scrollbar-corner { background: var(--snow); }
-/* Firefox (no custom shapes): the same colours on a thin bar. Chromium ignores the ::-webkit rules above if these are set, hence the guard */
-@supports not selector(::-webkit-scrollbar) { html { scrollbar-color: var(--ink) var(--snow); scrollbar-width: thin; } }
+::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--ink) 60%, transparent); }
+::-webkit-scrollbar-thumb:active { background-color: var(--ink); }
+::-webkit-scrollbar-corner { background: transparent; }
+/* Firefox: the same quiet colours on its thin bar (guarded, so Chromium keeps the rules above) */
+@supports not selector(::-webkit-scrollbar) { html { scrollbar-color: color-mix(in srgb, var(--ink) 40%, transparent) transparent; scrollbar-width: thin; } }
