@@ -4,19 +4,20 @@ import s from './SherpieScene.module.css'
 const INK = '#17211f'
 
 /** What a teammate's Sherpie is up to on the back of their card. */
-export type Activity = 'coffee' | 'call' | 'football' | 'sleepy' | 'research' | 'paint' | 'cricket' | 'elder' | 'laptop' | 'blocks' | 'running' | 'yap' | 'music' | 'gaming'
+export type Activity = 'coffee' | 'call' | 'football' | 'sleepy' | 'research' | 'paint' | 'cricket' | 'elder' | 'laptop' | 'blocks' | 'running' | 'yap' | 'lab' | 'music' | 'gaming'
 type Who = Activity | 'runner'
 
-type Hat = 'beanie' | 'fisher' | 'capBack' | 'nightcap' | 'flatcap' | 'hood' | 'stripe' | 'snapback' | 'mortar' | 'beret' | 'sunhat' | 'hardhat' | 'headband'
+type Hat = 'beanie' | 'fisher' | 'capBack' | 'nightcap' | 'flatcap' | 'hood' | 'stripe' | 'snapback' | 'mortar' | 'beret' | 'sunhat' | 'hardhat' | 'headband' | 'goggles'
 type Eyewear = 'none' | 'round' | 'square' | 'closed'
 
 /** Each character's own look: headwear, eyewear, coat and scarf. No two alike; the runner wears the brand look. */
-const LOOK: Record<Who, { hat: Hat; hatColor: string; eyes: Eyewear; coat: string; scarf?: string; jersey?: boolean; pyjamas?: boolean }> = {
+const LOOK: Record<Who, { hat: Hat; hatColor: string; eyes: Eyewear; coat: string; scarf?: string; jersey?: boolean; pyjamas?: boolean; labcoat?: boolean }> = {
   runner: { hat: 'beanie', hatColor: INK, eyes: 'none', coat: '#2f8a5e', scarf: '#e2a630' },
   coffee: { hat: 'beanie', hatColor: INK, eyes: 'none', coat: '#2f8a5e', scarf: '#e2a630' },
   call: { hat: 'fisher', hatColor: '#3a62c2', eyes: 'none', coat: '#5b7fd6', scarf: '#e2a630' },
   football: { hat: 'capBack', hatColor: '#d45b42', eyes: 'none', coat: '#d45b42', jersey: true },
   sleepy: { hat: 'nightcap', hatColor: '#8fb3e8', eyes: 'closed', coat: '#c9daf5', pyjamas: true },
+  lab: { hat: 'goggles', hatColor: '#3a62c2', eyes: 'none', coat: '#f4f6f5', labcoat: true },
   research: { hat: 'mortar', hatColor: INK, eyes: 'none', coat: '#b0476a', scarf: '#e2a630' },
   paint: { hat: 'beret', hatColor: '#d45b42', eyes: 'none', coat: '#f3efe4', scarf: '#3a62c2' },
   cricket: { hat: 'sunhat', hatColor: '#f3efe4', eyes: 'none', coat: '#f3efe4', scarf: '#2f8a5e' },
@@ -122,6 +123,14 @@ function HatFront({ hat, color }: { hat: Hat; color: string }) {
       <rect x={HX - 31} y="38" width="62" height="7" rx="3.5" fill={color} stroke={INK} strokeWidth="2.4" />
       <circle cx={HX} cy="31" r="4.2" fill="#fff6c8" stroke={INK} strokeWidth="1.8" />
     </>
+    case 'goggles': return <>
+      {/* a tuft of hair and lab goggles pushed up on the forehead */}
+      <path d={`M${HX - 14} 30 q6 -12 14 -6 q6 -10 14 2`} fill="none" stroke={INK} strokeWidth="3.4" strokeLinecap="round" />
+      <path d={`M${HX - 27} 41 H${HX + 27}`} stroke={color} strokeWidth="4" strokeLinecap="round" />
+      <rect x={HX - 17} y="34" width="15" height="12" rx="5" fill="#bfe4f2" stroke={INK} strokeWidth="2.2" />
+      <rect x={HX + 2} y="34" width="15" height="12" rx="5" fill="#bfe4f2" stroke={INK} strokeWidth="2.2" />
+      <path d={`M${HX - 14} 37 l4 0 M${HX + 5} 37 l4 0`} stroke="#fff" strokeWidth="1.6" strokeLinecap="round" />
+    </>
     case 'headband': return <>
       {/* a sweatband, ends flying out behind */}
       <rect x={HX - 27} y="34" width="54" height="9" rx="4.5" fill={color} stroke={INK} strokeWidth="2.4" />
@@ -164,7 +173,7 @@ function Head({ who, children }: { who: Who; children?: ReactNode }) {
 
 /** The coat: a quilted puffer (or a jersey, or a hoodie with a pocket), little sneakers below. */
 function Body({ who, feet = true, footClass }: { who: Who; feet?: boolean; footClass?: [string, string] }) {
-  const { coat, jersey, hat, pyjamas } = LOOK[who]
+  const { coat, jersey, hat, pyjamas, labcoat } = LOOK[who]
   const sneaker = (x: number, cls?: string) => (
     <g className={cls}>
       <path d={`M${x} 108 v12`} stroke={INK} strokeWidth="5" strokeLinecap="round" />
@@ -175,7 +184,9 @@ function Body({ who, feet = true, footClass }: { who: Who; feet?: boolean; footC
   return <>
     {feet && <>{sneaker(71, footClass?.[0])}{sneaker(89, footClass?.[1])}</>}
     <rect x="58" y="72" width="44" height="40" rx="18" fill={coat} stroke={INK} strokeWidth="3" />
-    {pyjamas
+    {labcoat
+      ? <><path d="M72 74 L80 92 L88 74" fill="none" stroke={INK} strokeWidth="2.2" strokeLinejoin="round" /><path d="M80 92 V111" stroke={INK} strokeWidth="1.6" opacity=".5" /><rect x="86" y="96" width="8" height="6" rx="1.5" fill="none" stroke={INK} strokeWidth="1.6" /><path d="M88 95 v-3" stroke="#d45b42" strokeWidth="1.6" strokeLinecap="round" /></>
+      : pyjamas
       ? <><path d="M66 74 v37 M74 72 v40 M86 72 v40 M94 74 v37" stroke="#8fb3e8" strokeWidth="3" opacity=".9" /><circle cx="80" cy="92" r="1.6" fill={INK} /><circle cx="80" cy="102" r="1.6" fill={INK} /></>
       : jersey
       ? <><text x="80" y="102" textAnchor="middle" fill="#fff" style={{ font: `800 ${who === 'running' ? 11 : 15}px var(--font-display, sans-serif)` }}>{who === 'running' ? '24/7' : '10'}</text><path d="M60 82 h40" stroke="#fff" strokeWidth="2" opacity=".5" /></>
@@ -262,6 +273,18 @@ const SCENES: Record<Who, (coat: string, o: SceneOpts) => Scene> = {
       <Arm coat={coat} d="M98 88 Q102 96 94 100" hand={[93, 100]} />
       <g className={s.zzz}>
         <text x="112" y="40">z</text><text x="121" y="28">z</text><text x="131" y="15">Z</text>
+      </g>
+    </>,
+  }),
+  lab: coat => ({
+    under: <>
+      <Arm coat={coat} d="M62 88 Q54 96 58 104" hand={[58, 105]} />
+      {/* a flask held up, bubbling */}
+      <g className={s.peer}>
+        <Arm coat={coat} d="M98 88 Q108 84 110 76" hand={[110, 74]} />
+        <path d="M106 52 h8 v8 l7 14 a3 3 0 0 1 -3 4 h-16 a3 3 0 0 1 -3 -4 l7 -14 z" fill="#fff" stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+        <path d="M101.5 72 l4 -8 h9 l4 8 a2 2 0 0 1 -2 3 h-13 a2 2 0 0 1 -2 -3 z" fill="#7fc8a9" />
+        <g className={s.fizz}><circle cx="108" cy="47" r="1.8" fill="#7fc8a9" /><circle cx="113" cy="42" r="1.4" fill="#7fc8a9" /><circle cx="109" cy="37" r="1.1" fill="#7fc8a9" /></g>
       </g>
     </>,
   }),
@@ -413,9 +436,48 @@ function Architect({ children }: { children: ReactNode }) {
   </>
 }
 
+/** One small figure for the duo: body, arms and props, head and scarf, at half size. */
+function Mini({ who }: { who: Activity }) {
+  const look = LOOK[who], scene = SCENES[who](look.coat, {})
+  return <g transform="scale(0.5)"><g className={s.bob}>
+    <Body who={who} />{scene.under}<Head who={who}>{scene.onHead}</Head>{look.scarf && <Scarf color={look.scarf} className={s.scarfTail} />}
+  </g></g>
+}
+
+/**
+ * The research duo: two researchers walk in from either side, one with papers, one with a flask, each working
+ * their own field (a formula floats over one, an atom over the other), and when they meet, a lightbulb.
+ */
+function ResearchDuo() {
+  return <>
+    <path d="M14 134 H146" stroke={INK} strokeWidth="2.4" strokeLinecap="round" />
+    <g className={s.duoL}>
+      <g transform="translate(12 69)"><Mini who="research" /></g>
+      <text className={s.fieldL} x="22" y="70" fill={INK} style={{ font: 'italic 700 12px var(--font-serif, serif)' }}>{'\u03a3x\u00b2'}</text>
+    </g>
+    <g className={s.duoR}>
+      <g transform="translate(68 69)"><Mini who="lab" /></g>
+      <g className={s.fieldR}>
+        <ellipse cx="128" cy="66" rx="10" ry="4" fill="none" stroke={INK} strokeWidth="1.4" />
+        <ellipse cx="128" cy="66" rx="10" ry="4" fill="none" stroke={INK} strokeWidth="1.4" transform="rotate(60 128 66)" />
+        <ellipse cx="128" cy="66" rx="10" ry="4" fill="none" stroke={INK} strokeWidth="1.4" transform="rotate(-60 128 66)" />
+        <circle cx="128" cy="66" r="2" fill="#d45b42" />
+      </g>
+    </g>
+    <g className={s.bulb}>
+      <g className={s.rays} stroke="#e2a630" strokeWidth="2.2" strokeLinecap="round"><path d="M80 6 v-4 M66 12 l-3 -3 M94 12 l3 -3 M60 24 h-4 M100 24 h4" /></g>
+      <path d="M80 12 a11 11 0 0 1 6 20 v4 h-12 v-4 a11 11 0 0 1 6 -20 z" fill="#f6d36b" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <path d="M75 39 h10 M76 42 h8" stroke={INK} strokeWidth="2" strokeLinecap="round" />
+    </g>
+  </>
+}
+
 export function SherpieScene({ activity, className, footClass, ballClass, armClass, scarfClass }: { activity: Who; className?: string } & SceneOpts) {
   const look = LOOK[activity]
   const scene = SCENES[activity](look.coat, { footClass, ballClass, armClass })
+  if (activity === 'research') return (
+    <svg viewBox="0 0 160 150" className={`${s.svg} ${className ?? ''}`} data-activity={activity} aria-hidden="true"><ResearchDuo /></svg>
+  )
   if (activity === 'blocks') return (
     <svg viewBox="0 0 160 150" className={`${s.svg} ${className ?? ''}`} data-activity={activity} aria-hidden="true">
       <Architect>

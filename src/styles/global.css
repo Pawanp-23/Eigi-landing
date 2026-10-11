@@ -78,3 +78,16 @@ h3 { font-size: clamp(20px, 2.1vw, 26px); line-height: 1.15; letter-spacing: -0.
 /* every link is at least 24px tall to tap (WCAG 2.5.8); zero specificity, so components can still size their own */
 :where(a) { min-height: 24px; }
 :where(a[class=""], a:not([class])) { padding-block: 2px; }
+
+/* ---------- the scrollbar: slim and quiet, a thin ink bar that darkens under the pointer ---------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  border-radius: 999px; border: 2px solid transparent; background-clip: padding-box;
+  background-color: color-mix(in srgb, var(--ink) 35%, transparent);
+}
+::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--ink) 60%, transparent); }
+::-webkit-scrollbar-thumb:active { background-color: var(--ink); }
+::-webkit-scrollbar-corner { background: transparent; }
+/* Firefox: the same quiet colours on its thin bar (guarded, so Chromium keeps the rules above) */
+@supports not selector(::-webkit-scrollbar) { html { scrollbar-color: color-mix(in srgb, var(--ink) 40%, transparent) transparent; scrollbar-width: thin; } }
