@@ -105,11 +105,12 @@ jobs:
           test "$DEPLOYED_SHA" = "$EXPECTED_SHA"
           for attempt in {1..30}; do
             # One index.html serves every marketing route; the router picks the page.
-            if curl --fail --silent http://127.0.0.1:3000/ | grep -q 'AI teammates and the engineers' && \
-               curl --fail --silent http://127.0.0.1:3000/stories/ | grep -q '<div id="root">' && \
-               curl --fail --silent http://127.0.0.1:3000/humans/ | grep -q '<div id="root">' && \
-               curl --fail --silent http://127.0.0.1:3000/singularity-club/ | grep -q '<div id="root">' && \
-               curl --fail --silent http://127.0.0.1:3000/careers/ | grep -q '<div id="root">'; then
+            # Its /revamp/assets/ script proves the revamp (not the old app's index.html) answered.
+            if curl --fail --silent http://127.0.0.1:3000/ | grep -q 'src="/revamp/assets/' && \
+               curl --fail --silent http://127.0.0.1:3000/stories/ | grep -q 'src="/revamp/assets/' && \
+               curl --fail --silent http://127.0.0.1:3000/humans/ | grep -q 'src="/revamp/assets/' && \
+               curl --fail --silent http://127.0.0.1:3000/singularity-club/ | grep -q 'src="/revamp/assets/' && \
+               curl --fail --silent http://127.0.0.1:3000/careers/ | grep -q 'src="/revamp/assets/'; then
               echo "Landing page deployed successfully: $DEPLOYED_SHA"
               exit 0
             fi

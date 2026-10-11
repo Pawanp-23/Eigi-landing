@@ -20,3 +20,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+        env:
+          # Any URL satisfies the build check; CI never calls the API.
+          VITE_APP_BASE_URL: https://api.example.invalid

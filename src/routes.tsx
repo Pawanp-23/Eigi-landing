@@ -1,17 +1,15 @@
 import type { ReactNode } from 'react'
 import type { PageMeta } from './lib/usePageMeta.ts'
-import { CareersPage } from './pages/Careers/CareersPage.tsx'
-import { HomePage } from './pages/Home/HomePage.tsx'
-import { HumansPage } from './pages/Humans/HumansPage.tsx'
-import { SingularityClubPage } from './pages/SingularityClub/SingularityClubPage.tsx'
-import { StoriesPage } from './pages/Stories/StoriesPage.tsx'
+import { CareersPage, HomePage, HumansPage, SingularityClubPage, StoriesPage } from './pages/index.ts'
 
 /** Every route on the site, with the title and description the browser tab and crawlers see. */
-export const ROUTES: (PageMeta & { element: ReactNode })[] = [
+export const ROUTES: (PageMeta & { path: string; element: ReactNode })[] = [
   {
     path: '/', element: <HomePage />,
     title: 'Eigi · AI teammates and the engineers who make them stick',
     description: 'Everyone sold you AI. Nobody showed you how. Eigi gives your business AI teammates that do real work, and a real engineer who sets them up and stays. Built for teams under ten.',
+    ogTitle: 'Everyone sold you AI. Nobody showed you how.',
+    ogDescription: 'AI teammates that do the real work, and a real engineer who sets them up and stays. Built for teams under ten.',
   },
   {
     path: '/stories/', element: <StoriesPage />,
@@ -35,5 +33,5 @@ export const ROUTES: (PageMeta & { element: ReactNode })[] = [
   },
 ]
 
-/** Shown for any path not listed above. */
-export const NOT_FOUND: PageMeta = { path: '/', title: 'Eigi · Page not found', description: 'This page does not exist. Head back to eigi.ai.' }
+/** Shown for any path not listed above. No path: it gets no canonical URL and is marked noindex. */
+export const NOT_FOUND: PageMeta = { title: 'Eigi · Page not found', description: 'This page does not exist. Head back to eigi.ai.' }

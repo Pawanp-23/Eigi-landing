@@ -1,6 +1,14 @@
 import { useEffect } from 'react'
 
-export type PageMeta = { title: string; description: string; path: string }
+export type PageMeta = {
+  title: string
+  description: string
+  /** The canonical path. Leave it out for pages that should not be indexed (the 404). */
+  path?: string
+  /** Share-card copy, when it should differ from the title and description. */
+  ogTitle?: string
+  ogDescription?: string
+}
 
 const SITE = 'https://www.eigi.ai'
 
@@ -16,13 +24,23 @@ function setHead(tag: 'meta' | 'link', attrs: Record<string, string>, key: strin
   element.setAttribute(key, value)
 }
 
+const removeHead = (selector: string) => document.head.querySelector(selector)?.remove()
+
 /** Title, description, canonical URL and Open Graph tags for the current route, so each route reads as its own page. */
-export function usePageMeta({ title, description, path }: PageMeta) {
+export function usePageMeta({ title, description, path, ogTitle, ogDescription }: PageMeta) {
   useEffect(() => {
     document.title = title
     setHead('meta', { name: 'description' }, 'content', description)
-    setHead('meta', { property: 'og:title' }, 'content', title)
-    setHead('meta', { property: 'og:description' }, 'content', description)
-    setHead('link', { rel: 'canonical' }, 'href', SITE + path)
-  }, [title, description, path])
+    setHead('meta', { property: 'og:title' }, 'content', ogTitle ?? title)
+    setHead('meta', { property: 'og:description' }, 'content', ogDescription ?? description)
+    if (path) {
+      setHead('link', { rel: 'canonical' }, 'href', SITE + path)
+      setHead('meta', { property: 'og:url' }, 'content', SITE + path)
+      removeHead('meta[name="robots"]')
+    } else {
+      removeHead('link[rel="canonical"]')
+      removeHead('meta[property="og:url"]')
+      setHead('meta', { name: 'robots' }, 'content', 'noindex')
+    }
+  }, [title, description, path, ogTitle, ogDescription])
 }
