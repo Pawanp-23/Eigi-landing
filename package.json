@@ -12,9 +12,7 @@
     "preview": "vite preview",
     "lint": "oxlint src vite.config.ts",
     "test": "vitest run src",
-    "check": "npm run lint && npm test && npm run build",
-    "intake": "node --env-file=.env registration/server.mjs",
-    "check:intake": "npm --prefix registration test"
+    "check": "npm run lint && npm test && npm run build"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
@@ -23,7 +21,8 @@
     "@fontsource/instrument-serif": "^5.3.0",
     "motion": "^12.43.0",
     "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "react-dom": "^19.3.0",
+    "react-router": "^7.18.4"
   },
   "devDependencies": {
     "@types/node": "^24.19.1",

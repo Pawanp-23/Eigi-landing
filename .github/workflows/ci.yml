@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, 'feature/**', 'codex/**']
+    branches: [main, development, 'feature/**', 'feat/**', 'fix/**', 'codex/**']
   pull_request:
   workflow_dispatch:
 
@@ -12,28 +12,11 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    services:
-      mongodb:
-        image: mongo:7
-        ports:
-          - 27017:27017
-        options: >-
-          --health-cmd "mongosh --quiet --eval 'db.adminCommand({ping:1})'"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            registration/package-lock.json
       - run: npm ci
-      - run: npm --prefix registration ci
       - run: npm run check
-      - run: npm run check:intake
-        env:
-          TEST_MONGODB_URL: mongodb://127.0.0.1:27017
