@@ -57,8 +57,6 @@ jobs:
         env:
           EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
           EC2_HOST: ${{ secrets.EC2_HOST }}
-          MONGODB_URL: ${{ secrets.MONGODB_URL }}
-          DATABASE_NAME: ${{ secrets.DATABASE_NAME }}
           DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
           DOCKERHUB_PASSWORD: ${{ secrets.DOCKERHUB_PASSWORD }}
           VITE_APP_BASE_URL: ${{ secrets.VITE_APP_BASE_URL }}
@@ -78,8 +76,6 @@ jobs:
             printf 'export VITE_APP_BASE_URL=%q\n' "$VITE_APP_BASE_URL"
             printf 'export VITE_APP_STUDIO_BASE_URL=%q\n' "$VITE_APP_STUDIO_BASE_URL"
             printf 'export VITE_GOOGLE_CLIENT_ID=%q\n' "$VITE_GOOGLE_CLIENT_ID"
-            printf 'export MONGODB_URL=%q\n' "$MONGODB_URL"
-            printf 'export DATABASE_NAME=%q\n' "$DATABASE_NAME"
             printf 'export IMAGE_TAG=%q\n' "$IMAGE_TAG"
             printf 'export REMOTE_COMPOSE=%q\n' "$REMOTE_COMPOSE"
             printf 'export EXPECTED_SHA=%q\n' "$GITHUB_SHA"
@@ -92,13 +88,6 @@ jobs:
           test -n "$PROJECT"
           echo "Previous landing image: $PREVIOUS_IMAGE"
           docker-compose --project-directory "$PWD" -p "$PROJECT" -f "$REMOTE_COMPOSE" pull vaani-lp
-          # Confirm the existing database is reachable before replacing the landing image.
-          docker run --rm --network container:vaani-lp -e MONGODB_URL -e DATABASE_NAME \
-            --entrypoint node "cliniq360/vaani-lp:${IMAGE_TAG}" /opt/eigi-registration/check-database.mjs
-          # Copy and verify existing registrations before cutover; preserve the volume.
-          docker run --rm --network container:vaani-lp -e MONGODB_URL -e DATABASE_NAME \
-            -v eigi-singularity-registrations:/var/lib/eigi/singularity-registrations:ro \
-            --entrypoint node "cliniq360/vaani-lp:${IMAGE_TAG}" /opt/eigi-registration/migrate-registrations.mjs
           # Roll back only our landing replacement if startup or verification fails.
           rollback_landing() {
             status=$?
@@ -115,17 +104,13 @@ jobs:
           DEPLOYED_SHA=$(docker inspect --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}' vaani-lp)
           test "$DEPLOYED_SHA" = "$EXPECTED_SHA"
           for attempt in {1..30}; do
-            if curl --fail --silent http://127.0.0.1:3000/ | grep -q 'AI teammates and the engineers' && \
-               curl --fail --silent http://127.0.0.1:3000/stories/ | grep -q 'Success stories' && \
-               curl --fail --silent http://127.0.0.1:3000/humans/ | grep -q 'Humans at Eigi' && \
-               curl --fail --silent http://127.0.0.1:3000/singularity-club/ | grep -q 'Singularity Club' && \
-               curl --fail --silent http://127.0.0.1:3000/careers/ | grep -q 'We are hiring' && \
-               docker exec vaani-lp node /opt/eigi-registration/check-database.mjs && \
-               test "$(curl --silent -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/api/singularity-registrations)" = 405; then
-              # A second migration catches records saved while the old image was serving.
-              docker exec vaani-lp node /opt/eigi-registration/migrate-registrations.mjs
-              docker exec vaani-lp node /opt/eigi-registration/verify-registration.mjs
-              docker exec vaani-lp node /opt/eigi-registration/verify-application.mjs
+            # One index.html serves every marketing route; the router picks the page.
+            # Its /revamp/assets/ script proves the revamp (not the old app's index.html) answered.
+            if curl --fail --silent http://127.0.0.1:3000/ | grep -q 'src="/revamp/assets/' && \
+               curl --fail --silent http://127.0.0.1:3000/stories/ | grep -q 'src="/revamp/assets/' && \
+               curl --fail --silent http://127.0.0.1:3000/humans/ | grep -q 'src="/revamp/assets/' && \
+               curl --fail --silent http://127.0.0.1:3000/singularity-club/ | grep -q 'src="/revamp/assets/' && \
+               curl --fail --silent http://127.0.0.1:3000/careers/ | grep -q 'src="/revamp/assets/'; then
               echo "Landing page deployed successfully: $DEPLOYED_SHA"
               exit 0
             fi

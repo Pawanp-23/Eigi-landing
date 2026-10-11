@@ -32,7 +32,7 @@ pnpm-debug.log*
 Thumbs.db
 .claude/settings.local.json
 
-# Local intake data and developer exports
+# Never commit applicant exports or résumés
 .local/
 *.pdf
 applications.jsonl
