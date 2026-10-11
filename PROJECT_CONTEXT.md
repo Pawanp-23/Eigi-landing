@@ -11,11 +11,9 @@ Mrunmay Chichkhede is co-founder and CTO. The hiring roles are GTM Intern, Sherp
 (0–1 years) and Sensei (3–4 years).
 
 The Singularity Club launches on 19 October 2026 at IIM Nagpur. Its five-field
-registration form saves all five fields, event, ID and time in the existing
-MongoDB database's `singularity_registrations` collection. Historical JSON entries
-are migrated and verified without deleting or rewriting the archive volume.
-Job applications save name, email, contact, role and a PDF résumé in the same
-database's `career_applications` collection. Entries and exports remain private.
+registration form and the careers application form (with a PDF résumé) post to
+the Agent360 (Vaani) API at `VITE_APP_BASE_URL`; this repository stores nothing.
+The site is a single-page app: one `index.html`, routes in `src/App.tsx`.
 
 The agent backend, Studio and runtime are outside this repository. Production
 still deploys from agent-360's `landing-revamp` branch; this repo has validation CI
