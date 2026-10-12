@@ -7,7 +7,7 @@ services:
         VITE_APP_BASE_URL: ${VITE_APP_BASE_URL:-}
         VITE_APP_STUDIO_BASE_URL: ${VITE_APP_STUDIO_BASE_URL:-}
         VITE_GA_ID: ${VITE_GA_ID:-}
-    image: cliniq360/eigi-lp-qa:${IMAGE_TAG:?IMAGE_TAG is required}
+    image: ${IMAGE_NAME:-cliniq360/eigi-lp-qa}:${IMAGE_TAG:?IMAGE_TAG is required}
     container_name: eigi-lp
     ports:
       - "3000:82"
