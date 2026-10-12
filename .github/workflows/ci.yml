@@ -23,3 +23,17 @@ jobs:
         env:
           # Any URL satisfies the build check; CI never calls the API.
           VITE_APP_BASE_URL: https://api.example.invalid
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the nginx image and serve a route
+        run: |
+          docker build --build-arg VITE_APP_BASE_URL=https://api.example.invalid -t eigi-lp:ci .
+          docker run -d --name eigi-lp-ci -p 8082:82 eigi-lp:ci
+          for attempt in $(seq 1 10); do curl --fail --silent http://127.0.0.1:8082/careers/ >/dev/null && break; sleep 1; done
+          curl --fail --silent http://127.0.0.1:8082/careers/ | grep -q 'AI teammates and the engineers'
+          curl --fail --silent -I http://127.0.0.1:8082/careers/ | grep -qi 'cache-control: no-cache'
+          curl --fail --silent --output /dev/null http://127.0.0.1:8082/favicon.ico
+          test "$(curl --silent --output /dev/null -w '%{http_code}' http://127.0.0.1:8082/missing.png)" = 404
