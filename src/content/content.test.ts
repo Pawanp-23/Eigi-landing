@@ -3,7 +3,7 @@ import * as climb from './climb.ts'
 import * as computer from './computer.ts'
 import * as gateway from './gateway.ts'
 import * as hero from './hero.ts'
-import * as hiring from './hiring.ts'
+import * as careers from './careers.ts'
 import * as people from './people.ts'
 import * as plate from './plate.ts'
 import * as site from './site.ts'
@@ -22,7 +22,7 @@ function strings(value: unknown): string[] {
   return []
 }
 
-const copy = [climb, computer, gateway, hero, hiring, people, plate, site, stories, why].flatMap(m => strings(Object.values(m)))
+const copy = [climb, computer, gateway, hero, careers, people, plate, site, stories, why].flatMap(m => strings(Object.values(m)))
 
 describe('page copy', () => {
   it('has copy to check', () => expect(copy.length).toBeGreaterThan(150))

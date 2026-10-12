@@ -4,8 +4,23 @@ The dedicated source repository for Eigi's current marketing pages. Synced on
 6 October 2026 from `eigi-ai/agent-360`, branch `landing-revamp`, commit
 `2da395585102795070b5bed36e2354484852e346`.
 
-React 19, Vite 8, TypeScript, CSS Modules, Vitest and oxlint. Marketing source is
-at the repository root; the landing-only Node intake service is in `registration/`.
+React 19, Vite 8, React Router, TypeScript, CSS Modules, Vitest and oxlint. This
+repository is frontend only: the forms post to the Agent360 (Vaani) API.
+
+## Structure
+
+```
+index.html            the only HTML entry
+src/
+  main.tsx            mounts the app inside BrowserRouter
+  App.tsx             the router; routes.tsx lists each path, page, title and description
+  pages/<Page>/       one folder per route: the page, its sections, styles and tests
+    Home/ Stories/ Humans/ Careers/ SingularityClub/ NotFound/
+  components/         shared layout (Nav, Footer) and brand art
+  content/            page copy and site-wide facts
+  lib/                api.ts (backend calls), analytics, page meta, hooks
+  styles/             global CSS and design tokens
+```
 
 ## Pages
 
@@ -24,75 +39,56 @@ Use Node.js 22.12+ (or 20.19+).
 
 ```sh
 npm ci
-npm --prefix registration ci
 cp .env.example .env
 npm run dev
 ```
 
-Open `http://localhost:5173`. Static pages work without a database. To submit
-forms locally, start a **disposable local MongoDB instance** at port 27017, then
-run the intake service in another terminal:
-
-```sh
-npm run intake
-```
-
-Vite forwards `/api` to the intake service on `127.0.0.1:3001`. Local origins,
-database name and the registration directory are configured in `.env.example`.
-Never use production applicant data or production credentials for local testing.
-Never commit `.env`, local registration data, database exports or résumés.
-Analytics is off unless `VITE_GA_ID` is supplied.
+Open `http://localhost:5173`. Set `VITE_APP_BASE_URL` to an Agent360 API
+(local `http://localhost:4000` or a hosted one) to submit forms; that API must
+allow `http://localhost:5173` in its CORS origins. Never use production applicant
+data for local testing, and never commit `.env`. Analytics is off unless
+`VITE_GA_ID` is supplied.
 
 ## Checks
 
 ```sh
-npm run check
-npm run check:intake
-# Optional real database integration test against the disposable local instance:
-TEST_MONGODB_URL=mongodb://127.0.0.1:27017 npm run check:intake
+npm run check   # lint, tests, build
 ```
 
-CI runs frontend lint/tests/build and intake tests with a disposable MongoDB.
+CI runs the same command on every push and pull request.
 
-## Submission storage
+## Form submissions
 
-Hiring applications use `career_applications` in the configured MongoDB database.
-Each atomic record stores name, email, contact, selected role, submission time,
-status and the uploaded PDF (BSON Binary, maximum 5 MiB). The API confirms success
-only after an acknowledged write. Unchanged request retries do not add duplicate
-applications. Files are private; there is no public applicant-list or résumé API.
+Both forms call the Agent360 API at `VITE_APP_BASE_URL` (see `src/lib/api.ts`):
 
-Singularity Club registrations use `singularity_registrations` in the same
-existing MongoDB database. Each record includes name, contact, email, workplace,
-position, event, registration ID and time. An acknowledged majority write is
-required before success, and the event/email key deduplicates retries.
-Historical JSON registrations in `eigi-singularity-registrations` are migrated
-and verified before and after deployment; original files remain untouched.
-Preserve the volume as an archive and include both collections in database
-backups. The administrator CSV export now reads MongoDB. No automatic messages
-are sent by either form.
+| Form | Endpoint | Body |
+|---|---|---|
+| Singularity Club registration | `POST /v1/events/eigi-singularity-club-2026-10-19/registrations` | JSON: name, contact, email, company, position |
+| Career application | `POST /v1/careers/openings/{role}/applications` | multipart: name, email, contact, `request_id`, PDF `resume` (5 MB max) |
 
-Administrative export commands are documented in
-[`integration/agent-360/README.md`](integration/agent-360/README.md).
+Storage, deduplication, rate limits, admin review and exports live in the
+Agent360 backend and its admin console, not here.
 
-## Production integration
+## Deployment
 
-The live site still deploys from **`eigi-ai/agent-360`, branch `landing-revamp`**.
-Pushing this dedicated repository does not deploy or change the live site.
-The files in `integration/agent-360/` are reference snapshots of the production
-landing Dockerfile, Nginx configuration, Compose definition and workflow. They
-contain no credentials and are not active deployment workflows in this repo.
+The `Dockerfile` builds the site with Node and serves `dist/` from nginx on port 82
+(`nginx.conf`: single-page fallback, `no-cache` pages, long-cached `/assets/`).
+`VITE_*` values are build arguments: Vite bakes them in, so each environment has its own image.
 
-To integrate reviewed changes into agent-360:
+| Workflow | Trigger | Image | Host |
+|---|---|---|---|
+| `qa_deployment_ui.yml` | push to `development` | `cliniq360/eigi-lp-qa` | `QA_EC2_HOST` |
+| `production_deployment_ui.yml` | manual, `main` only | `cliniq360/eigi-lp` | `EC2_HOST` |
 
-1. Copy marketing source into `frontend/landing_page/revamp/` and intake source
-   into `frontend/landing_page/registration/`, excluding `.env`, local data,
-   `node_modules` and `dist`.
-2. Build marketing assets with `VITE_ASSET_BASE=/revamp/` (the dedicated repo uses
-   `/` by default for local development). Preserve existing agent-360 public
-   routes and its landing deployment configuration.
-3. Run the frontend and intake checks, then the landing-only deployment workflow
-   from `landing-revamp`. Keep database secrets in the existing deployment secret
-   settings; do not copy them into this repository.
+Each builds and pushes in GitHub Actions, copies the compose file to
+`/home/ec2-user/eigi-lp-deploy` on the host, pulls the image, removes the old
+agent-360 `vaani-lp` container, starts `eigi-lp` on port 3000, checks it answers,
+and runs `docker image prune -af`. To roll back, re-run an earlier successful run.
+
+Secrets: `DOCKERHUB_USERNAME`, `DOCKERHUB_PASSWORD`, `EC2_SSH_KEY`, `QA_EC2_HOST`,
+`EC2_HOST`, `VITE_APP_QA_BASE_URL`, `VITE_APP_QA_STUDIO_BASE_URL`, `VITE_APP_BASE_URL`,
+`VITE_APP_STUDIO_BASE_URL`, and optionally `VITE_GA_QA_ID` / `VITE_GA_ID` (analytics stays off without them).
+
+Until production is cut over, eigi.ai is still served by agent-360's landing page.
 
 Earlier design history and archive tags remain intact.

@@ -33,7 +33,7 @@ export function Nav({ page = 'home' }: { page?: Page }) {
       <a className={styles.brand} href={page === 'home' ? '#top' : '/'} aria-label="eigi.ai home" style={{ ['--logo' as string]: `url(${logo})` }} />
 
       <div className={styles.actions}>
-        <a className={styles.hiring} href="/careers/" aria-label="We are hiring" aria-current={current('hiring')}><span>We are hiring</span></a>
+        <a className={styles.hiring} href="/careers/" aria-label="We are hiring" aria-current={current('careers')}><span>We are hiring</span></a>
         <a className={styles.studio} href={LINKS.fde} target="_blank" rel="noopener noreferrer">Engineers</a>
         <a className={styles.studio} href={LINKS.studio}>Studio</a>
         <a className={`btn ink ${styles.talk}`} href={TALK} target="_blank" rel="noopener noreferrer">Talk to Buddy</a>

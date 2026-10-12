@@ -23,7 +23,7 @@ export const LINKS = {
 }
 
 /** The pages a link can mark as current. */
-export type Page = 'home' | 'stories' | 'humans' | 'club' | 'hiring'
+export type Page = 'home' | 'stories' | 'humans' | 'singularity-club' | 'careers' | 'not-found'
 
 /** The site's map, shared by the menu and the footer so the two never drift apart. */
 export const SITE_NAV = {
@@ -40,8 +40,8 @@ export const SITE_NAV = {
   company: [
     { href: '/stories/', label: 'Success stories', page: 'stories' },
     { href: '/humans/', label: 'Humans at Eigi', page: 'humans' },
-    { href: '/careers/', label: 'We are hiring', page: 'hiring' },
-    { href: '/singularity-club/', label: 'Singularity Club', page: 'club' },
+    { href: '/careers/', label: 'We are hiring', page: 'careers' },
+    { href: '/singularity-club/', label: 'Singularity Club', page: 'singularity-club' },
   ] as { href: string; label: string; page: Page }[],
   /** served by the main eigi.ai site */
   legal: [
