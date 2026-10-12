@@ -71,12 +71,22 @@ Agent360 backend and its admin console, not here.
 
 ## Deployment
 
-`npm run build` writes static files to `dist/` for the domain root (`/assets/...`).
-Serve them from any static host with a single-page fallback: every path that is
-not a file returns `dist/index.html`, and the router picks the page. Build with
-`VITE_APP_BASE_URL` set to the Agent360 API for that environment.
+The `Dockerfile` builds the site with Node and serves `dist/` from nginx on port 82
+(`nginx.conf`: single-page fallback, `no-cache` pages, long-cached `/assets/`).
+`VITE_*` values are build arguments: Vite bakes them in, so each environment has its own image.
 
-The live site still deploys from `eigi-ai/agent-360`, branch `landing-revamp`;
-pushing this repository does not change eigi.ai.
+| Workflow | Trigger | Image | Host |
+|---|---|---|---|
+| `qa_deployment_ui.yml` | push to `development` | `cliniq360/eigi-lp-qa` | `QA_EC2_HOST` |
+| `production_deployment_ui.yml` | manual, `main` only | `cliniq360/eigi-lp` | `EC2_HOST` |
+
+Each builds and pushes in GitHub Actions, then on the host updates
+`/home/ec2-user/eigi-lp`, pulls the image, removes the old agent-360 `vaani-lp`
+container, starts `eigi-lp` on port 3000 and checks that it serves the page.
+Secrets: `DOCKERHUB_USERNAME`, `DOCKERHUB_PASSWORD`, `EC2_SSH_KEY`, `QA_EC2_HOST`,
+`EC2_HOST`, `VITE_APP_QA_BASE_URL`, `VITE_APP_QA_STUDIO_BASE_URL`, `VITE_APP_BASE_URL`,
+`VITE_APP_STUDIO_BASE_URL`.
+
+Until production is cut over, eigi.ai is still served by agent-360's landing page.
 
 Earlier design history and archive tags remain intact.

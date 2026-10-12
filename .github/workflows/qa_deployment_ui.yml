@@ -1,0 +1,83 @@
+name: QA Landing Page Deployment
+
+on:
+  push:
+    branches: [development]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qa-landing-page
+  cancel-in-progress: false
+
+env:
+  IMAGE_TAG: 1.${{ github.run_number }}.${{ github.run_attempt }}
+  COMPOSE_FILE: docker-compose-lp-qa.yml
+  BRANCH: development
+
+jobs:
+  Build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Log in to Docker Hub
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_PASSWORD: ${{ secrets.DOCKERHUB_PASSWORD }}
+        run: printf '%s' "$DOCKERHUB_PASSWORD" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+
+      - name: Build the image
+        env:
+          VITE_APP_BASE_URL: ${{ secrets.VITE_APP_QA_BASE_URL }}
+          VITE_APP_STUDIO_BASE_URL: ${{ secrets.VITE_APP_QA_STUDIO_BASE_URL }}
+        run: docker compose -f "$COMPOSE_FILE" build
+
+      - name: Push to Docker Hub
+        run: docker compose -f "$COMPOSE_FILE" push
+
+  Deploy:
+    runs-on: ubuntu-latest
+    needs: Build
+    steps:
+      - name: Replace the landing container on the QA host
+        env:
+          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+          EC2_HOST: ${{ secrets.QA_EC2_HOST }}
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_PASSWORD: ${{ secrets.DOCKERHUB_PASSWORD }}
+        run: |
+          set -euo pipefail
+          printf '%s\n' "$EC2_SSH_KEY" > "$RUNNER_TEMP/ec2.pem"
+          chmod 400 "$RUNNER_TEMP/ec2.pem"
+          # Values go over SSH stdin, never on the remote command line.
+          {
+            printf 'export DOCKERHUB_USERNAME=%q DOCKERHUB_PASSWORD=%q\n' "$DOCKERHUB_USERNAME" "$DOCKERHUB_PASSWORD"
+            printf 'export IMAGE_TAG=%q COMPOSE_FILE=%q BRANCH=%q\n' "$IMAGE_TAG" "$COMPOSE_FILE" "$BRANCH"
+            cat <<'REMOTE'
+          set -euo pipefail
+          [ -d /home/ec2-user/eigi-lp/.git ] || git clone git@github.com:eigi-ai/eigi-lp.git /home/ec2-user/eigi-lp
+          cd /home/ec2-user/eigi-lp
+          git fetch -p origin
+          git checkout "$BRANCH"
+          git reset --hard "origin/$BRANCH"
+          printf '%s' "$DOCKERHUB_PASSWORD" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+          docker-compose -f "$COMPOSE_FILE" pull
+          # The old agent-360 landing container holds port 3000; eigi-lp replaces it.
+          docker rm -f vaani-lp 2>/dev/null || true
+          docker-compose -f "$COMPOSE_FILE" up -d --no-build --remove-orphans
+          for attempt in $(seq 1 15); do
+            if curl --fail --silent http://127.0.0.1:3000/careers/ | grep -q 'AI teammates and the engineers'; then
+              echo "Landing page deployed: $IMAGE_TAG"
+              docker image prune -f
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs --tail 50 eigi-lp || true
+          echo "Landing page health check failed"
+          exit 1
+          REMOTE
+          } | ssh -o StrictHostKeyChecking=accept-new -i "$RUNNER_TEMP/ec2.pem" "ec2-user@${EC2_HOST}" bash -s
