@@ -69,24 +69,26 @@ Both forms call the Agent360 API at `VITE_APP_BASE_URL` (see `src/lib/api.ts`):
 Storage, deduplication, rate limits, admin review and exports live in the
 Agent360 backend and its admin console, not here.
 
-## Production integration
+## Deployment
 
-The live site still deploys from **`eigi-ai/agent-360`, branch `landing-revamp`**.
-Pushing this dedicated repository does not deploy or change the live site.
-The files in `integration/agent-360/` are reference snapshots of the production
-landing Dockerfile, Nginx configuration, Compose definition and workflow. They
-contain no credentials and are not active deployment workflows in this repo.
+The `Dockerfile` builds the site with Node and serves `dist/` from nginx on port 82
+(`nginx.conf`: single-page fallback, `no-cache` pages, long-cached `/assets/`).
+`VITE_*` values are build arguments: Vite bakes them in, so each environment has its own image.
 
-To integrate reviewed changes into agent-360:
+| Workflow | Trigger | Image | Host |
+|---|---|---|---|
+| `qa_deployment_ui.yml` | push to `development` | `cliniq360/eigi-lp-qa` | `QA_EC2_HOST` |
+| `production_deployment_ui.yml` | manual, `main` only | `cliniq360/eigi-lp` | `EC2_HOST` |
 
-1. Copy the source into `frontend/landing_page/revamp/`, excluding `.env`,
-   `node_modules` and `dist`. Remove the old `frontend/landing_page/registration/`
-   intake service once the Agent360 endpoints serve production.
-2. Build marketing assets with `VITE_ASSET_BASE=/revamp/` (the dedicated repo uses
-   `/` by default for local development). Preserve existing agent-360 public
-   routes and its landing deployment configuration.
-3. Run `npm run check`, then the landing-only deployment workflow from
-   `landing-revamp`. Nginx serves `revamp/index.html` for every marketing route
-   (see `integration/agent-360/nginx.conf`).
+Each builds and pushes in GitHub Actions, copies the compose file to
+`/home/ec2-user/eigi-lp-deploy` on the host, pulls the image, removes the old
+agent-360 `vaani-lp` container, starts `eigi-lp` on port 3000, checks it answers,
+and runs `docker image prune -af`. To roll back, re-run an earlier successful run.
+
+Secrets: `DOCKERHUB_USERNAME`, `DOCKERHUB_PASSWORD`, `EC2_SSH_KEY`, `QA_EC2_HOST`,
+`EC2_HOST`, `VITE_APP_QA_BASE_URL`, `VITE_APP_QA_STUDIO_BASE_URL`, `VITE_APP_BASE_URL`,
+`VITE_APP_STUDIO_BASE_URL`, and optionally `VITE_GA_QA_ID` / `VITE_GA_ID` (analytics stays off without them).
+
+Until production is cut over, eigi.ai is still served by agent-360's landing page.
 
 Earlier design history and archive tags remain intact.

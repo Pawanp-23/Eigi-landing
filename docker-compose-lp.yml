@@ -1,0 +1,14 @@
+# Production landing page. Built in GitHub Actions, pulled and started on the production host.
+services:
+  eigi-lp:
+    build:
+      context: .
+      args:
+        VITE_APP_BASE_URL: ${VITE_APP_BASE_URL:-}
+        VITE_APP_STUDIO_BASE_URL: ${VITE_APP_STUDIO_BASE_URL:-}
+        VITE_GA_ID: ${VITE_GA_ID:-}
+    image: ${IMAGE_NAME:-cliniq360/eigi-lp}:${IMAGE_TAG:?IMAGE_TAG is required}
+    container_name: eigi-lp
+    ports:
+      - "3000:82"
+    restart: unless-stopped
