@@ -81,10 +81,9 @@ The `Dockerfile` builds the site with Node and serves `dist/` from nginx on port
 | `production_deployment_ui.yml` | manual, `main` only | `cliniq360/eigi-lp` | `EC2_HOST` |
 
 Each builds and pushes in GitHub Actions, copies the compose file to
-`/home/ec2-user/eigi-lp-deploy` on the host, then runs `.github/deploy/replace-landing.sh`:
-pull the image, stop the old agent-360 `vaani-lp` container, start `eigi-lp` on port 3000,
-check it serves the new build, and roll back (previous `eigi-lp` tag, or restart
-`vaani-lp`) if it does not. Older image tags are removed after a good deploy.
+`/home/ec2-user/eigi-lp-deploy` on the host, pulls the image, removes the old
+agent-360 `vaani-lp` container, starts `eigi-lp` on port 3000, checks it answers,
+and runs `docker image prune -af`. To roll back, re-run an earlier successful run.
 
 Secrets: `DOCKERHUB_USERNAME`, `DOCKERHUB_PASSWORD`, `EC2_SSH_KEY`, `QA_EC2_HOST`,
 `EC2_HOST`, `VITE_APP_QA_BASE_URL`, `VITE_APP_QA_STUDIO_BASE_URL`, `VITE_APP_BASE_URL`,

@@ -46,24 +46,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Replace the landing container on the QA host
-        env:
-          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
-          EC2_HOST: ${{ secrets.QA_EC2_HOST }}
-          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
-          DOCKERHUB_PASSWORD: ${{ secrets.DOCKERHUB_PASSWORD }}
+      - name: Deploy to the QA host
         run: |
-          set -euo pipefail
-          printf '%s\n' "$EC2_SSH_KEY" > "$RUNNER_TEMP/ec2.pem"
-          chmod 400 "$RUNNER_TEMP/ec2.pem"
-          SSH_OPTS=(-o StrictHostKeyChecking=accept-new -i "$RUNNER_TEMP/ec2.pem")
-          DEPLOY_DIR=/home/ec2-user/eigi-lp-deploy
-          # Only the compose file is needed on the host; the image carries the site.
-          ssh "${SSH_OPTS[@]}" "ec2-user@${EC2_HOST}" "mkdir -p $DEPLOY_DIR"
-          scp "${SSH_OPTS[@]}" "$COMPOSE_FILE" "ec2-user@${EC2_HOST}:$DEPLOY_DIR/$COMPOSE_FILE"
-          # Values go over SSH stdin, never on the remote command line.
-          {
-            printf 'export DOCKERHUB_USERNAME=%q DOCKERHUB_PASSWORD=%q\n' "$DOCKERHUB_USERNAME" "$DOCKERHUB_PASSWORD"
-            printf 'export IMAGE_TAG=%q IMAGE_NAME=%q COMPOSE_FILE=%q DEPLOY_DIR=%q\n' "$IMAGE_TAG" "$IMAGE_NAME" "$COMPOSE_FILE" "$DEPLOY_DIR"
-            cat .github/deploy/replace-landing.sh
-          } | ssh "${SSH_OPTS[@]}" "ec2-user@${EC2_HOST}" bash -s
+          echo "${{ secrets.EC2_SSH_KEY }}" > ec2.pem && chmod 400 ec2.pem
+          ssh -o StrictHostKeyChecking=no -i ec2.pem ec2-user@${{ secrets.QA_EC2_HOST }} "mkdir -p /home/ec2-user/eigi-lp-deploy"
+          scp -o StrictHostKeyChecking=no -i ec2.pem ${{ env.COMPOSE_FILE }} ec2-user@${{ secrets.QA_EC2_HOST }}:/home/ec2-user/eigi-lp-deploy/
+          ssh -o StrictHostKeyChecking=no -i ec2.pem ec2-user@${{ secrets.QA_EC2_HOST }} << 'EOF'
+          set -e
+          cd /home/ec2-user/eigi-lp-deploy
+          echo "${{ secrets.DOCKERHUB_PASSWORD }}" | docker login -u "${{ secrets.DOCKERHUB_USERNAME }}" --password-stdin
+          export IMAGE_TAG=${{ env.IMAGE_TAG }}
+          docker-compose -p eigi-lp -f ${{ env.COMPOSE_FILE }} pull
+          # The old agent-360 landing container holds port 3000; eigi-lp replaces it.
+          docker rm -f vaani-lp || true
+          docker-compose -p eigi-lp -f ${{ env.COMPOSE_FILE }} up -d --no-build
+          # Fail the deploy if the site does not answer (retries while nginx starts).
+          curl --fail --silent --retry 10 --retry-connrefused --retry-delay 2 http://127.0.0.1:3000/ > /dev/null
+          docker image prune -af
+          echo "Deployed ${{ env.IMAGE_TAG }}"
+          EOF
