@@ -7,7 +7,7 @@ import styles from './TribeDeck.module.css'
 
 /** Every photo in assets/team, by file name without the extension (riya-sharma.webp -> riya-sharma). */
 const PHOTOS = Object.fromEntries(
-  Object.entries(import.meta.glob<string>('../assets/team/*.{webp,jpg,jpeg,png}', { eager: true, import: 'default' }))
+  Object.entries(import.meta.glob<string>('../../../assets/team/*.{webp,jpg,jpeg,png}', { eager: true, import: 'default' }))
     .map(([path, url]) => [path.split('/').pop()!.replace(/\.\w+$/, ''), url]),
 )
 const slug = (name: string) => name.toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-')

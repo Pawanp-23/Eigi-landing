@@ -11,6 +11,7 @@ const wasCollapsed = () => { try { return sessionStorage.getItem(KEY) === '1' } 
  */
 export function LaunchAnnouncement() {
   const [open, setOpen] = useState(() => !wasCollapsed())
+  const [atTop, setAtTop] = useState(true)   // the tab only shows at the top of the page, never over the content
   const fold = () => { setOpen(false); try { sessionStorage.setItem(KEY, '1') } catch { /* private mode: it still folds */ } }
 
   useEffect(() => {
@@ -21,7 +22,14 @@ export function LaunchAnnouncement() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [open])
 
-  return <div className={styles.launch}>
+  useEffect(() => {
+    const onScroll = () => setAtTop(t => { const now = window.scrollY < 80; return now === t ? t : now })
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  return <div className={styles.launch} data-away={!atTop && !open} aria-hidden={!atTop && !open ? true : undefined}>
     <button className={styles.tab} aria-expanded={open} aria-controls="launch-invitation" onClick={() => (open ? fold() : setOpen(true))}>
       <span className={styles.spark} aria-hidden="true">✦</span> Singularity starts here <span aria-hidden="true">{open ? '−' : '+'}</span>
     </button>

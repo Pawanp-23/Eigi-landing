@@ -7,7 +7,8 @@
 /* phones: one card under another, each one whole (no half-cards to swipe); a tap still turns a card over */
 @media (max-width: 680px) {
   .questions { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .card { min-height: 150px; }
+  .card { min-height: 0; }
+  .questions { gap: 10px; }
 }
 .questions li { perspective: 1000px; }
 

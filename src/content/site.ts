@@ -30,13 +30,13 @@ export const SITE_NAV = {
   /** the home page's chapters, in the order you scroll through them */
   explore: [
     { href: '#why', label: 'Why Eigi' },
-    { href: '#trap', label: 'The trap' },
-    { href: '#computer', label: 'The Eigi computer' },
-    { href: '#plate', label: 'Your plate' },
+    { href: '#trap', label: 'The trap', wide: true },
+    { href: '#computer', label: 'The Eigi computer', wide: true },
+    { href: '#plate', label: 'Your plate', wide: true },
     { href: '#gateway', label: 'What Eigi is' },
     { href: '#climb', label: 'Your sherpas' },
     { href: '#faq', label: 'Questions' },
-  ],
+  ] as { href: string; label: string; wide?: boolean }[],
   company: [
     { href: '/stories/', label: 'Success stories', page: 'stories' },
     { href: '/humans/', label: 'Humans at Eigi', page: 'humans' },

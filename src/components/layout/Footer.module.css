@@ -50,3 +50,11 @@
 .top:hover { background: var(--green); }
 
 @media (prefers-reduced-motion: reduce) { .whatsapp { transition: none; } }
+
+/* phones: Explore lives in the menu; Company, Get started and Legal in two columns; room for the Buddy dock */
+@media (max-width: 720px) {
+  .explore { display: none; }
+  .map { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 18px; }
+  .brand { grid-column: 1 / -1; }
+  .strip { padding-bottom: 92px; }
+}

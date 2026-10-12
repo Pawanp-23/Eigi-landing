@@ -3,6 +3,7 @@ import logo from '../../assets/brand/logo.png'
 import { buddy, LINKS, SITE_NAV, type Page } from '../../content/site.ts'
 import styles from './Nav.module.css'
 import { LaunchAnnouncement } from './LaunchAnnouncement.tsx'
+import { MobileDock } from './MobileDock.tsx'
 
 const TALK = buddy('I would like to meet my Eigi and hand over a first job.', 'nav')
 
@@ -44,7 +45,7 @@ export function Nav({ page = 'home' }: { page?: Page }) {
       <nav id="site-menu" className={styles.menu} data-open={open} aria-label="Site" onClick={e => { if ((e.target as Element).closest('a')) setOpen(false) }}>
         <div className={styles.group}>
           <p className={styles.groupName}>Explore Eigi</p>
-          <ol>{SITE_NAV.explore.map((s, i) => <li key={s.href}><a href={home + s.href}><span className={styles.num}>{String(i + 1).padStart(2, '0')}</span>{s.label}</a></li>)}</ol>
+          <ol>{SITE_NAV.explore.map((s, i) => <li key={s.href} data-wide-only={s.wide || undefined}><a href={home + s.href}><span className={styles.num}>{String(i + 1).padStart(2, '0')}</span>{s.label}</a></li>)}</ol>
         </div>
         <div className={styles.group}>
           <p className={styles.groupName}>Company</p>
@@ -64,6 +65,7 @@ export function Nav({ page = 'home' }: { page?: Page }) {
         </div>
       </nav>
       {page === 'home' && <LaunchAnnouncement />}
+      <MobileDock page={page} />
     </header>
   )
 }
