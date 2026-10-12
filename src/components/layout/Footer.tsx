@@ -31,7 +31,7 @@ export function Footer({ page = 'home' }: { page?: Page }) {
             <a className={styles.logo} href={page === 'home' ? '#top' : '/'} aria-label="eigi.ai home" style={{ ['--logo' as string]: `url(${logo})` }} />
             <p>AI teammates that do the real work, and a real engineer who sets them up and stays.</p>
           </div>
-          <div className={styles.group}>
+          <div className={`${styles.group} ${styles.explore}`}>
             <p className={styles.groupName}>Explore Eigi</p>
             <ul>{SITE_NAV.explore.map(s => <li key={s.href}><a href={home + s.href}>{s.label}</a></li>)}</ul>
           </div>

@@ -5,6 +5,7 @@
 @import '@fontsource/instrument-serif/400-italic.css';
 @import './tokens.css';
 @import './parallax.css';
+@import './phone.css';
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: var(--nav-h); }

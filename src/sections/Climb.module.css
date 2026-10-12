@@ -79,3 +79,22 @@
 /* the way out to the engineers' own site */
 .more { display: inline-block; margin-top: 14px; font: 600 15px var(--font-body); color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
 .more:hover { color: var(--green); }
+
+/* ---------- phones: a short path of camps instead of the pinned mountain ---------- */
+.path { display: none; }
+@media (max-width: 720px) {
+  .climb { display: none; }
+  .path { display: grid; gap: 0; margin-top: 8px; position: relative; }
+  .path::before { content: ''; position: absolute; left: 17px; top: 18px; bottom: 30px; border-left: 2px dashed var(--line-2); }
+  .path li { position: relative; display: grid; grid-template-columns: 36px 1fr; gap: 14px; padding-bottom: 22px; }
+  .pathNum {
+    position: relative; z-index: 1; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--paper); border: var(--ink-line); font: 600 12px var(--font-mono);
+  }
+  .path h3 { font: 600 19px/1.2 var(--font-display); letter-spacing: -0.02em; margin: 2px 0 6px; }
+  .path p { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+  .pathCamp { font: 500 11px var(--font-mono) !important; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red) !important; }
+  .path .output { display: inline-block; margin-top: 8px; font: 500 13px var(--font-body); color: var(--green); }
+  .pathSummit .pathNum { background: var(--ink); color: var(--yellow); }
+  .pathSummit h3 { font: 400 italic 22px/1.2 var(--font-serif); margin-top: 6px; }
+}
