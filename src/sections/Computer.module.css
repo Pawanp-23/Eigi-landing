@@ -39,8 +39,13 @@
 @media (max-width: 640px) { .menus { display: none; } .menubar { gap: 10px; font-size: 11.5px; } }
 
 .screen {
-  position: relative; height: clamp(380px, 40vw, 430px); overflow: hidden;
-  background: var(--dots) 0 0 / 18px 18px, var(--blue-t);
+  position: relative; height: clamp(420px, 50vw, 480px); overflow: hidden;
+  /* a soft wallpaper, like a real desktop */
+  background:
+    radial-gradient(120% 80% at 15% 10%, color-mix(in srgb, var(--blue-t) 90%, #fff) 0%, transparent 60%),
+    radial-gradient(90% 70% at 90% 90%, color-mix(in srgb, var(--yellow-t) 85%, #fff) 0%, transparent 60%),
+    radial-gradient(80% 60% at 85% 15%, color-mix(in srgb, var(--green-t) 80%, #fff) 0%, transparent 55%),
+    var(--blue-t);
 }
 /* phones: bezel, screen, dock and stand fit on one screen together */
 @media (max-width: 640px) { .screen { height: min(380px, calc(100svh - var(--nav-h) - 170px)); min-height: 320px; } }
@@ -48,24 +53,30 @@
 
 /* ---------- the app window ---------- */
 .window {
-  position: absolute; left: 50%; top: 20px; width: min(640px, calc(100% - 28px)); height: calc(100% - 124px);
+  position: absolute; left: 50%; top: 20px; width: min(640px, calc(100% - 28px)); height: auto; max-height: calc(100% - 112px);
   transform: translateX(-50%) translateY(40px) scale(0.55); opacity: 0; transform-origin: 50% 100%;
-  background: var(--paper); border-radius: 14px; border: var(--ink-line); box-shadow: var(--pop);
+  background: var(--paper); border-radius: 14px; border: var(--ink-line);
+  box-shadow: var(--pop), 0 24px 50px -24px rgba(23, 33, 31, 0.45);
   transition: transform 0.5s cubic-bezier(.2,1.15,.4,1), opacity 0.3s ease;
   display: flex; flex-direction: column; overflow: hidden;
 }
 .window[data-open='true'] { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
 .title {
-  display: flex; align-items: center; gap: 9px; padding: 9px 12px; border-bottom: 1px solid var(--line);
+  position: relative; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 9px 12px; border-bottom: 1px solid var(--line);
   font: 600 13px var(--font-body); background: linear-gradient(var(--paper), #fafaf8);
 }
-.lights { display: flex; gap: 6px; margin-right: 6px; }
+.lights { position: absolute; left: 12px; display: flex; gap: 6px; }
 .lights i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
 .lights i:nth-child(2) { background: #febc2e; }
 .lights i:nth-child(3) { background: #28c840; }
 .tileSm { width: 20px; height: 20px; border-radius: 6px; background: var(--app); display: grid; place-items: center; }
 .tileSm svg { width: 13px; height: 13px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
-.body { flex: 1; padding: 14px; overflow: hidden; font-size: 14px; display: flex; flex-direction: column; }
+.body {
+  flex: 1 1 auto; min-height: 0; padding: 14px; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; font-size: 14px; display: flex; flex-direction: column;
+  /* like a real app, a list that's longer than the window scrolls under a soft fade instead of being cut mid-row */
+  -webkit-mask: linear-gradient(#000 calc(100% - 22px), transparent); mask: linear-gradient(#000 calc(100% - 22px), transparent);
+}
+.body::-webkit-scrollbar { display: none; }
 .body > * { flex: 1; min-height: 0; }
 
 .in { opacity: 0; animation: rise 0.4s ease forwards; animation-delay: var(--d, 0ms); }
@@ -129,16 +140,28 @@
 .booked { background: var(--green-t) !important; color: var(--green); font-weight: 600; }
 @media (max-width: 560px) { .voice { grid-template-columns: minmax(0, 1fr); } .caller { grid-template-columns: auto 1fr; justify-items: start; text-align: left; } .wave { display: none; } .ring { width: 36px; height: 36px; margin: 0 6px 0 0; grid-row: span 2; } }
 
-/* board: a deal card slides from Lead to Meeting to Won */
-.board { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.board > div { border-radius: 12px; background: var(--snow); border: 1px dashed var(--line-2); padding: 10px; }
-.board span { font: 500 11.5px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+/* board: a kanban of deals; the moving deal walks from Lead to Meeting to Won */
+.board { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-content: start; --col-w: calc((100% - 20px) / 3); }
+.col { display: grid; align-content: start; gap: 8px; padding: 10px; min-height: 188px; border-radius: 12px; background: var(--snow); border: 1px solid var(--line); }
+.colHead { display: flex; align-items: center; gap: 7px; font: 600 11px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 2px; }
+.colHead i { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+.col[data-col='1'] .colHead i { background: var(--yellow); }
+.col[data-col='2'] .colHead i { background: var(--green); }
+.colHead em { margin-left: auto; font-style: normal; min-width: 20px; text-align: center; padding: 1px 6px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); color: var(--ink-2); }
+.card, .deal { display: grid; gap: 2px; padding: 9px 11px; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(23,33,31,.06); }
+.card b, .deal b { font: 600 12.5px/1.25 var(--font-body); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card span, .deal > span:not(.tag) { font: 500 12px var(--font-mono); color: var(--ink-3); }
+.dealSlot { background: transparent; box-shadow: none; border: 1.5px dashed var(--line-2); }
+.dealSlot > * { visibility: hidden; }
+/* the moving deal: sits in the first column's slot, then walks right */
 .deal {
-  position: absolute; top: 44px; left: 10px; width: calc((100% - 20px) / 3 - 20px);
-  padding: 10px 12px; border-radius: 10px; background: var(--paper); border: var(--ink-line); font-weight: 600; font-size: 13px;
-  box-shadow: var(--pop-sm);
-  animation: deal 2.4s cubic-bezier(.6,0,.3,1) 0.3s forwards;
+  position: absolute; top: 41px; left: 10px; width: calc(var(--col-w) - 20px); z-index: 2;
+  border: 1.5px solid var(--ink); box-shadow: var(--pop-sm);
+  animation: deal 3.2s cubic-bezier(.6,0,.3,1) 0.4s forwards;
 }
+/* floats on the card's corner, so it never changes the card's height */
+.tag { position: absolute; right: -6px; top: -10px; padding: 2px 8px; border-radius: 999px; font: 600 10px var(--font-body) !important; color: #fff !important; background: var(--ink); opacity: 0; animation: tagIn 0.3s ease 3.4s forwards; }
+@keyframes tagIn { to { opacity: 1; } }
 
 /* files */
 .files { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-content: start; }
@@ -194,7 +217,7 @@
 @keyframes fill { from { opacity: 0; background: var(--green-t); } to { opacity: 1; background: transparent; } }
 @keyframes type { to { width: 40ch; } }
 @keyframes caret { 50% { border-color: transparent; } }
-@keyframes deal { 40%, 55% { left: calc((100% - 20px) / 3 + 20px); } 100% { left: calc((100% - 20px) / 3 * 2 + 30px); background: var(--green-t); border-color: var(--green); } }
+@keyframes deal { 0%, 8% { left: 10px; } 42%, 58% { left: calc(var(--col-w) + 20px); } 100% { left: calc(var(--col-w) * 2 + 30px); background: var(--green-t); border-color: var(--green); } }
 @keyframes click { 50% { transform: scale(0.8); } }
 @keyframes pulse { 50% { opacity: 0.3; } }
 @keyframes ripple { from { transform: scale(1); opacity: 0.8; } to { transform: scale(1.8); opacity: 0; } }
@@ -202,7 +225,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .in, .type { opacity: 1; width: auto; }
-  .deal { left: calc((100% - 20px) / 3 * 2 + 30px); }
+  .deal { left: calc(var(--col-w) * 2 + 30px); background: var(--green-t); border-color: var(--green); }
+  .tag { opacity: 1; }
 }
 
 /* ---------- the pause: on wide screens the computer holds still while the scroll walks through the apps ---------- */
@@ -211,11 +235,185 @@
   /* the whole computer, bezel to stand, fills the screen at a desktop size: the display takes the height left
      after the menu, frame, stand and caption (--sh), and the width follows at a desktop ratio */
   .stage {
-    --sh: clamp(380px, calc(100svh - var(--nav-h) - 196px), 680px);
-    position: sticky; top: calc(var(--nav-h) + 14px);
+    --sh: clamp(360px, calc(100svh - var(--nav-h) - 226px), 660px);
+    position: sticky; top: calc(var(--nav-h) + 44px);   /* clear of the chapter strip and its tag */
   }
   .device { max-width: min(1240px, calc(var(--sh) * 1.78 + 28px)); }
   .screen { height: var(--sh); }
-  .window { width: min(900px, calc(100% - 48px)); top: 28px; height: calc(100% - 136px); }
+  .window { width: min(760px, calc(100% - 220px)); top: 26px; height: auto; max-height: calc(100% - 124px); }
   .caption { margin-top: 14px; max-width: min(1240px, calc(var(--sh) * 1.78 + 28px)); }
 }
+
+/* ---------- a real desktop: system icons, files on the desktop, a click ripple, a notification ---------- */
+.sys { display: inline-flex; align-items: center; gap: 10px; margin-left: 14px; }
+.sys svg { width: 15px; height: 15px; fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sys svg:nth-child(2) { width: 19px; }
+.sys .charge { fill: var(--green); stroke: none; }
+
+.desktop { position: absolute; z-index: 1; left: 18px; top: 18px; display: grid; gap: 14px; justify-items: center; width: 74px; }
+.desktop li { display: grid; justify-items: center; gap: 5px; font: 500 11px var(--font-body); color: var(--ink); text-align: center; text-shadow: 0 1px 0 rgba(255,255,255,.7); }
+.file { position: relative; width: 34px; height: 40px; border-radius: 4px 10px 4px 4px; background: var(--paper); border: 1.5px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+.file[data-kind='sheet'] { background: linear-gradient(var(--green) 0 0) 6px 12px / 20px 2px no-repeat, linear-gradient(var(--green) 0 0) 6px 18px / 20px 2px no-repeat, linear-gradient(var(--green) 0 0) 6px 24px / 20px 2px no-repeat, var(--green-t); }
+.file[data-kind='folder'] { width: 40px; height: 32px; margin-top: 8px; border-radius: 4px; background: var(--yellow); }
+.file[data-kind='folder']::before { content: ''; position: absolute; left: -1.5px; top: -8px; width: 16px; height: 8px; border-radius: 3px 3px 0 0; background: var(--yellow); border: 1.5px solid var(--ink); border-bottom: 0; }
+.file[data-kind='doc'] { background: linear-gradient(var(--blue) 0 0) 6px 12px / 20px 2px no-repeat, linear-gradient(var(--line-2) 0 0) 6px 18px / 20px 2px no-repeat, linear-gradient(var(--line-2) 0 0) 6px 24px / 14px 2px no-repeat, var(--paper); }
+
+.ripple { position: absolute; left: -9px; top: -9px; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--ink); opacity: 0; animation: ripple 0.55s ease-out; pointer-events: none; }
+
+.toast {
+  position: absolute; z-index: 5; right: 14px; top: 14px; display: flex; align-items: center; gap: 10px; width: min(300px, calc(100% - 28px));
+  padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.94); border: 1.5px solid var(--ink);
+  box-shadow: 0 16px 34px -16px rgba(23, 33, 31, 0.45); font-size: 13px; line-height: 1.35; color: var(--ink-2);
+  transform: translateX(calc(100% + 24px)); opacity: 0; transition: transform 0.5s cubic-bezier(.2,1.1,.3,1), opacity 0.3s ease;
+}
+.toast[data-shown='true'] { transform: none; opacity: 1; }
+.toast b { display: flex; justify-content: space-between; font: 600 13px var(--font-display); color: var(--ink); }
+.toast b i { font: 500 11px var(--font-body); font-style: normal; color: var(--ink-3); }
+.toast .tileSm { flex: none; width: 30px; height: 30px; border-radius: 8px; }
+.toast .tileSm svg { width: 17px; height: 17px; }
+
+/* smaller screens keep the desktop simple */
+/* the desktop icons only show when the screen has a column for them (decided by the screen's own width) */
+@media (max-width: 560px) { .toast { top: 10px; right: 10px; font-size: 12px; } .sys svg:nth-child(3) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; } .ripple { display: none; } }
+
+@media (max-width: 560px) { .col { padding: 7px; min-height: 160px; } .card, .deal { padding: 7px 8px; } .card b, .deal b { font-size: 11px; } .card span, .deal > span:not(.tag) { font-size: 10.5px; } .deal { top: 36px; left: 7px; width: calc(var(--col-w) - 14px); } }
+
+/* the window's footer: what the Eigi is doing, and the button it clicks when the job is done */
+.foot {
+  flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 9px 12px; border-top: 1px solid var(--line); background: #fafaf8; font: 500 12px var(--font-body); color: var(--ink-3);
+}
+.action {
+  flex: none; padding: 6px 14px; border-radius: 8px; background: var(--app); color: #fff; font: 600 12.5px var(--font-body);
+  border: 1.5px solid color-mix(in srgb, var(--app) 70%, #000); box-shadow: 0 1px 0 rgba(0,0,0,.15);
+  transition: transform 0.12s ease, background 0.25s ease, box-shadow 0.12s ease;
+}
+.action[data-done='true'] { background: var(--green); border-color: color-mix(in srgb, var(--green) 70%, #000); animation: press 0.25s ease; }
+@keyframes press { 40% { transform: scale(0.94); box-shadow: none; } }
+@media (max-width: 560px) { .foot { padding: 7px 10px; font-size: 11px; } .action { padding: 5px 10px; font-size: 11.5px; } }
+
+/* the screen sizes its own layout: with room, the window sits between the desktop icons and the notification
+   column, so they never overlap; without room, no floating notification (the menu bar says Done instead) */
+.screen { container-type: inline-size; }
+@container (min-width: 960px) {
+  .window, .window[data-open='true'] { left: 112px; width: calc(100% - 112px - 336px); }
+  .window { transform: translateY(40px) scale(0.55); }
+  .window[data-open='true'] { transform: none; }
+}
+@container (max-width: 959px) { .toast { display: none; } }
+
+/* =====================================================================================================
+   A real machine, not a drawing: slim bezel, aluminium stand, frosted menu bar and dock, app windows with
+   real chrome and shadows, real app type. (These rules come last, so they refine everything above.)
+   ===================================================================================================== */
+.bezel {
+  padding: 12px; border: 0; border-radius: 22px; background: linear-gradient(#1d2023, #121416);
+  box-shadow: inset 0 0 0 1px #2d3135, 0 2px 0 #3a3e42, 0 40px 70px -34px rgba(18, 22, 24, 0.55), 0 12px 24px -16px rgba(18, 22, 24, 0.35);
+}
+.camera { top: 4px; background: #2b2f33; box-shadow: inset 0 0 1px #6c8; }
+.display { border-radius: 9px; }
+.neck {
+  width: 130px; height: 50px; border: 0;
+  background: linear-gradient(90deg, #b9bdc0, #e9ebec 30%, #f4f5f6 50%, #e3e5e7 70%, #b5b9bc);
+  clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%);
+}
+.base {
+  width: 300px; height: 13px; border: 0; border-radius: 4px 4px 12px 12px;
+  background: linear-gradient(#f2f3f4, #c9cdd0); box-shadow: 0 10px 18px -8px rgba(18, 22, 24, 0.45);
+}
+
+/* the menu bar: frosted, small, system type */
+.menubar {
+  padding: 5px 14px; gap: 16px; border-bottom: 0; background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4);
+  font: 500 12px var(--font-body); color: #1d1d1f; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+}
+.menubar b { font-weight: 700; }
+.menus { color: #1d1d1f; }
+.status::before { width: 6px; height: 6px; }
+.sys svg { stroke: #1d1d1f; stroke-width: 1.8; }
+
+/* the windows: real chrome, real shadow, big */
+.window {
+  border: 0; border-radius: 11px;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.22), 0 1px 1px rgba(0, 0, 0, 0.06), 0 22px 56px -14px rgba(16, 24, 32, 0.42);
+  transition: transform 0.45s cubic-bezier(.2,.9,.25,1), opacity 0.25s ease;
+}
+.title {
+  padding: 8px 12px; gap: 7px; border-bottom: 1px solid #d9d9d9; background: linear-gradient(#f7f7f7, #ececec);
+  font: 600 12.5px var(--font-body); color: #3c3c3c;
+}
+.lights { left: 13px; gap: 8px; }
+.lights i { width: 12px; height: 12px; box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.18); }
+.tileSm { width: 18px; height: 18px; border-radius: 5px; }
+.tileSm svg { width: 11px; height: 11px; }
+.body { padding: 14px 16px; font: 400 13px var(--font-body); color: #1d1d1f; }
+.foot { padding: 8px 14px; background: #f5f5f5; border-top: 1px solid #e2e2e2; font: 500 11.5px var(--font-body); color: #6e6e73; }
+.action {
+  padding: 5px 14px; border: 0; border-radius: 6px; font: 600 12.5px var(--font-body);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 1px 2px rgba(0, 0, 0, 0.22);
+}
+.action[data-done='true'] { border: 0; }
+
+/* app content in real app type (no comic mono) */
+.url { padding: 7px 12px; border-radius: 8px; background: #f2f2f4; border: 1px solid #e3e3e6; font: 400 12.5px var(--font-body); }
+.browser li { border-radius: 8px; background: #f7f7f8; padding: 8px 12px; }
+.browser li b { font-weight: 600; }
+.sheet { border-radius: 6px; border-color: #e2e2e2; font: 400 12.5px var(--font-body); }
+.sheet span { padding: 8px 11px; border-color: #ececec; }
+.sheet .th { background: #f4f6f4; color: #3c3c3c; font-weight: 600; }
+.files p { font: 400 12.5px var(--font-body); background: #f7f7f8; border-radius: 8px; }
+.col { background: #f6f6f7; border-color: #e7e7ea; }
+.colHead { font: 600 11px var(--font-body); letter-spacing: 0.04em; }
+.card span, .deal > span:not(.tag) { font: 500 12px var(--font-body); }
+.deal { border: 1px solid rgba(0, 0, 0, 0.14); box-shadow: 0 8px 18px -8px rgba(16, 24, 32, 0.35); }
+
+/* the dock: frosted glass, glossy app icons */
+.dock {
+  gap: 6px; padding: 6px 8px; border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 18px;
+  background: rgba(255, 255, 255, 0.42); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow: 0 12px 30px -12px rgba(16, 24, 32, 0.4);
+}
+.tile {
+  border: 0; border-radius: 12px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--app) 72%, #fff) 0%, var(--app) 55%, color-mix(in srgb, var(--app) 85%, #000) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 5px rgba(0, 0, 0, 0.22);
+}
+.dock button[aria-pressed='true']::after { background: rgba(29, 29, 31, 0.7); }
+.label { border-radius: 6px; background: rgba(40, 40, 42, 0.86); font-weight: 500; }
+
+/* desktop icons: real files and a real folder, white labels on the wallpaper */
+.file { border: 0; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18); }
+.file[data-kind='folder'] { background: linear-gradient(#7cc4f5, #4aa6e8); border-radius: 5px; }
+.file[data-kind='folder']::before { background: #58acea; border: 0; left: 0; top: -6px; height: 7px; }
+.desktop li { color: #1d1d1f; font-weight: 500; text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8); }
+
+/* the cursor: the real arrow */
+.cursor svg { width: 20px; height: 20px; fill: #111; stroke: #fff; stroke-width: 1.6; }
+.cursor span { font-weight: 600; background: #111; }
+.ripple { border-color: rgba(17, 17, 17, 0.55); }
+
+/* the notification: frosted, bottom right, beside the dock (Windows-style), so it never covers a window */
+.toast {
+  top: auto; bottom: 16px; right: 16px; width: min(300px, calc((100% - 520px) / 2 - 24px));
+  border: 0; border-radius: 14px; background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12), 0 14px 34px -12px rgba(16, 24, 32, 0.4);
+  transform: translateY(calc(100% + 24px));
+}
+.toast[data-shown='true'] { transform: none; }
+
+/* big windows: from the desktop icons to the right edge, ending just above the dock */
+@container (min-width: 960px) {
+  .window, .window[data-open='true'] { left: 104px; width: calc(100% - 104px - 26px); top: 20px; max-height: calc(100% - 118px); }
+}
+@container (max-width: 959px) {
+  .window, .window[data-open='true'] { width: calc(100% - 28px); top: 16px; max-height: calc(100% - 110px); }
+}
+@media (max-width: 640px) { .bezel { padding: 7px; border-radius: 16px; } .neck { width: 80px; height: 30px; } .base { width: 170px; height: 9px; } }
+
+@container (max-width: 959px) { .desktop { display: none; } }
+/* on the button, the cursor's name tag steps aside so it never covers the button's label */
+.cursor span { transition: opacity 0.2s ease; }
+.cursor[data-at='button'] span { opacity: 0; }

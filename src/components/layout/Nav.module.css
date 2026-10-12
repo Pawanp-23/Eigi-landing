@@ -77,3 +77,10 @@
 }
 @media (max-width: 380px) { .brand { width: 70px; } .talk { padding: 9px 10px; font-size: 12px; } }
 @media (prefers-reduced-motion: reduce) { .menu, .bars i { transition: none; } }
+
+/* phones: the bar is the logo and the menu; Talk to Buddy is in the dock under the thumb */
+@media (max-width: 720px) {
+  .hiring, .talk { display: none; }
+  .toggle { padding: 10px 16px; font-size: 13px; gap: 9px; }
+  .menu { max-height: calc(100svh - var(--nav-h) - 24px); overflow-y: auto; }
+}

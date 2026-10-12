@@ -19,3 +19,6 @@
   100% { opacity: 0; transform: translateY(-4px); }
 }
 @media (prefers-reduced-motion: reduce) { .tag { animation: none; opacity: 0; } }
+
+/* phones: one bar on top, so the chapter strip stays on wide screens */
+@media (max-width: 720px) { .bar { display: none; } }

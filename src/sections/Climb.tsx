@@ -135,6 +135,15 @@ export function Climb() {
             </div>
           </div>
         </div>
+
+        {/* phones: the four camps as a short path, instead of the pinned mountain */}
+        <ol className={styles.path}>
+          {CLIMB.camps.map((c, i) => <li key={c.name}>
+            <span className={styles.pathNum}>{String(i + 1).padStart(2, '0')}</span>
+            <div><p className={styles.pathCamp}>{c.name}</p><h3>{c.title}</h3><p>{c.body}</p><span className={styles.output}>↳ {c.output}</span></div>
+          </li>)}
+          <li className={styles.pathSummit}><span className={styles.pathNum}>▲</span><div><h3>“How did we work without this?”</h3></div></li>
+        </ol>
       </div>
     </section>
   )
