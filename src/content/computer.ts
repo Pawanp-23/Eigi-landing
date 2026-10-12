@@ -15,7 +15,7 @@ export const COMPUTER = {
     { kind: 'slack', name: 'Slack', color: '#611f69', job: 'Answered the team in #ops', items: ['Sam: did anyone confirm tomorrow’s bookings?', 'Eigi: Done. 14 confirmed, 2 slots offered to the waitlist.', 'Sam: legend 🙌'] },
     { kind: 'whatsapp', name: 'WhatsApp', color: '#25a244', job: 'Replied to a customer on WhatsApp', items: ['Priya: Hi! Has my order shipped yet?', 'Eigi: Yes, it left this morning. Here’s your tracking link 📦', 'Priya: Amazing, thank you!'] },
     { kind: 'voice', name: 'Voice', color: 'var(--yellow)', job: 'Took a call and rebooked it', items: ['Caller: Hi, can I move my appointment to Friday?', 'Eigi: Of course. Friday at 3:00 or 4:30?', 'Caller: 4:30, please.', 'Booked for Friday 4:30. Calendar updated.'] },
-    { kind: 'board', name: 'CRM', color: 'var(--ink)', job: 'Moved 3 deals forward', items: ['Lead', 'Meeting', 'Won', 'Riverside Dental'] },
+    { kind: 'board', name: 'CRM', color: 'var(--ink)', job: 'Moved 3 deals forward', items: ['Lead', 'Meeting', 'Won', 'Riverside Dental · $1,800', 'Bright Bay Dentistry · $1,200', 'Eastside Family · $950', 'Lamar Dental · $900', 'Smile Studio · $2,400'] },
     { kind: 'files', name: 'Files', color: 'var(--ink-2)', job: 'Filed 6 invoices, flagged 1', items: ['inv_1042.pdf', 'inv_1043.pdf', 'inv_1044.pdf', 'inv_1045.pdf', 'inv_1046.pdf', 'inv_1047.pdf'] },
   ] as { kind: AppKind; name: string; color: string; job: string; items: string[] }[],
   approval: 'Anything with your name or money on it waits for your tap.',
