@@ -11,7 +11,7 @@ import {
 // A live view of a forward-deployed engagement: the engineers move through
 // Embed → Connect → Build → Evaluate → Deploy while the work in each stage
 // fills in, data flows along the timeline, and a log narrates each step.
-// The content is illustrative. Styles: theme/eigi-engagement.css.
+// Styles: theme/eigi-engagement.css.
 
 const stages = [
   {
@@ -247,7 +247,6 @@ export function Engagement({ still }: { still: boolean }) {
       <div className="e-eng-head">
         <span className="e-eng-title">
           <i aria-hidden="true" /> FDE engagement · live view
-          <small>Illustrative</small>
         </span>
         <span
           className="e-eng-status"

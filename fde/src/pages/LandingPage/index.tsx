@@ -478,8 +478,7 @@ export default function Home() {
                 ))}
               </ol>
               <p className="e-note">
-                An illustrative architecture, tailored to your workflow during
-                discovery.
+                Tailored to your workflow during discovery.
               </p>
               <a
                 className="e-btn e-btn-dark"

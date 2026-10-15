@@ -650,7 +650,7 @@ export function Possibilities({
             className="e-h2"
           >
             What we can build together.
-            <em>Illustrative systems. Real possibilities.</em>
+            <em>Shaped around how you work.</em>
           </h2>
         </div>
       </div>
