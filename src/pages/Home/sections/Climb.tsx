@@ -78,7 +78,7 @@ export function Climb() {
           <div>
             <p className="lede">{CLIMB.lede}</p>
             <ul className={styles.principles}>{CLIMB.principles.map(p => <li key={p}>{p}</li>)}</ul>
-            <a className={styles.more} href={LINKS.fde} target="_blank" rel="noopener noreferrer">{CLIMB.more} ↗</a>
+            <a className={styles.more} href={LINKS.fde}>{CLIMB.more} →</a>
           </div>
         </div>
 

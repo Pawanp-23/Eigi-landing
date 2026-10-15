@@ -34,7 +34,7 @@ export function Nav({ page = 'home' }: { page?: Page }) {
 
       <div className={styles.actions}>
         <a className={styles.hiring} href="/careers/" aria-label="We are hiring" aria-current={current('careers')}><span>We are hiring</span></a>
-        <a className={styles.studio} href={LINKS.fde} target="_blank" rel="noopener noreferrer">Engineers</a>
+        <a className={styles.studio} href={LINKS.fde}>Engineers</a>
         <a className={styles.studio} href={LINKS.studio}>Studio</a>
         <a className={`btn ink ${styles.talk}`} href={TALK} target="_blank" rel="noopener noreferrer">Talk to Buddy</a>
         <button ref={toggle} type="button" className={styles.toggle} aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(o => !o)}>
@@ -51,7 +51,7 @@ export function Nav({ page = 'home' }: { page?: Page }) {
           <p className={styles.groupName}>Company</p>
           <ul>
             {SITE_NAV.company.map(c => <li key={c.href}><a href={c.href} aria-current={current(c.page)}>{c.label}</a></li>)}
-            <li><a href={LINKS.fde} target="_blank" rel="noopener noreferrer">Our engineers (FDE) ↗</a></li>
+            <li><a href={LINKS.fde}>Our engineers (FDE)</a></li>
           </ul>
         </div>
         <div className={`${styles.group} ${styles.start}`}>
