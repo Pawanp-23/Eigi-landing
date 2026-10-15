@@ -1,0 +1,385 @@
+/* Eigi FDE — "The FDE machine" (sections/EigiSections/machine.tsx).
+   Four stations above a conveyor belt. `--p` (0 → 1) is how far the line
+   has run: it moves the package, slides the belt and spins the rollers.
+   Each station is idle, busy (package inside) or done. */
+
+.mc-line {
+  position: relative;
+}
+
+/* ------------------------------------------------------------ stations */
+
+.mc-stations {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 44px 0 0;
+  list-style: none;
+}
+
+.mc-station {
+  position: relative;
+  padding: 18px 18px 22px;
+  border: 2px solid var(--e-edge);
+  border-radius: var(--e-radius);
+  background: var(--e-paper);
+  box-shadow: var(--e-pop);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.mc-station[data-state='idle'] {
+  opacity: 0.7;
+}
+
+.mc-station[data-state='busy'] {
+  box-shadow: var(--e-pop-lg);
+  transform: translateY(-4px);
+}
+
+/* The operator standing on top of each station */
+.mc-operator {
+  position: absolute;
+  top: -46px;
+  right: 18px;
+  width: 42px;
+}
+
+.mc-operator .mz-svg {
+  width: 42px;
+}
+
+.mc-station[data-state='busy'] .mc-operator {
+  animation: mc-work 0.5s ease-in-out infinite alternate;
+}
+
+.mc-station[data-state='busy'] .mc-operator .mz-arm-r {
+  animation: mz-wave 0.4s ease-in-out infinite alternate;
+}
+
+.mc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mc-no {
+  font-family: var(--e-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--e-ink-3);
+}
+
+/* Status lamp: grey idle, pulsing red at work, solid ink when done */
+.mc-lamp {
+  width: 11px;
+  height: 11px;
+  border: 1.6px solid var(--e-ink);
+  border-radius: 50%;
+  background: var(--e-line-2);
+  color: var(--e-red);
+  transition: background 0.25s ease;
+}
+
+.mc-station[data-state='busy'] .mc-lamp {
+  background: var(--e-red);
+  animation: e-pulse 1.2s ease-out infinite;
+}
+
+.mc-station[data-state='done'] .mc-lamp {
+  background: var(--e-ink);
+}
+
+.mc-station[data-state='busy'] .mc-no {
+  color: var(--e-red);
+}
+
+.e-page .mc-station h3 {
+  margin-top: 14px;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+}
+
+.e-page .mc-station > p {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--e-ink-2);
+}
+
+.mc-station ul {
+  display: grid;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each task lights its LED as the package works through the station */
+.mc-station li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 0;
+  border-top: 1px dashed var(--e-line-2);
+  font-size: 13.5px;
+  color: var(--e-ink-3);
+  transition: color 0.25s ease;
+}
+
+.mc-station li::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: 1.4px solid var(--e-line-2);
+  border-radius: 50%;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.mc-station li[data-on] {
+  color: var(--e-ink);
+}
+
+.mc-station li[data-on]::before {
+  border-color: var(--e-ink);
+  background: var(--e-ink);
+}
+
+.mc-station[data-state='busy'] li[data-on]:last-of-type::before,
+.mc-station[data-state='busy'] li[data-on]:has(+ li:not([data-on]))::before {
+  border-color: var(--e-red);
+  background: var(--e-red);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--e-red) 22%, transparent);
+}
+
+/* Chute from each station down to the belt */
+.mc-chute {
+  position: absolute;
+  left: 50%;
+  bottom: -16px;
+  width: 26px;
+  height: 14px;
+  border: 2px solid var(--e-edge);
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+  background: var(--e-paper);
+  transform: translateX(-50%);
+}
+
+/* ---------------------------------------------------------------- belt */
+
+.mc-belt {
+  position: relative;
+  height: 96px;
+  margin-top: 22px;
+}
+
+.mc-surface {
+  position: absolute;
+  top: 22px;
+  left: 0;
+  right: 0;
+  height: 22px;
+  border: 2px solid var(--e-ink);
+  border-radius: 12px;
+  background: repeating-linear-gradient(
+    115deg,
+    var(--e-paper) 0 14px,
+    var(--e-line) 14px 22px
+  );
+  background-position: calc(var(--p, 0) * 640px) 0;
+}
+
+.mc-rollers {
+  position: absolute;
+  top: 48px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.mc-rollers i {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--e-ink);
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--e-ink), var(--e-ink)) center / 2px 100% no-repeat,
+    var(--e-paper);
+  transform: rotate(calc(var(--p, 0) * 1440deg));
+}
+
+/* The package riding the belt */
+.mc-package {
+  position: absolute;
+  top: -6px;
+  left: calc((100% - 132px) * var(--p, 0));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 132px;
+  padding: 7px 10px;
+  border: 2px solid var(--e-ink);
+  border-radius: 10px;
+  background: var(--e-yellow-t);
+  box-shadow: var(--e-pop-sm);
+  font-family: var(--e-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #141414;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.mc-line[data-shipped] .mc-package {
+  background: var(--e-ink);
+  color: var(--e-snow);
+}
+
+/* At the end of the line */
+.mc-out {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--e-ink);
+  color: var(--e-snow);
+  font-family: var(--e-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(6px) scale(0.9);
+  transition:
+    opacity 0.3s ease,
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mc-out i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--e-red);
+  animation: e-blink 1.2s steps(1) infinite;
+}
+
+.mc-line[data-shipped] .mc-out {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes mc-work {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-5px);
+  }
+}
+
+/* ------------------------------------------------- tablets and phones */
+
+@media (max-width: 1020px) {
+  .mc-stations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 58px;
+  }
+
+  .mc-chute {
+    display: none;
+  }
+}
+
+/* Phones: the belt runs down the left side; stations stack beside it. */
+@media (max-width: 640px) {
+  .mc-line {
+    padding: 0 0 44px 52px;
+  }
+
+  .mc-stations {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 16px;
+    padding-top: 0;
+  }
+
+  .mc-operator {
+    top: 12px;
+    right: 14px;
+    width: 34px;
+  }
+
+  .mc-operator .mz-svg {
+    width: 34px;
+  }
+
+  .mc-head {
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  .mc-belt {
+    position: absolute;
+    top: 0;
+    bottom: 44px;
+    left: 0;
+    width: 40px;
+    height: auto;
+    margin: 0;
+  }
+
+  .mc-surface {
+    top: 0;
+    bottom: 0;
+    left: 9px;
+    right: auto;
+    width: 22px;
+    height: auto;
+    background: repeating-linear-gradient(
+      25deg,
+      var(--e-paper) 0 14px,
+      var(--e-line) 14px 22px
+    );
+    background-position: 0 calc(var(--p, 0) * 640px);
+  }
+
+  .mc-rollers {
+    display: none;
+  }
+
+  .mc-package {
+    top: calc((100% - 44px) * var(--p, 0));
+    left: 0;
+    width: 40px;
+    height: 44px;
+    padding: 0;
+  }
+
+  .mc-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .mc-out {
+    left: 0;
+    right: auto;
+    bottom: 0;
+  }
+}

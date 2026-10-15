@@ -1,0 +1,555 @@
+/* Eigi FDE — hero "FDE engagement · live view"
+   (sections/EigiSections/engagement.tsx). Stage state lives in
+   `data-state` (done / active / next); timings come from `--stage`. */
+
+@keyframes e-packet {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  12%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+.e-eng {
+  overflow: hidden;
+}
+
+/* Header */
+
+.e-eng-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding: 14px 20px;
+  border-bottom: 1.5px solid var(--e-line);
+  font-family: var(--e-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--e-ink-3);
+}
+
+.e-eng-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.e-eng-title > i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--e-red);
+  color: var(--e-red);
+  animation: e-pulse 2.2s ease-out infinite;
+}
+
+.e-eng-title small {
+  margin-left: 4px;
+  padding: 2px 7px;
+  border: 1.2px solid var(--e-line-2);
+  border-radius: 6px;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+}
+
+.e-eng-status strong {
+  color: var(--e-ink);
+}
+
+.e-eng-status b {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--e-ink);
+  color: var(--e-snow);
+}
+
+/* Timeline rail with nodes, data packets, and the engineers */
+
+.e-eng-track {
+  position: relative;
+  height: 86px;
+  padding: 0 20px;
+}
+
+.e-eng-crew {
+  position: absolute;
+  top: 12px;
+  left: var(--at);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 11px 4px 5px;
+  border: 1.6px solid var(--e-ink);
+  border-radius: 999px;
+  background: var(--e-paper);
+  box-shadow: var(--e-pop-sm);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  transition: left 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.e-eng-avatars {
+  display: inline-flex;
+}
+
+.e-eng-avatars svg {
+  box-sizing: content-box;
+  padding: 3px;
+  border: 1.4px solid var(--e-paper);
+  border-radius: 50%;
+  background: var(--e-ink);
+  color: var(--e-snow);
+}
+
+.e-eng-avatars svg + svg {
+  margin-left: -7px;
+}
+
+.e-eng-rail {
+  position: absolute;
+  top: 62px;
+  left: calc(20px + (100% - 40px) * 0.1);
+  right: calc(20px + (100% - 40px) * 0.1);
+  height: 2px;
+  background: var(--e-line-2);
+}
+
+.e-eng-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--f, 0) * 100%);
+  background: var(--e-ink);
+  transition: width 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.e-eng-fill i {
+  position: absolute;
+  top: -2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--e-red);
+  animation: e-packet 2.1s linear infinite;
+  animation-delay: calc(var(--k) * -0.7s);
+}
+
+.e-eng-nodes {
+  position: absolute;
+  top: 48px;
+  left: 20px;
+  right: 20px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.e-eng-nodes li {
+  display: grid;
+  place-items: center;
+}
+
+.e-eng-nodes span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--e-line-2);
+  border-radius: 50%;
+  background: var(--e-paper);
+  font-family: var(--e-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--e-ink-3);
+  transition:
+    background 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.e-eng-nodes [data-state='active'] span {
+  border-color: var(--e-ink);
+  color: var(--e-red);
+  transform: scale(1.12);
+  animation: e-pulse 1.8s ease-out infinite;
+}
+
+.e-eng-nodes [data-state='done'] span {
+  border-color: var(--e-ink);
+  background: var(--e-ink);
+  color: var(--e-snow);
+}
+
+/* Stage columns */
+
+.e-eng-cols {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  padding: 4px 20px 20px;
+}
+
+.e-eng-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 196px;
+  padding: 14px 14px 18px;
+  overflow: hidden;
+  border: 1.6px solid var(--e-line-2);
+  border-radius: 14px;
+  background: var(--e-paper);
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s ease,
+    opacity 0.35s ease;
+}
+
+.e-eng-col[data-state='next'] {
+  opacity: 0.5;
+}
+
+.e-eng-col[data-state='active'] {
+  border-color: var(--e-ink);
+  box-shadow: var(--e-pop);
+  transform: translateY(-3px);
+}
+
+.e-eng-col header {
+  display: grid;
+  gap: 2px;
+}
+
+.e-eng-n {
+  font-family: var(--e-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--e-ink-3);
+}
+
+.e-eng-col[data-state='active'] .e-eng-n {
+  color: var(--e-red);
+}
+
+.e-page .e-eng-col h3 {
+  font-size: 19px;
+  letter-spacing: -0.025em;
+}
+
+.e-page .e-eng-col p {
+  font-size: 13px;
+  color: var(--e-ink-3);
+}
+
+/* Stage time remaining */
+.e-eng-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--e-line);
+}
+
+.e-eng-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--e-red);
+  transform-origin: left;
+  animation: e-fill var(--stage) linear both;
+}
+
+/* Work items fill in one after another while a stage is active. */
+.e-eng-item {
+  opacity: 0.28;
+  transform: translateY(4px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+  transition-delay: calc(var(--i, 0) * 520ms + 200ms);
+}
+
+.e-eng-col:not([data-state='next']) .e-eng-item {
+  opacity: 1;
+  transform: none;
+}
+
+.e-eng-col[data-state='done'] .e-eng-item {
+  transition-delay: 0s;
+}
+
+.e-eng-tick {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1.4px solid var(--e-line-2);
+  border-radius: 5px;
+  color: transparent;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+  transition-delay: inherit;
+}
+
+.e-eng-col:not([data-state='next']) .e-eng-tick {
+  border-color: var(--e-ink);
+  background: var(--e-ink);
+  color: var(--e-snow);
+}
+
+.e-eng-list,
+.e-eng-sources,
+.e-eng-flow,
+.e-eng-evals {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.e-eng-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.e-eng-sources {
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.e-eng-sources li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 7px;
+  border: 1.4px solid var(--e-line-2);
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+.e-eng-sources .e-eng-tick {
+  width: 13px;
+  height: 13px;
+  margin-left: auto;
+  border-radius: 50%;
+}
+
+.e-eng-flow {
+  position: relative;
+  gap: 10px;
+}
+
+.e-eng-flow::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 12px;
+  bottom: 12px;
+  border-left: 1.6px dashed var(--e-line-2);
+}
+
+.e-eng-flow li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.e-eng-flow b {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border: 1.6px solid var(--e-ink);
+  border-radius: 7px;
+  background: var(--e-paper);
+  font-family: var(--e-mono);
+  font-size: 10.5px;
+}
+
+.e-eng-flow li:last-child b {
+  background: var(--e-ink);
+  color: var(--e-snow);
+}
+
+.e-eng-evals {
+  gap: 10px;
+}
+
+.e-eng-evals span {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+}
+
+.e-eng-evals b {
+  font-family: var(--e-mono);
+  font-size: 11.5px;
+}
+
+.e-eng-evals i {
+  display: block;
+  height: 5px;
+  margin-top: 5px;
+  border-radius: 5px;
+  background: linear-gradient(var(--e-ink), var(--e-ink)) 0 0 / 0% 100%
+    no-repeat var(--e-line);
+  transition: background-size 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: inherit;
+}
+
+.e-eng-col:not([data-state='next']) .e-eng-evals i {
+  background-size: var(--v) 100%;
+}
+
+.e-eng-deploy {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.e-eng-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--e-ink);
+  color: var(--e-snow);
+  font-family: var(--e-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.e-eng-live i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--e-red);
+  animation: e-blink 1.2s steps(1) infinite;
+}
+
+.e-eng-spark {
+  width: 100%;
+  height: 40px;
+}
+
+.e-eng-spark path {
+  fill: none;
+  stroke: var(--e-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.6s ease 0.5s;
+}
+
+.e-eng-col:not([data-state='next']) .e-eng-spark path {
+  stroke-dashoffset: 0;
+}
+
+.e-eng-note {
+  font-size: 12px;
+  color: var(--e-ink-2);
+}
+
+/* Log line: always a black strip, like a terminal */
+
+.e-eng-log {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 12px 20px;
+  background: #0a0a0a;
+  color: #e8e8e8;
+  font-family: var(--e-mono);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.e-eng-prompt {
+  color: var(--e-red);
+  font-weight: 700;
+}
+
+.e-eng-log-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.e-eng-log .e-caret {
+  flex: none;
+  background: #e8e8e8;
+}
+
+/* Responsive: on narrow screens show the stage in progress only. */
+
+@media (max-width: 900px) {
+  .e-eng-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .e-eng-col {
+    min-height: 0;
+  }
+
+  .e-eng-col:not([data-state='active']) {
+    display: none;
+  }
+
+  .e-eng[data-live] .e-eng-col:last-child {
+    display: flex;
+  }
+
+}
+
+@media (max-width: 560px) {
+  .e-eng-crew {
+    left: 50%;
+  }
+
+  .e-eng-log {
+    font-size: 11px;
+  }
+}
+
+/* Motion off: the finished engagement, at rest. */
+
+:root[data-motion='still'] .e-eng-item,
+:root[data-motion='still'] .e-eng-tick,
+:root[data-motion='still'] .e-eng-evals i,
+:root[data-motion='still'] .e-eng-spark path,
+:root[data-motion='still'] .e-eng-crew,
+:root[data-motion='still'] .e-eng-fill {
+  transition: none;
+}
