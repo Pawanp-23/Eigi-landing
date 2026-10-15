@@ -2,12 +2,14 @@ import logo from '../../assets/brand/logo.png'
 import { buddy, LINKS, SITE_NAV, type Page } from '../../content/site.ts'
 import { Sherpie } from '../brand/Sherpie.tsx'
 import styles from './Footer.module.css'
+import { TribeParade } from './TribeParade.tsx'
 
 const YEAR = new Date().getFullYear()
 
 /**
  * The end of every page: one last ask in a dark inked card, then the site's map in the same groups as the
- * menu (from SITE_NAV, so the two never drift apart), and a strip with the year and a way back up.
+ * menu (from SITE_NAV, so the two never drift apart), the tribe walking along the ground, and a strip with
+ * the year and a way back up.
  */
 export function Footer({ page = 'home' }: { page?: Page }) {
   const home = page === 'home' ? '' : '/'
@@ -55,6 +57,8 @@ export function Footer({ page = 'home' }: { page?: Page }) {
             <ul>{SITE_NAV.legal.map(l => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}</ul>
           </div>
         </nav>
+
+        <TribeParade />
 
         <div className={styles.strip}>
           <span>© {YEAR} Eigi</span>
