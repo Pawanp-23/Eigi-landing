@@ -55,7 +55,7 @@ function Show({ part }: { part: Part }) {
     <div className={styles.path}>
       <ol>{part.steps.map(s => <li key={s}>{s}</li>)}</ol>
       {part.quote && <p className={styles.quote}><span>“{part.quote.from}”</span> to “{part.quote.to}”</p>}
-      <a href={part.link.href} target="_blank" rel="noopener noreferrer">{part.link.label} ↗</a>
+      <a href={part.link.href}>{part.link.label} →</a>
     </div>
   )
   if (part.signals) return <ul className={styles.signals}>{part.signals.map(s => <li key={s}>{s}</li>)}</ul>

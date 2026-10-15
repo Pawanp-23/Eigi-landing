@@ -1,0 +1,399 @@
+/* Eigi FDE — "Meet the tribe" (sections/EigiSections/tribe.tsx).
+   A pinned stage: scrolling pans the camera along the Sherpas like a
+   side-scrolling level (`--pos`), each avatar sized by its distance from the
+   middle (`--d`). One screen tall, however many Sherpas there are. */
+
+.tr-run {
+  --step: 22vh; /* scroll distance per Sherpa */
+  --slot: 150px; /* width each Sherpa occupies on the track */
+  position: relative;
+  height: calc(100svh - var(--e-nav-h) - 24px + (var(--n) - 1) * var(--step));
+}
+
+.tr-stage {
+  position: sticky;
+  top: calc(var(--e-nav-h) + 12px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(12px, 2.2vh, 22px);
+  height: calc(100svh - var(--e-nav-h) - 24px);
+  max-height: 680px;
+}
+
+/* Motion off: a normal block you page through with the arrows. */
+.tr-run[data-still] {
+  height: auto;
+}
+
+.tr-run[data-still] .tr-stage {
+  position: static;
+  height: auto;
+}
+
+/* HUD: which Sherpa, and how far along the tribe you are */
+.tr-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  font-family: var(--e-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--e-ink-3);
+}
+
+.tr-hud-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tr-hud-label i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--e-red);
+}
+
+.tr-hud-label b {
+  color: var(--e-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.tr-meter {
+  display: flex;
+  gap: 4px;
+}
+
+.tr-meter i {
+  width: 18px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--e-line-2);
+  transition: background 0.25s ease;
+}
+
+.tr-meter i[data-on] {
+  background: var(--e-ink);
+}
+
+.tr-meter i[data-now] {
+  background: var(--e-red);
+}
+
+/* The level: a framed window with distant hills, a ground line, and the
+   Sherpas walking on it. */
+.tr-world {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  border: 2px solid var(--e-edge);
+  border-radius: var(--e-radius);
+  background-color: var(--e-paper);
+  background-image: radial-gradient(var(--e-line) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+  box-shadow: var(--e-pop);
+}
+
+/* Spotlight on the Sherpa in the middle */
+.tr-world::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  width: 140px;
+  height: 18px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(212, 91, 66, 0.28),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* Hills drift slower than the track: parallax depth */
+.tr-hills {
+  position: absolute;
+  left: 0;
+  bottom: 26px;
+  width: 200%;
+  height: 90px;
+  transform: translateX(calc(var(--pos, 0) * -24px));
+  fill: var(--e-snow);
+  stroke: var(--e-line-2);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.tr-ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  height: 2px;
+  background: var(--e-ink);
+}
+
+.tr-ground::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 0;
+  right: 0;
+  height: 22px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 22px,
+    var(--e-line) 22px 24px
+  );
+  transform: translateX(calc(var(--pos, 0) * -60px));
+}
+
+/* The track: the middle of the window follows the camera position */
+.tr-track {
+  position: absolute;
+  left: 50%;
+  bottom: 25px;
+  display: flex;
+  align-items: flex-end;
+  transform: translateX(calc((var(--pos, 0) + 0.5) * var(--slot) * -1));
+  will-change: transform;
+}
+
+.tr-run[data-still] .tr-track {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tr-avatar {
+  display: grid;
+  place-items: end center;
+  width: var(--slot);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform: scale(calc(1.15 - var(--d, 1) * 0.22));
+  transform-origin: 50% 100%;
+  opacity: max(0.28, calc(1 - var(--d, 1) * 0.3));
+  transition:
+    transform 0.18s ease,
+    opacity 0.18s ease;
+}
+
+.tr-avatar .mz-svg {
+  width: 104px;
+}
+
+.tr-avatar:focus-visible {
+  outline: 2px solid var(--e-ink);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+/* The Sherpa who steps into the middle hops once. */
+.tr-avatar[data-active] .mz-svg {
+  animation: tr-hop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Everyone marches while the page is scrolling. */
+.tr-run[data-moving] .tr-avatar .mz-leg-l {
+  animation: mz-swing 0.3s ease-in-out infinite alternate;
+}
+
+.tr-run[data-moving] .tr-avatar .mz-leg-r {
+  animation: mz-swing 0.3s ease-in-out infinite alternate-reverse;
+}
+
+/* The card: one Sherpa at a time */
+.tr-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 172px;
+  padding: 18px 20px;
+  border: 2px solid var(--e-edge);
+  border-radius: var(--e-radius);
+  background: var(--e-paper);
+  box-shadow: var(--e-pop);
+}
+
+.tr-card-body {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+  animation: e-fade 0.35s ease both;
+}
+
+.tr-meta {
+  font-family: var(--e-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--e-red);
+}
+
+.e-page .tr-name {
+  font-size: clamp(24px, 2.6vw, 32px);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.e-page .tr-line {
+  max-width: 34ch;
+  font-family: var(--e-serif);
+  font-size: clamp(18px, 1.9vw, 23px);
+  font-style: italic;
+  line-height: 1.25;
+  color: var(--e-ink-2);
+  text-wrap: balance;
+}
+
+.tr-foot {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-family: var(--e-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--e-ink-3);
+}
+
+.tr-icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1.6px solid var(--e-ink);
+  border-radius: 8px;
+  color: var(--e-ink);
+}
+
+.tr-arrow {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1.6px solid var(--e-ink);
+  border-radius: 50%;
+  background: var(--e-paper);
+  color: var(--e-ink);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.tr-arrow:hover:not(:disabled) {
+  background: var(--e-ink);
+  color: var(--e-snow);
+}
+
+.tr-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.tr-hint {
+  align-self: center;
+  font-family: var(--e-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--e-ink-3);
+}
+
+@keyframes tr-hop {
+  0% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-14px);
+  }
+  70% {
+    transform: translateY(0) scale(1.04, 0.96);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* Phones: a shorter scroll, smaller cast, compact card. */
+@media (max-width: 720px) {
+  .tr-run {
+    --step: 13vh;
+    --slot: 92px;
+  }
+
+  .tr-stage {
+    max-height: none;
+  }
+
+  .tr-world {
+    height: 150px;
+  }
+
+  .tr-avatar .mz-svg {
+    width: 72px;
+  }
+
+  .tr-hills {
+    height: 64px;
+  }
+
+  .tr-meter {
+    gap: 3px;
+  }
+
+  .tr-meter i {
+    width: 10px;
+    height: 5px;
+  }
+
+  .tr-card {
+    gap: 8px;
+    min-height: 0;
+    padding: 14px 10px;
+  }
+
+  .tr-arrow {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* The glint by the shades on a sharp-dressed Sherpa */
+.mz-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tb-glint 2.4s ease-in-out infinite;
+}
+
+@keyframes tb-glint {
+  0%,
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4) rotate(0deg);
+  }
+  82% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+:root[data-motion='still'] .mz-sparkle {
+  animation: none;
+  opacity: 1;
+}
