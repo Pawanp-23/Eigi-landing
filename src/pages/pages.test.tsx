@@ -34,8 +34,8 @@ describe.each(Object.entries(PAGES))('the %s page', (_, html) => {
   })
 
   it('links only to pages that exist', () => {
-    // this site's five pages, plus the policies, which eigi.ai serves from the main site
-    const pages = ['/', '/stories/', '/careers/', '/humans/', '/singularity-club/', '/privacy-policy', '/terms-of-service', '/data-deletion']
+    // this site's five pages, the FDE site (its own build, served at /fde/), and the policies, which eigi.ai serves from the main site
+    const pages = ['/', '/stories/', '/careers/', '/humans/', '/singularity-club/', '/fde/', '/privacy-policy', '/terms-of-service', '/data-deletion']
     const internal = [...html.matchAll(/<a\b[^>]*href="(\/[^"#?]*)/g)].map(m => m[1])
     for (const path of internal) expect(pages).toContain(path)
   })

@@ -107,7 +107,7 @@ export const PARTS = {
       body: 'Our forward‑deployed engineers learn how your business works, build your first workflow in your real tools, and stay to improve it.',
       steps: ['Map', 'Build', 'Test', 'Stay'],
       quote: { from: 'Where do we start?', to: 'How did we work without this?' },
-      link: { label: 'Meet the engineers', href: 'https://fde.eigi.ai/' },
+      link: { label: 'Meet the engineers', href: '/fde/' },
     },
     {
       id: 'you', tab: 'For you', title: ['Built for', 'lean founders.'],
