@@ -1,4 +1,5 @@
-.head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 36px; }
+/* both columns start on one line: the eyebrow level with the lede, the headline beside the principles */
+.head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; margin-bottom: 36px; }
 .head > div { display: grid; gap: 18px; }
 @media (max-width: 900px) { .head { grid-template-columns: 1fr; } }
 .principles { display: flex; flex-wrap: wrap; gap: 8px; }
