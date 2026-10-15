@@ -1,0 +1,24 @@
+/* The way into the FDE page: the screen goes dark, a line comes up slowly, a thin line counts the hold. */
+.entrance {
+  position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 24px;
+  background: #0b0f0e; color: #f7f6f2; cursor: pointer;
+  opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+}
+.entrance[data-on='true'] { opacity: 1; visibility: visible; transition: opacity 0.5s ease; }
+
+.words { display: grid; justify-items: center; gap: 6px; text-align: center; width: min(920px, 100%); }
+.kicker { font: 500 12px var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: #8a948f; margin-bottom: 8px; }
+.line { font: 600 clamp(30px, 4.6vw, 60px)/1.08 var(--font-display); letter-spacing: -0.035em; color: #fffaf0; text-wrap: balance; }
+.line + .line { font: italic 400 clamp(32px, 4.8vw, 64px)/1.1 var(--font-serif); letter-spacing: -0.01em; color: var(--yellow); }
+
+/* each piece rises out of the dark in turn: the label, the first line, then the second */
+.kicker, .line { opacity: 0; filter: blur(8px); transform: translateY(10px); animation: rise 1s cubic-bezier(.2, .8, .2, 1) forwards; }
+.kicker { animation-delay: 0.45s; }
+.line { animation-delay: 0.75s; }
+.line + .line { animation-delay: 1.3s; }
+@keyframes rise { to { opacity: 1; filter: none; transform: none; } }
+
+/* the hold, drawn as a hairline filling over the 2.4 s */
+.progress { display: block; width: min(220px, 50vw); height: 1px; margin-top: 26px; background: rgba(247, 246, 242, 0.14); position: relative; overflow: hidden; }
+.progress::after { content: ''; position: absolute; inset: 0; background: var(--yellow); transform: scaleX(0); transform-origin: left; animation: hold 2.2s 0.2s linear forwards; }
+@keyframes hold { to { transform: none; } }
