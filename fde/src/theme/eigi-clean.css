@@ -19,11 +19,13 @@
   --e-green-t: #e9e8e4;
   --e-yellow-t: #fbf0d6;
 
-  --e-display: 'Bricolage Grotesque', 'Avenir Next', 'Segoe UI', system-ui,
-    sans-serif;
+  --e-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque',
+    'Avenir Next', 'Segoe UI', system-ui, sans-serif;
   --e-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-  --e-body: 'Geist', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --e-mono: 'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --e-body: 'Geist Variable', 'Geist', 'Segoe UI', system-ui, -apple-system,
+    sans-serif;
+  --e-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'Cascadia Mono',
+    Consolas, monospace;
 
   --e-wrap: 1200px;
   --e-gutter: clamp(16px, 4vw, 40px);

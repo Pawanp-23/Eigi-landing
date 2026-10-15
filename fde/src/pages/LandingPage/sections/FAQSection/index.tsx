@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
+import { buddy } from '@/lib/buddy';
 import {
   Accordion,
   AccordionContent,
@@ -105,7 +106,9 @@ export default function FAQSection() {
           What to expect when you build with our forward deployed engineers.
         </p>
         <a
-          href="mailto:buddy@eigi.ai"
+          href={buddy('I have a question about working with your engineers.', 'fde-faq')}
+          target="_blank"
+          rel="noopener noreferrer"
           className="fde-faq-contact"
         >
           Have another question? <ArrowUpRight size={18} />

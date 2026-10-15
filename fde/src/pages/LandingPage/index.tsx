@@ -39,12 +39,13 @@ import {
 } from './sections/EigiSections';
 import { MascotParade } from './sections/EigiSections/mascot-parade';
 import { RopeClimber } from './sections/EigiSections/rope-climber';
+import { BUDDY_EMAIL, buddy } from '@/lib/buddy';
 
 // Base-aware, so the site also works when served under a path such as /fde/.
 const logo = `${import.meta.env.BASE_URL}eigi-logo.ico`;
 
-const contact =
-  'mailto:buddy@eigi.ai?subject=Let%E2%80%99s%20build%20with%20eigi_ai';
+// Every "let's talk" button opens a chat with Buddy on WhatsApp, as on the rest of eigi.ai.
+const contact = buddy('I would like to build something with your engineers.', 'fde');
 
 const capabilities: Capability[] = [
   {
@@ -292,6 +293,8 @@ export default function Home() {
             <a
               className="e-btn e-btn-dark e-btn-sm e-hide-sm"
               href={contact}
+              target="_blank"
+              rel="noopener noreferrer"
             >
               Let’s talk
             </a>
@@ -351,14 +354,8 @@ export default function Home() {
             className="e-footer-links"
             aria-label="Footer"
           >
-            <a href={contact}>buddy@eigi.ai</a>
-            <a
-              href="https://eigi.ai/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              eigi.ai <ArrowUpRight size={13} />
-            </a>
+            <a href={`mailto:${BUDDY_EMAIL}`}>{BUDDY_EMAIL}</a>
+            <a href="/">eigi.ai</a>
             <button
               type="button"
               onClick={toggleMotion}
@@ -446,6 +443,8 @@ export default function Home() {
           <a
             className="e-btn e-btn-dark"
             href={contact}
+            target="_blank"
+            rel="noopener noreferrer"
           >
             Let’s build something useful <ArrowUpRight size={16} />
           </a>
@@ -485,6 +484,8 @@ export default function Home() {
               <a
                 className="e-btn e-btn-dark"
                 href={contact}
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 Discuss your use case <ArrowUpRight size={16} />
               </a>

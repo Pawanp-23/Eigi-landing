@@ -224,6 +224,8 @@ export function Hero({ contact, still }: { contact: string; still: boolean }) {
             <a
               className="e-btn e-btn-dark"
               href={contact}
+              target="_blank"
+              rel="noopener noreferrer"
             >
               Let’s build together <ArrowUpRight size={16} />
             </a>
@@ -789,6 +791,8 @@ export function Method({ contact }: { contact: string }) {
           <a
             className="e-btn e-btn-dark"
             href={contact}
+            target="_blank"
+            rel="noopener noreferrer"
           >
             Build with us <ArrowUpRight size={16} />
           </a>
@@ -975,6 +979,8 @@ export function Team({ contact, still }: { contact: string; still: boolean }) {
         <a
           className="e-btn"
           href={contact}
+          target="_blank"
+          rel="noopener noreferrer"
         >
           Let’s build together <ArrowUpRight size={16} />
         </a>
@@ -1005,6 +1011,8 @@ export function ClosingCta({ contact }: { contact: string }) {
         <a
           className="e-btn e-btn-light"
           href={contact}
+          target="_blank"
+          rel="noopener noreferrer"
         >
           Talk to Buddy <ArrowRight size={16} />
         </a>
