@@ -77,8 +77,11 @@
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 
 /* the way out to the engineers' own site */
-.more { display: inline-block; margin-top: 14px; font: 600 15px var(--font-body); color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
-.more:hover { color: var(--green); }
+/* the way on to the FDE page: a real button under the principles, not a loose link */
+.more { width: fit-content; margin-top: 26px; font-weight: 600; }
+@media (max-width: 720px) { .more { width: 100%; justify-content: center; } }   /* on a phone: full width, under the thumb */
+.more span { transition: transform 0.2s ease; }
+.more:hover span { transform: translateX(3px); }
 
 /* ---------- phones: a short path of camps instead of the pinned mountain ---------- */
 .path { display: none; }
