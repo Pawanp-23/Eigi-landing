@@ -58,6 +58,11 @@ export function Footer({ page = 'home' }: { page?: Page }) {
           </div>
         </nav>
 
+        {/* the people who make it happen, walking just below */}
+        <p className={styles.meet}>
+          <span>You’ve seen what Eigi does. <span className="serif">Now meet who makes it happen.</span></span>
+          <a href={LINKS.fde}>Visit our engineers <span aria-hidden="true">→</span></a>
+        </p>
         <TribeParade />
 
         <div className={styles.strip}>

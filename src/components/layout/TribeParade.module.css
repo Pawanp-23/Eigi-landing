@@ -1,7 +1,7 @@
 /* The tribe on the move: Sherpies walk the footer's ground line (the strip's top rule, just below), in three
    lanes (smaller at the back, overlapping), both ways. Only transforms animate, so it stays smooth. */
 .parade {
-  position: relative; height: 104px; margin-top: clamp(32px, 4vw, 48px);
+  position: relative; height: 104px; margin-top: 8px;
   container-type: inline-size; overflow: hidden; pointer-events: none;
   /* soft edges, so walkers fade in and out instead of popping at the sides */
   -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);

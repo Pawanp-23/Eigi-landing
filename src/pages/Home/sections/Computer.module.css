@@ -417,3 +417,10 @@
 /* on the button, the cursor's name tag steps aside so it never covers the button's label */
 .cursor span { transition: opacity 0.2s ease; }
 .cursor[data-at='button'] span { opacity: 0; }
+
+/* after the computer: the hook on to the engineers, big and centred, with room to breathe */
+.next { display: grid; gap: 22px; justify-items: center; text-align: center; margin: clamp(64px, 8vw, 104px) auto 0; max-width: 900px; }
+.nextLine { font: 600 clamp(30px, 4vw, 52px)/1.08 var(--font-display); letter-spacing: -0.035em; color: var(--ink); text-wrap: balance; }
+.nextLine :global(.serif) { display: block; color: var(--green); }
+.next a span { transition: transform 0.2s ease; }
+.next a:hover span { transform: translateX(3px); }

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useMotionValueEvent, useScroll } from 'motion/react'
 import logo from '../../../assets/brand/logo.png'
 import { COMPUTER, type AppKind } from '../../../content/computer.ts'
+import { LINKS } from '../../../content/site.ts'
 import styles from './Computer.module.css'
 import { track } from '../../../lib/analytics.ts'
 import { prefersReducedMotion } from '../../../lib/motion.ts'
@@ -293,6 +294,12 @@ export function Computer() {
               <p className="fine">{COMPUTER.approval}</p>
             </div>
           </div>
+        </div>
+
+        {/* once the computer lets go: one workflow down, the whole business to go */}
+        <div className={styles.next}>
+          <p className={styles.nextLine}>{COMPUTER.next.line[0]} <span className="serif">{COMPUTER.next.line[1]}</span></p>
+          <a className="btn ink" href={LINKS.fde}>{COMPUTER.next.link} <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
