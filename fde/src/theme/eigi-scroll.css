@@ -1,0 +1,411 @@
+/* Eigi FDE — scroll-driven reveals for three sections.
+   Each section's React code writes `--p` (0 → 1 scroll progress) or per-card
+   values; the visuals here are derived from those numbers. */
+
+/* --------------------------------------- 01 Approach: ink panel + scrub */
+
+.e-section-flush {
+  border-top: 0;
+}
+
+/* The eigi.ai ink block. Tokens are re-pointed so shared parts (eyebrow,
+   headings, buttons) read correctly on the dark surface in either theme. */
+.e-ink-panel {
+  --e-ink: #f7f6f2;
+  --e-ink-2: #c8c8c8;
+  --e-ink-3: #9a9a9a;
+  --e-line: #2c2c2c;
+  --e-line-2: #3e3e3e;
+  --e-paper: #1c1c1c;
+  --e-snow: #141414;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-bottom: clamp(16px, 3vw, 32px);
+  padding: clamp(28px, 5vw, 64px);
+  border-radius: 28px;
+  background: var(--e-band);
+  color: #f7f6f2;
+  box-shadow: 6px 6px 0 var(--e-pop-c);
+}
+
+:root[data-theme='dark'] .e-ink-panel {
+  border: 2px solid #3e3e3e;
+}
+
+.e-ink-panel::before {
+  content: '';
+  position: absolute;
+  inset: -22px;
+  z-index: -1;
+  background-image: radial-gradient(
+    rgba(247, 246, 242, 0.09) 1px,
+    transparent 1.3px
+  );
+  background-size: 22px 22px;
+  animation: e-drift 16s linear infinite;
+}
+
+.e-ink-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.e-ink-mark {
+  padding: 4px 11px;
+  border: 1.4px solid var(--e-line-2);
+  border-radius: 999px;
+  font-family: var(--e-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--e-ink-3);
+}
+
+.e-scrub {
+  max-width: 1000px;
+  margin-top: clamp(32px, 5vw, 56px) !important;
+  font-family: var(--e-display);
+  font-size: clamp(26px, 3.7vw, 46px);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+}
+
+/* Word w lights up once progress passes it; a short ramp keeps it smooth. */
+.e-scrub [aria-hidden] > span > span {
+  opacity: clamp(0.16, calc(var(--p, 0) * (var(--n) + 4) - var(--w)), 1);
+  transition: opacity 0.12s linear;
+}
+
+.e-ink-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 32px;
+  margin-top: clamp(32px, 5vw, 56px);
+  padding-top: 24px;
+  border-top: 1.5px dashed var(--e-line-2);
+}
+
+.e-ink-foot p {
+  font-family: var(--e-serif);
+  font-size: 21px;
+  font-style: italic;
+  color: var(--e-ink-3);
+}
+
+/* ------------------------------------- 02 Disciplines: stacking cards */
+
+.e-stack-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(32px, 6vw, 88px);
+  align-items: start;
+  padding-bottom: clamp(32px, 4vw, 56px);
+}
+
+.e-stack-intro {
+  position: sticky;
+  top: calc(var(--e-nav-h) + 40px);
+}
+
+.e-stack-index {
+  display: grid;
+  gap: 6px;
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.e-stack-index button {
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  padding: 9px 16px 9px 12px;
+  border: 1.6px solid transparent;
+  border-radius: 12px;
+  font-family: var(--e-display);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--e-ink-3);
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.e-stack-index button:hover {
+  color: var(--e-ink);
+}
+
+.e-stack-index button span {
+  font-family: var(--e-mono);
+  font-size: 11px;
+}
+
+.e-stack-index button[aria-current] {
+  border-color: var(--e-edge);
+  background: var(--e-paper);
+  box-shadow: var(--e-pop-sm);
+  color: var(--e-ink);
+  transform: translateX(6px);
+}
+
+.e-stack-index button[aria-current] span {
+  color: var(--e-red);
+}
+
+.e-stack {
+  display: grid;
+}
+
+/* Sticky cards are bounded by the stack's content box (padding doesn't count),
+   so this spacer keeps every card pinned until the last has landed, and gives
+   the finished stack a short hold before it scrolls away. */
+.e-stack-end {
+  height: 28vh;
+}
+
+/* Each card pins one tab-height below the previous, so a covered card always
+   shows exactly its header row (name + number) and nothing half-hidden. */
+.e-stack-card {
+  --tab: 76px;
+  position: sticky;
+  top: calc(var(--e-nav-h) + 32px + var(--i, 0) * var(--tab));
+  min-height: 330px;
+  margin-bottom: 22vh;
+  padding: 0 clamp(24px, 3vw, 36px) clamp(24px, 3vw, 36px);
+}
+
+.e-stack-card:last-child {
+  margin-bottom: 0;
+}
+
+.e-stack-card:nth-child(2) {
+  background: var(--e-yellow-t);
+}
+
+/* The last card is eigi ink, like the main site's dark blocks. */
+.e-stack-card:nth-child(3) {
+  --e-ink: #f7f6f2;
+  --e-ink-2: #c8c8c8;
+  --e-ink-3: #9a9a9a;
+  --e-line-2: #3e3e3e;
+  --e-paper: #1c1c1c;
+  background: #141414;
+  color: #f7f6f2;
+}
+
+:root[data-theme='dark'] .e-stack-card:nth-child(3) {
+  background: #0a0a0a;
+}
+
+/* Body content fades away as the next card lands; the header stays. */
+.e-stack-card > :not(.e-stack-head) {
+  opacity: calc(1 - var(--c, 0) * 1.4);
+}
+
+.e-stack-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: var(--tab);
+}
+
+.e-stack-head .e-index {
+  font-size: 12px;
+  color: var(--e-ink);
+}
+
+.e-stack-count {
+  font-family: var(--e-serif);
+  font-size: 44px;
+  font-style: italic;
+  line-height: 1;
+}
+
+.e-stack-count small {
+  font-size: 16px;
+  color: var(--e-ink-3);
+}
+
+.e-stack-card h3 {
+  margin-top: clamp(28px, 4vw, 48px) !important;
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.e-stack-card > p {
+  max-width: 540px;
+  margin-top: 14px !important;
+  font-size: 17px;
+  color: var(--e-ink-2);
+}
+
+.e-stack-card .e-chips li {
+  background: color-mix(in srgb, var(--e-paper) 70%, transparent);
+}
+
+/* ------------------------------- 06 Building blocks: switch on in turn */
+
+.e-connect-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  font-family: var(--e-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--e-ink-3);
+}
+
+.e-connect-bar > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.e-connect-bar i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--e-green);
+  color: var(--e-green);
+  animation: e-pulse 2.2s ease-out infinite;
+}
+
+.e-connect-meter {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--e-line);
+}
+
+.e-connect-meter::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--e-ink);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+}
+
+.e-connect .e-feature {
+  position: relative;
+  transition:
+    background 0.25s ease,
+    opacity 0.45s ease;
+}
+
+.e-connect .e-feature::after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--e-line-2);
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.e-connect .e-feature[data-on]::after {
+  background: var(--e-green);
+  box-shadow: 0 0 0 3px var(--e-green-t);
+}
+
+.e-connect .e-feature:not([data-on]) {
+  opacity: 0.4;
+}
+
+.e-connect .e-feature:not([data-on]) .e-feature-icon {
+  border-style: dashed;
+  border-color: var(--e-line-2);
+  color: var(--e-ink-3);
+}
+
+.e-connect .e-feature[data-on] .e-feature-icon {
+  animation: e-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ----------------------------------------------------------- responsive */
+
+@media (max-width: 1020px) {
+  .e-stack-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .e-stack-intro {
+    position: static;
+  }
+
+  .e-stack-index {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .e-stack-card {
+    --tab: 62px;
+    top: calc(var(--e-nav-h) + 16px + var(--i, 0) * var(--tab));
+    min-height: 0;
+    margin-bottom: 16vh;
+  }
+
+  .e-stack-count {
+    font-size: 34px;
+  }
+
+  .e-stack-end {
+    height: 40vh;
+  }
+
+  .e-connect-bar {
+    flex-wrap: wrap;
+  }
+
+  .e-connect-meter {
+    flex-basis: 100%;
+  }
+}
+
+/* ----------------------------------------------------------- motion off */
+
+:root[data-motion='still'] .e-scrub span {
+  opacity: 1 !important;
+}
+
+:root[data-motion='still'] .e-stack-card > * {
+  opacity: 1;
+}
+
+:root[data-motion='still'] .e-connect .e-feature {
+  opacity: 1;
+}
+
+:root[data-motion='still'] .e-connect .e-feature .e-feature-icon {
+  border-style: solid;
+  border-color: var(--e-ink);
+  color: var(--e-ink);
+}

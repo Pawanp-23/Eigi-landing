@@ -39,7 +39,7 @@ export function Footer({ page = 'home' }: { page?: Page }) {
             <p className={styles.groupName}>Company</p>
             <ul>
               {SITE_NAV.company.map(c => <li key={c.href}><a href={c.href} aria-current={current(c.page)}>{c.label}</a></li>)}
-              <li><a href={LINKS.fde} target="_blank" rel="noopener noreferrer">Our engineers (FDE) ↗</a></li>
+              <li><a href={LINKS.fde}>Our engineers (FDE)</a></li>
             </ul>
           </div>
           <div className={styles.group}>

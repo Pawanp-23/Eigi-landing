@@ -1,0 +1,729 @@
+/* Eigi FDE — roaming hero mascots (sections/EigiSections/mascot-parade.tsx).
+   Each act is one wrapper at the mascot's resting spot; `.mz-mover` carries the
+   choreography for the act's whole length (`--ms`). "Behind" entrances are a
+   clip-path on the wrapper at the edge of the button, card, or page. */
+
+.e-page {
+  position: relative;
+}
+
+.mz-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.mz-act {
+  position: absolute;
+  width: 52px;
+  height: 65px;
+}
+
+.mz-mover {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation-duration: var(--ms);
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: both;
+}
+
+.mz-bot {
+  position: relative;
+  z-index: 1;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.mz-figure,
+.mz-sway {
+  display: block;
+  transform-origin: 50% 100%;
+}
+
+.mz-figure.is-hop {
+  animation: mz-hop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mz-svg {
+  display: block;
+  width: 52px;
+  height: auto;
+  overflow: visible;
+}
+
+/* Parts */
+
+.mz-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mz-blink 4.4s infinite;
+}
+
+/* Soft contact shadow: every mascot is standing on something. */
+.mz-shadow {
+  fill: rgba(20, 20, 20, 0.14);
+}
+
+.mz-eyes {
+  animation: mz-look var(--ms) ease-in-out both;
+}
+
+.mz-leg,
+.mz-arm {
+  transform-box: view-box;
+}
+
+/* Joints: hips at y 61, shoulders at y 49 (64×80 drawing). */
+.mz-leg-l {
+  transform-origin: 27.5px 61px;
+}
+
+.mz-leg-r {
+  transform-origin: 36.5px 61px;
+}
+
+.mz-arm-l {
+  transform-origin: 21px 49px;
+}
+
+.mz-arm-r {
+  transform-origin: 43px 49px;
+}
+
+/* Speech bubble */
+
+.mz-bubble {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  z-index: 2;
+  padding: 5px 10px;
+  border: 1.6px solid var(--e-ink);
+  border-radius: 10px;
+  background: var(--e-paper);
+  color: var(--e-ink);
+  box-shadow: var(--e-pop-sm);
+  font-family: var(--e-mono);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 4px) scale(0.9);
+  transition:
+    opacity 0.2s ease,
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mz-bubble[data-show] {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.mz-bubble-right {
+  bottom: auto;
+  top: 6px;
+  left: calc(100% + 8px);
+  transform: translate(-4px, 0) scale(0.9);
+}
+
+.mz-bubble-right[data-show] {
+  transform: none;
+}
+
+.mz-bubble-left {
+  bottom: auto;
+  top: 6px;
+  left: auto;
+  right: calc(100% + 8px);
+  transform: translate(4px, 0) scale(0.9);
+}
+
+.mz-bubble-left[data-show] {
+  transform: none;
+}
+
+/* ------------------------------------------------------ choreography */
+
+/* 1 · Behind the button: peek, hop up, sit, swing legs, bonk, duck. */
+.mz-sit .mz-mover {
+  animation-name: mz-sit;
+}
+
+.mz-sit .mz-leg {
+  animation: mz-swing 0.7s ease-in-out infinite alternate;
+}
+
+.mz-sit .mz-leg-r {
+  animation-direction: alternate-reverse;
+}
+
+.mz-sit .mz-arm-r {
+  animation: mz-bonk-arm var(--ms) ease-in-out both;
+}
+
+/* 2 · Behind the card: climb over the top edge, walk a few steps along it,
+   and press "next" with a little knee-bend. Always upright. */
+.mz-tab .mz-mover {
+  animation-name: mz-tab;
+}
+
+.mz-tab .mz-leg-l {
+  animation: mz-steps var(--ms) linear both;
+}
+
+.mz-tab .mz-leg-r {
+  animation: mz-steps-r var(--ms) linear both;
+}
+
+.mz-tab .mz-arm-r {
+  animation: mz-press var(--ms) ease-in-out both;
+}
+
+/* 3 · Behind the card: pop up by the status tag and offer a high five. */
+.mz-tag .mz-mover {
+  animation-name: mz-tag;
+}
+
+.mz-tag .mz-arm-r {
+  animation: mz-hi5 var(--ms) ease-in-out both;
+}
+
+/* 4 · Behind the card's side: peek around it, duck, come out and wave. */
+.mz-side .mz-mover {
+  animation-name: mz-side;
+}
+
+.mz-side .mz-arm-r {
+  animation: mz-wave 0.5s ease-in-out infinite alternate;
+}
+
+/* 5 · Stroll: pop up at the left of the engagement card, walk to the stage
+   status, look down at it, turn around, walk back and hide. */
+.mz-stroll .mz-mover {
+  animation-name: mz-stroll;
+  animation-timing-function: linear;
+}
+
+/* Faces the way he walks: flips once he turns around. */
+.mz-stroll .mz-sway {
+  animation: mz-face var(--ms) steps(1, end) both;
+}
+
+.mz-stroll .mz-svg {
+  animation: mz-bob 0.34s ease-in-out infinite alternate;
+}
+
+.mz-stroll .mz-leg {
+  animation: mz-swing 0.34s ease-in-out infinite alternate;
+}
+
+.mz-stroll .mz-leg-r {
+  animation-direction: alternate-reverse;
+}
+
+.mz-stroll .mz-eyes {
+  animation: mz-gaze var(--ms) ease-in-out both;
+}
+
+/* UI reactions triggered by the mascots */
+
+.mz-bonk {
+  animation: mz-bonk 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mz-pulse {
+  display: inline-block;
+  animation: mz-pulse 0.55s ease-in-out;
+}
+
+/* ------------------------------------------------------- keyframes */
+
+@keyframes mz-sit {
+  0% {
+    transform: translateY(105%);
+  }
+  9%,
+  17% {
+    transform: translateY(54%);
+  }
+  23% {
+    transform: translateY(-18px);
+  }
+  27%,
+  85% {
+    transform: translateY(0);
+  }
+  90% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes mz-bonk-arm {
+  0%,
+  48%,
+  66%,
+  100% {
+    transform: rotate(0deg);
+  }
+  52%,
+  60% {
+    transform: rotate(40deg);
+  }
+  56% {
+    transform: rotate(-20deg);
+  }
+}
+
+@keyframes mz-tab {
+  0% {
+    transform: translate(0, 105%);
+  }
+  10%,
+  16% {
+    transform: translate(0, 50%);
+  }
+  24% {
+    transform: translate(0, -12px);
+  }
+  28% {
+    transform: translate(0, 0);
+  }
+  46% {
+    transform: translate(var(--walk, 40px), 0);
+  }
+  50% {
+    transform: translate(var(--walk, 40px), 5px);
+  }
+  54%,
+  86% {
+    transform: translate(var(--walk, 40px), 0);
+  }
+  92% {
+    transform: translate(var(--walk, 40px), -8px);
+  }
+  100% {
+    transform: translate(var(--walk, 40px), 105%);
+  }
+}
+
+/* Footsteps while walking (28%–46% of the act), then still. */
+@keyframes mz-steps {
+  0%,
+  28%,
+  46%,
+  100% {
+    transform: rotate(0deg);
+  }
+  32%,
+  40% {
+    transform: rotate(-20deg);
+  }
+  36%,
+  44% {
+    transform: rotate(20deg);
+  }
+}
+
+@keyframes mz-steps-r {
+  0%,
+  28%,
+  46%,
+  100% {
+    transform: rotate(0deg);
+  }
+  32%,
+  40% {
+    transform: rotate(20deg);
+  }
+  36%,
+  44% {
+    transform: rotate(-20deg);
+  }
+}
+
+/* The pointing hand pushes down as he presses. */
+@keyframes mz-press {
+  0%,
+  46%,
+  56%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes mz-tag {
+  0% {
+    transform: translateY(105%);
+  }
+  12%,
+  20% {
+    transform: translateY(46%);
+  }
+  28% {
+    transform: translateY(-12px);
+  }
+  32%,
+  82% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(105%);
+  }
+}
+
+/* High five: the raised hand pumps twice. */
+@keyframes mz-hi5 {
+  0%,
+  40%,
+  52%,
+  64%,
+  100% {
+    transform: translateY(0);
+  }
+  46%,
+  58% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes mz-side {
+  0% {
+    transform: translateX(100%);
+  }
+  10%,
+  24% {
+    transform: translateX(55%);
+  }
+  32%,
+  40% {
+    transform: translateX(100%);
+  }
+  52% {
+    transform: translateX(-6px);
+  }
+  56%,
+  84% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes mz-stroll {
+  0% {
+    transform: translate(0, 105%);
+    animation-timing-function: cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+  7%,
+  11% {
+    transform: translate(0, 0);
+    animation-timing-function: ease-in-out;
+  }
+  44%,
+  62% {
+    transform: translate(var(--run), 0);
+    animation-timing-function: ease-in-out;
+  }
+  93% {
+    transform: translate(0, 0);
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: translate(0, 105%);
+  }
+}
+
+@keyframes mz-face {
+  0% {
+    transform: scaleX(1);
+  }
+  63% {
+    transform: scaleX(-1);
+  }
+}
+
+@keyframes mz-gaze {
+  0%,
+  44% {
+    transform: translate(2.5px, 0);
+  }
+  48%,
+  60% {
+    transform: translate(1px, 2.2px);
+  }
+  63%,
+  100% {
+    transform: translate(2.5px, 0);
+  }
+}
+
+@keyframes mz-bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes mz-look {
+  0%,
+  8% {
+    transform: translateX(0);
+  }
+  11% {
+    transform: translateX(-2.5px);
+  }
+  15% {
+    transform: translateX(2.5px);
+  }
+  18%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes mz-blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes mz-swing {
+  from {
+    transform: rotate(-24deg);
+  }
+  to {
+    transform: rotate(24deg);
+  }
+}
+
+@keyframes mz-dangle {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes mz-wave {
+  from {
+    transform: rotate(-12deg);
+  }
+  to {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes mz-hop {
+  0% {
+    transform: none;
+  }
+  35% {
+    transform: translateY(-16px) scale(0.94, 1.07);
+  }
+  65% {
+    transform: translateY(0) scale(1.1, 0.9);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes mz-bonk {
+  0%,
+  100% {
+    transform: none;
+  }
+  40% {
+    transform: translateY(3px) scale(0.97);
+  }
+}
+
+@keyframes mz-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.06);
+  }
+  70% {
+    transform: scale(0.98);
+  }
+}
+
+/* ------------------------------------------------ navbar rope climber */
+
+/* Rope hangs from under the navbar on the right; the bot's place on it is
+   set from scroll progress (`--y`) by rope-climber.tsx. */
+.rc-rig {
+  position: fixed;
+  top: var(--e-nav-h);
+  right: 12px;
+  z-index: 39;
+  width: 42px;
+  height: calc(100vh - var(--e-nav-h) - 88px);
+  pointer-events: none;
+}
+
+.rc-rope {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 1px);
+  width: 2px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    180deg,
+    #8a7356 0 5px,
+    #6f5b43 5px 9px
+  );
+}
+
+/* Frayed end of the rope */
+.rc-rope::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  bottom: -6px;
+  width: 6px;
+  height: 8px;
+  border-radius: 0 0 3px 3px;
+  background: #6f5b43;
+}
+
+.rc-knot {
+  position: absolute;
+  z-index: 3;
+  top: -2px;
+  left: calc(50% - 6px);
+  width: 12px;
+  height: 7px;
+  border-radius: 0 0 5px 5px;
+  background: #6f5b43;
+}
+
+.rc-bot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  transform: translate(var(--x, 0px), var(--y, 0px));
+  will-change: transform;
+}
+
+/* Twists side to side around the rope (±30°), pivoting on the rope. */
+.rc-spin {
+  display: block;
+  transform: rotateY(var(--spin, 0deg));
+  transform-origin: 50% 0;
+}
+
+.rc-bot .mz-svg {
+  width: 42px;
+}
+
+/* Swings gently on the rope from its grip point. */
+.rc-sway {
+  display: block;
+  perspective: 320px;
+  transform-origin: 50% 0;
+  animation: mz-dangle 2.4s ease-in-out infinite alternate;
+}
+
+.rc-rig .mz-eyes {
+  animation: none;
+  transition: transform 0.2s ease;
+}
+
+.rc-rig[data-climbing='down'] .mz-eyes {
+  transform: translateY(2.5px);
+}
+
+.rc-rig[data-climbing='up'] .mz-eyes {
+  transform: translateY(-2.5px);
+}
+
+/* Hand over hand while moving; legs kick in time. */
+.rc-rig .mz-arm,
+.rc-rig .mz-leg {
+  transform-box: view-box;
+}
+
+.rc-rig[data-climbing] .mz-arm-l,
+.rc-rig[data-climbing] .mz-leg-r {
+  animation: rc-grab 0.34s ease-in-out infinite alternate;
+}
+
+.rc-rig[data-climbing] .mz-arm-r,
+.rc-rig[data-climbing] .mz-leg-l {
+  animation: rc-grab 0.34s ease-in-out infinite alternate-reverse;
+}
+
+.rc-rig[data-climbing=''] .mz-arm,
+.rc-rig[data-climbing=''] .mz-leg {
+  animation: none;
+}
+
+/* Off the rope: no swaying; seated on the button he swings his legs. */
+.rc-rig:not([data-mode='rope']) .rc-sway {
+  animation: none;
+}
+
+.rc-rig[data-mode='perched'] .mz-leg {
+  animation: mz-swing 0.7s ease-in-out infinite alternate;
+}
+
+.rc-rig[data-mode='perched'] .mz-leg-r {
+  animation-direction: alternate-reverse;
+}
+
+.rc-bubble {
+  top: 10px;
+  bottom: auto;
+  left: auto;
+  right: calc(100% + 8px);
+  transform: translateX(4px) scale(0.9);
+}
+
+.rc-bubble[data-show] {
+  transform: none;
+}
+
+@keyframes rc-grab {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-5px);
+  }
+}
+
+/* Phones: no gutter to hang in, so the rope crew sits this one out. */
+@media (max-width: 720px) {
+  .rc-rig {
+    display: none;
+  }
+}
