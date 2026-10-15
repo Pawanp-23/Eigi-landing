@@ -22,7 +22,8 @@
 .surprise:hover { transform: translate(-1px, -1px) rotate(-2deg); }
 .surprise:active span { display: inline-block; animation: roll 0.5s ease; }
 @keyframes roll { to { transform: rotate(360deg); } }
-.chips button:focus-visible, .surprise:focus-visible, .runner:focus-visible, .hello:focus-visible, .arrow:focus-visible, .dots button:focus-visible, .card:focus-visible { outline: 2.5px solid var(--blue); outline-offset: 4px; }
+.chips button:focus-visible, .surprise:focus-visible, .runner:focus-visible, .hello:focus-visible, .arrow:focus-visible, .card:focus-visible { outline: 2.5px solid var(--blue); outline-offset: 4px; }
+.dots button:focus-visible { outline: 2.5px solid var(--blue); outline-offset: -2px; }
 
 /* the stage: room above the front card for Sherpie, the deck centred under it */
 /* a soft warm spotlight behind the deck, on the page's paper */
@@ -232,11 +233,15 @@
 .prev { left: max(var(--gutter), calc(50% - var(--w) * 1.9)); }
 .next { right: max(var(--gutter), calc(50% - var(--w) * 1.9)); }
 
-.dots { position: relative; z-index: 45; display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }  /* 26px between centres: comfortable to tap */
-.dots button { width: 12px; height: 12px; padding: 0; border-radius: 999px; cursor: pointer; border: 2px solid var(--ink); background: var(--paper); transition: width 0.3s ease, background 0.3s; }
-.dots button[aria-current='true'] { width: 30px; }
-.dots button { background: color-mix(in srgb, var(--c) 18%, var(--paper)); }
-.dots button[aria-current='true'] { background: var(--c); }
+/* each dot is a 26px button (comfortable to tap) with the small dot drawn inside it */
+.dots { position: relative; z-index: 45; display: flex; justify-content: center; flex-wrap: wrap; }
+.dots button { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 999px; background: none; cursor: pointer; transition: width 0.3s ease; }
+.dots button::before {
+  content: ''; width: 12px; height: 12px; border-radius: 999px; border: 2px solid var(--ink);
+  background: color-mix(in srgb, var(--c) 18%, var(--paper)); transition: width 0.3s ease, background 0.3s;
+}
+.dots button[aria-current='true'] { width: 44px; }
+.dots button[aria-current='true']::before { width: 30px; background: var(--c); }
 
 @media (max-width: 640px) {
   .deck { --w: min(262px, 68vw); --step: calc(var(--w) * 0.46); }
