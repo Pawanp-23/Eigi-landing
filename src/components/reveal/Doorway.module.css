@@ -1,0 +1,39 @@
+/* The doorway: an engineer's console in black, white and greys only. */
+.doorway {
+  position: fixed; inset: 0; z-index: 1000; cursor: pointer; overflow: hidden;
+  background: #000; color: #fff; animation: dim 0.5s ease both;
+}
+@keyframes dim { from { opacity: 0; } }
+.screen { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; }
+
+/* the log: each line types out and stays, the older ones dimming */
+.log { grid-area: 1 / 1; width: min(760px, 100%); display: grid; gap: 14px; transition: opacity 0.6s ease, transform 0.8s ease; }
+.log[data-dim] { opacity: 0.18; transform: translateY(-24px); }
+.line { margin: 0; font: 500 clamp(17px, 1.7vw, 24px)/1.5 var(--font-mono); color: #fff; transition: color 0.5s ease; }
+.line[data-old] { color: #555; }
+.prompt { color: #777; }
+.caret { display: inline-block; width: 0.6em; height: 1.05em; margin-left: 2px; vertical-align: -0.15em; background: #fff; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* the title, typed big */
+.title { grid-area: 1 / 1; margin: 0; text-align: center; font: 700 clamp(44px, 7.5vw, 124px)/1 var(--font-mono); letter-spacing: -0.04em; text-transform: uppercase; }
+
+/* switching off: the screen collapses to a line of light like an old monitor, which opens into the page */
+.light { position: absolute; inset: 0; background: #f7f6f2; opacity: 0; transform: scaleY(0); pointer-events: none; }
+.doorway[data-off] .screen { animation: crt 0.45s cubic-bezier(.7, 0, .3, 1) forwards; }
+@keyframes crt { 60% { transform: scale(1, 0.006); filter: brightness(3); opacity: 1; } 100% { transform: scale(0.2, 0.006); opacity: 0; } }
+.doorway[data-off] .light { animation: open 0.55s cubic-bezier(.2, .8, .2, 1) 0.4s forwards; }
+@keyframes open { 0% { opacity: 1; transform: scaleY(0.004); } 100% { opacity: 1; transform: none; } }
+
+/* the hint, so the slower pace never feels like a trap */
+.skip {
+  position: absolute; left: 0; right: 0; bottom: 28px; margin: 0; text-align: center;
+  font: 500 11px var(--font-mono); letter-spacing: 0.22em; text-transform: uppercase; color: #5c5c5c;
+  opacity: 0; transition: opacity 0.6s ease;
+}
+.skip[data-show] { opacity: 1; }
+
+@media (max-width: 720px) {
+  .line { font-size: 15px; }
+  .title { font-size: clamp(36px, 11vw, 60px); }
+}
