@@ -8,8 +8,6 @@ export const COMPUTER = {
   verbs: ['build', 'ship', 'sell', 'work', 'scale'],
   lede: 'Your Eigi has its own computer: browser, inbox, sheets, Slack, WhatsApp, even the phone. It works wherever your business does, and checks with you before anything goes out.',
   hint: 'Tap an app to hand it a job',
-  /** After the computer: what they just watched was one workflow, and the engineers build the rest. */
-  next: { line: ['That was one workflow.', 'Your whole business is next.'], link: 'Meet the engineers who build it' },
   apps: [
     { kind: 'browser', name: 'Browser', color: 'var(--blue)', job: 'Found 20 clinics with no online booking', items: ['Smile Studio Austin', 'Riverside Dental', 'Eastside Family Dental', 'Bright Bay Dentistry', 'Lamar Dental Care'] },
     { kind: 'sheet', name: 'Sheets', color: 'var(--green)', job: 'Filled the lead sheet, 20 rows', items: ['Clinic', 'Owner', 'Email', 'Booking', 'Riverside', 'Dr. Patel', 'hello@…', 'None', 'Bright Bay', 'Dr. Chen', 'team@…', 'None', 'Lamar', 'Dr. Ruiz', 'info@…', 'None'] },
