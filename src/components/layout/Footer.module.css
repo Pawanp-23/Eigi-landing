@@ -40,10 +40,25 @@
 .group a[aria-current='page'] { font-weight: 600; }
 .group a[aria-current='page']::after { content: ' ●'; font-size: 9px; color: var(--green); }
 
+/* ---------- the hook on to the engineers, just under the tribe walking the ground ---------- */
+.meet {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 28px;
+  margin-top: 26px; padding-bottom: 26px; font: 600 clamp(20px, 2.2vw, 28px)/1.2 var(--font-display); letter-spacing: -0.02em; color: var(--ink);
+}
+.meet :global(.serif) { color: var(--green); }
+.meet a {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px;
+  border: var(--ink-line); background: var(--paper); box-shadow: var(--pop-sm);
+  font: 600 15px var(--font-body); letter-spacing: 0; color: var(--ink); text-decoration: none; transition: transform 0.15s, box-shadow 0.15s;
+}
+.meet a:hover { transform: translate(-1px, -1px); box-shadow: var(--pop); }
+.meet a span { transition: transform 0.2s ease; }
+.meet a:hover span { transform: translateX(3px); }
+
 /* ---------- the strip ---------- */
 .strip {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-  margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line);
+  padding-top: 18px; border-top: 1px solid var(--line);
   font: 600 11.5px var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2);
 }
 .top { padding: 6px 12px; background: var(--ink); color: var(--snow); text-decoration: none; transition: background 0.2s; }

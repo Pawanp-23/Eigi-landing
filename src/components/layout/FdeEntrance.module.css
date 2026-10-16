@@ -1,0 +1,6 @@
+/* The way into the FDE page: the reveal scene, full screen, fading in over whatever was showing. */
+.entrance {
+  position: fixed; inset: 0; z-index: 1000; background: var(--paper); cursor: pointer;
+  opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+}
+.entrance[data-on='true'] { opacity: 1; visibility: visible; transition: opacity 0.35s ease; }

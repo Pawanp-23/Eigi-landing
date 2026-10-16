@@ -502,3 +502,27 @@ export function SherpieScene({ activity, className, footClass, ballClass, armCla
     </svg>
   )
 }
+
+/** Every look a walker can wear: the tribe's outfits (the duo and the architect have their own scenes). */
+export type WalkerLook = Exclude<Who, 'research' | 'blocks'>
+
+/**
+ * A Sherpie on the move, in one of the tribe's outfits: legs stepping, mittens swinging, a little bounce
+ * in every step. Faces right; flip it with CSS to walk the other way. Cropped tight to the character, feet
+ * on the bottom edge.
+ */
+export function SherpieWalker({ look, className }: { look: WalkerLook; className?: string }) {
+  const { coat, scarf } = LOOK[look]
+  return (
+    <svg viewBox="40 6 80 126" className={`${s.svg} ${s.walker} ${className ?? ''}`} aria-hidden="true">
+      <ellipse className={s.walkShadow} cx="80" cy="128" rx="26" ry="4" fill={INK} opacity=".12" />
+      <g className={s.stride}>
+        <Arm d="M62 84 Q55 94 55 103" hand={[55, 104]} coat={coat} className={s.swingBack} />
+        <Body who={look} footClass={[s.stepL, s.stepR]} />
+        <Head who={look} />
+        {scarf && <Scarf color={scarf} className={s.scarfTail} />}
+        <Arm d="M98 84 Q105 94 105 103" hand={[105, 104]} coat={coat} className={s.swingFront} />
+      </g>
+    </svg>
+  )
+}
