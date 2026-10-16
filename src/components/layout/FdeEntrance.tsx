@@ -1,20 +1,47 @@
 import { useEffect, useState } from 'react'
 import { LINKS } from '../../content/site.ts'
 import { prefersReducedMotion } from '../../lib/motion.ts'
+import { RevealScene } from '../reveal/RevealScene.tsx'
 import styles from './FdeEntrance.module.css'
 
-/** How long the dark holds before the FDE page opens (ms). */
-const HOLD_MS = 2400
-/** Tells the FDE page to come up out of the dark too: fde/index.html reads and clears the same key. */
-const ENTRY_KEY = 'eigi-fde-entry'
+/** The scene's pace on the way in: brisker than on the page, it's a doorway now. */
+const PACE = { stay: 0.7, glide: 0.72 }
+/** The scene ends on its own fade; a ceiling in case it can't run (ms). */
+const LINGER_MS = 0, CEILING_MS = 9000
+
+/** Ask the browser to fetch a file now and keep it for the next page. */
+const prefetch = (href: string) => {
+  const link = document.createElement('link')
+  link.rel = 'prefetch'; link.href = href; document.head.append(link)
+}
 
 /**
- * The way into the FDE page: any link to it fades the screen to black, a line comes up slowly in the dark,
- * and the page opens about 2.4 s later, rising out of the same dark. A click or a key skips the wait; with
- * reduced motion, or a click that opens a new tab, the link just works as a link.
+ * Load the FDE page while the scene plays: the page, its script and styles, and the fonts its opening words
+ * use. When the scene ends it then opens straight from the cache, already drawn, with no blank frame or font
+ * swap between the scene's last picture and the page's first.
+ */
+async function warm(page: string) {
+  try {
+    prefetch(page)
+    const html = await (await fetch(page)).text()
+    const files = [...html.matchAll(/(?:src|href)="(\/fde\/assets\/[^"]+\.(?:js|css))"/g)].map(m => m[1])
+    files.forEach(prefetch)
+    for (const css of files.filter(f => f.endsWith('.css'))) {
+      const text = await (await fetch(css)).text()
+      // the Latin cuts of the four families (the hero needs the display and the serif)
+      for (const [, font] of text.matchAll(/url\(([^)]*-latin-[^)]*\.woff2)\)/g)) prefetch(new URL(font, location.origin + css).href)
+    }
+  } catch { /* no network or no cache: the page still opens, just not pre-warmed */ }
+}
+
+/**
+ * The way into the FDE page, from any link to it anywhere on the site: the doorway plays full screen (three
+ * lines glide past, then it fades to the page colour) and the FDE page opens with its own entrance. A click
+ * or a key skips ahead; with reduced motion, or a click that opens a new tab, the link just works as a link.
  */
 export function FdeEntrance() {
   const [to, setTo] = useState<string | null>(null)
+  const [arrived, setArrived] = useState(false)               // the scene has played and faded out
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -24,14 +51,12 @@ export function FdeEntrance() {
       const url = new URL(a.href, location.href)
       if (url.origin !== location.origin || url.pathname !== LINKS.fde || prefersReducedMotion()) return
       e.preventDefault()
-      try { sessionStorage.setItem(ENTRY_KEY, '1') } catch { /* private mode: the FDE page just opens plainly */ }
-      const hint = document.createElement('link')                       // start loading it while the dark holds
-      hint.rel = 'prefetch'; hint.href = url.href; document.head.append(hint)
+      warm(url.href)                                                   // load the FDE page while the scene plays
       setTo(url.href)
     }
-    // coming back with the browser's back button restores this page as it was: lift the dark
-    const onShow = (e: PageTransitionEvent) => { if (e.persisted) setTo(null) }
-    // the dark is the transition: skip the site's page-to-page one, which the FDE page doesn't take part in
+    // coming back with the browser's back button restores this page as it was: take the scene down
+    const onShow = (e: PageTransitionEvent) => { if (e.persisted) { setTo(null); setArrived(false) } }
+    // the scene is the transition: skip the site's page-to-page one, which the FDE page doesn't take part in
     const onSwap = (e: Event) => {
       const { activation, viewTransition } = e as Event & { activation?: { entry?: { url?: string } }; viewTransition?: { skipTransition: () => void } }
       const url = activation?.entry?.url
@@ -46,22 +71,18 @@ export function FdeEntrance() {
   useEffect(() => {
     if (!to) return
     const go = () => location.assign(to)
-    const timer = setTimeout(go, HOLD_MS)
+    const timer = setTimeout(go, arrived ? LINGER_MS : CEILING_MS)
     const skip = (e: KeyboardEvent) => { if (e.key !== 'Tab') go() }
     window.addEventListener('keydown', skip)
     return () => { clearTimeout(timer); window.removeEventListener('keydown', skip) }
-  }, [to])
+  }, [to, arrived])
 
   return (
     <div className={styles.entrance} data-fde-entrance data-on={!!to} aria-hidden={!to} onClick={() => to && location.assign(to)}>
-      <div className={styles.words} role="status">
-        {to && <>
-          <p className={styles.kicker}>eigi.ai / engineers</p>
-          <p className={styles.line}>Behind every Eigi,</p>
-          <p className={styles.line}>there’s a human who makes it work.</p>
-          <span className={styles.progress} aria-hidden="true" />
-        </>}
-      </div>
+      {to && <>
+        <p className="sr-only" role="status">Opening our engineers’ page</p>
+        <RevealScene play pace={PACE} onArrive={() => setArrived(true)} />
+      </>}
     </div>
   )
 }
