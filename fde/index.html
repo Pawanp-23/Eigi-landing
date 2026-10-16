@@ -24,38 +24,6 @@
       content="#f7f6f2"
     />
     <title>eigi_ai — Intelligence, deployed.</title>
-    <!-- Arriving from eigi.ai through the dark entrance: start dark and fade up into the page.
-         The main site sets the key when an engineers link is clicked; read it once, then clear it. -->
-    <script>
-      try {
-        if (sessionStorage.getItem('eigi-fde-entry')) {
-          sessionStorage.removeItem('eigi-fde-entry');
-          document.documentElement.setAttribute('data-entry', 'dark');
-        }
-      } catch (e) {}
-    </script>
-    <style>
-      html[data-entry='dark'] body::after {
-        content: '';
-        position: fixed;
-        inset: 0;
-        z-index: 2147483647;
-        background: #0b0f0e;
-        pointer-events: none;
-        animation: eigi-entry 1.1s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;
-      }
-      @keyframes eigi-entry {
-        to {
-          opacity: 0;
-          visibility: hidden;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        html[data-entry='dark'] body::after {
-          display: none;
-        }
-      }
-    </style>
   </head>
   <body>
     <div id="root"></div>
