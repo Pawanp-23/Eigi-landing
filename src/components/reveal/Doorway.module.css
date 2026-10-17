@@ -18,11 +18,35 @@
 /* the title, typed big */
 .title { grid-area: 1 / 1; margin: 0; text-align: center; font: 700 clamp(44px, 7.5vw, 124px)/1 var(--font-mono); letter-spacing: -0.04em; text-transform: uppercase; }
 
+/* the screen's texture: faint scanlines and a soft vignette, flickering a touch, like a real tube */
+.scan {
+  position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.65));
+  animation: flicker 0.12s steps(2) infinite;
+}
+@keyframes flicker { 50% { opacity: 0.85; } }
+.doorway[data-off] .scan { opacity: 0; transition: opacity 0.2s; animation: none; }
+
+/* just before the way in: the title glitches, splitting into red and cyan, the screen jolting */
+.doorway[data-glitch] .title { animation: glitch 0.38s steps(6) both; }
+.doorway[data-glitch] .screen { animation: jolt 0.38s steps(5) both; }
+@keyframes glitch {
+  0%, 100% { text-shadow: none; transform: none; }
+  20% { text-shadow: -4px 0 #ff2e4d, 4px 0 #19e6ff; transform: translateX(3px) skewX(-6deg); clip-path: inset(10% 0 40% 0); }
+  40% { text-shadow: 5px 0 #ff2e4d, -5px 0 #19e6ff; transform: translateX(-4px); clip-path: inset(50% 0 5% 0); }
+  60% { text-shadow: -2px 0 #ff2e4d, 2px 0 #19e6ff; transform: translateX(2px) skewX(4deg); clip-path: none; }
+  80% { text-shadow: 6px 0 #ff2e4d, -6px 0 #19e6ff; transform: scaleY(1.06); }
+}
+@keyframes jolt { 30% { transform: translateY(-3px); filter: brightness(1.6); } 60% { transform: translateY(2px); } }
+
 /* switching off: the screen collapses to a line of light like an old monitor, which opens into the page */
 .light { position: absolute; inset: 0; background: #f7f6f2; opacity: 0; transform: scaleY(0); pointer-events: none; }
 .doorway[data-off] .screen { animation: crt 0.45s cubic-bezier(.7, 0, .3, 1) forwards; }
 @keyframes crt { 60% { transform: scale(1, 0.006); filter: brightness(3); opacity: 1; } 100% { transform: scale(0.2, 0.006); opacity: 0; } }
 .doorway[data-off] .light { animation: open 0.55s cubic-bezier(.2, .8, .2, 1) 0.4s forwards; }
+/* a flash of white as you pass through, before the paper settles */
+.doorway[data-off]::after { content: ''; position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; animation: flash 0.7s ease-out 0.38s; }
+@keyframes flash { 10% { opacity: 0.9; } 100% { opacity: 0; } }
 @keyframes open { 0% { opacity: 1; transform: scaleY(0.004); } 100% { opacity: 1; transform: none; } }
 
 /* the hint, so the slower pace never feels like a trap */
