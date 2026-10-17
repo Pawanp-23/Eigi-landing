@@ -771,3 +771,13 @@
   transform-origin: 50% 0;
 }
 
+
+/* Hidden for a moment while the page settles (on load, and on playing again
+   after a pause), so he never shows in a spot he's about to jump from. */
+.rc-bot {
+  transition: opacity 0.25s ease;
+}
+.rc-rig[data-settling] .rc-bot {
+  opacity: 0;
+  transition: none;
+}

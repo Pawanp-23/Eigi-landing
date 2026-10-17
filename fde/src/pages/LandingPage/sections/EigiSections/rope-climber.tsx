@@ -19,6 +19,9 @@ const TWIST_EVERY = 46; // px of climbing per half swing
 type Mode = 'rope' | 'jump' | 'perched' | 'return';
 type Pos = { x: number; y: number };
 
+// The rope swings in once per page load (see the swing-in effect below).
+let swungIn = false;
+
 const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 
 export function RopeClimber({ still }: { still: boolean }) {
@@ -42,8 +45,10 @@ export function RopeClimber({ still }: { still: boolean }) {
       from: Pos = cur,
       to: Pos = cur;
 
+    let perchedAt = 0;
     const go = (next: Mode) => {
       phase = next;
+      if (next === 'perched') perchedAt = performance.now();
       setMode(next);
     };
 
@@ -88,7 +93,18 @@ export function RopeClimber({ still }: { still: boolean }) {
 
       if (phase === 'rope') {
         const target = p * ropeLength();
-        if (y < 0) y = target;
+        if (y < 0) {
+          // Starting (or starting again after a pause) at the bottom of the page:
+          // he's simply on his seat already, no hop up and back.
+          const s0 = p > 0.985 ? seat() : null;
+          if (s0) {
+            place(s0);
+            go('perched');
+            frame = requestAnimationFrame(step);
+            return;
+          }
+          y = target;
+        }
         const d = target - y;
         y = Math.abs(d) < 0.4 ? target : y + d * 0.12;
 
@@ -149,24 +165,56 @@ export function RopeClimber({ still }: { still: boolean }) {
         frame = requestAnimationFrame(step);
         return;
       }
+      // Keep to the button for a little while after sitting down (it can slide
+      // into place a moment later, say as its section comes back after a
+      // pause), and while it's still moving; after that, wait for the next scroll.
+      const moved = Math.abs(s.x - cur.x) + Math.abs(s.y - cur.y) > 0.5;
       place(s);
+      if (moved || now - perchedAt < 2000) frame = requestAnimationFrame(step);
     };
 
     const kick = () => {
       if (!frame) frame = requestAnimationFrame(step);
     };
 
-    kick();
+    // Wait for the page to hold still before placing him: playing again after a
+    // pause brings the scroll effects back, and the page grows and finds its
+    // scroll position over a few hundred ms. Placed before then, he'd show in
+    // the wrong spot and then jump. Until then he's hidden (data-settling); at
+    // most half a second, since on his seat he follows the button anyway.
+    const settleBy = performance.now() + 500;
+    let settle = 0,
+      stillFor = 0,
+      lastH = -1,
+      lastY = -1;
+    el.dataset.settling = '';
+    const settled = () => {
+      const h = document.documentElement.scrollHeight;
+      stillFor = h === lastH && scrollY === lastY ? stillFor + 1 : 0;
+      lastH = h;
+      lastY = scrollY;
+      if (stillFor < 10 && performance.now() < settleBy) {
+        settle = requestAnimationFrame(settled);
+        return;
+      }
+      delete el.dataset.settling;
+      kick();
+    };
+    settle = requestAnimationFrame(settled);
     const hello = setTimeout(() => {
       if (scrollY < 40) setTalk({ text: 'Scroll, I’ll climb!', on: true });
     }, 1800);
-    addEventListener('scroll', kick, { passive: true });
+    const onScroll = () => {
+      if (!('settling' in el.dataset)) kick();
+    };
+    addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', kick);
 
     return () => {
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(settle);
       clearTimeout(hello);
-      removeEventListener('scroll', kick);
+      removeEventListener('scroll', onScroll);
       removeEventListener('resize', kick);
     };
   }, [still]);
@@ -181,6 +229,12 @@ export function RopeClimber({ still }: { still: boolean }) {
     const knot = el?.querySelector<SVGCircleElement>('.rc-swing circle');
     // (phones hide the rig; offsetParent can't tell, it's always null for a fixed element)
     if (still || !el || !rope?.length || !knot || getComputedStyle(el).display === 'none') return;
+    // Only as the page opens, once: pausing and playing again remounts the rig,
+    // and a second swing-in would knock him off wherever he is (on the button at
+    // the bottom of the page, say). Opened mid-page (a reload, a link to a
+    // section), he's already where he belongs.
+    if (swungIn || scrollY > innerHeight * 0.5) return;
+    swungIn = true;
 
     const delay = 0.35;
     const box = el.getBoundingClientRect();
