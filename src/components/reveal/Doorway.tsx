@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { DOORWAY } from '../../content/reveal.ts'
 import styles from './Doorway.module.css'
+import * as sound from './doorwaySound.ts'
 
 /** The beats, in ms from the click: each line, the title, the screen switching off, and the end. */
 const LINES = [700, 2500, 4300], TITLE = 6100, EXIT = 7900, DONE = 8800
@@ -36,8 +37,27 @@ export function Doorway({ onDone }: { onDone: () => void }) {
   useEffect(() => { const d = setTimeout(() => done.current(), DONE); return () => clearTimeout(d) }, [])
 
   const typed = (text: string, start: number, per = 34) => text.slice(0, Math.max(0, Math.floor((t - start) / per)))
+
+  // the sound: a key per letter typed, a thunk per new line, the room charging while the title types, then the way in
+  const lineKeys = DOORWAY.lines.reduce((n, l, i) => n + (t >= LINES[i] ? typed(l, LINES[i]).replace(/ /g, '').length : 0), 0)
+  const titleKeys = beat >= 3 ? typed(DOORWAY.title, TITLE + 150, 70).replace(/ /g, '').length : 0
+  const heard = useRef({ lineKeys: 0, titleKeys: 0, beat: -1 })
+  useEffect(() => {
+    const h = heard.current
+    if (beat !== h.beat) {
+      if (beat >= 0 && beat <= 2) sound.newLine()
+      if (beat === 3) sound.charge((EXIT - TITLE) / 1000)
+      if (beat === 4) sound.enter()
+      h.beat = beat
+    }
+    if (beat < 4 && lineKeys > h.lineKeys) sound.key()
+    if (beat < 4 && titleKeys > h.titleKeys) sound.key(true)
+    h.lineKeys = lineKeys; h.titleKeys = titleKeys
+  }, [beat, lineKeys, titleKeys])
+  useEffect(() => () => sound.stop(), [])
+
   return (
-    <div className={styles.doorway} data-off={beat >= 4 || undefined}>
+    <div className={styles.doorway} data-off={beat >= 4 || undefined} data-glitch={(beat === 3 && t >= EXIT - 380) || undefined}>
       <div className={styles.screen}>
         <div className={styles.log} data-dim={beat >= 3 || undefined}>
           {DOORWAY.lines.map((l, i) => t >= LINES[i] && (
@@ -48,6 +68,7 @@ export function Doorway({ onDone }: { onDone: () => void }) {
         </div>
         {beat >= 3 && <p className={styles.title}>{typed(DOORWAY.title, TITLE + 150, 70)}<span className={styles.caret} /></p>}
       </div>
+      <i className={styles.scan} />
       <i className={styles.light} />
       <p className={styles.skip} data-show={t > 1400 && beat < 4 ? true : undefined}>Click anywhere to skip</p>
     </div>
