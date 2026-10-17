@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { LINKS } from '../../content/site.ts'
 import { prefersReducedMotion } from '../../lib/motion.ts'
 import { Doorway } from '../reveal/Doorway.tsx'
+import { unlock as unlockSound } from '../reveal/doorwaySound.ts'
 import styles from './FdeEntrance.module.css'
 
 /** A ceiling in case the doorway can't finish (ms): the page opens anyway. */
@@ -49,6 +50,7 @@ export function FdeEntrance() {
       const url = new URL(a.href, location.href)
       if (url.origin !== location.origin || url.pathname !== LINKS.fde || prefersReducedMotion()) return
       e.preventDefault()
+      unlockSound()                                                    // the doorway's sound may start: this is the click
       warm(url.href)                                                   // load the FDE page while the doorway plays
       setTo(url.href)
     }
