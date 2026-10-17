@@ -727,3 +727,57 @@
     display: none;
   }
 }
+
+/* Entering the page: while the rope swings in (rope-climber.tsx simulates
+   it), the drawn rope replaces the straight one, and he rides its tip. */
+.rc-swing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: none;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+}
+.rc-rig[data-swing] .rc-swing {
+  display: block;
+}
+.rc-rig[data-swing] .rc-rope,
+.rc-rig[data-swing] .rc-knot {
+  visibility: hidden;
+}
+.rc-swing path {
+  fill: none;
+  stroke: #8a7356;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rc-swing path + path {
+  stroke: #6f5b43;
+  stroke-dasharray: 4 5;
+}
+.rc-swing circle {
+  fill: #6f5b43;
+}
+.rc-bot {
+  transform: translate(
+      calc(var(--x, 0px) + var(--ex, 0px)),
+      calc(var(--y, 0px) + var(--ey, 0px))
+    )
+    rotate(var(--er, 0deg));
+  transform-origin: 50% 0;
+}
+
+
+/* Hidden for a moment while the page settles (on load, and on playing again
+   after a pause), so he never shows in a spot he's about to jump from. */
+.rc-bot {
+  transition: opacity 0.25s ease;
+}
+.rc-rig[data-settling] .rc-bot {
+  opacity: 0;
+  transition: none;
+}

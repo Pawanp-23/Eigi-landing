@@ -17,6 +17,7 @@ import './theme/eigi-engagement.css';
 import './theme/eigi-mascots.css';
 import './theme/eigi-tribe.css';
 import './theme/eigi-machine.css';
+import './theme/eigi-nav.css';
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

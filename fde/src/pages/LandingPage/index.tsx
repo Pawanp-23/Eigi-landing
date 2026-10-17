@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import {
   ArrowUp,
   ArrowUpRight,
@@ -40,6 +40,7 @@ import {
 import { MascotParade } from './sections/EigiSections/mascot-parade';
 import { RopeClimber } from './sections/EigiSections/rope-climber';
 import { BUDDY_EMAIL, buddy } from '@/lib/buddy';
+import wordmark from '@/assets/eigi-wordmark.png';
 
 // Base-aware, so the site also works when served under a path such as /fde/.
 const logo = `${import.meta.env.BASE_URL}eigi-logo.ico`;
@@ -252,13 +253,12 @@ export default function Home() {
             className="e-brand"
             aria-label="eigi ai home"
           >
-            <img
-              src={logo}
-              alt=""
-              width="26"
-              height="26"
+            {/* the eigi.ai wordmark, as on eigi.ai's own bar */}
+            <span
+              className="e-wordmark"
+              style={{ '--logo': `url(${wordmark})` } as CSSProperties}
+              aria-hidden="true"
             />
-            eigi.ai
             <span className="e-brand-tag">FDE</span>
           </a>
           <nav

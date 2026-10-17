@@ -214,8 +214,8 @@ export function Computer() {
         <div className={styles.head}>
           <p className="eyebrow dot">{COMPUTER.eyebrow}</p>
           <h2 id="computer-title">{COMPUTER.title[0]} <span className="serif">{COMPUTER.title[1]}</span></h2>
-          <Platform />
           <p className="lede">{COMPUTER.lede}</p>
+          <Platform />
         </div>
 
         <div className={styles.pin} ref={pin}>

@@ -179,3 +179,17 @@
   .steam path, .notes > g, .plusOne, .zzz text { opacity: 0.55; }
   .bubbles > g { opacity: 1; }
 }
+
+/* walking: legs step from the hip, mittens swing from the shoulder, the body bounces once a step.
+   --step is one full stride (left and right), 0.62s unless the page sets it per walker. */
+.walker { --stride: var(--step, 0.62s); }
+.stride { animation: stride calc(var(--stride) / 2) ease-in-out infinite alternate; }
+@keyframes stride { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+.stepL, .stepR { transform-origin: 50% 0; animation: step var(--stride) ease-in-out infinite; }
+.stepR { animation-delay: calc(var(--stride) / -2); }
+@keyframes step { 0%, 100% { transform: rotate(16deg); } 50% { transform: rotate(-16deg); } }
+.swingBack, .swingFront { transform-origin: 50% 0; animation: swing var(--stride) ease-in-out infinite; }
+.swingFront { animation-delay: calc(var(--stride) / -2); }
+@keyframes swing { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(18deg); } }
+.walkShadow { animation: walkShadow calc(var(--stride) / 2) ease-in-out infinite alternate; }
+@keyframes walkShadow { to { transform: scaleX(0.88); opacity: 0.08; } }
