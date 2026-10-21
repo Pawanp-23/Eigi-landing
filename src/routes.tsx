@@ -7,7 +7,7 @@ export const ROUTES: (PageMeta & { path: string; element: ReactNode })[] = [
   {
     path: '/', element: <HomePage />,
     title: 'Eigi · AI teammates and the engineers who make them stick',
-    description: 'Everyone sold you AI. Nobody showed you how. Eigi gives your business AI teammates that do real work, and a real engineer who sets them up and stays. Built for teams under ten.',
+    description: 'Eigi gives founders and small teams AI teammates that do real work in the tools they already use, and a real engineer who sets them up and stays. Built for teams under ten.',
     ogTitle: 'Everyone sold you AI. Nobody showed you how.',
     ogDescription: 'AI teammates that do the real work, and a real engineer who sets them up and stays. Built for teams under ten.',
   },

@@ -3,7 +3,7 @@ import type { Role } from './site.ts'
 export const HERO = {
   eyebrow: 'For founders doing ten jobs at once',
   title: ['Everyone sold you AI.', 'Nobody', 'showed you how.'],
-  sub: 'AI teammates that do the real work, and a real engineer who sets them up and stays.',
+  sub: 'Eigi gives founders and small teams AI teammates that do the real work, and a real engineer who sets them up and stays.',
   proof: 'Buddy is our Eigi.',
   /** what Sherpie says, popping up either side of Talk to Buddy */
   greetings: ['hii!', 'hello!', 'hey there!', 'namaste!', 'yo!', 'howdy!'],
