@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import logo from '../../assets/brand/logo.png'
 import { buddy, LINKS, SITE_NAV, type Page } from '../../content/site.ts'
 import styles from './Nav.module.css'
+import { LaunchAnnouncement } from './LaunchAnnouncement.tsx'
 import { MobileDock } from './MobileDock.tsx'
 
 const TALK = buddy('I would like to meet my Eigi and hand over a first job.', 'nav')
@@ -63,6 +64,7 @@ export function Nav({ page = 'home' }: { page?: Page }) {
           </ul>
         </div>
       </nav>
+      {page === 'home' && <LaunchAnnouncement />}
       <MobileDock page={page} />
     </header>
   )
