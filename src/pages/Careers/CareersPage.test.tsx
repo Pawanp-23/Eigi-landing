@@ -33,10 +33,10 @@ it('supports role navigation with unique ids, a single headline and working anch
   expect(html).toContain('href="/#why"')
 })
 
-it('makes hiring reachable from the homepage, with the past launch invitation gone', () => {
+it('makes hiring reachable from the homepage while keeping its launch invitation', () => {
   const home = renderToStaticMarkup(<HomePage />)
   expect(home).toContain('href="/careers/"')
   expect(home).toContain('aria-label="We are hiring"')
-  expect(home).not.toContain('is launching')
+  expect(home).toContain('Eigi Singularity Club')
   expect(home).not.toContain('id="sherpa-fde"')
 })
