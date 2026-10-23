@@ -6,7 +6,7 @@
  */
 export const COMPANY = {
   name: 'Eigi',
-  url: 'https://www.eigi.ai',
+  url: 'https://eigi.ai',
   /** What it is, who it's for, what it does: the sentence answer engines should quote. */
   definition: 'Eigi gives founders and small teams AI teammates that do real work across operations, support, sales and admin, inside the tools they already use, set up by a forward-deployed engineer who stays to improve them.',
   audience: 'Founders from pre-seed to Series A, solo or with a team under ten, who want to stay lean. Non-technical founders and service businesses get the most from it.',
@@ -14,7 +14,7 @@ export const COMPANY = {
   /** Buddy, our own Eigi, on WhatsApp */
   whatsapp: '918956086025',
   whatsappDisplay: '+91 89560 86025',
-  logo: 'https://www.eigi.ai/apple-touch-icon.png',
+  logo: 'https://eigi.ai/apple-touch-icon.png',
 }
 
 /** The founders. */

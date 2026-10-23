@@ -1,6 +1,6 @@
 # Eigi FDE
 
-The Forward Deployed Engineer page of eigi.ai, served at **https://www.eigi.ai/fde/**.
+The Forward Deployed Engineer page of eigi.ai, served at **https://eigi.ai/fde/**.
 
 It is its own Vite app (React 19, TypeScript, Tailwind CSS 4, shadcn/Base UI, Motion), kept apart from the
 main site so its Tailwind reset never touches the other pages. It used to be a separate site at fde.eigi.ai

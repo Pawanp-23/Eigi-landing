@@ -18,4 +18,4 @@ User-agent: meta-externalfetcher
 User-agent: meta-webindexer
 Allow: /
 
-Sitemap: https://www.eigi.ai/sitemap.xml
+Sitemap: https://eigi.ai/sitemap.xml

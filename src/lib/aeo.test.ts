@@ -8,7 +8,7 @@ import { llmsTxt, noscript, sitemap, structuredData } from './aeo.ts'
 describe('what answer engines read', () => {
   it('describes Eigi as an organisation, with its founders and contact', () => {
     const { '@graph': [org, site] } = JSON.parse(structuredData())
-    expect(org).toMatchObject({ '@type': 'Organization', name: 'Eigi', url: 'https://www.eigi.ai/', description: COMPANY.definition, email: COMPANY.email })
+    expect(org).toMatchObject({ '@type': 'Organization', name: 'Eigi', url: 'https://eigi.ai/', description: COMPANY.definition, email: COMPANY.email })
     expect(org.founder.map((f: { name: string }) => f.name)).toEqual(FOUNDERS.map(f => f.name))
     expect(org.contactPoint[0].url).toBe(`https://wa.me/${COMPANY.whatsapp}`)
     expect(site).toMatchObject({ '@type': 'WebSite', publisher: { '@id': org['@id'] } })
@@ -26,7 +26,7 @@ describe('what answer engines read', () => {
     const txt = llmsTxt()
     expect(txt.startsWith(`# Eigi\n\n> ${COMPANY.definition}`)).toBe(true)
     for (const { q, a } of FAQ.items) expect(txt).toContain(`### ${q}\n\n${a}`)
-    expect(txt).toContain('[Humans at Eigi](https://www.eigi.ai/humans/)')
+    expect(txt).toContain('[Humans at Eigi](https://eigi.ai/humans/)')
   })
 
   it('lists every page in the sitemap, dated', () => {
@@ -40,9 +40,14 @@ describe('what answer engines read', () => {
     for (const text of [indexHtml, noscript(), llmsTxt(), structuredData()]) expect(text).not.toContain('92252')
   })
 
+  it('names eigi.ai (no www) as the one official address everywhere', () => {
+    for (const text of [indexHtml, robots, noscript(), llmsTxt(), structuredData(), sitemap('2026-10-24')]) expect(text).not.toContain('www.eigi.ai')
+    expect(indexHtml).toContain('<link rel="canonical" href="https://eigi.ai/" />')
+  })
+
   it('welcomes the AI answer engines by name in robots.txt', () => {
     for (const bot of ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'meta-externalagent']) expect(robots).toContain(`User-agent: ${bot}`)
     expect(robots).not.toMatch(/Disallow:\s*\//)
-    expect(robots).toContain('Sitemap: https://www.eigi.ai/sitemap.xml')
+    expect(robots).toContain('Sitemap: https://eigi.ai/sitemap.xml')
   })
 })
