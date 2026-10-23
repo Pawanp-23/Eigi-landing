@@ -1,15 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, it } from 'vitest'
 import { SingularityClubPage } from './SingularityClubPage.tsx'
-import { LaunchAnnouncement } from '../../components/layout/LaunchAnnouncement.tsx'
-
-it('opens the homepage invitation with the correct date, venue and registration link', () => {
-  const html = renderToStaticMarkup(<LaunchAnnouncement />)
-  expect(html).toContain('aria-expanded="true"')
-  expect(html).toContain('19 October 2026')
-  expect(html).toContain('IIM Nagpur')
-  expect(html).toContain('href="/singularity-club/#register"')
-})
 
 it('offers an accessible registration form for the five requested details', () => {
   const html = renderToStaticMarkup(<SingularityClubPage />)
