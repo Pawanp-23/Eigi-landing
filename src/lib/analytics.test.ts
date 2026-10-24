@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { buddy } from '../content/site.ts'
-import { refFrom } from './analytics.ts'
+import { aiSource, refFrom } from './analytics.ts'
 
 describe('which section a WhatsApp click came from', () => {
   it('reads the section tag from a Buddy link', () => {
@@ -15,5 +15,29 @@ describe('which section a WhatsApp click came from', () => {
   it('falls back to "unknown" instead of failing', () => {
     expect(refFrom('https://wa.me/918956086025')).toBe('unknown')
     expect(refFrom('not a url')).toBe('unknown')
+  })
+})
+
+describe('which AI answer engine sent a visitor', () => {
+  it('reads the engine from the referrer', () => {
+    expect(aiSource('https://chatgpt.com/', '')).toBe('chatgpt')
+    expect(aiSource('https://www.perplexity.ai/search/abc', '')).toBe('perplexity')
+    expect(aiSource('https://claude.ai/chat/1', '')).toBe('claude')
+    expect(aiSource('https://gemini.google.com/app', '')).toBe('gemini')
+    expect(aiSource('https://copilot.microsoft.com/', '')).toBe('copilot')
+    expect(aiSource('https://www.meta.ai/', '')).toBe('meta-ai')
+    expect(aiSource('https://grok.com/', '')).toBe('grok')
+  })
+
+  it('reads it from the utm_source ChatGPT adds when the referrer is gone', () => {
+    expect(aiSource('', '?utm_source=chatgpt.com')).toBe('chatgpt')
+    expect(aiSource('', '?utm_source=perplexity.ai&utm_medium=x')).toBe('perplexity')
+  })
+
+  it('ignores everyone else, and lookalike domains', () => {
+    expect(aiSource('https://www.google.com/', '')).toBeNull()
+    expect(aiSource('', '?utm_source=newsletter')).toBeNull()
+    expect(aiSource('https://notchatgpt.com/', '')).toBeNull()
+    expect(aiSource('', '')).toBeNull()
   })
 })
