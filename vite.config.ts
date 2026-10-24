@@ -1,13 +1,13 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
-import { llmsTxt, noscript, sitemap, structuredData } from './src/lib/aeo.ts'
+import { agentsMd, llmsTxt, noscript, sitemap, structuredData } from './src/lib/aeo.ts'
 
 /**
  * What answer engines and crawlers read first (see src/lib/aeo.ts): the structured data and a plain-text home page
  * go into the HTML itself, and llms.txt and sitemap.xml are written next to it (and served by the dev server too).
  */
 function aeo(): Plugin {
-  const files = () => ({ 'llms.txt': llmsTxt(), 'sitemap.xml': sitemap(new Date().toISOString().slice(0, 10)) })
+  const files = () => ({ 'llms.txt': llmsTxt(), 'agents.md': agentsMd(), 'sitemap.xml': sitemap(new Date().toISOString().slice(0, 10)) })
   return {
     name: 'eigi-aeo',
     transformIndexHtml: html => html
@@ -17,7 +17,7 @@ function aeo(): Plugin {
       server.middlewares.use((req, res, next) => {
         const body = files()[req.url?.slice(1) as keyof ReturnType<typeof files>]
         if (!body) return next()
-        res.setHeader('Content-Type', req.url!.endsWith('.xml') ? 'application/xml' : 'text/plain; charset=utf-8')
+        res.setHeader('Content-Type', req.url!.endsWith('.xml') ? 'application/xml' : req.url!.endsWith('.md') ? 'text/markdown; charset=utf-8' : 'text/plain; charset=utf-8')
         res.end(body)
       })
     },

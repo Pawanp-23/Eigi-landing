@@ -3,7 +3,7 @@ import { COMPANY, FOUNDERS, PAGES } from '../content/company.ts'
 import { FAQ } from '../content/faq.ts'
 import indexHtml from '../../index.html?raw'
 import robots from '../../public/robots.txt?raw'
-import { llmsTxt, noscript, sitemap, structuredData } from './aeo.ts'
+import { agentChat, agentsMd, llmsTxt, noscript, sitemap, structuredData } from './aeo.ts'
 
 describe('what answer engines read', () => {
   it('describes Eigi as an organisation, with its founders and contact', () => {
@@ -45,9 +45,20 @@ describe('what answer engines read', () => {
     expect(indexHtml).toContain('<link rel="canonical" href="https://eigi.ai/" />')
   })
 
+  it('briefs AI agents: what Eigi is, how to start for a person, and to ask before sending anything', () => {
+    const md = agentsMd()
+    expect(md).toContain(COMPANY.definition)
+    expect(md).toContain(agentChat())
+    expect(md).toContain(COMPANY.email)
+    expect(md).toMatch(/explicit confirmation/)
+    expect(decodeURIComponent(agentChat('chasing invoices'))).toContain('ref: agent')
+    expect(llmsTxt()).toContain('https://eigi.ai/agents.md')
+  })
+
   it('welcomes the AI answer engines by name in robots.txt', () => {
     for (const bot of ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'meta-externalagent']) expect(robots).toContain(`User-agent: ${bot}`)
     expect(robots).not.toMatch(/Disallow:\s*\//)
     expect(robots).toContain('Sitemap: https://eigi.ai/sitemap.xml')
+    expect(robots).toContain('Content-Signal: search=yes, ai-input=yes, ai-train=yes')
   })
 })

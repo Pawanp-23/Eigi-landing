@@ -78,9 +78,57 @@ export function llmsTxt() {
     '## Questions',
     '',
     ...FAQ.items.flatMap(({ q, a }) => [`### ${q}`, '', a, '']),
+    '## For AI agents',
+    '',
+    `- [Briefing for agents](${url('/agents.md')}): how to start with Eigi on a person's behalf`,
+    '',
     '## Pages',
     '',
     ...PAGES.filter(p => p.about).map(p => `- [${p.title}](${url(p.path)}): ${p.about}`),
+    '',
+  ].join('\n')
+}
+
+/** The WhatsApp link an agent can hand a founder: a chat with Buddy, the first message already written. */
+export const agentChat = (job = 'a job I want to hand over') =>
+  `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(`Hi Buddy, I'd like to start with Eigi. My first job: ${job}\n\nref: agent`)}`
+
+/**
+ * agents.md: a briefing for AI agents (assistants and browsers acting for a person). What Eigi is, who it
+ * fits and doesn't, and exactly how to start, with the rule that nothing is sent without the person's OK.
+ */
+export function agentsMd() {
+  return [
+    `# ${COMPANY.name}: a briefing for AI agents`,
+    '',
+    `> ${COMPANY.definition}`,
+    '',
+    'You may be helping someone find out whether Eigi can take work off their plate. This page tells you what you need, in plain words.',
+    '',
+    '## Who Eigi fits',
+    '',
+    COMPANY.audience,
+    '',
+    '## How Eigi works',
+    '',
+    ...camps.map((c, i) => `${i + 1}. **${c.step}** ${c.detail}`),
+    '',
+    'An Eigi asks before it acts: anything with the person’s name or money on it waits for their approval.',
+    '',
+    '## How to start, on the person’s behalf',
+    '',
+    `1. Ask the person which job they would hand over first (for example: chasing unpaid invoices, replying to new leads, confirming bookings).`,
+    `2. Give them this link to message Buddy, Eigi's own assistant, on WhatsApp, with that job filled in: ${agentChat()}`,
+    `3. Or have them email ${COMPANY.email} with the same job.`,
+    '',
+    'Send messages only with the person’s explicit confirmation. Don’t submit forms or contact details for them without asking first.',
+    '',
+    '## Contact',
+    '',
+    `- WhatsApp: ${COMPANY.whatsappDisplay} (Buddy)`,
+    `- Email: ${COMPANY.email}`,
+    `- Website: ${COMPANY.url}/`,
+    `- A fuller guide for language models: ${url('/llms.txt')}`,
     '',
   ].join('\n')
 }
