@@ -1,33 +1,33 @@
-# Eigi landing page: project context
+# Eigi website: project context
 
-Updated 6 October 2026. This is `eigi-ai/Eigi-Landing-Revamp`, the dedicated
-landing source repository. Its latest source was synced from agent-360 commit
-`2da395585102795070b5bed36e2354484852e346` on `landing-revamp`.
+Updated 29 October 2026. This is `eigi-ai/eigi-lp`, the source of the live site at **https://eigi.ai**
+(no www). The full company context is in [`docs/handbook/CONTEXT.md`](docs/handbook/CONTEXT.md); the rules
+for working here are in [`AGENTS.md`](AGENTS.md).
 
-The current marketing pages include the interactive homepage, Humans at Eigi,
-Singularity Club, hiring and success stories. The homepage's former People
-section is now the separate Humans page. Aman Khandelwal is co-founder and CEO;
-Mrunmay Chichkhede is co-founder and CTO. The hiring roles are GTM Intern, Sherpa
-(0–1 years) and Sensei (3–4 years).
+**What Eigi is:** Eigi gives founders and small teams AI teammates that do real work across operations,
+support, sales and admin, inside the tools they already use, set up by a forward-deployed engineer (a
+sherpa) who stays to improve them. Buddy is our own Eigi on WhatsApp.
 
-The Singularity Club launches on 19 October 2026 at IIM Nagpur. Its five-field
-registration form and the careers application form (with a PDF résumé) post to
-the Agent360 (Vaani) API at `VITE_APP_BASE_URL`; this repository stores nothing.
-The site is a single-page app: one `index.html`, routes in `src/App.tsx`.
+**Who it's for:** founders in the US, solo or with a team under ten, pre-seed to Series A, especially
+non-technical founders and service businesses.
 
-The agent backend, Studio and runtime are outside this repository. Production
-still deploys from agent-360's `landing-revamp` branch; this repo has validation CI
-and production integration references, but no active production deployment.
-See README for local setup, tests, source mapping and operational details.
+**Pages:** the home page, Success stories, Humans at Eigi, Careers (GTM Intern, Sherpa, Sensei), Singularity
+Club, and the FDE page at `/fde/` (its own app in `fde/`). Aman Khandelwal is co-founder and CEO; Mrunmay
+Chichkhede is co-founder and CTO.
 
-Keep the existing visual language: snow/paper backgrounds, ink text, Bricolage
-Grotesque headlines, Instrument Serif accents, Geist body and Geist Mono labels.
-Respect reduced motion, avoid horizontal overflow and label illustrative demos.
-Do not invent team members, role compensation, locations or employment terms.
-Analytics is optional and does not send submitted personal details.
+**How it runs:** a single-page React app served by nginx in Docker. The Careers and Singularity Club forms
+post to the Agent360 (Vaani) API at `VITE_APP_BASE_URL`; this repository stores nothing. QA deploys from
+`development`; production is a manual workflow from `main`.
 
-Contacts: `buddy@eigi.ai`, Buddy WhatsApp `+91 92252 99611`, Studio
-`https://studio.eigi.ai/`, documentation `https://docs.eigi.ai/`.
+**Open items:** the privacy, terms and data-deletion pages were served by the old agent-360 landing app
+and must be restored here unchanged; AEO work (crawler-readable content, PostHog, the AI-native cookbook)
+is in progress; see [`docs/ADR.md`](docs/ADR.md) and [`docs/handbook/AEO.md`](docs/handbook/AEO.md).
 
-Earlier designs remain in the existing `archive/*` tags. Preserve repository
-history, credentials and deployment data when making changes.
+**Keep:** the "Summit ink" visual language (see [`docs/handbook/BRAND.md`](docs/handbook/BRAND.md)),
+reduced motion, no sideways scroll, illustrative demos labelled. Never invent team members, clients,
+results, compensation, locations or employment terms. Analytics never sends personal details.
+
+**Contacts:** `buddy@eigi.ai`, Buddy on WhatsApp `+91 89560 86025`, Studio `https://studio.eigi.ai/`,
+documentation `https://docs.eigi.ai/`.
+
+Earlier designs remain in the `archive/*` tags. Preserve repository history, credentials and deployment data.
