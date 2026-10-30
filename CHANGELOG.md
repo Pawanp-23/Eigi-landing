@@ -14,6 +14,8 @@
 
 ### Fixed
 
+- Fixed the FDE doorway logging an unhandled `AbortError` on every visit to `/fde/`: skipping the page-to-page view transition is expected there, so its rejection is now handled.
+
 - Fixed the deploy health check failing while nginx starts up. (PR [#11](https://github.com/eigi-ai/eigi-lp/pull/11))
 
 ### Removed
