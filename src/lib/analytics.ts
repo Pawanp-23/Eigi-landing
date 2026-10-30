@@ -116,9 +116,17 @@ export function initAnalytics() {
   }
 
   // Every Buddy link carries "ref: <section>" in its prefilled text; send just that tag, never the message.
-  document.addEventListener('click', e => {
-    const a = (e.target as Element).closest?.('a[href^="https://wa.me/"]') as HTMLAnchorElement | null
-    if (!a) return
-    track('talk_to_buddy', { ref: refFrom(a.href) })
-  })
+  const onBuddy = (e: MouseEvent) => { const ref = buddyRef(e); if (ref) track('talk_to_buddy', { ref }) }
+  document.addEventListener('click', onBuddy)
+  document.addEventListener('auxclick', onBuddy)
+}
+
+/**
+ * The section of the Buddy link a click opened, or null. A middle click (opening WhatsApp in a new tab) fires
+ * `auxclick`, not `click`, so both count; other auxclicks (the right button opens a menu) don't.
+ */
+export function buddyRef(e: Pick<MouseEvent, 'type' | 'button' | 'target'>): string | null {
+  if (e.type === 'auxclick' && e.button !== 1) return null
+  const a = (e.target as Element | null)?.closest?.('a[href^="https://wa.me/"]') as HTMLAnchorElement | null
+  return a ? refFrom(a.href) : null
 }
