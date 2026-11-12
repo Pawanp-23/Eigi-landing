@@ -10,7 +10,7 @@ export type PageMeta = {
   ogDescription?: string
 }
 
-const SITE = 'https://www.eigi.ai'
+const SITE = 'https://eigi.ai'
 
 /** Sets one attribute on a <head> tag, creating the tag (with `attrs`) when the page lacks it. */
 function setHead(tag: 'meta' | 'link', attrs: Record<string, string>, key: string, value: string) {
