@@ -7,6 +7,8 @@ import { CHECKED, COOKBOOK, RECIPES, type Recipe } from '../content/cookbook.ts'
  */
 
 export const COOKBOOK_PATH = '/cookbook/'
+/** A recipe number as the pages show it: 01 … 10. */
+export const pad = (n: number) => String(n).padStart(2, '0')
 export const recipePath = (r: Recipe) => `${COOKBOOK_PATH}${r.slug}/`
 export const recipeByNumber = (n: number) => RECIPES.find(r => r.n === n)
 export const trackAnchor = (track: Recipe['track']) => `track-${track.toLowerCase()}`

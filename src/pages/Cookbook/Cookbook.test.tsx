@@ -15,15 +15,19 @@ describe('the AI-Native Founder Cookbook', () => {
     expect(new Set(RECIPES.map(recipePath)).size).toBe(10)
   })
 
-  it('renders the index with one H1, every recipe card, the FAQ, the closing CTA and three email boxes', () => {
+  it('renders the index with one H1, every recipe card, the FAQ and the closing CTA, in the site header and footer', () => {
     const html = renderToStaticMarkup(<CookbookPage />)
     const t = text(html)
     expect(html.match(/<h1\b/g)).toHaveLength(1)
     for (const r of RECIPES) expect(html).toContain(`href="${recipePath(r)}"`)
     for (const { q, a } of COOKBOOK.faq) { expect(t).toContain(q); expect(t).toContain(a) }
     expect(t).toContain(COOKBOOK.closing.h2)
-    expect(t.match(new RegExp(COOKBOOK.email.heading, 'g'))!.length).toBeGreaterThanOrEqual(2)   // under the hero and in the closing CTA
     expect(html).toContain('https://wa.me/')
+    expect(html).toContain('id="cookbook"')                      // the home page's cookbook design, light and dark
+    expect(html).toContain('id="thm"')                           // with the theme switch
+    expect(html).toContain('href="/#layers"')                    // header links to home page sections go home
+    expect(html).not.toContain('id="jbPill"')                    // the job card stays on the home page
+    for (const id of ['A', 'B']) expect(html).toContain(`id="track-${id.toLowerCase()}"`)   // breadcrumbs land on a track
   })
 
   it('renders every recipe in the brief order, with one H1 and H2 section labels', () => {
@@ -31,7 +35,7 @@ describe('the AI-Native Founder Cookbook', () => {
       const html = renderToStaticMarkup(<RecipePage recipe={r} />), t = text(html)
       expect(html.match(/<h1\b/g)).toHaveLength(1)
       const h2 = [...html.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map(m => text(m[1]))
-      const order = ['Ingredients', 'Steps', ...r.prompts.map(p => p.label), 'Human check', 'Done when', ...(r.levelUp ? ['Level up'] : []), COOKBOOK.email.heading]
+      const order = ['Ingredients', 'Steps', ...r.prompts.map(p => p.label), 'Human check', 'Done when', ...(r.levelUp ? ['Level up'] : [])]
       expect(h2.slice(0, order.length)).toEqual(order)
       for (const line of [r.question, r.shortAnswer, r.humanCheck, r.doneWhen, ...r.ingredients, ...r.steps, ...r.notes]) expect(t).toContain(line)
       for (const p of r.prompts) expect(t).toContain(p.text)

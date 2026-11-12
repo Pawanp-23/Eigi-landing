@@ -15,6 +15,9 @@
   The old home page and its content files are removed. (branch `feat/new-landing`)
 
 - Added the AI-Native Founder Cookbook at `/cookbook/`, with 10 recipes in two tracks.
+  - The pages use the home page's own cookbook design, in light and dark, with the same header and footer.
+  - Filter chips show one track or both, and each card opens its recipe's page.
+  - On a recipe, visitors can tick off steps (remembered in their browser) and copy each prompt in one click.
   - Every page is pre-rendered with its full text plus HowTo, FAQ and breadcrumb structured data.
   - The cookbook is listed in `llms.txt`, the crawler text and `sitemap.xml`. (branch `feat/new-landing`)
 
@@ -29,6 +32,8 @@
 - Rebuilt the site as a frontend-only single-page app: one `index.html`, routes in `src/App.tsx`, one folder per page under `src/pages/`, per-page titles and a 404 page. Singularity Club registrations and career applications now post to the Agent360 API at `VITE_APP_BASE_URL`. (PR [#2](https://github.com/eigi-ai/eigi-lp/pull/2))
 
 ### Fixed
+
+- The Studio tour and the 3D office now name the sample workspace Eigi Studio. It was "Lantern Studio", and its addresses were at lanternstudio.co.
 
 - Visits from AI answer engines now tag their first page view with `ai_source` too. It is registered when PostHog loads, before that page view is sent. (branch `feat/new-landing`)
 

@@ -10,6 +10,10 @@ The home page (`/`) is the Halo Pro v3 design. It was imported once from its des
   - GSAP and ScrollTrigger come from npm. They are handed to the scripts as `window.gsap` and `window.ScrollTrigger`.
   - The 3D office loads three.js from a CDN, and only once the office scrolls near.
 - **`LandingPage.tsx`**: renders the markup, starts the runtime once per page load, and wires `window.__eigiTrack` to the site's `track()`. The scripts are bound to the page's elements, so leaving `/` for another route reloads that route fresh.
+- **`SiteChrome.tsx`**: the same header (ticker, nav, menu, theme switch) and footer for the site's other pages. On those pages:
+  - links to home page sections point back to `/`
+  - the job card stays on the home page
+  - the cookbook uses it
 - **Films and images**: `public/lp/` holds the launch film, the Studio tour, layer art and photos.
 
 ## Links
