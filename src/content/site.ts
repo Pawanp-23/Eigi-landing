@@ -24,22 +24,23 @@ export const LINKS = {
 }
 
 /** The pages a link can mark as current. */
-export type Page = 'home' | 'stories' | 'humans' | 'singularity-club' | 'careers' | 'not-found'
+export type Page = 'home' | 'stories' | 'humans' | 'singularity-club' | 'careers' | 'cookbook' | 'not-found'
 
 /** The site's map, shared by the menu and the footer so the two never drift apart. */
 export const SITE_NAV = {
   /** the home page's chapters, in the order you scroll through them */
   explore: [
-    { href: '#why', label: 'Why Eigi' },
-    { href: '#trap', label: 'The trap', wide: true },
-    { href: '#computer', label: 'The Eigi computer', wide: true },
-    { href: '#plate', label: 'Your plate', wide: true },
-    { href: '#gateway', label: 'What Eigi is' },
-    { href: '#climb', label: 'Your sherpas' },
-    { href: '#faq', label: 'Questions' },
+    { href: '#about', label: 'About Eigi' },
+    { href: '#layers', label: 'How it is built' },
+    { href: '#system', label: 'How it fits together' },
+    { href: '#slack', label: 'See it work' },
+    { href: '#office', label: 'The office', wide: true },
+    { href: '#build', label: 'Build with Eigi' },
+    { href: '#security', label: 'Security and control' },
   ] as { href: string; label: string; wide?: boolean }[],
   company: [
     { href: '/stories/', label: 'Success stories', page: 'stories' },
+    { href: '/cookbook/', label: 'Founder cookbook', page: 'cookbook' },
     { href: '/humans/', label: 'Humans at Eigi', page: 'humans' },
     { href: '/careers/', label: 'We are hiring', page: 'careers' },
     { href: '/singularity-club/', label: 'Singularity Club', page: 'singularity-club' },

@@ -3,7 +3,7 @@ import { COMPANY, FOUNDERS, PAGES } from '../content/company.ts'
 import { FAQ } from '../content/faq.ts'
 import indexHtml from '../../index.html?raw'
 import robots from '../../public/robots.txt?raw'
-import { agentChat, agentsMd, llmsTxt, noscript, sitemap, structuredData } from './aeo.ts'
+import { agentChat, agentsMd, COOKBOOK_PAGES, llmsTxt, noscript, sitemap, structuredData } from './aeo.ts'
 
 describe('what answer engines read', () => {
   it('describes Eigi as an organisation, with its founders and contact', () => {
@@ -31,8 +31,8 @@ describe('what answer engines read', () => {
 
   it('lists every page in the sitemap, dated', () => {
     const xml = sitemap('2026-10-21')
-    expect(xml.match(/<url>/g)).toHaveLength(PAGES.length)
-    expect(xml.match(/<lastmod>2026-10-21<\/lastmod>/g)).toHaveLength(PAGES.length)
+    expect(xml.match(/<url>/g)).toHaveLength(PAGES.length + COOKBOOK_PAGES.length)
+    expect(xml.match(/<lastmod>2026-10-21<\/lastmod>/g)).toHaveLength(PAGES.length + COOKBOOK_PAGES.length)
   })
 
   it('has one WhatsApp number for Buddy everywhere, never the old one', () => {
@@ -60,5 +60,16 @@ describe('what answer engines read', () => {
     expect(robots).not.toMatch(/Disallow:\s*\//)
     expect(robots).toContain('Sitemap: https://eigi.ai/sitemap.xml')
     expect(robots).toContain('Content-Signal: search=yes, ai-input=yes, ai-train=yes')
+  })
+})
+
+describe('the cookbook, for answer engines', () => {
+  it('puts the cookbook and every recipe in the sitemap, llms.txt and the crawler text', () => {
+    const map = sitemap('2026-11-12')
+    expect(map).toContain('<loc>https://eigi.ai/cookbook/</loc>')
+    expect(map.match(/<loc>https:\/\/eigi\.ai\/cookbook\/[a-z-]+\/<\/loc>/g)).toHaveLength(10)
+    expect(llmsTxt()).toContain('## The AI-Native Founder Cookbook')
+    expect(llmsTxt()).toContain('https://eigi.ai/cookbook/get-paid-on-time/')
+    expect(noscript()).toContain('href="/cookbook/get-paid-on-time/"')
   })
 })

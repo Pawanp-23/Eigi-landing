@@ -1,4 +1,5 @@
 import { CLIMB } from '../content/climb.ts'
+import { COOKBOOK, RECIPES } from '../content/cookbook.ts'
 import { COMPANY, FOUNDERS, PAGES } from '../content/company.ts'
 import { FAQ } from '../content/faq.ts'
 
@@ -19,6 +20,12 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const url = (path: string) => COMPANY.url + path
 const whatsapp = `https://wa.me/${COMPANY.whatsapp}`
 const camps = CLIMB.camps.map(c => ({ step: c.title, detail: c.body }))
+
+/** The AI-Native Founder Cookbook: its index and every recipe, each a pre-rendered page answer engines can quote. */
+export const COOKBOOK_PAGES = [
+  { path: '/cookbook/', title: 'The AI-Native Founder Cookbook', about: COOKBOOK.hero.sub },
+  ...RECIPES.map(r => ({ path: `/cookbook/${r.slug}/`, title: r.question, about: r.shortAnswer })),
+]
 
 /** Eigi as an organisation, and its website, as schema.org JSON-LD. */
 export function structuredData() {
@@ -55,6 +62,8 @@ export function noscript() {
     FAQ.items.map(({ q, a }) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join(''),
     `<h2>Pages</h2>`,
     list(PAGES.filter(p => p.about).map(p => `<a href="${p.path}">${esc(p.title)}</a>: ${esc(p.about)}`)),
+    `<h2>The AI-Native Founder Cookbook</h2>`,
+    list(COOKBOOK_PAGES.map(p => `<a href="${p.path}">${esc(p.title)}</a>`)),
     `<h2>Talk to us</h2>`,
     `<p>Message Buddy, our own Eigi, on <a href="${whatsapp}">WhatsApp at ${esc(COMPANY.whatsappDisplay)}</a>, or email <a href="mailto:${COMPANY.email}">${COMPANY.email}</a>.</p>`,
   ].join('\n')
@@ -85,6 +94,10 @@ export function llmsTxt() {
     '## Pages',
     '',
     ...PAGES.filter(p => p.about).map(p => `- [${p.title}](${url(p.path)}): ${p.about}`),
+    '',
+    '## The AI-Native Founder Cookbook',
+    '',
+    ...COOKBOOK_PAGES.map(p => `- [${p.title}](${url(p.path)}): ${p.about}`),
     '',
   ].join('\n')
 }
@@ -138,7 +151,7 @@ export function sitemap(date: string) {
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...PAGES.map(p => `  <url>\n    <loc>${url(p.path)}</loc>\n    <lastmod>${date}</lastmod>\n  </url>`),
+    ...[...PAGES, ...COOKBOOK_PAGES].map(p => `  <url>\n    <loc>${url(p.path)}</loc>\n    <lastmod>${date}</lastmod>\n  </url>`),
     '</urlset>',
     '',
   ].join('\n')

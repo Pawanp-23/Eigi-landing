@@ -25,6 +25,8 @@ export type EventName =
   | 'hand_over_job' | 'approve_draft' | 'why_question' | 'trap_slider'
   | 'computer_app' | 'plate_cleared' | 'gateway_opened' | 'climb_summit' | 'talk_to_buddy' | 'story_film'
   | 'hero_tab' | 'ai_visit'
+  // the home page (src/pages/Landing): the launch film, the Studio tour, the theme, the example job card
+  | 'film_play' | 'studio_tour' | 'theme_toggle' | 'job_card_open'
 
 let posthog: PostHog | null = null
 const queued: [EventName, Record<string, string | number>][] = []
@@ -103,8 +105,9 @@ export function initAnalytics() {
         person_profiles: 'identified_only', // anonymous visitors stay anonymous
         capture_pageview: 'history_change', // a page view for every route the router opens
         session_recording: { maskAllInputs: true },
+        // tag the visit before the first page view goes out, so that page view carries the engine too
+        loaded: loaded => { if (source) loaded.register({ ai_source: source }) },
       })
-      if (source) ph.register({ ai_source: source })
       posthog = ph
       for (const [name, params] of queued.splice(0)) ph.capture(name, params)
     })
