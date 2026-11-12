@@ -187,7 +187,7 @@ export default function office() {
 
     var COL = { work: 0x2f9e6e, need: 0xd2593a, idle: 0x9a928a };
     var AG = [
-      { id: 'buddy', name: 'Buddy', role: 'Front desk, WhatsApp', tint: 0xf2b544, tools: ['WhatsApp', 'CRM'], at: [-9.2, 6.2], face: Math.PI, headset: true, front: true, steps: ['Answering a new lead on WhatsApp', 'Logging Maya, Lantern Studio in the CRM', 'Passing the lead to Sales Eigi'] },
+      { id: 'buddy', name: 'Buddy', role: 'Front desk, WhatsApp', tint: 0xf2b544, tools: ['WhatsApp', 'CRM'], at: [-9.2, 6.2], face: Math.PI, headset: true, front: true, steps: ['Answering a new lead on WhatsApp', 'Logging Maya, Eigi Studio in the CRM', 'Passing the lead to Sales Eigi'] },
       { id: 'sales', name: 'Sales Eigi', role: 'Leads and proposals', tint: 0xe07a4f, tools: ['Gmail', 'CRM', 'Calendar'], at: [-6, -3.1], lamp: true, steps: ['Reading the lead from Buddy', 'Drafting a reply to Maya in your voice', 'Waiting for your tap: reply to Maya'], wait: 2, trigger: true, done: 'Sent the reply to Maya, approved by you' },
       { id: 'support', name: 'Support Eigi', role: 'Customer questions', tint: 0x7aa3d6, tools: ['Discord', 'Order sheet'], at: [-2.2, -3.1], steps: ['Answering a delivery question on Discord', 'Checking order 3317 in the sheet', 'Replied with the tracking link'] },
       { id: 'ops', name: 'Operations Eigi', role: 'Bookings and suppliers', tint: 0x6aad86, tools: ['Calendar', 'Slack', 'Email'], at: [1.6, -3.1], lamp: true, steps: ['Confirming tomorrow’s bookings', 'Chasing a supplier update', 'Posted the morning summary in Slack'] },
@@ -300,7 +300,7 @@ export default function office() {
       a.screen.t.needsUpdate = true;
     }
     var LINES = {
-      buddy: ['> new message from +1 415 555 0182', 'lead: small team, March start', 'crm.create("Maya, Lantern Studio")', 'handoff → sales eigi'],
+      buddy: ['> new message from +1 415 555 0182', 'lead: small team, March start', 'crm.create("Maya, Eigi Studio")', 'handoff → sales eigi'],
       sales: ['read lead from buddy', 'brief.lookup("pricing, booking link")', 'draft: "Hi Maya, yes, we work…"', 'rule: sends as you → ask first'],
       support: ['discord #support: order 3317?', 'sheet.find(order=3317)', 'status: shipped, arrives Mon', 'reply sent with tracking link'],
       ops: ['calendar.tomorrow() → 9 bookings', 'confirm sms x9 queued', 'supplier: chase delivery ETA', 'slack #team: morning summary'],

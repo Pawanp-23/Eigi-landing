@@ -78,9 +78,8 @@ var VO = [{"text": "Meet Eigi Studio.", "words": [["Meet", 0.094, 0.271], ["Eigi
   var D = { A: frames[0].contentDocument, B: frames[1].contentDocument, C: frames[2].contentDocument };
   // ---- prepare the real Studio screens
   Object.keys(D).forEach(function (k) {
-    var d = D[k], w = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT), n;
-    while ((n = w.nextNode())) if (/Lantern Studio/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/Lantern Studio/g, 'Eigi Studio');
-    d.querySelectorAll('.wsel .av').forEach(function (a) { if (a.textContent.trim() === 'L') a.textContent = 'E'; });
+    var d = D[k];
+
     var st = d.createElement('style'); st.textContent = 'html body .side a.nav.fhl.fhl, html body .fhl.fhl.fhl{background:rgba(10,12,16,.075)!important;box-shadow:inset 0 0 0 1px rgba(10,12,16,.14)!important;color:var(--fg)!important}*{transition:none!important;animation-play-state:paused}.msg,.panel,.scrim,.toast{animation:none!important}::-webkit-scrollbar{display:none}html{scrollbar-width:none}';
     d.head.appendChild(st);
   });
