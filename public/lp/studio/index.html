@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eigi Studio Film</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root { --acc2: #2fa36f; color-scheme: light; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000; color: #fff; font: 400 14px/1.4 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; }
+.player { position: fixed; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.frame { position: relative; overflow: hidden; background: #000; }
+.stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; background: #e9ebee; }
+.L { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; overflow: hidden; }
+.L.dark { background: #000; color: #fff; }
+.cam { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; transform-origin: 0 0; }
+.cam iframe { display: block; width: 1440px; height: 810px; border: 0; background: #e9ebee; }
+.title { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; font: 600 76px/1.12 Inter, sans-serif; letter-spacing: -0.03em; }
+.title.cam2 { top: 0; bottom: 0; transform: none; display: flex; align-items: center; justify-content: center; }
+.title .ln { position: relative; white-space: pre; display: inline-block; }
+.title .ch { display: inline-block; opacity: 0; white-space: pre; }
+.caret { position: absolute; top: .12em; width: 5px; height: .9em; background: var(--acc2); border-radius: 2px; animation: cb 1s steps(1) infinite; }
+@keyframes cb { 50% { opacity: 0; } }
+.iris { position: absolute; left: 0; top: 0; width: 100px; height: 100px; margin: -50px 0 0 -50px; border-radius: 50%; z-index: 45; transform: translate(960px, 540px) scale(0); }
+.cursor { position: absolute; left: 0; top: 0; width: 40px; height: 40px; z-index: 50; visibility: hidden; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .35)); }
+.ripple { position: absolute; z-index: 49; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; background: rgba(10, 12, 16, .16); visibility: hidden; }
+#logo img { height: 120px; display: inline-block; }
+#x7b { top: 64%; font: 500 30px Inter, sans-serif; color: #9a9aa2; letter-spacing: -0.01em; }
+.bar { display: flex; align-items: center; gap: 14px; padding: 12px 18px; background: #0a0a0a; border-top: 1px solid #1c1c1e; }
+.bar button { width: 38px; height: 38px; border: 0; border-radius: 50%; background: #fff; color: #111; cursor: pointer; font: 600 14px Inter; }
+.scrub { flex: 1; height: 4px; border-radius: 2px; background: #2a2a2c; position: relative; cursor: pointer; } .scrub i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #fff; border-radius: 2px; }
+.tc { color: #8b8b93; font: 500 12.5px Inter; font-variant-numeric: tabular-nums; min-width: 80px; text-align: right; }
+.big { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center; background: rgba(0, 0, 0, .5); border: 0; color: #fff; font: 600 18px Inter; cursor: pointer; }
+.big span { display: inline-flex; align-items: center; gap: 12px; padding: 18px 30px; border-radius: 999px; background: #fff; color: #0a0a0a; transition: transform .2s ease; }
+.big:hover span { transform: scale(1.04); }
+.big[hidden] { display: none; }
+.render .big, .render .bar, .inline .big, .inline .bar, .embed .bar { display: none; } .render .player, .inline .player, .embed .player { grid-template-rows: 1fr; }
+.load { position: absolute; inset: 0; display: grid; place-items: center; color: #555; font: 500 14px Inter; background: #000; z-index: 60; }
+</style>
+</head>
+<body>
+<div class="player">
+<div class="frame" id="frame"><div class="stage" id="stage" role="img" aria-label="Eigi Studio in 30 seconds: the home dashboard, opening an agent and changing its greeting, a test call, conversations with summaries and scores, and publishing.">
+  <div class="L" id="SA"><div class="cam" id="camA"><iframe id="fA" title="" tabindex="-1" src="app.html#/home?pv=1"></iframe></div></div>
+  <div class="L" id="SB"><div class="cam" id="camB"><iframe id="fB" title="" tabindex="-1" src="app.html#/agents/agent_7f3c9a?pv=1"></iframe></div></div>
+  <div class="L" id="SC"><div class="cam" id="camC"><iframe id="fC" title="" tabindex="-1" src="app.html#/history?pv=1"></iframe></div></div>
+  <div class="L dark" id="X0"><div class="title" id="x0a"></div><div class="iris" id="ir0" style="background:#e9ebee"></div></div>
+  <div class="L dark" id="X7"><div class="title" id="x7a"></div><div class="title" id="logo"><img src="a/logo-white.png" alt="eigi.ai"></div><div class="title" id="x7b"></div></div>
+  <svg class="cursor" id="cur" viewBox="0 0 24 24"><path d="M4 2.5l15.5 8.6-6.7 1.7-3.2 6.7z" fill="#0b0b0c" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+  <div class="ripple" id="rip"></div>
+  <div class="load" id="load">Loading Eigi Studio</div>
+</div></div>
+<audio id="au" src="a/eigi-studio.mp3" preload="auto"></audio><button class="big" id="big" aria-label="Play with sound"><span>&#9654;&nbsp; Play with sound</span></button>
+<div class="bar"><button id="pp" aria-label="Play">&#9654;</button><div class="scrub" id="scrub"><i id="prog"></i></div><span class="tc" id="tc">0:00</span></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+var VO = [{"text": "Meet Eigi Studio.", "words": [["Meet", 0.094, 0.271], ["Eigi", 0.507, 0.236], ["Studio", 0.755, 0.483]]}, {"text": "Every call, every agent, every number, in one place.", "words": [["Every", 0.094, 0.2], ["call", 0.307, 0.389], ["every", 0.967, 0.259], ["agent", 1.238, 0.377], ["every", 1.91, 0.2], ["number", 2.123, 0.33], ["in", 2.689, 0.106], ["one", 2.807, 0.165], ["place", 2.983, 0.507]]}, {"text": "It tells you what needs attention, like transfers up twenty four percent.", "words": [["It", 0.094, 0.094], ["tells", 0.2, 0.259], ["you", 0.472, 0.083], ["what", 0.566, 0.13], ["needs", 0.708, 0.224], ["attention", 0.943, 0.483], ["like", 1.71, 0.13], ["transfers", 1.851, 0.519], ["up", 2.382, 0.141], ["twenty", 2.535, 0.271], ["four", 2.818, 0.189], ["percent", 3.019, 0.483]]}, {"text": "Open an agent, and change how it greets your callers.", "words": [["Open", 0.094, 0.212], ["an", 0.318, 0.083], ["agent", 0.413, 0.354], ["and", 1.061, 0.071], ["change", 1.144, 0.283], ["how", 1.439, 0.141], ["it", 1.592, 0.071], ["greets", 1.675, 0.236], ["your", 1.922, 0.094], ["callers", 2.028, 0.531]]}, {"text": "Then call it, right from the page.", "words": [["Then", 0.106, 0.094], ["call", 0.212, 0.236], ["it", 0.46, 0.106], ["right", 0.873, 0.13], ["from", 1.014, 0.13], ["the", 1.156, 0.071], ["page", 1.238, 0.436]]}, {"text": "Every conversation lands here, summarized and scored.", "words": [["Every", 0.094, 0.224], ["conversation", 0.33, 0.696], ["lands", 1.038, 0.271], ["here", 1.321, 0.271], ["summarized", 1.851, 0.601], ["and", 2.465, 0.083], ["scored", 2.559, 0.436]]}, {"text": "Happy with it? Publish.", "words": [["Happy", 0.106, 0.2], ["with", 0.318, 0.141], ["it", 0.472, 0.153], ["Publish", 1.026, 0.436]]}, {"text": "Eigi Studio. Build, test and run your voice agents.", "words": [["Eigi", 0.094, 0.224], ["Studio", 0.33, 0.436], ["Build", 1.156, 0.259], ["test", 1.757, 0.377], ["and", 2.417, 0.13], ["run", 2.559, 0.153], ["your", 2.724, 0.094], ["voice", 2.83, 0.271], ["agents", 3.113, 0.472]]}], AGW = [["Hi", 0.1], ["thanks", 0.617], ["for", 0.881], ["calling", 1.038], ["Eigi", 1.482], ["Studio", 1.711], ["How", 2.658], ["can", 2.887], ["I", 3.043], ["help", 3.115], ["you", 3.319], ["today", 3.439]];
+(function () {
+  var G = gsap, $ = function (s) { return document.querySelector(s); };
+  var stage = $('#stage'), frame = $('#frame'), K = 1;
+  if (/render/.test(location.hash)) document.documentElement.classList.add('render');
+  if (/inline/.test(location.hash)) document.documentElement.classList.add('inline');
+  if (/embed/.test(location.hash)) document.documentElement.classList.add('embed');
+  function fit() { K = Math.min(frame.clientWidth / 1920, frame.clientHeight / 1080); G.set(stage, { scale: K, x: (frame.clientWidth - 1920 * K) / 2, y: (frame.clientHeight - 1080 * K) / 2 }); }
+  fit(); addEventListener('resize', fit);
+  var frames = ['fA', 'fB', 'fC'].map(function (id) { return $('#' + id); });
+  // opened by a click: claim the audio now, while the click still counts; it plays once the screens are ready
+  if (/autoplay/.test(location.hash)) { var au0 = $('#au'); au0.play().then(function () { au0.pause(); au0.currentTime = 0; }).catch(function () {}); }
+  // wait until all three Studio screens have rendered (their load events can fire before this script runs)
+  var started = false;
+  (function wait() { var ok = frames.every(function (f) { try { var d = f.contentDocument; return d && d.readyState === 'complete' && d.querySelector('.side') && (f.id !== 'fC' || d.querySelector('tbody tr.rw')); } catch (e) { return false; } });
+    if (ok && !started) { started = true; var r0 = frames[2].contentDocument.querySelector('tbody tr.rw'); if (r0) r0.click(); setTimeout(function () { document.fonts.ready.then(build); }, 1500); } else if (!started) setTimeout(wait, 150); })();
+
+  function build() {
+  var D = { A: frames[0].contentDocument, B: frames[1].contentDocument, C: frames[2].contentDocument };
+  // ---- prepare the real Studio screens
+  Object.keys(D).forEach(function (k) {
+    var d = D[k];
+
+    var st = d.createElement('style'); st.textContent = 'html body .side a.nav.fhl.fhl, html body .fhl.fhl.fhl{background:rgba(10,12,16,.075)!important;box-shadow:inset 0 0 0 1px rgba(10,12,16,.14)!important;color:var(--fg)!important}*{transition:none!important;animation-play-state:paused}.msg,.panel,.scrim,.toast{animation:none!important}::-webkit-scrollbar{display:none}html{scrollbar-width:none}';
+    d.head.appendChild(st);
+  });
+  function q(k, s) { return D[k].querySelector(s); }
+  function qa(k, s) { return [].slice.call(D[k].querySelectorAll(s)); }
+  function byText(k, sel, txt) { var m = qa(k, sel).filter(function (e) { return e.textContent.indexOf(txt) > -1; }).sort(function (a, b) { return a.textContent.length - b.textContent.length; })[0]; if (!m) console.warn('missing', k, sel, txt); return m; }
+  function R(el) { var r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, l: r.left, t: r.top, w: r.width, h: r.height }; }
+  // Home
+  var kpi = qa('A', '.met-h button b')[0], kpiTo = 77258, lnPath = q('A', '.plot .ln'), arPath = q('A', '.plot .ar'), tip = q('A', '.tip');
+  var lnLen = lnPath ? lnPath.getTotalLength() : 0;
+  var navA = function (t) { return byText('A', 'a.nav', t); };
+  var ins = qa('A', '.ins .card'), sevHi = q('A', '.sev.hi'), viewCalls = ins[0] ? [].slice.call(ins[0].querySelectorAll('.btn')).filter(function (b) { return /View calls/.test(b.textContent); })[0] : null;
+  // Agent
+  var ta = qa('B', 'textarea').filter(function (t) { return /reached/.test(t.value); })[0], taOrig = ta ? ta.value : '';
+  var GREET = 'Hi, thanks for calling Eigi Studio. How can I help you today?';
+  var test = q('B', '.test'), testBefore = test.innerHTML;
+  var callBtnB = byText('B', '.test button', 'Call AI agent');
+  var pub = byText('B', 'button', 'Publish changes'), savedLbl = qa('B', 'span,small,div').filter(function (e) { return e.children.length === 0 && e.textContent.trim() === 'Saved'; })[0];
+  var toastHost = D.B.createElement('div'); toastHost.className = 'toasts'; toastHost.innerHTML = '<div class="toast"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Front desk is live with your changes</div>'; D.B.body.appendChild(toastHost);
+  // Conversations
+  var rows = qa('C', 'tbody tr.rw');
+  var panel = q('C', '.panel'), scrim = q('C', '.scrim');
+  var evals = panel ? qa('C', '.panel *').filter(function (e) { return e.children.length === 0 && /^(booking_confirmed|two_times_offered)$/.test(e.textContent.trim()); }).map(function (e) { var c = e; for (var i = 0; i < 4 && c.parentElement && c.parentElement !== panel; i++) { c = c.parentElement; if (c.getBoundingClientRect().height > 40) break; } return c; }) : [];
+  var summ = panel ? qa('C', '.panel h3, .panel b, .panel div').filter(function (e) { return e.textContent.trim() === 'Summary'; })[0] : null;
+
+  // ---- states driven by time (so scrubbing and frame rendering are exact)
+  function cl(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function pr(t, a, d) { return cl((t - a) / d); }
+  function eo(p) { return 1 - Math.pow(1 - p, 3); }
+  function hl(el, on) { if (el) el.classList.toggle('fhl', !!on); }
+  var CALL = 14.0 + VO[4].words[1][1], AG0 = 15.75, TYPE0 = 12.3, ROW0 = 20.0, OPEN = 0, PUB = 0;
+  var callState = -1;
+  function setCall(on) {
+    if (callState === on) return; callState = on;
+    if (!on) { test.innerHTML = testBefore; return; }
+    test.innerHTML = '<div class="card-h"><h2>Test AI agent</h2><span class="mut num" id="tClock">0:00</span></div><div class="test-b"><p class="mut" id="tState" style="font-size:13px">Calling Front desk</p><div class="wave on" aria-hidden="true">' + new Array(41).join('<i style="height:4px"></i>') + '</div><button class="btn callbtn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>End call</button><div class="tline"><div class="msg agent" id="tMsg"><small>Front desk</small><span></span></div></div><form class="textbar"><input class="in" placeholder="Or send a text message"><button class="btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form></div>';
+  }
+  function n2(x) { return x < 10 ? '0' + x : '' + x; }
+  function apply(t) {
+    // home: count, chart draw, highlights
+    if (kpi) kpi.textContent = Math.round(kpiTo * eo(pr(t, 2.7, 1.3))).toLocaleString('en-US');
+    if (lnPath) { lnPath.style.strokeDasharray = lnLen; lnPath.style.strokeDashoffset = lnLen * (1 - eo(pr(t, 3.0, 1.6))); }
+    if (arPath) arPath.style.opacity = eo(pr(t, 3.6, 1));
+    if (tip) tip.style.opacity = pr(t, 4.6, .3);
+    var ag = ['Front desk', 'Support Eigi', 'Sales Eigi'];
+    ag.forEach(function (a, i) { hl(navA(a), t > 3.95 + i * .16 && t < 5.0); });
+    hl(navA('Phone numbers'), t > 4.85 && t < 5.7);
+    hl(navA('Front desk'), (t > 3.95 && t < 5.0) || (t > 10.75 && t < 11.05));
+    if (sevHi) sevHi.style.transform = 'scale(' + (1 + .08 * Math.sin(Math.PI * pr(t, 8.6, .5))) + ')';
+    if (viewCalls) hl(viewCalls, t > 9.7 && t < 10.2);
+    // agent: retype the greeting
+    if (ta) {
+      if (t < 12.05) ta.value = taOrig;
+      else if (t < TYPE0) ta.value = taOrig.slice(0, Math.round(taOrig.length * (1 - pr(t, 12.05, .22))));
+      else ta.value = GREET.slice(0, Math.round(GREET.length * pr(t, TYPE0, GREET.length / 46)));
+      ta.style.borderColor = t > 11.9 && t < 13.9 ? 'var(--fg)' : ''; ta.style.boxShadow = t > 11.9 && t < 13.9 ? '0 0 0 3px var(--acct)' : '';
+    }
+    // agent: test call
+    setCall(t >= CALL + .04 && t < 19.9 ? true : false);
+    if (callState) {
+      var el = t - (CALL + .04), clk = D.B.getElementById('tClock'), stt = D.B.getElementById('tState'), msg = D.B.querySelector('#tMsg span');
+      if (clk) clk.textContent = Math.floor(el / 60) + ':' + n2(Math.floor(el % 60));
+      var speaking = t >= AG0 && t < AG0 + 3.75;
+      if (stt) stt.textContent = t < AG0 - .35 ? 'Calling Front desk' : speaking ? 'Front desk is speaking' : 'Listening';
+      var bars = D.B.querySelectorAll('.test .wave i');
+      for (var i = 0; i < bars.length; i++) { var v = speaking ? (8 + 52 * Math.abs(Math.sin(t * 9.1 + i * .77) * Math.sin(t * 3.3 + i * 1.9))) * (.55 + .45 * Math.sin(i / bars.length * Math.PI)) : 4 + 2 * Math.abs(Math.sin(t * 2 + i)); bars[i].style.height = v.toFixed(1) + 'px'; }
+      if (msg) { var nw = AGW.filter(function (w) { return t >= AG0 + w[1]; }).length, words = GREET.split(' '); msg.textContent = words.slice(0, nw).join(' '); msg.parentNode.style.display = nw ? '' : 'none'; }
+    }
+    // conversations: rows rise in, drawer slides in, scores pop
+    rows.forEach(function (r, i) { var p = eo(pr(t, ROW0 + i * .07, .5)); r.style.opacity = p; r.style.transform = 'translateY(' + ((1 - p) * 18).toFixed(1) + 'px)'; });
+    hl(rows[0], t > 21.4 && t < 21.75);
+    var po = eo(pr(t, OPEN, .45));
+    if (panel) { panel.style.transform = 'translateX(' + ((1 - po) * 102).toFixed(2) + '%)'; panel.style.opacity = po > 0 ? 1 : 0; }
+    if (scrim) scrim.style.opacity = po;
+    evals.forEach(function (e, i) { var p = eo(pr(t, 22.55 + i * .14, .4)); e.style.opacity = .15 + .85 * p; e.style.transform = 'scale(' + (.96 + .04 * p) + ')'; });
+    // publish
+    if (pub) { pub.textContent = t >= PUB ? 'Published' : 'Publish changes'; }
+    if (savedLbl) savedLbl.textContent = t >= PUB ? 'Live' : 'Saved';
+    var tp = eo(pr(t, PUB + .15, .4)); toastHost.style.opacity = tp; toastHost.style.transform = 'translateY(' + ((1 - tp) * 16) + 'px)';
+  }
+
+  // ---- camera, cursor
+  var V = [0.6, 2.6, 6.7, 10.9, 14.0, 19.9, 23.5, 25.8], SFX = [];
+  function W(i, j) { return V[i] + VO[i].words[j][1]; }
+  function fx(type, t, v, d) { SFX.push([type, +t.toFixed(3), v == null ? 1 : v, d || 0]); }
+  var BASE = 1920 / 1440;
+  function camState(fxp, fyp, z) { var s = BASE * z, x = 960 - fxp * s, y = 540 - fyp * s; x = Math.min(0, Math.max(1920 - 1440 * s, x)); y = Math.min(0, Math.max(1080 - 810 * s, y)); return { scale: s, x: x, y: y }; }
+  function cam(tl, id, el, z, at, d, ease, oy) { var r = el ? R(el) : { x: 720, y: 405 }, s = camState(r.x, r.y + (oy || 0), z); tl.to('#' + id, { scale: s.scale, x: s.x, y: s.y, duration: d, ease: ease || 'power3.inOut' }, at); fx('swish', at, .28); return s; }
+  function camSet(tl, id, el, z, at, oy) { var r = el ? R(el) : { x: 720, y: 405 }, s = camState(r.x, r.y + (oy || 0), z); tl.set('#' + id, s, at); return s; }
+  var MOVES = [];
+  function move(tl, camId, el, at, d, fx_, fy_) { MOVES.push([camId, el, at, d || .6, fx_ == null ? .5 : fx_, fy_ == null ? .5 : fy_]); }
+  function click(tl, at) { tl.set('#rip', { x: function () { return G.getProperty('#cur', 'x') + 6; }, y: function () { return G.getProperty('#cur', 'y') + 4; }, scale: .3, autoAlpha: 1 }, at); tl.to('#rip', { scale: 1.4, autoAlpha: 0, duration: .5, ease: 'power2.out' }, at); tl.to('#cur', { scale: .84, duration: .09, yoyo: true, repeat: 1 }, at); fx('click', at, 1); }
+  function show(tl, id, at) { tl.set(id, { opacity: 1 }, at); } function hide(tl, id, at) { tl.set(id, { opacity: 0 }, at); }
+  function pos(el) { var r = el.getBoundingClientRect(), s = stage.getBoundingClientRect(); return { x: (r.left - s.left) / K + r.width / K / 2, y: (r.top - s.top) / K + r.height / K / 2 }; }
+  // dark titles that type with the voice while the camera follows each word
+  function revealVO(tl, el, li, o) {
+    var S = o.S || 1.8, FX = 1010, text = VO[li].text, N = text.length, wd = VO[li].words;
+    el.classList.add('cam2');
+    el.innerHTML = '<span class="ln">' + text.split('').map(function (c) { return '<span class="ch">' + c + '</span>'; }).join('') + '<i class="caret"></i></span>';
+    var ch = [].slice.call(el.querySelectorAll('.ch')), car = el.querySelector('.caret');
+    function px(c, f) { var r = c.getBoundingClientRect(), s = stage.getBoundingClientRect(); return (r.left - s.left) / K + r.width / K * f; }
+    var L = ch.map(function (c) { return px(c, 0); }), Rr = ch.map(function (c) { return px(c, 1); }), OR = ch.map(function (c) { return c.offsetLeft + c.offsetWidth; });
+    var ws = [], a = 0; text.split(' ').forEach(function (w, j) { ws.push({ a: a, b: a + w.length - 1, t: V[li] + (wd[j] ? wd[j][1] : wd[wd.length - 1][1] + .2) }); a += w.length + 1; });
+    ws.forEach(function (w, j) { var nx = j + 1 < ws.length ? ws[j + 1].t : w.t + .5; w.d = Math.max(.08, Math.min(.26, (nx - w.t) * .85)); });
+    if (o.accent != null) { var aw = ws[o.accent]; for (var i = aw.a; i <= aw.b; i++) ch[i].style.color = 'var(--acc2)'; }
+    var wc = ws.map(function (w) { return (L[w.a] + Rr[w.b]) / 2; });
+    function ease(f) { return f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2; }
+    function state(t) { var j = 0; while (j + 1 < ws.length && t >= ws[j + 1].t) j++; var w = ws[j]; if (t < ws[0].t) return { n: 0, f: L[0] }; var n = t < w.t + w.d ? w.a + (w.b - w.a + 1) * (t - w.t) / w.d : (j + 1 < ws.length ? ws[j + 1].a : N); var nx = j + 1 < ws.length ? ws[j + 1].t : w.t + w.d + .2, f = Math.min(1, (t - w.t) / Math.max(.2, nx - w.t)), p = j ? wc[j - 1] : L[0]; return { n: n, f: p + (wc[j] - p) * ease(f) }; }
+    function draw(t) { var s = state(t), n = s.n; for (var i = 0; i < N; i++) { var op = Math.max(0, Math.min(1, (n - i) * 1.5)); ch[i].style.opacity = op; ch[i].style.transform = 'translateY(' + ((1 - op) * .16).toFixed(3) + 'em)'; } var c = Math.floor(n); car.style.left = (c > 0 ? OR[Math.min(N, c) - 1] + 4 : 0) + 'px'; G.set(el, { transformOrigin: '0 0', scale: S, x: FX - s.f * S, y: 540 - 540 * S }); }
+    var T0 = ws[0].t - .25, lw = ws[ws.length - 1], T1 = lw.t + lw.d + .05, k = { t: T0 };
+    tl.set(el, { autoAlpha: 1 }, T0 - .02); tl.call(function () { draw(T0); }, null, T0 - .02);
+    tl.to(k, { t: T1, duration: T1 - T0, ease: 'none', onUpdate: function () { draw(k.t); } }, T0);
+    ws.forEach(function (w) { for (var i = w.a; i <= w.b; i++) fx('key', w.t + w.d * (i - w.a) / (w.b - w.a + 1), .55); });
+    var e = T1 + .05, fs = state(T1).f;
+    tl.fromTo(el, { scale: S, x: FX - fs * S, y: 540 - 540 * S }, { scale: 1, x: 0, y: 0, duration: .55, ease: 'power3.inOut', immediateRender: false }, e); fx('swish', e, .5);
+    tl.to(el, { scale: 1.04, x: 960 * -.04, y: 540 * -.04, duration: Math.max(.3, o.out - e - .55), ease: 'sine.out' }, e + .55);
+    tl.to(el, { autoAlpha: 0, scale: 1.12, x: 960 * -.12, y: 540 * -.12, duration: .3, ease: 'power2.in' }, o.out);
+    return e; }
+
+  var tl = G.timeline({ paused: true, defaults: { ease: 'power3.inOut' } });
+  tl.set('.L', { opacity: 0 }, 0).set(['#cur', '#rip'], { autoAlpha: 0 }, 0).set('#X7', { zIndex: 0, clipPath: 'inset(100% 0% 0% 0%)' }, 0);
+
+  // 1. Dark open
+  show(tl, '#X0', 0); fx('riser', .1, .7, 2.3);
+  revealVO(tl, $('#x0a'), 0, { S: 1.9, out: 2.12, accent: 2 });
+  tl.fromTo('#ir0', { x: 960, y: 540, scale: 0 }, { scale: 24, duration: .36, ease: 'power3.in' }, 2.1); fx('whoosh', 2.0, .9); fx('impact', 2.46, .8);
+  hide(tl, '#X0', 2.47);
+
+  // 2. Home: one place
+  show(tl, '#SA', 2.4);
+  var h1 = q('A', '.home h1'), met = q('A', '.met-h button'), side = q('A', '.side'), plot = q('A', '.plot');
+  tl.fromTo('#camA', camState(R(h1).l + 260, R(h1).y + 40, 2.1), Object.assign(camState(R(met).x, R(met).y + 40, 1.75), { duration: 1.0, ease: 'power3.inOut', immediateRender: false }), 2.46);
+  cam(tl, 'camA', plot, 1.25, 3.25, .9, 'power2.inOut', -40);
+  cam(tl, 'camA', navA('Support Eigi'), 2.0, W(1, 3) - .35, .7, 'power3.inOut', 0);
+  cam(tl, 'camA', navA('Phone numbers'), 2.1, W(1, 5) - .3, .5);
+  cam(tl, 'camA', null, 1.0, W(1, 7) - .2, 1.0, 'power3.inOut');
+  // what needs attention
+  cam(tl, 'camA', q('A', '.ins'), 1.4, W(2, 3) - .1, .9);
+  cam(tl, 'camA', ins[0], 2.05, W(2, 7) - .3, .7, 'power3.inOut', 10);
+  tl.set('#cur', { x: 1500, y: 1000, autoAlpha: 1 }, 9.1); if (viewCalls) move(tl, 'camA', viewCalls, 9.2, .5);
+  cam(tl, 'camA', null, 1.0, 10.05, .55, 'power3.inOut');
+  move(tl, 'camA', navA('Front desk'), 10.25, .6, .3); click(tl, W(3, 0));
+
+  // 3. Agent: change the greeting (the same app shell, so the cut reads as navigation)
+  hide(tl, '#SA', W(3, 0) + .03); show(tl, '#SB', W(3, 0) + .03); tl.set('#camB', camState(720, 405, 1), W(3, 0) + .03);
+  cam(tl, 'camB', ta, 1.75, 11.25, .8, 'power3.inOut', 10);
+  move(tl, 'camB', ta, 11.35, .5, .62, .55); click(tl, 11.9);
+  for (var kk = 0; kk < GREET.length; kk += 2) fx('key', TYPE0 + kk / 46, .5);
+  cam(tl, 'camB', test, 1.55, 13.55, .7, 'power3.inOut', -20);
+  move(tl, 'camB', callBtnB, 13.65, .5); click(tl, CALL);
+  fx('pop', CALL + .05, .6);
+  cam(tl, 'camB', test, 2.05, 15.2, .8, 'power3.inOut', -60);
+  tl.to('#cur', { autoAlpha: 0, duration: .2 }, 15.2);
+  // whip to conversations
+  tl.to('#camB', { x: '-=2000', duration: .3, ease: 'power3.in' }, 19.55); fx('whoosh', 19.5, .9); hide(tl, '#SB', 19.86);
+  show(tl, '#SC', 19.84);
+  var tbl = q('C', '.tbl-w') || rows[0];
+  var cs = camState(R(tbl).x, R(tbl).y - 40, 1.25);
+  tl.fromTo('#camC', { scale: cs.scale, x: cs.x + 2000, y: cs.y }, { scale: cs.scale, x: cs.x, y: cs.y, duration: .42, ease: 'power3.out', immediateRender: false }, 19.84);
+  tl.set('#camC', cs, 0);
+  ROW0 = 19.95;
+  tl.set('#cur', { x: 1700, y: 1000, autoAlpha: 1 }, 20.5); move(tl, 'camC', rows[0], 20.6, .65, .3); click(tl, W(5, 4) - .25);
+  OPEN = W(5, 4) - .2; fx('swish', OPEN, .7);
+  tl.to('#cur', { autoAlpha: 0, duration: .2 }, OPEN + .3);
+  if (panel) { var pr_ = { x: 1440 - 280, y: 330 }; tl.to('#camC', Object.assign(camState(pr_.x, pr_.y, 1.6), { duration: .8, ease: 'power3.inOut' }), OPEN + .15); tl.to('#camC', Object.assign(camState(pr_.x, 560, 1.6), { duration: .7, ease: 'power3.inOut' }), 22.35); }
+  fx('pop', 22.55, .6); fx('pop', 22.69, .6);
+  // back to the agent to publish
+  tl.to('#camC', { x: '+=2000', duration: .3, ease: 'power3.in' }, 23.15); fx('whoosh', 23.1, .9); hide(tl, '#SC', 23.46);
+  show(tl, '#SB', 23.44);
+  var pb = camState(R(pub).x - 220, R(pub).y + 30, 1.9);
+  tl.fromTo('#camB', { scale: pb.scale, x: pb.x - 2000, y: pb.y }, { scale: pb.scale, x: pb.x, y: pb.y, duration: .42, ease: 'power3.out', immediateRender: false }, 23.44);
+  tl.set('#cur', { x: 1300, y: 900, autoAlpha: 1 }, 23.8); move(tl, 'camB', pub, 23.85, .6); PUB = W(6, 3) + .02; click(tl, PUB - .02); fx('chime', PUB + .05, .8);
+  tl.to('#cur', { autoAlpha: 0, duration: .2 }, PUB + .6);
+  cam(tl, 'camB', null, 1.0, PUB + .5, .9, 'power3.inOut');
+
+  // 4. Dark close
+  show(tl, '#X7', 25.45); tl.set('#X7', { zIndex: 6 }, 25.45);
+  tl.fromTo('#X7', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: .45, ease: 'power3.inOut', immediateRender: false }, 25.45); fx('whoosh', 25.4, .8); hide(tl, '#SB', 25.95);
+  revealVO(tl, $('#x7a'), 7, { S: 1.6, out: 29.75, accent: 1 });
+  tl.fromTo('#logo', { autoAlpha: 0, scale: 1.4 }, { autoAlpha: 1, scale: 1, duration: .6, ease: 'expo.out' }, 30.0); fx('impact', 30.02, 1);
+  (function () { var el = $('#x7b'), full = 'eigi.ai', o = { n: 0 }; tl.set(el, { autoAlpha: 1 }, 30.6); tl.to(o, { n: full.length, duration: .45, ease: 'none', onUpdate: function () { el.textContent = full.slice(0, Math.round(o.n)); } }, 30.6); for (var i = 0; i < full.length; i++) fx('key', 30.6 + .45 * i / full.length, .4); tl.call(function () { el.textContent = ''; }, null, 0); })();
+  tl.to({}, { duration: .1 }, 32.6);
+
+  // cursor moves aim where the target will be when the cursor arrives (cameras included); hover lifts
+  MOVES.forEach(function (m) {
+    tl.time(m[2] + m[3], true);
+    var c = $('#' + m[0]), s = G.getProperty(c, 'scaleX'), cx = G.getProperty(c, 'x'), cy = G.getProperty(c, 'y'), r = m[1].getBoundingClientRect();
+    var px = cx + (r.left + r.width * m[4]) * s, py = cy + (r.top + r.height * m[5]) * s;
+    tl.to('#cur', { x: px - 6, duration: m[3], ease: 'power2.inOut' }, m[2]); tl.to('#cur', { y: py - 4, duration: m[3], ease: 'power3.inOut' }, m[2]); fx('hover', m[2] + m[3] - .06, .6);
+  });
+  tl.time(0, true);
+  tl.eventCallback('onUpdate', function () { apply(tl.time()); paint(); });
+  apply(0); G.set('#load', { autoAlpha: 0 });
+
+  // player: the soundtrack is the clock
+  var Dur = tl.duration(), pp = $('#pp'), prog = $('#prog'), tc = $('#tc'), sc = $('#scrub'), au = $('#au'), big = $('#big'), playing = false;
+  function mm(x) { x = Math.max(0, Math.round(x)); return Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0'); }
+  function paint() { prog.style.width = (tl.time() / Dur * 100) + '%'; tc.textContent = mm(tl.time()) + ' / ' + mm(Dur); }
+  function loop() { if (!playing) return; var now = performance.now(); if (!loop.s) { loop.s = now; loop.b = tl.time(); } var t = loop.b + (now - loop.s) / 1000; if (t >= Dur - .02) { t = 0; loop.s = now; loop.b = 0; try { au.currentTime = 0; } catch (e) {} } if (au.paused && au.readyState >= 2 && (loop.k = (loop.k || 0) + 1) % 20 === 0) au.play().catch(function () { au.muted = true; au.play().catch(function () {}); }); if (!au.paused && au.readyState >= 3 && Math.abs(au.currentTime - t) > .3) { if (au.currentTime > .05 && au.currentTime < Dur - .3) { loop.s = now; loop.b = au.currentTime; t = au.currentTime; } else { try { au.currentTime = t; } catch (e) {} } } tl.time(Math.max(.001, Math.min(Dur, t))); requestAnimationFrame(loop); }
+  function setPlay(on) { playing = on; loop.s = 0; if (on) { big.hidden = true; au.play().catch(function () { if (/inline/.test(location.hash)) { au.muted = true; au.play().catch(function () {}); } else { playing = false; big.hidden = false; } }); requestAnimationFrame(loop); } else au.pause(); pp.innerHTML = on ? '&#10074;&#10074;' : '&#9654;'; pp.setAttribute('aria-label', on ? 'Pause' : 'Play'); }
+  pp.onclick = function () { setPlay(!playing); };
+  big.onclick = function () { au.currentTime = 0; setPlay(true); };
+  sc.addEventListener('pointerdown', function (e) { var r = sc.getBoundingClientRect(), t = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * Dur; au.currentTime = t; tl.time(t); loop.s = 0; });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && parent !== window) parent.postMessage('eigi-film-close', '*'); });
+  if (/inline/.test(location.hash)) {
+    big.hidden = true; fit();
+    addEventListener('message', function (e) { var d = e.data;
+      if (d === 'eigi-play') { au.muted = true; if (!playing) setPlay(true); }
+      else if (d === 'eigi-pause') setPlay(false);
+      else if (d === 'eigi-sound') { au.muted = false; au.currentTime = 0; tl.time(.001); loop.s = 0; setPlay(true); }
+      else if (d === 'eigi-sound-keep') { au.muted = false; if (!playing) setPlay(true); }
+      else if (d === 'eigi-mute') au.muted = true;
+      else if (d === 'eigi-restart') { au.currentTime = 0; tl.time(.001); loop.s = 0; if (!playing) setPlay(true); } });
+    parent.postMessage('eigi-film-ready', '*');
+  } else if (/autoplay/.test(location.hash)) { tl.time(.001); setPlay(true); if (parent !== window) parent.postMessage('eigi-film-ready', '*'); }
+  else { tl.time(/render/.test(location.hash) ? 0 : 6.2); paint(); }
+  window.__film = tl; window.__sfx = SFX; window.__V = V; window.__ready = true;
+  }
+})();
+</script>
+</body>
+</html>

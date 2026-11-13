@@ -16,6 +16,7 @@ COPY . .
 ARG VITE_APP_BASE_URL
 ARG VITE_APP_STUDIO_BASE_URL
 ARG VITE_GA_ID
+ARG VITE_POSTHOG_KEY
 RUN npm run build
 
 FROM --platform=linux/amd64 nginx:1.27-alpine

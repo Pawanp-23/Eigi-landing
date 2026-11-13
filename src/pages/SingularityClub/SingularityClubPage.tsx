@@ -1,3 +1,4 @@
+import { track } from '../../lib/analytics.ts'
 import { useEffect, useState, type FormEvent } from 'react'
 import { Nav } from '../../components/layout/Nav.tsx'
 import { ENDPOINTS, errorMessage, post } from '../../lib/api.ts'
@@ -24,6 +25,7 @@ export function SingularityClubPage() {
       if (!ok) throw new Error(errorMessage(result, 'Your registration could not be saved. Please try again.'))
       if (!result.registered) throw new Error('Your registration could not be confirmed. Please try again.')
       setStatus('success')
+      track('club_register', {})
     } catch (cause) {
       setError(cause instanceof Error && cause.name === 'TimeoutError' ? 'The request timed out. Please try again.' : cause instanceof TypeError ? 'Unable to connect. Please try again.' : cause instanceof Error ? cause.message : 'Something went wrong. Please try again.')
       setStatus('error')

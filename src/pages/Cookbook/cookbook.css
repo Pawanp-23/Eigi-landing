@@ -1,0 +1,47 @@
+/*
+ * The cookbook pages wear the home page's own cookbook design (the #cookbook rules and --cb-* colours in
+ * Landing/landing.css, light and dark). These rules fit it to real pages: each recipe is its own page, so its
+ * question is the page's h1 and its section labels are h2s, and the cards and next/previous are links.
+ */
+
+#cookbook.pgv { padding-top: 0; }   /* #cookbook > .w already clears the ticker and nav */
+
+#cookbook .cbr:focus-visible, #cookbook .cvp a:focus-visible, #cookbook .cbt button:focus-visible {
+  outline: 2px solid var(--cb-ink); outline-offset: 3px;
+}
+#cookbook .cbr .dn { color: #2fa36f; }
+#cookbook .cbt button { scroll-margin-top: 140px; }
+
+/* a recipe: the question, then its sections */
+#cookbook .cbv h1 {
+  margin: 16px 0 0; font: 400 clamp(32px, 3.6vw, 52px)/1.04 var(--display); letter-spacing: -0.015em;
+  color: var(--cb-ink); text-wrap: balance;
+}
+#cookbook .cbv section h2, #cookbook .cbv .sh h2 {
+  margin: 0; font: 600 22px/1.2 var(--display2, var(--display)) !important; letter-spacing: -0.02em; color: var(--cb-ink) !important;
+}
+#cookbook .cbv .hc h2, #cookbook .cbv .dw h2, #cookbook .cbv .lu h2 { font-size: 16px !important; }
+#cookbook .cbv .note { padding: 12px 14px; border-left: 3px solid #e8a33d; border-radius: 0 10px 10px 0; background: var(--cb-soft); }
+#cookbook .cbv .chk { margin-top: 18px; font: 400 13px var(--display); color: var(--cb-mute) !important; }
+#cookbook .cbv .prm { margin-top: 36px; }
+#cookbook .cbv .prm + .prm { margin-top: 16px; }
+#cookbook .cbv .prh h2 { font: 500 12px var(--mono) !important; letter-spacing: .04em; color: var(--cb-mute) !important; }
+
+/* recipe 6's last step lists the other nine */
+#cookbook .cbv .oth { display: grid; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+#cookbook .cbv .oth a { display: flex; gap: 10px; text-decoration: none; }
+#cookbook .cbv .oth a:hover { text-decoration: underline; }
+#cookbook .cbv .oth b { font: 500 12px/2 var(--mono); color: var(--cb-mute); }
+
+/* the recipes before and after */
+#cookbook .cbv .cvp a {
+  display: grid; gap: 6px; padding: 18px; border-radius: 14px; border: 1px solid var(--cb-line); background: var(--cb-card);
+  color: var(--cb-ink); font: 600 16px/1.3 var(--display); text-decoration: none; transition: border-color .2s ease;
+}
+#cookbook .cbv .cvp a:hover { border-color: var(--cb-ink); }
+#cookbook .cbv .cvp .nx { grid-column: 2; text-align: right; }
+
+@media (max-width: 640px) {
+  #cookbook .cbv .cvp { grid-template-columns: minmax(0, 1fr); }
+  #cookbook .cbv .cvp .nx { grid-column: auto; text-align: left; }
+}
