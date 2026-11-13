@@ -1,18 +1,16 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { HomePage } from './Home/HomePage.tsx'
-import { SingularityClubPage } from './SingularityClub/SingularityClubPage.tsx'
+import { LandingPage } from './Landing/LandingPage.tsx'
 import { CareersPage } from './Careers/CareersPage.tsx'
 import { HumansPage } from './Humans/HumansPage.tsx'
 import { StoriesPage } from './Stories/StoriesPage.tsx'
 
 /** Every page on the site, rendered the way a crawler or a slow first load sees it. */
 const PAGES = {
-  home: renderToStaticMarkup(<HomePage />),
+  home: renderToStaticMarkup(<LandingPage />),
   stories: renderToStaticMarkup(<StoriesPage />),
   careers: renderToStaticMarkup(<CareersPage />),
   humans: renderToStaticMarkup(<HumansPage />),
-  club: renderToStaticMarkup(<SingularityClubPage />),
 }
 
 /** The words a visitor reads: tags, scripts and styles stripped, entities decoded. */
@@ -34,8 +32,8 @@ describe.each(Object.entries(PAGES))('the %s page', (_, html) => {
   })
 
   it('links only to pages that exist', () => {
-    // this site's five pages, the FDE site (its own build, served at /fde/), and the policies, which eigi.ai serves from the main site
-    const pages = ['/', '/stories/', '/careers/', '/humans/', '/singularity-club/', '/fde/', '/privacy-policy', '/terms-of-service', '/data-deletion']
+    // this site's pages, the cookbook, the FDE site (its own build, served at /fde/), and the policies, which eigi.ai serves from the main site
+    const pages = ['/', '/stories/', '/careers/', '/humans/', '/cookbook/', '/fde/', '/privacy-policy', '/terms-of-service', '/data-deletion']
     const internal = [...html.matchAll(/<a\b[^>]*href="(\/[^"#?]*)/g)].map(m => m[1])
     for (const path of internal) expect(pages).toContain(path)
   })
@@ -61,8 +59,17 @@ describe('the site as a whole', () => {
     for (const path of ['/stories/', '/careers/', '/humans/']) expect(PAGES.home).toContain(`href="${path}"`)
   })
 
-  it('puts the light pages on the same paper, and keeps the club page its own', () => {
-    for (const page of ['home', 'stories', 'careers', 'humans'] as const) expect(PAGES[page]).toMatch(/<main id="top"[^>]*data-paper/)
-    expect(PAGES.club).not.toContain('data-paper')
+  it('gives every page the home page design: its header with the theme switch, its footer, its page system', () => {
+    for (const [name, html] of Object.entries(PAGES)) {
+      expect(html, name).toContain('class="tick"')              // the ticker
+      expect(html, name).toContain('id="thm"')                  // the light/dark switch
+      expect(html, name).toContain('<footer class="fx"')        // the footer
+      expect(html, name).not.toContain('data-paper')            // nothing left of the old design
+    }
+    for (const page of ['stories', 'careers', 'humans'] as const) {
+      expect(PAGES[page], page).toMatch(/<section class="pgv pgx"/)   // the artifact's page layout
+      expect(PAGES[page], page).toContain('class="gdg"')                // "Go deeper", as on the home page
+      expect(PAGES[page], page).toMatch(/<section class="book"/)        // the home page's closing band
+    }
   })
 })

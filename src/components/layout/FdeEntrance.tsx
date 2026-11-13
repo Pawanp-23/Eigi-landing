@@ -4,6 +4,7 @@ import { prefersReducedMotion } from '../../lib/motion.ts'
 import { Doorway } from '../reveal/Doorway.tsx'
 import { unlock as unlockSound } from '../reveal/doorwaySound.ts'
 import styles from './FdeEntrance.module.css'
+import { type PageSwap, skipIntoFde } from './fdeTransition.ts'
 
 /** A ceiling in case the doorway can't finish (ms): the page opens anyway. */
 const CEILING_MS = 11000
@@ -56,12 +57,7 @@ export function FdeEntrance() {
     }
     // coming back with the browser's back button restores this page as it was: take the doorway down
     const onShow = (e: PageTransitionEvent) => { if (e.persisted) setTo(null) }
-    // the doorway is the transition: skip the site's page-to-page one, which the FDE page doesn't take part in
-    const onSwap = (e: Event) => {
-      const { activation, viewTransition } = e as Event & { activation?: { entry?: { url?: string } }; viewTransition?: { skipTransition: () => void } }
-      const url = activation?.entry?.url
-      if (url && new URL(url).pathname.startsWith(LINKS.fde)) viewTransition?.skipTransition()
-    }
+    const onSwap = (e: Event) => skipIntoFde(e as PageSwap)
     document.addEventListener('click', onClick)
     window.addEventListener('pageshow', onShow)
     window.addEventListener('pageswap', onSwap)

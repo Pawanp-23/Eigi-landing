@@ -4,7 +4,6 @@ import { describe, expect, it } from 'vitest'
 import { App } from './App.tsx'
 import { ROUTES } from './routes.tsx'
 import { ENDPOINTS } from './lib/api.ts'
-import { SINGULARITY_CLUB_EVENT } from './pages/SingularityClub/SingularityClubPage.tsx'
 
 /** The page at `path`, fully rendered: waits for lazily loaded pages, as a visitor's browser does. */
 async function at(path: string) {
@@ -14,11 +13,10 @@ async function at(path: string) {
 
 describe('the router', () => {
   it.each([
-    ['/', '<section id="try"'],
+    ['/', '<section class="hero grain" id="hero">'],
     ['/stories/', 'id="stories-title"'],
     ['/humans/', 'id="humans-title"'],
     ['/careers/', 'id="hiring-title"'],
-    ['/singularity-club/', 'id="club-title"'],
   ])('serves %s', async (path, marker) => {
     const html = await at(path)
     expect(html).toContain(marker)
@@ -42,7 +40,6 @@ describe('the router', () => {
 
 describe('the Agent360 endpoints', () => {
   it('match the backend routes', () => {
-    expect(ENDPOINTS.eventRegistrations(SINGULARITY_CLUB_EVENT)).toBe('/v1/events/eigi-singularity-club-2026-10-19/registrations')
     expect(ENDPOINTS.careerApplications('sherpa-fde')).toBe('/v1/careers/openings/sherpa-fde/applications')
   })
 })
