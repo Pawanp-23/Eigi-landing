@@ -1,8 +1,11 @@
-# Eigi Landing Revamp
+# Eigi website (eigi-lp)
 
-The dedicated source repository for Eigi's current marketing pages. Synced on
-6 October 2026 from `eigi-ai/agent-360`, branch `landing-revamp`, commit
-`2da395585102795070b5bed36e2354484852e346`.
+The source of the live site at **https://eigi.ai**. First synced on 6 October 2026 from
+`eigi-ai/agent-360`, branch `landing-revamp`, commit `2da395585102795070b5bed36e2354484852e346`.
+
+**Before your first change:** read [`AGENTS.md`](AGENTS.md) and the handbook in [`docs/handbook/`](docs/handbook/README.md).
+Every change follows one workflow: issue, worktree from `development`, `feat/<N>-<slug>`, PR into
+`development`, review, `CHANGELOG.md`, merge commit. Nothing goes to `main` without explicit permission.
 
 React 19, Vite 8, React Router, TypeScript, CSS Modules, Vitest and oxlint. This
 repository is frontend only: the forms post to the Agent360 (Vaani) API.
@@ -15,7 +18,7 @@ src/
   main.tsx            mounts the app inside BrowserRouter
   App.tsx             the router; routes.tsx lists each path, page, title and description
   pages/<Page>/       one folder per route: the page, its sections, styles and tests
-    Landing/ Stories/ Humans/ Careers/ Cookbook/ NotFound/
+    Landing/ Stories/ Humans/ Careers/ Fde/ Cookbook/ Legal/ NotFound/
   components/         the doorway into the FDE page (the header and footer are pages/Landing's)
   content/            page copy and site-wide facts
   lib/                api.ts (backend calls), analytics, page meta, hooks
@@ -28,12 +31,13 @@ src/
 - `/humans/`: Humans at Eigi, mission, leadership and the technical tribe.
 - `/careers/`: GTM Intern, Sherpa (0–1 years), Sensei (3–4 years) and résumé upload.
 - `/stories/`: success stories.
+- `/fde/`: Our engineers, the forward-deployed engineers, reached through the console doorway.
 - `/cookbook/`: the AI-Native Founder Cookbook, ten recipes, each its own pre-rendered page.
+- `/privacy-policy/`, `/terms-of-service/`, `/data-deletion/`: the legal pages, Eigi's actual policy text.
 
 Every page uses the home page's design: its header, footer, light/dark theme and page system (`src/pages/Landing/SitePage.tsx`).
 
-The legal, Explore, demo and public agent routes are supplied by the existing
-agent-360 landing application in production, not this standalone marketing repo.
+Decisions that shape the repo are in [`docs/ADR.md`](docs/ADR.md).
 
 ## Local development
 
@@ -90,6 +94,6 @@ Secrets: `DOCKERHUB_USERNAME`, `DOCKERHUB_PASSWORD`, `EC2_SSH_KEY`, `QA_EC2_HOST
 `EC2_HOST`, `VITE_APP_QA_BASE_URL`, `VITE_APP_QA_STUDIO_BASE_URL`, `VITE_APP_BASE_URL`,
 `VITE_APP_STUDIO_BASE_URL`, and optionally `VITE_GA_QA_ID` / `VITE_GA_ID` (analytics stays off without them).
 
-Until production is cut over, eigi.ai is still served by agent-360's landing page.
+eigi.ai is served by this repository's image, deployed from `main`.
 
 Earlier design history and archive tags remain intact.

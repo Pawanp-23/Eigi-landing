@@ -4,6 +4,8 @@
 
 ### Added
 
+- Added the Eigi handbook to the repo: `AGENTS.md` (with `CLAUDE.md`), `docs/handbook/` (context, workflow, culture, brand, AEO), a decision log in `docs/ADR.md` and a pull request template. Every change now follows one workflow: issue, branch from `development`, PR, review, changelog, merge commit. (PR [#19](https://github.com/eigi-ai/eigi-lp/pull/19))
+
 - Rebuilt Our engineers (`/fde/`) as one of the site's own pages, in the home page's design. It was a separate app with its own look (dot grid, offset shadows, a mascot).
   - It now has the same header, ticker, theme switch and footer as every page, and is pre-rendered like them.
   - Every section uses a home page component: the four stages in the layers list (they play in turn), the disciplines in the stories list, the four stations in the dark grid, Embed/Engineer/Deploy in the pace cards, the building blocks in the claims grid, the Sherpas as photo cards and the FAQ as the cookbook's questions.
@@ -11,6 +13,8 @@
   - The Docker image no longer builds `fde/`, and nginx serves `/fde/` like any other page. The `fde/` folder is no longer used. (branch `feat/pages-redesign`)
 
 - Added Privacy Policy, Terms of Service and Data Deletion at `/privacy-policy/`, `/terms-of-service/` and `/data-deletion/`. The footer already linked to them; they now render instead of the 404 page. The text is Eigi's actual policy, carried over from the Agent360 site, in the home page's own design: landing.css's unused `.lgl` legal-document styles (headings, lists, the on-page contents box, callouts and the document tabs), in light and dark. Every page is pre-rendered. (branch `feat/pages-redesign`)
+
+- Added the console doorway into the FDE page: a dark console types three lines and MEET OUR FDE., with typing sounds and a glitch on the way in. Any link to `/fde/` opens through it.
 
 - Added the new home page (the Halo Pro v3 design) as a React route. It covers:
   - the launch film with its live device thumbnail
@@ -60,6 +64,8 @@
 
 ### Changed
 
+- Matched the FDE page's top bar to eigi.ai's, and fixed the rope climber losing its seat after pause and play.
+
 - Simplified the deploy step: one short SSH script per workflow, with a health check and `docker image prune -af`. (PR [#9](https://github.com/eigi-ai/eigi-lp/pull/9))
 
 - Rebuilt the site as a frontend-only single-page app: one `index.html`, routes in `src/App.tsx`, one folder per page under `src/pages/`, per-page titles and a 404 page. Singularity Club registrations and career applications now post to the Agent360 API at `VITE_APP_BASE_URL`. (PR [#2](https://github.com/eigi-ai/eigi-lp/pull/2))
@@ -77,6 +83,8 @@
 ### Removed
 
 - Removed the Eigi Singularity Club page and its registration form: the 19 October 2026 launch is over. nginx sends `/singularity-club` to the home page. (branch `feat/new-landing`)
+
+- Removed the Singularity Club launch pop-up from the home page now that the launch has passed; the Singularity Club page stays. (PR [#14](https://github.com/eigi-ai/eigi-lp/pull/14))
 
 - Removed the `/revamp/` asset base (`VITE_ASSET_BASE`) and the `integration/agent-360/` deployment snapshots; the site always builds for the domain root. (PR [#5](https://github.com/eigi-ai/eigi-lp/pull/5))
 

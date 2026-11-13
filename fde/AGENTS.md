@@ -6,8 +6,9 @@ first for how the page is built and shipped.
 
 ## Rules
 
-- This folder is part of the eigi.ai repository (`eigi-ai/eigi-lp`). Its git rules apply: work on a feature
-  branch, merge into `development-v2` after testing, and never commit to `main` directly.
+- This folder is part of the eigi.ai repository (`eigi-ai/eigi-lp`). The root [`AGENTS.md`](../AGENTS.md) and
+  [`docs/handbook/WORKFLOW.md`](../docs/handbook/WORKFLOW.md) apply: issue, worktree from `development`,
+  `feat/<N>-<slug>`, PR into `development`, review, changelog, merge commit. Never push to `development` or `main`.
 - Ask before deleting source or assets, rewriting history, force-pushing, merging, publishing or deploying.
   A passing local build does not authorize a deploy.
 - The page is served under `/fde/`. Reference files from `public/` through `import.meta.env.BASE_URL`, and
