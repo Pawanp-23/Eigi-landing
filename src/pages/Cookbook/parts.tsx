@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { track } from '../../lib/analytics.ts'
 import { linkParts } from '../../lib/cookbook.ts'
 
 /** A line of copy with its tool names and recipe numbers linked; the words are exactly the doc's. */
@@ -9,13 +10,14 @@ export function Linked({ text, self }: { text: string; self?: number }) {
 }
 
 /** A prompt to copy: the full text in a block (readable without JavaScript) and a one-click Copy button. */
-export function Prompt({ label, text, id }: { label: string; text: string; id: string }) {
+export function Prompt({ label, text, id, recipe }: { label: string; text: string; id: string; recipe: string }) {
   const [copied, setCopied] = useState(false)
   const copy = async () => {
     try { await navigator.clipboard.writeText(text) } catch {
       const range = document.createRange(); range.selectNodeContents(document.getElementById(id)!)
       const sel = getSelection(); sel?.removeAllRanges(); sel?.addRange(range); document.execCommand('copy')
     }
+    track('prompt_copy', { recipe, prompt: label })
     setCopied(true); setTimeout(() => setCopied(false), 1800)
   }
   return (

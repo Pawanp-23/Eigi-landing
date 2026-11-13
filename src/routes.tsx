@@ -35,8 +35,7 @@ export const ROUTES: (PageMeta & { path: string; element: ReactNode })[] = [
     title: 'Eigi · Eigi Singularity Club',
     description: 'Unlock the abundance mindset. Join the Eigi Singularity Club launch on 19 October 2026 at IIM Nagpur.',
   },
-  // The AI-Native Founder Cookbook. Not lazy-loaded: these pages are pre-rendered into full HTML at build time, and
-  // loading them eagerly lets the app take over without the content blinking out while a chunk downloads.
+  // The AI-Native Founder Cookbook: the index and a page per recipe.
   { path: '/cookbook/', element: <CookbookPage />, title: INDEX_TITLE, description: INDEX_DESCRIPTION },
   ...RECIPES.map(r => ({ path: recipePath(r), element: <RecipePage recipe={r} />, title: recipeTitle(r), description: metaDescription(r.shortAnswer) })),
 ]

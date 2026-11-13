@@ -26,13 +26,23 @@ export type EventName =
   | 'ai_visit' | 'talk_to_buddy' | 'story_film'
   // the home page: the launch film, the Studio tour, the theme switch (every page), the example job card
   | 'film_play' | 'studio_tour' | 'theme_toggle' | 'job_card_open' | 'approve_draft'
+  // the funnel on every page: which home page sections are seen, and which call to action is clicked where
+  | 'section_view' | 'cta_click'
+  // the cookbook
+  | 'recipe_filter' | 'prompt_copy' | 'step_tick' | 'recipe_complete'
+  // conversions besides Talk to Buddy (no personal details, only what was submitted for)
+  | 'apply_submit' | 'club_register'
 
 let posthog: PostHog | null = null
 const queued: [EventName, Record<string, string | number>][] = []
 
+/**
+ * Sends one of the site's own events. They go out at once rather than in PostHog's next batch: many come just
+ * before the page changes (a link to a recipe, a filter then a card), and a batch would be lost with the page.
+ */
 export function track(name: EventName, params: Record<string, string | number> = {}) {
   window.gtag?.('event', name, params)
-  if (posthog) posthog.capture(name, params)
+  if (posthog) posthog.capture(name, params, { send_instantly: true })
   else if (PH_KEY) queued.push([name, params])   // PostHog is still loading: send it once it's ready
 }
 
@@ -55,7 +65,9 @@ const AI_SOURCES: [RegExp, string][] = [
   [/(^|\.)perplexity\.ai$/, 'perplexity'],
   [/(^|\.)claude\.ai$/, 'claude'],
   [/(^|\.)gemini\.google\.com$/, 'gemini'],
-  [/(^|\.)copilot\.microsoft\.com$/, 'copilot'],
+  [/(^|\.)copilot\.(microsoft\.)?com$/, 'copilot'],
+  [/(^|\.)chat\.deepseek\.com$/, 'deepseek'],
+  [/(^|\.)chat\.mistral\.ai$/, 'mistral'],
   [/(^|\.)meta\.ai$/, 'meta-ai'],
   [/(^|\.)grok\.com$/, 'grok'],
   [/(^|\.)you\.com$/, 'you'],
@@ -108,7 +120,7 @@ export function initAnalytics() {
         loaded: loaded => { if (source) loaded.register({ ai_source: source }) },
       })
       posthog = ph
-      for (const [name, params] of queued.splice(0)) ph.capture(name, params)
+      for (const [name, params] of queued.splice(0)) ph.capture(name, params, { send_instantly: true })
     })
   }
 
@@ -118,9 +130,15 @@ export function initAnalytics() {
   }
 
   // Every Buddy link carries "ref: <section>" in its prefilled text; send just that tag, never the message.
-  const onBuddy = (e: MouseEvent) => { const ref = buddyRef(e); if (ref) track('talk_to_buddy', { ref }) }
-  document.addEventListener('click', onBuddy)
-  document.addEventListener('auxclick', onBuddy)
+  // Every other call to action (Studio, docs, email, the site's own pages) is counted with where it was clicked.
+  const onClick = (e: MouseEvent) => {
+    const ref = buddyRef(e)
+    if (ref) { track('talk_to_buddy', { ref }); return }
+    const cta = ctaOf(e)
+    if (cta) track('cta_click', cta)
+  }
+  document.addEventListener('click', onClick)
+  document.addEventListener('auxclick', onClick)
 }
 
 /**
@@ -131,4 +149,37 @@ export function buddyRef(e: Pick<MouseEvent, 'type' | 'button' | 'target'>): str
   if (e.type === 'auxclick' && e.button !== 1) return null
   const a = (e.target as Element | null)?.closest?.('a[href^="https://wa.me/"]') as HTMLAnchorElement | null
   return a ? refFrom(a.href) : null
+}
+
+/** The site's calls to action besides Talk to Buddy, by where the link goes. */
+const CTAS: [cta: string, test: (url: URL) => boolean][] = [
+  ['studio', u => /^studio\./.test(u.hostname)],
+  ['docs', u => /^docs\./.test(u.hostname)],
+  ['email', u => u.protocol === 'mailto:'],
+  ['cookbook', u => u.origin === location.origin && u.pathname.startsWith('/cookbook/')],
+  ['careers', u => u.origin === location.origin && u.pathname.startsWith('/careers/')],
+  ['engineers', u => u.origin === location.origin && u.pathname.startsWith('/fde/')],
+  ['stories', u => u.origin === location.origin && u.pathname.startsWith('/stories/')],
+  ['humans', u => u.origin === location.origin && u.pathname.startsWith('/humans/')],
+  ['club', u => u.origin === location.origin && u.pathname.startsWith('/singularity-club/')],
+]
+
+/** Where on the page a link sits: its section, or the ticker, nav, menu or footer. */
+export function placeOf(el: Element): string {
+  if (el.closest('.tick')) return 'ticker'
+  if (el.closest('#menu')) return 'menu'
+  if (el.closest('#nav, header')) return 'nav'
+  if (el.closest('footer')) return 'footer'
+  return el.closest('section[id]')?.id ?? 'page'
+}
+
+/** The call to action a click opened (left or middle click), as { cta, where, target }, or null. */
+export function ctaOf(e: Pick<MouseEvent, 'type' | 'button' | 'target'>): { cta: string; where: string; target: string } | null {
+  if (e.type === 'auxclick' && e.button !== 1) return null
+  const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
+  if (!a) return null
+  let u: URL
+  try { u = new URL(a.href, location.href) } catch { return null }
+  const hit = CTAS.find(([, test]) => test(u))
+  return hit ? { cta: hit[0], where: placeOf(a), target: u.protocol === 'mailto:' ? 'email' : u.host + u.pathname } : null
 }

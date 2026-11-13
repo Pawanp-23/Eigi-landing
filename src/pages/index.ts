@@ -1,10 +1,7 @@
-import { lazy } from 'react'
-
-/** Home is the main landing, so it ships in the first bundle. */
+// Every page ships in the first bundle. Each one is pre-rendered into its own HTML (scripts/prerender.mjs) and the
+// app draws the same page over it straight away; a page that loaded its own code later would blink out meanwhile.
+export { CareersPage } from './Careers/CareersPage.tsx'
+export { HumansPage } from './Humans/HumansPage.tsx'
 export { LandingPage } from './Landing/LandingPage.tsx'
-
-// Every other page loads its own chunk when a visitor first opens it.
-export const StoriesPage = lazy(() => import('./Stories/StoriesPage.tsx').then(m => ({ default: m.StoriesPage })))
-export const HumansPage = lazy(() => import('./Humans/HumansPage.tsx').then(m => ({ default: m.HumansPage })))
-export const CareersPage = lazy(() => import('./Careers/CareersPage.tsx').then(m => ({ default: m.CareersPage })))
-export const SingularityClubPage = lazy(() => import('./SingularityClub/SingularityClubPage.tsx').then(m => ({ default: m.SingularityClubPage })))
+export { SingularityClubPage } from './SingularityClub/SingularityClubPage.tsx'
+export { StoriesPage } from './Stories/StoriesPage.tsx'

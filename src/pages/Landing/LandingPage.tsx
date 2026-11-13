@@ -19,11 +19,22 @@ export function LandingPage() {
   const html = useMemo(() => landingHtml(), [])
   useEffect(() => {
     window.__eigiTrack = (name, params = {}) => track(name, params)
+    // which sections people actually reach: one section_view per section per visit, once it reaches the upper half
+    // of the screen (a share-of-section threshold would never fire for sections taller than the screen)
+    const seen = new Set<string>()
+    const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+      for (const e of entries) {
+        const id = (e.target as HTMLElement).id
+        if (e.isIntersecting && !seen.has(id)) { seen.add(id); track('section_view', { section: id }); io?.unobserve(e.target) }
+      }
+    }, { rootMargin: '0px 0px -50% 0px' }) : null
+    document.querySelectorAll('main#top > section[id]').forEach(s => io?.observe(s))
     if (!started) {
       started = true
       void import('./runtime/index.ts').then(m => m.startLanding())
     }
     return () => {
+      io?.disconnect()
       // The scripts hold on to this page's elements. Leaving the page for another route (the browser's back button,
       // say) loads that route fresh, so nothing keeps running against markup that is gone.
       if (location.pathname !== '/') location.reload()

@@ -21,6 +21,23 @@
   - Every page is pre-rendered with its full text plus HowTo, FAQ and breadcrumb structured data.
   - The cookbook is listed in `llms.txt`, the crawler text and `sitemap.xml`. (branch `feat/new-landing`)
 
+- Every page is now pre-rendered, so AI crawlers and search engines read the full copy without running JavaScript. That covers home, stories, humans, careers, the club and the cookbook.
+  - Each page has its own title, description, canonical URL, Open Graph tags and the Eigi organisation JSON-LD.
+  - The cookbook index adds an ItemList of its recipes.
+  - A path with no page of its own gets the app shell (`app.html`), so it shows the 404 page, not the home page's copy.
+  (branch `feat/new-landing`)
+
+- Added `llms-full.txt` (the guide plus every recipe in full) and a Markdown version of each recipe at `/cookbook/<slug>.md`, linked from `llms.txt`. nginx serves `.md` as text. (branch `feat/new-landing`)
+
+- PostHog now measures the whole funnel. `docs/analytics.md` lists every event and the dashboards to build.
+  - On the home page: which sections are seen (`section_view`).
+  - On every page: which calls to action are clicked and where (`cta_click`).
+  - In the cookbook: filter, copy prompt, tick step, finish recipe.
+  - Careers applications and club registrations.
+  - The site's events are sent straight away, so they survive the page changing.
+  - DeepSeek and Mistral now count as AI answer engines, as does Copilot's copilot.com.
+  (branch `feat/new-landing`)
+
 - `llms.txt`, `agents.md` and the crawler text now say what the new home page says, from `src/content/home.ts`: the headline, the five layers, the four Eigis, how fast it moves, and security and control. A test fails if any of those lines is missing from the page. (branch `feat/new-landing`)
 
 - Added PostHog analytics, switched on by `VITE_POSTHOG_KEY`: events go through our own `/ingest` proxy to PostHog's US cloud, nothing is kept in cookies or storage, and visits from AI answer engines (ChatGPT, Perplexity, Claude, Gemini and others) are tagged with `ai_source` and counted as `ai_visit`. Buddy clicks, middle clicks included, send only their section tag. (PR [#17](https://github.com/eigi-ai/eigi-lp/pull/17))

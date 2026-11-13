@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { COOKBOOK, RECIPES, type Recipe } from '../../content/cookbook.ts'
 import { buddy } from '../../content/site.ts'
+import { track } from '../../lib/analytics.ts'
 import { CHECKED, pad, recipePath, trackAnchor } from '../../lib/cookbook.ts'
 import { SiteFooter, SiteHeader } from '../Landing/SiteChrome.tsx'
 import './cookbook.css'
@@ -47,7 +48,7 @@ export function CookbookPage() {
           <div className="cbt" role="tablist" aria-label="Show recipes from">
             {chips.map(t => (
               <button key={t.id} id={t.anchor} type="button" role="tab" aria-selected={filter === t.id} aria-controls="cb-recipes"
-                onClick={() => setFilter(t.id)}><span>{t.name}</span></button>
+                onClick={() => { setFilter(t.id); track('recipe_filter', { track: t.id }) }}><span>{t.name}</span></button>
             ))}
           </div>
 

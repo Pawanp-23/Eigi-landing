@@ -4,7 +4,8 @@ import { FAQ } from '../content/faq.ts'
 import { HOME } from '../content/home.ts'
 import indexHtml from '../../index.html?raw'
 import robots from '../../public/robots.txt?raw'
-import { agentChat, agentsMd, COOKBOOK_PAGES, llmsTxt, noscript, sitemap, structuredData } from './aeo.ts'
+import { RECIPES } from '../content/cookbook.ts'
+import { agentChat, agentsMd, COOKBOOK_PAGES, llmsFullTxt, llmsTxt, noscript, recipeMarkdown, recipeMarkdownPath, sitemap, structuredData } from './aeo.ts'
 
 describe('what answer engines read', () => {
   it('describes Eigi as an organisation, with its founders and contact', () => {
@@ -76,5 +77,25 @@ describe('the cookbook, for answer engines', () => {
     expect(llmsTxt()).toContain('## The AI-Native Founder Cookbook')
     expect(llmsTxt()).toContain('https://eigi.ai/cookbook/get-paid-on-time/')
     expect(noscript()).toContain('href="/cookbook/get-paid-on-time/"')
+  })
+})
+
+describe('the cookbook, in full, for language models', () => {
+  it('writes each recipe as Markdown with its address, steps and every prompt', () => {
+    for (const r of RECIPES) {
+      const md = recipeMarkdown(r)
+      expect(md.startsWith(`# ${r.question}\n\n> ${r.shortAnswer}`)).toBe(true)
+      expect(md).toContain(`https://eigi.ai/cookbook/${r.slug}/`)
+      for (const s of r.steps) expect(md).toContain(s)
+      for (const p of r.prompts) expect(md).toContain(p.text)
+    }
+  })
+
+  it('links every recipe’s Markdown from llms.txt, and puts them all in llms-full.txt', () => {
+    const txt = llmsTxt(), full = llmsFullTxt()
+    for (const r of RECIPES) expect(txt).toContain(`(https://eigi.ai/${recipeMarkdownPath(r)})`)
+    expect(txt).toContain('https://eigi.ai/llms-full.txt')
+    expect(full.startsWith(txt)).toBe(true)
+    for (const r of RECIPES) expect(full).toContain(recipeMarkdown(r))
   })
 })

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { OPEN_ROLES } from '../../content/careers.ts'
+import { track } from '../../lib/analytics.ts'
 import { ENDPOINTS, errorMessage, post } from '../../lib/api.ts'
 import styles from './ApplicationForm.module.css'
 
@@ -32,6 +33,7 @@ export function ApplicationForm({ role, onRoleChange }: { role: Role; onRoleChan
       const { ok, data: result } = await post(ENDPOINTS.careerApplications(role), data, { timeout: 60000 })
       if (!ok || !result.applied || typeof result.id !== 'string') throw new Error(errorMessage(result, 'Your application could not be saved. Please try again.'))
       setReference(result.id); setStatus('success')
+      track('apply_submit', { role })
     } catch (cause) {
       setError(cause instanceof Error && cause.name === 'TimeoutError' ? 'The upload timed out. Please try again with the same details.' : cause instanceof TypeError ? 'Unable to connect. Please try again.' : cause instanceof Error ? cause.message : 'Your application could not be saved. Please try again.')
       setStatus('error')

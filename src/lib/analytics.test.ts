@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { buddy } from '../content/site.ts'
-import { aiSource, buddyRef, refFrom } from './analytics.ts'
+import { aiSource, buddyRef, ctaOf, refFrom } from './analytics.ts'
 
 describe('which section a WhatsApp click came from', () => {
   it('reads the section tag from a Buddy link', () => {
@@ -55,5 +55,29 @@ describe('which clicks on a Buddy link count', () => {
   it('ignores the right button and clicks anywhere else', () => {
     expect(click('auxclick', 2)).toBeNull()
     expect(click('click', 0, other)).toBeNull()
+  })
+})
+
+describe('which call to action a click opened, and where', () => {
+  vi.stubGlobal('location', new URL('https://eigi.ai/'))
+  /** A link at `href`, sitting inside the given landmarks (selectors it matches with closest()). */
+  const at = (href: string, inside: Record<string, unknown> = {}) => {
+    const a = { href, closest: (s: string) => (s === 'a[href]' ? a : Object.entries(inside).find(([k]) => s.split(', ').includes(k))?.[1] ?? null) }
+    return a as unknown as Element
+  }
+  const cta = (target: Element, type = 'click', button = 0) => ctaOf({ type, button, target })
+
+  it('names Studio, docs, email and the site’s own pages', () => {
+    expect(cta(at('https://studio.eigi.ai/', { '#nav': {} }))).toEqual({ cta: 'studio', where: 'nav', target: 'studio.eigi.ai/' })
+    expect(cta(at('https://docs.eigi.ai/', { footer: {} }))?.cta).toBe('docs')
+    expect(cta(at('mailto:buddy@eigi.ai'))).toMatchObject({ cta: 'email', target: 'email' })
+    expect(cta(at('https://eigi.ai/cookbook/get-paid-on-time/', { 'section[id]': { id: 'explore' } }))).toMatchObject({ cta: 'cookbook', where: 'explore' })
+    expect(cta(at('https://eigi.ai/careers/', { '.tick': {} }))?.where).toBe('ticker')
+  })
+
+  it('ignores other links, other sites and the right button', () => {
+    expect(cta(at('https://eigi.ai/#layers'))).toBeNull()
+    expect(cta(at('https://example.com/cookbook/'))).toBeNull()
+    expect(cta(at('https://studio.eigi.ai/'), 'auxclick', 2)).toBeNull()
   })
 })

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { COOKBOOK, RECIPES } from '../../content/cookbook.ts'
 import { breadcrumbJsonLd, faqJsonLd, howToJsonLd, linkParts, metaDescription, recipePath } from '../../lib/cookbook.ts'
 import { pages, render } from '../../prerender.tsx'
+import { ROUTES } from '../../routes.tsx'
 import { CookbookPage } from './CookbookPage.tsx'
 import { RecipePage } from './RecipePage.tsx'
 
@@ -73,14 +74,24 @@ describe('the AI-Native Founder Cookbook', () => {
     expect(breadcrumbJsonLd(r, 'https://eigi.ai').itemListElement.map(i => i.position)).toEqual([1, 2, 3])
   })
 
-  it('pre-renders all eleven pages with their full copy in the HTML', () => {
+  it('pre-renders every page on the site with its full copy and structured data', async () => {
     const list = pages()
-    expect(list.map(p => p.path)).toEqual(['/cookbook/', ...RECIPES.map(recipePath)])
-    for (const p of list) {
-      const html = render(p.path)
-      expect(html.match(/<h1\b/g)).toHaveLength(1)
-      expect(p.jsonLd.every(j => JSON.parse(j))).toBe(true)
+    expect(list.map(p => p.path)).toEqual(ROUTES.map(r => r.path))
+    for (const p of ['/', '/stories/', '/humans/', '/careers/', '/singularity-club/', '/cookbook/', ...RECIPES.map(recipePath)]) {
+      expect(list.map(x => x.path)).toContain(p)
     }
-    expect(text(render(recipePath(RECIPES[0])))).toContain(RECIPES[0].prompts[0].text)
+    for (const p of list) {
+      const html = await render(p.path)
+      expect(html.match(/<h1\b/g), p.path).toHaveLength(1)
+      const data = p.jsonLd.map(j => JSON.parse(j))
+      expect(data[0]['@graph'][0]['@type'], p.path).toBe('Organization')   // Eigi itself, on every page
+      expect(p.crawlerText).toBe(p.path === '/')
+    }
+    const types = (path: string) => list.find(p => p.path === path)!.jsonLd.map(j => JSON.parse(j)['@type'])
+    expect(types('/cookbook/')).toEqual([undefined, 'FAQPage', 'ItemList'])
+    expect(types(recipePath(RECIPES[0]))).toEqual([undefined, 'HowTo', 'BreadcrumbList'])
+    expect(text(await render('/'))).toContain('Run a bigger business')
+    expect(text(await render('/careers/'))).toContain('Sherpa')
+    expect(text(await render(recipePath(RECIPES[0])))).toContain(RECIPES[0].prompts[0].text)
   })
 })

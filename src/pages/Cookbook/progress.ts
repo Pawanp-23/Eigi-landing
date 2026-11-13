@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
-import { COOKBOOK, type Recipe } from '../../content/cookbook.ts'
+import { COOKBOOK, RECIPES, type Recipe } from '../../content/cookbook.ts'
+import { track } from '../../lib/analytics.ts'
 import { trackAnchor } from '../../lib/cookbook.ts'
 
 /*
@@ -27,8 +28,11 @@ export function useTicked(): Ticked {
 
 /** Tick a step of a recipe on or off. */
 export function toggleStep(slug: string, step: number) {
-  const all = parse(read()), now = all[slug] ?? []
-  all[slug] = now.includes(step) ? now.filter(k => k !== step) : [...now, step]
+  const all = parse(read()), now = all[slug] ?? [], on = !now.includes(step)
+  all[slug] = on ? [...now, step] : now.filter(k => k !== step)
+  track('step_tick', { recipe: slug, step: step + 1, done: on ? 1 : 0 })
+  const r = RECIPES.find(x => x.slug === slug)
+  if (on && r && all[slug].length === r.steps.length) track('recipe_complete', { recipe: slug })
   memory = JSON.stringify(all)
   try { localStorage.setItem(KEY, memory) } catch { /* kept in memory instead */ }
   listeners.forEach(l => l())

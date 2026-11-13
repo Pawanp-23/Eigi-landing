@@ -1,4 +1,4 @@
-import { COOKBOOK, RECIPES } from '../content/cookbook.ts'
+import { CHECKED, COOKBOOK, RECIPES, type Recipe } from '../content/cookbook.ts'
 import { COMPANY, FOUNDERS, PAGES } from '../content/company.ts'
 import { FAQ } from '../content/faq.ts'
 import { HOME } from '../content/home.ts'
@@ -25,6 +25,47 @@ export const COOKBOOK_PAGES = [
   { path: '/cookbook/', title: 'The AI-Native Founder Cookbook', about: COOKBOOK.hero.sub },
   ...RECIPES.map(r => ({ path: `/cookbook/${r.slug}/`, title: r.question, about: r.shortAnswer })),
 ]
+
+/** Where a recipe's plain Markdown lives, next to its page (for agents and models that prefer Markdown). */
+export const recipeMarkdownPath = (r: Recipe) => `cookbook/${r.slug}.md`
+const trackName = (r: Recipe) => COOKBOOK.tracks.find(t => t.id === r.track)!.title
+
+/** One recipe as Markdown: the whole page, in the brief's order, with its address so it can be cited. */
+export function recipeMarkdown(r: Recipe) {
+  return [
+    `# ${r.question}`,
+    '',
+    `> ${r.shortAnswer}`,
+    '',
+    `Recipe ${r.n} of the AI-Native Founder Cookbook (Track ${r.track}: ${trackName(r)}), by ${COMPANY.name}. Page: ${url(`/cookbook/${r.slug}/`)}`,
+    '',
+    `- For: ${r.for}`,
+    `- Setup: ${r.setup}`,
+    `- Cost: ${r.cost}`,
+    '',
+    '## Ingredients',
+    '',
+    ...r.ingredients.map(i => `- ${i}`),
+    ...(r.notes.length ? ['', ...r.notes] : []),
+    '',
+    '## Steps',
+    '',
+    ...r.steps.map((s, i) => `${i + 1}. ${s}`),
+    '',
+    ...r.prompts.flatMap(p => [`## ${p.label}`, '', '```text', p.text, '```', '']),
+    '## Human check',
+    '',
+    r.humanCheck,
+    '',
+    '## Done when',
+    '',
+    r.doneWhen,
+    '',
+    ...(r.levelUp ? ['## Level up', '', r.levelUp, ''] : []),
+    `Free-tier details checked ${CHECKED}. Rather not set it up yourself? Message Buddy, Eigi's own assistant, on WhatsApp at ${COMPANY.whatsappDisplay} (${whatsapp}), and an Eigi engineer sets it up with you.`,
+    '',
+  ].join('\n')
+}
 
 /** Eigi as an organisation, and its website, as schema.org JSON-LD. */
 export function structuredData() {
@@ -117,9 +158,19 @@ export function llmsTxt() {
     '',
     '## The AI-Native Founder Cookbook',
     '',
-    ...COOKBOOK_PAGES.map(p => `- [${p.title}](${url(p.path)}): ${p.about}`),
+    `- [${COOKBOOK_PAGES[0].title}](${url(COOKBOOK_PAGES[0].path)}): ${COOKBOOK_PAGES[0].about}`,
+    ...RECIPES.map(r => `- [${r.question}](${url(`/cookbook/${r.slug}/`)}) ([Markdown](${url('/' + recipeMarkdownPath(r))})): ${r.shortAnswer}`),
+    '',
+    '## Optional',
+    '',
+    `- [Everything above in one file, with every recipe in full](${url('/llms-full.txt')})`,
     '',
   ].join('\n')
+}
+
+/** llms-full.txt: llms.txt, then every cookbook recipe in full, so a model can read the whole site in one fetch. */
+export function llmsFullTxt() {
+  return [llmsTxt(), '# The AI-Native Founder Cookbook, in full', '', COOKBOOK.hero.sub, '', ...RECIPES.map(recipeMarkdown)].join('\n')
 }
 
 /** The WhatsApp link an agent can hand a founder: a chat with Buddy, the first message already written. */

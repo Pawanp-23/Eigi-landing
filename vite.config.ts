@@ -1,13 +1,23 @@
 import react from '@vitejs/plugin-react'
+import fs from 'node:fs'
+import path from 'node:path'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
-import { agentsMd, llmsTxt, noscript, sitemap, structuredData } from './src/lib/aeo.ts'
+import { RECIPES } from './src/content/cookbook.ts'
+import { agentsMd, llmsFullTxt, llmsTxt, noscript, recipeMarkdown, recipeMarkdownPath, sitemap, structuredData } from './src/lib/aeo.ts'
 
 /**
  * What answer engines and crawlers read first (see src/lib/aeo.ts): the structured data and a plain-text home page
- * go into the HTML itself, and llms.txt and sitemap.xml are written next to it (and served by the dev server too).
+ * go into the HTML itself, and llms.txt, llms-full.txt, agents.md, every recipe as Markdown and sitemap.xml are
+ * written next to it (and served by the dev server too).
  */
 function aeo(): Plugin {
-  const files = () => ({ 'llms.txt': llmsTxt(), 'agents.md': agentsMd(), 'sitemap.xml': sitemap(new Date().toISOString().slice(0, 10)) })
+  const files = (): Record<string, string> => ({
+    'llms.txt': llmsTxt(),
+    'llms-full.txt': llmsFullTxt(),
+    'agents.md': agentsMd(),
+    'sitemap.xml': sitemap(new Date().toISOString().slice(0, 10)),
+    ...Object.fromEntries(RECIPES.map(r => [recipeMarkdownPath(r), recipeMarkdown(r)])),
+  })
   return {
     name: 'eigi-aeo',
     transformIndexHtml: html => html
@@ -15,10 +25,19 @@ function aeo(): Plugin {
       .replace(/<noscript>[\s\S]*?<\/noscript>/, `<noscript>\n${noscript()}\n    </noscript>`),
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
-        const body = files()[req.url?.slice(1) as keyof ReturnType<typeof files>]
+        const body = files()[req.url?.slice(1) ?? '']
         if (!body) return next()
         res.setHeader('Content-Type', req.url!.endsWith('.xml') ? 'application/xml' : req.url!.endsWith('.md') ? 'text/markdown; charset=utf-8' : 'text/plain; charset=utf-8')
         res.end(body)
+      })
+    },
+    // `vite preview` answers like nginx does: a path with no page of its own gets the app shell, not the home page
+    configurePreviewServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        const url = (req.url ?? '/').split('?')[0]
+        const dist = server.config.build.outDir
+        if (url !== '/' && !path.extname(url) && !url.startsWith('/ingest') && !fs.existsSync(path.join(dist, url, 'index.html'))) req.url = '/app.html'
+        next()
       })
     },
     generateBundle() {

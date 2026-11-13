@@ -60,7 +60,7 @@ export function RecipePage({ recipe: r }: { recipe: Recipe }) {
               </ol>
             </section>
 
-            {r.prompts.map((p, i) => <Prompt key={p.label} label={p.label} text={p.text} id={`prompt-${i + 1}`} />)}
+            {r.prompts.map((p, i) => <Prompt key={p.label} label={p.label} text={p.text} id={`prompt-${i + 1}`} recipe={r.slug} />)}
 
             <div className="hcg">
               <section className="hc" aria-labelledby="human-check"><h2 id="human-check">Human check</h2><p><Linked text={r.humanCheck} self={r.n} /></p></section>

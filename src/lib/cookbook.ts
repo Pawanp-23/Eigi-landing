@@ -116,6 +116,16 @@ export const breadcrumbJsonLd = (r: Recipe, site: string) => ({
   ],
 })
 
+/** ItemList for the index: every recipe in order, each pointing at its own page (a list answer engines can cite). */
+export const itemListJsonLd = (site: string) => ({
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'The AI-Native Founder Cookbook',
+  url: site + COOKBOOK_PATH,
+  numberOfItems: RECIPES.length,
+  itemListElement: RECIPES.map(r => ({ '@type': 'ListItem', position: r.n, name: r.question, url: site + recipePath(r) })),
+})
+
 /** JSON-LD as a safe string for a <script> tag. */
 export const jsonLd = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c')
 
