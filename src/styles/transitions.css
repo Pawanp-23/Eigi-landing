@@ -1,0 +1,13 @@
+/* Between pages: the old page lifts away and the new one rises into place (cross-document view transitions). */
+@view-transition { navigation: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: page-out 0.4s cubic-bezier(.4, 0, .2, 1) both; }
+  ::view-transition-new(root) { animation: page-in 0.6s cubic-bezier(.2, .8, .2, 1) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
+}
+
+@keyframes page-out { to { translate: 0 -8vh; scale: 0.98; opacity: 0; } }
+@keyframes page-in { from { translate: 0 14vh; opacity: 0; } }

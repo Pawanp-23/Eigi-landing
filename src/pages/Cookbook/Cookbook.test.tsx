@@ -77,7 +77,7 @@ describe('the AI-Native Founder Cookbook', () => {
   it('pre-renders every page on the site with its full copy and structured data', async () => {
     const list = pages()
     expect(list.map(p => p.path)).toEqual(ROUTES.map(r => r.path))
-    for (const p of ['/', '/stories/', '/humans/', '/careers/', '/singularity-club/', '/cookbook/', ...RECIPES.map(recipePath)]) {
+    for (const p of ['/', '/stories/', '/humans/', '/careers/', '/cookbook/', ...RECIPES.map(recipePath)]) {
       expect(list.map(x => x.path)).toContain(p)
     }
     for (const p of list) {

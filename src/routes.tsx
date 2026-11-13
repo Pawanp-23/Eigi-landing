@@ -4,7 +4,8 @@ import { RECIPES } from './content/cookbook.ts'
 import { INDEX_DESCRIPTION, INDEX_TITLE, metaDescription, recipePath, recipeTitle } from './lib/cookbook.ts'
 import { CookbookPage } from './pages/Cookbook/CookbookPage.tsx'
 import { RecipePage } from './pages/Cookbook/RecipePage.tsx'
-import { CareersPage, HumansPage, LandingPage, SingularityClubPage, StoriesPage } from './pages/index.ts'
+import { DATA_DELETION, PRIVACY_POLICY, TERMS_OF_SERVICE } from './content/legal/index.ts'
+import { CareersPage, FdePage, HumansPage, LandingPage, LegalPage, StoriesPage } from './pages/index.ts'
 
 /** Every route on the site, with the title and description the browser tab and crawlers see. */
 export const ROUTES: (PageMeta & { path: string; element: ReactNode })[] = [
@@ -31,13 +32,30 @@ export const ROUTES: (PageMeta & { path: string; element: ReactNode })[] = [
     description: 'Join Eigi as a GTM Intern, Sherpa AI Forward Deployed Engineer, or Sensei FDE Engineering Lead. Help make AI work for everyone.',
   },
   {
-    path: '/singularity-club/', element: <SingularityClubPage />,
-    title: 'Eigi · Eigi Singularity Club',
-    description: 'Unlock the abundance mindset. Join the Eigi Singularity Club launch on 19 October 2026 at IIM Nagpur.',
+    path: '/fde/', element: <FdePage />,
+    title: 'Eigi · Our engineers',
+    description: 'Forward deployed engineers who turn complex workflows into AI systems that work in the real world. We embed with your team to design, build, and deploy.',
+    ogTitle: 'Your mission. Our engineers.',
   },
   // The AI-Native Founder Cookbook: the index and a page per recipe.
   { path: '/cookbook/', element: <CookbookPage />, title: INDEX_TITLE, description: INDEX_DESCRIPTION },
   ...RECIPES.map(r => ({ path: recipePath(r), element: <RecipePage recipe={r} />, title: recipeTitle(r), description: metaDescription(r.shortAnswer) })),
+  // The site's legal documents: one LegalPage component, three sets of content.
+  {
+    path: PRIVACY_POLICY.path, element: <LegalPage doc={PRIVACY_POLICY} crumb="Privacy policy" id="privacy-policy" />,
+    title: 'Eigi · Privacy policy',
+    description: 'How Eigi collects, uses, shares, retains and protects personal data, including voice and audio data and anything processed through the Eigi browser extension.',
+  },
+  {
+    path: TERMS_OF_SERVICE.path, element: <LegalPage doc={TERMS_OF_SERVICE} crumb="Terms of service" id="terms-of-service" />,
+    title: 'Eigi · Terms of service',
+    description: 'The terms that govern access to and use of the Eigi website, agent studio and related services.',
+  },
+  {
+    path: DATA_DELETION.path, element: <LegalPage doc={DATA_DELETION} crumb="Data deletion" id="data-deletion" />,
+    title: 'Eigi · Data deletion',
+    description: 'How to delete the data Eigi holds about you, including data from a connected Instagram account and the Eigi browser extension.',
+  },
 ]
 
 /** Shown for any path not listed above. No path: it gets no canonical URL and is marked noindex. */

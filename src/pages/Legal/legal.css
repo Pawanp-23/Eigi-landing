@@ -1,0 +1,11 @@
+/*
+ * Privacy Policy, Terms of Service and Data Deletion use landing.css's own `.lgl` legal-document styles (from the
+ * Halo Pro v3 artifact, unused until now). This file only adds the one thing that system doesn't already have: a
+ * stronger callout for a disclaimer or a liability clause, next to the softer `.pal`.
+ */
+
+.pal.warn { box-shadow: inset 0 0 0 1px var(--clay); background: none; }
+.pal.warn p { color: var(--ink2); font: 500 13.5px var(--mono); letter-spacing: 0.01em; line-height: 1.6; }
+.pal.warn strong { display: block; margin-bottom: 4px; color: var(--clay); font: 500 11px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+
+.lgn { scroll-margin-top: 110px; }

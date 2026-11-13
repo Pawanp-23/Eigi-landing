@@ -480,8 +480,8 @@
   gap: 10px;
   min-height: 44px;
   padding: 12px 20px;
-  background: #0a0a0a;
-  color: #e8e8e8;
+  background: #000000;
+  color: #e7ddd0;
   font-family: var(--e-mono);
   font-size: 12px;
   white-space: nowrap;
@@ -500,7 +500,7 @@
 
 .e-eng-log .e-caret {
   flex: none;
-  background: #e8e8e8;
+  background: #e7ddd0;
 }
 
 /* Responsive: on narrow screens show the stage in progress only. */
