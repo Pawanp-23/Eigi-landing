@@ -1,6 +1,6 @@
 # Analytics: what eigi.ai measures, and how to read it
 
-PostHog (US cloud) switches on when the build has `VITE_POSTHOG_KEY`: the `VITE_POSTHOG_KEY` secret for production, `VITE_POSTHOG_QA_KEY` for QA. Events go to `/ingest` on our own domain, and nginx passes them on, so ad blockers don't drop them.
+PostHog (US cloud) switches on when the build has `VITE_POSTHOG_KEY`: the `VITE_POSTHOG_KEY` secret for production; QA uses `VITE_POSTHOG_QA_KEY` if it exists, otherwise the same `VITE_POSTHOG_KEY` (filter QA out in PostHog by host `qa.eigi.ai`). Events go to `/ingest` on our own domain, and nginx passes them on, so ad blockers don't drop them.
 
 Privacy: nothing is kept in cookies or storage (`persistence: 'memory'`), and visitors stay anonymous. Session recordings mask every input. Events never carry what someone typed, only which button, section or recipe.
 
