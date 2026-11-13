@@ -100,7 +100,16 @@ export function FdePage() {
             ))}
           </div>
           <p className="fe-focus-h">Different skills. Shared ambition.</p>
-          <ul className="tags fe-focus">{FDE_FOCUS.map(f => <li key={f}>{f}</li>)}</ul>
+        </div>
+        {/* the skills as a ribbon across the page: one list, drawn twice so the loop is seamless (the copy is hidden from screen readers) */}
+        <div className="fe-ribbon">
+          <div className="fe-ribbon-t">
+            {[0, 1].map(copy => (
+              <ul key={copy} aria-label={copy ? undefined : 'Different skills'} aria-hidden={copy ? true : undefined}>
+                {FDE_FOCUS.map(f => <li key={f}>{f}</li>)}
+              </ul>
+            ))}
+          </div>
         </div>
       </section>
 
