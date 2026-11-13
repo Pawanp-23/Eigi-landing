@@ -21,6 +21,8 @@
   - Every page is pre-rendered with its full text plus HowTo, FAQ and breadcrumb structured data.
   - The cookbook is listed in `llms.txt`, the crawler text and `sitemap.xml`. (branch `feat/new-landing`)
 
+- `llms.txt`, `agents.md` and the crawler text now say what the new home page says, from `src/content/home.ts`: the headline, the five layers, the four Eigis, how fast it moves, and security and control. A test fails if any of those lines is missing from the page. (branch `feat/new-landing`)
+
 - Added PostHog analytics, switched on by `VITE_POSTHOG_KEY`: events go through our own `/ingest` proxy to PostHog's US cloud, nothing is kept in cookies or storage, and visits from AI answer engines (ChatGPT, Perplexity, Claude, Gemini and others) are tagged with `ai_source` and counted as `ai_visit`. Buddy clicks, middle clicks included, send only their section tag. (PR [#17](https://github.com/eigi-ai/eigi-lp/pull/17))
 
 - Added a Docker image (nginx, single-page fallback) and QA/production deploy workflows; QA deploys on every push to `development` and replaces the old `vaani-lp` landing container. (PR [#7](https://github.com/eigi-ai/eigi-lp/pull/7))

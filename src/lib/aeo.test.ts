@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { COMPANY, FOUNDERS, PAGES } from '../content/company.ts'
 import { FAQ } from '../content/faq.ts'
+import { HOME } from '../content/home.ts'
 import indexHtml from '../../index.html?raw'
 import robots from '../../public/robots.txt?raw'
 import { agentChat, agentsMd, COOKBOOK_PAGES, llmsTxt, noscript, sitemap, structuredData } from './aeo.ts'
@@ -16,7 +17,11 @@ describe('what answer engines read', () => {
 
   it('gives crawlers without JavaScript the whole home page in plain HTML', () => {
     const html = noscript()
+    expect(html).toContain(`<h1>${HOME.headline}</h1>`)
     expect(html).toContain(COMPANY.definition)
+    for (const l of HOME.layers) expect(html).toContain(l.line)
+    for (const e of HOME.eigis) expect(html).toContain(e.waits)
+    for (const p of HOME.pace) expect(html).toContain(p.detail)
     for (const { q } of FAQ.items) expect(html).toContain(`<h3>${q.replace(/&/g, '&amp;')}</h3>`)
     expect(html).toContain(COMPANY.whatsappDisplay)
     expect(html).not.toMatch(/<script/i)

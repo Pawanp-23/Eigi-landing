@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import * as climb from './climb.ts'
 import * as careers from './careers.ts'
 import * as cookbook from './cookbook.ts'
+import * as home from './home.ts'
 import * as people from './people.ts'
 import * as site from './site.ts'
 import * as stories from './stories.ts'
@@ -15,7 +15,7 @@ function strings(value: unknown): string[] {
   return []
 }
 
-const copy = [climb, careers, cookbook, people, site, stories].flatMap(m => strings(Object.values(m)))
+const copy = [careers, cookbook, home, people, site, stories].flatMap(m => strings(Object.values(m)))
 
 describe('page copy', () => {
   it('has copy to check', () => expect(copy.length).toBeGreaterThan(150))

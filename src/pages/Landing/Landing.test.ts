@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { HOME } from '../../content/home.ts'
 import { landingHtml } from './landingHtml.ts'
 
 /** Every file that ships under public/lp/, as the path the page asks for. */
@@ -8,6 +9,8 @@ const html = landingHtml('https://studio.example/')
 const unescape = (s: string) => s.replace(/&amp;/g, '&')
 /** Every link in the page: its href, and the rest of its opening tag (target, rel). */
 const links = [...html.matchAll(/<a\b([^>]*?)\bhref="([^"]*)"([^>]*)>/g)].map(m => ({ href: unescape(m[2]), tag: m[1] + m[3] }))
+const entities: Record<string, string> = { amp: '&', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', nbsp: ' ', middot: '·', rarr: '→', larr: '←' }
+const decode = (s: string) => s.replace(/&(#\d+|\w+);/g, (m, e: string) => e.startsWith('#') ? String.fromCodePoint(+e.slice(1)) : entities[e] ?? m)
 const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ')
 
 describe('the home page markup', () => {
@@ -34,6 +37,12 @@ describe('the home page markup', () => {
     const assets = [...new Set([...html.matchAll(/["'(](\/lp\/[^"')?#]+)/g)].map(m => m[1]))]
     expect(assets.length).toBeGreaterThan(0)
     expect(assets.filter(a => !shipped.has(a))).toEqual([])
+  })
+
+  it('says everything answer engines are told it says (src/content/home.ts), word for word', () => {
+    const page = decode(text).replace(/\s+/g, ' ')
+    const strings = (v: unknown): string[] => typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : []
+    expect(strings(HOME).filter(s => !page.includes(s))).toEqual([])
   })
 
   it('has one headline and no em dashes (house style)', () => {

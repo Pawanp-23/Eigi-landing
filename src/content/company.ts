@@ -25,7 +25,7 @@ export const FOUNDERS = [
 
 /** The pages search and answer engines should know about, with what each one is for. */
 export const PAGES = [
-  { path: '/', title: 'Home', about: 'What Eigi is, how an Eigi works, how the sherpas set it up, and answers to common questions.' },
+  { path: '/', title: 'Home', about: 'What an Eigi is, the five layers it is built on, the four Eigis, how fast it moves, and security and control.' },
   { path: '/stories/', title: 'Success stories', about: 'Founders and businesses working with Eigi, and the Eigi story.' },
   { path: '/humans/', title: 'Humans at Eigi', about: 'The founders and the team of forward-deployed engineers (sherpas) behind Eigi.' },
   { path: '/fde/', title: 'Forward-deployed engineers', about: 'Eigi’s forward-deployed engineers, who turn complex workflows into AI systems that work in the real world.' },

@@ -1,7 +1,7 @@
-import { CLIMB } from '../content/climb.ts'
 import { COOKBOOK, RECIPES } from '../content/cookbook.ts'
 import { COMPANY, FOUNDERS, PAGES } from '../content/company.ts'
 import { FAQ } from '../content/faq.ts'
+import { HOME } from '../content/home.ts'
 
 /*
  * What answer engines (ChatGPT, Perplexity, Claude, Gemini, Meta) and search crawlers read first. Most of them
@@ -19,7 +19,6 @@ import { FAQ } from '../content/faq.ts'
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const url = (path: string) => COMPANY.url + path
 const whatsapp = `https://wa.me/${COMPANY.whatsapp}`
-const camps = CLIMB.camps.map(c => ({ step: c.title, detail: c.body }))
 
 /** The AI-Native Founder Cookbook: its index and every recipe, each a pre-rendered page answer engines can quote. */
 export const COOKBOOK_PAGES = [
@@ -53,11 +52,19 @@ export function structuredData() {
 export function noscript() {
   const list = (items: string[]) => `<ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>`
   return [
-    `<h1>${esc(COMPANY.name)}: AI teammates and the engineers who make them stick</h1>`,
+    `<h1>${esc(HOME.headline)}</h1>`,
+    `<p>${esc(HOME.sub)}</p>`,
     `<p>${esc(COMPANY.definition)}</p>`,
+    `<p>${esc(HOME.about)}</p>`,
     `<h2>Who is Eigi for?</h2><p>${esc(COMPANY.audience)}</p>`,
-    `<h2>How does Eigi work?</h2>`,
-    `<ol>${camps.map(c => `<li><strong>${esc(c.step)}</strong> ${esc(c.detail)}</li>`).join('')}</ol>`,
+    `<h2>How is an Eigi built?</h2><p>Not a chatbot. A system, five layers deep.</p>`,
+    `<ol>${HOME.layers.map(l => `<li><strong>${esc(l.name)}.</strong> ${esc(l.line)}</li>`).join('')}</ol>`,
+    `<h2>Four Eigis for the work that stops waiting on you</h2>`,
+    list(HOME.eigis.map(e => `<strong>${esc(e.name)}:</strong> ${esc(e.jobs.join(', '))}. ${esc(e.waits)}.`)),
+    `<h2>How fast does it move?</h2>`,
+    `<ol>${HOME.pace.map(p => `<li><strong>${esc(p.when)}: ${esc(p.step)}.</strong> ${esc(p.detail)}</li>`).join('')}</ol>`,
+    `<h2>Security and control</h2>`,
+    list(HOME.security.map(x => `<strong>${esc(x.point)}</strong> ${esc(x.detail)}`)),
     `<h2>Questions, answered</h2>`,
     FAQ.items.map(({ q, a }) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join(''),
     `<h2>Pages</h2>`,
@@ -78,8 +85,21 @@ export function llmsTxt() {
     '',
     `Who it's for: ${COMPANY.audience}`,
     '',
-    'How it works:',
-    ...camps.map((c, i) => `${i + 1}. ${c.step} ${c.detail}`),
+    `${HOME.headline} ${HOME.sub}`,
+    '',
+    HOME.about,
+    '',
+    'How an Eigi is built (not a chatbot, a system five layers deep):',
+    ...HOME.layers.map((l, i) => `${i + 1}. ${l.name}: ${l.line}`),
+    '',
+    'Four Eigis, each owning a kind of work:',
+    ...HOME.eigis.map(e => `- ${e.name}: ${e.jobs.join(', ')}. ${e.waits}.`),
+    '',
+    'How fast it moves:',
+    ...HOME.pace.map(p => `- ${p.when}, ${p.step.toLowerCase()}: ${p.detail}`),
+    '',
+    'Security and control:',
+    ...HOME.security.map(x => `- ${x.point} ${x.detail}`),
     '',
     `Founders: ${FOUNDERS.map(f => `${f.name} (${f.role})`).join(', ')}.`,
     `Contact: email ${COMPANY.email}, or WhatsApp Buddy (our own Eigi) at ${COMPANY.whatsappDisplay}.`,
@@ -124,7 +144,9 @@ export function agentsMd() {
     '',
     '## How Eigi works',
     '',
-    ...camps.map((c, i) => `${i + 1}. **${c.step}** ${c.detail}`),
+    HOME.about,
+    '',
+    ...HOME.pace.map(p => `- **${p.when}, ${p.step.toLowerCase()}.** ${p.detail}`),
     '',
     'An Eigi asks before it acts: anything with the person’s name or money on it waits for their approval.',
     '',

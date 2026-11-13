@@ -21,12 +21,11 @@ const PH_KEY = import.meta.env.VITE_POSTHOG_KEY as string | undefined
 /** Our own path, proxied to PostHog's US cloud by nginx (and by Vite in development). */
 const PH_HOST = (import.meta.env.VITE_POSTHOG_HOST as string | undefined) || '/ingest'
 
+/** Every event the site sends (the home page's are listed in src/pages/Landing/README.md). */
 export type EventName =
-  | 'hand_over_job' | 'approve_draft' | 'why_question' | 'trap_slider'
-  | 'computer_app' | 'plate_cleared' | 'gateway_opened' | 'climb_summit' | 'talk_to_buddy' | 'story_film'
-  | 'hero_tab' | 'ai_visit'
-  // the home page (src/pages/Landing): the launch film, the Studio tour, the theme, the example job card
-  | 'film_play' | 'studio_tour' | 'theme_toggle' | 'job_card_open'
+  | 'ai_visit' | 'talk_to_buddy' | 'story_film'
+  // the home page: the launch film, the Studio tour, the theme switch (every page), the example job card
+  | 'film_play' | 'studio_tour' | 'theme_toggle' | 'job_card_open' | 'approve_draft'
 
 let posthog: PostHog | null = null
 const queued: [EventName, Record<string, string | number>][] = []
