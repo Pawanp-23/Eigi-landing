@@ -5,7 +5,7 @@
   --paper: #fbf7f0; --cream: #f4ede2; --sand: #f1e2cf; --blush: #f3d6c8; --ink: #1f1813; --ink2: #3a2e26; --mute: #6f655c; --line: #e7ddd0;
   --saffron: #f2b544; --apricot: #ef9a55; --clay: #d2593a; --peach: #f7cfb1; --esp: #1f1813; --esp2: #2c2019;
   --d-line: rgba(244, 237, 226, 0.16); --d-mute: #bfb2a4;
-  --display: "Wix Madefor Display", "Helvetica Neue", Helvetica, Arial, sans-serif; --text: "Wix Madefor Text", "Helvetica Neue", Helvetica, Arial, sans-serif; --mono: "DM Mono", ui-monospace, Menlo, Consolas, monospace;
+  --display: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif; --text: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif; --mono: "DM Mono", ui-monospace, Menlo, Consolas, monospace;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -1341,7 +1341,7 @@ html { scroll-padding-top: 100px; }
 .tick i { background: rgba(31, 24, 19, .45) !important; }
 
 /* v29: DevRev-style tight grotesk headings */
-:root { --display2: "Inter Tight", "Helvetica Neue", Arial, sans-serif; }
+:root { --display2: "Inter", "Helvetica Neue", Arial, sans-serif; }
 h1, h2, .big, .hero h1.hx-h, .hs-l h2, .sk-head h2, .of .of-h h2, .sm-h h2 { font-family: var(--display2) !important; font-weight: 600 !important; letter-spacing: -0.045em !important; }
 .hero h1.hx-h { font-size: clamp(38px, 4.4vw, 68px) !important; line-height: 1.0 !important; }
 /* v29: the system map */
@@ -1916,3 +1916,32 @@ html[data-theme="dark"] .of-vw button[aria-pressed="true"] { background: #f3f0ea
   .hv-r .acts .sq { justify-content: center; }
   .hv-r .acts .sq.pri { grid-column: 1 / -1; }
 }
+
+/* v33: Linear's typography. One family, Inter, set as linear.app sets it: its Display cut for headlines (the
+   optical-size axis picks it at large sizes), semi-bold and tightly tracked; plain, normal-case Inter for the
+   nav, buttons, labels and lists. DM Mono stays only for code-like bits (prompts, logs, number tags). */
+html { font-optical-sizing: auto; }
+h1, h2, .big, .hero h1.hx-h, .hs-l h2, .sk-head h2, .of .of-h h2, .sm-h h2 { font-weight: 600 !important; letter-spacing: -0.032em !important; }
+.lab, .more, .pill, .menu p, .gc h3, .gc ul, .gc p, .sl small, .fg h3, .two h3, .proof h3, .cvm dt, .cbv h3, .prh,
+.of-ac button, .of-ac a, .prf a, .sk-head span, .tick, .nav .bar ul a, .nav .bar .pill, .nav .mbtn span, .hv-k, .hero .hv-k,
+.sq, .hs-k, .sm-k, .hs-chips span, #cookbook .back, .cb-back, #cookbook .cbv .cvn span, #cookbook .cbv .cvm dt,
+.bg4 > .bh > .lab, .pace .ph3 > .lab, .hs-l .lab, .sm-h .lab, .sk-pin > .lab, .fx-b, .fx-c h3, .lf-pk,
+.fe-stages-h, .fe-focus-h, .pal.warn strong, #cookbook .lab, #cookbook .cbh .lab, #cookbook .cbv .cvp small {
+  font-family: var(--text) !important; text-transform: none !important; letter-spacing: -0.005em !important;
+}
+.lab, .bg4 > .bh > .lab, .pace .ph3 > .lab, .hs-l .lab, .sm-h .lab, .sk-pin > .lab, .fx-c h3, .fe-stages-h, .fe-focus-h, .sl small { font-weight: 500 !important; font-size: 14px !important; }
+.nav .bar ul a { font-weight: 500 !important; font-size: 14.5px !important; }
+.sq, .pill, .fx-b, .nav .bar .pill, .nav .mbtn span { font-weight: 500 !important; }
+.gc h3 { font-weight: 600 !important; letter-spacing: -0.02em !important; }
+
+/* The home hero, as linear.app's: the headline in two wide lines, then the line on the left and the buttons
+   on the right of the same row; the film below. Phones keep the stacked hero. */
+@media (min-width: 900px) {
+  .hero .w.hv { padding-top: calc(112px + clamp(64px, 15vh, 190px)) !important; padding-bottom: clamp(40px, 7vh, 80px) !important; }
+  .hero .hv-k { display: none !important; }
+  .hero h1.hx-h { font-size: clamp(40px, 4.4vw, 80px) !important; line-height: 1.02 !important; max-width: 12.4em !important; }
+  .hv-r { max-width: none !important; display: flex; justify-content: space-between; align-items: center; gap: 32px; margin-top: 30px !important; }
+  .hv-r p { margin: 0 !important; max-width: 36em !important; font-size: clamp(16px, 1.05vw, 19px) !important; color: var(--mute) !important; }
+  .hv-r .acts { flex: 0 0 auto; }
+}
+h2.big, .big { font-size: clamp(28px, 3.1vw, 48px) !important; }

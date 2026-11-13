@@ -22,6 +22,10 @@ it('has no mascot, and shows the Sherpas as people', () => {
   expect(html).toContain('Suit on, systems up.')
 })
 
+it('opens straight on its hero, with no breadcrumb', () => {
+  expect(html).not.toContain('Back to Eigi')
+})
+
 it('has one headline, unique ids and working in-page links', () => {
   expect(html.match(/<h1\b/g)).toHaveLength(1)
   expect(html).toContain('href="/fde/" aria-current="page"')

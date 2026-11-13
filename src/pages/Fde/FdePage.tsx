@@ -55,7 +55,7 @@ export function FdePage() {
   const talk = (ref: string) => buddy('I would like to build something with your engineers.', ref)
   const sherpas = TRIBE.filter(t => t.team === 'sherpa')
   return (
-    <SitePage id="fde" path="/fde/" crumb="Our engineers" labelledBy="fde-title" closing="Let’s build something useful.">
+    <SitePage id="fde" path="/fde/" labelledBy="fde-title" closing="Let’s build something useful.">
       <div className="w pgh pg-hero fe-hero">
         <div>
           <span className="lab">{FDE_HERO.eyebrow}</span>
