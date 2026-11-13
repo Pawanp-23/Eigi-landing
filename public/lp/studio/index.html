@@ -294,7 +294,7 @@ var VO = [{"text": "Meet Eigi Studio.", "words": [["Meet", 0.094, 0.271], ["Eigi
       else if (d === 'eigi-mute') au.muted = true;
       else if (d === 'eigi-restart') { au.currentTime = 0; tl.time(.001); loop.s = 0; if (!playing) setPlay(true); } });
     parent.postMessage('eigi-film-ready', '*');
-  } else if (/autoplay/.test(location.hash)) { tl.time(.001); setPlay(true); if (parent !== window) parent.postMessage('eigi-film-ready', '*'); }
+  } else if (/autoplay/.test(location.hash)) { tl.time(.001); setPlay(true); if (parent !== window) { addEventListener('message', function (e) { if (e.data === 'eigi-pause') setPlay(false); else if (e.data === 'eigi-play') setPlay(true); }); parent.postMessage('eigi-film-ready', '*'); } }
   else { tl.time(/render/.test(location.hash) ? 0 : 6.2); paint(); }
   window.__film = tl; window.__sfx = SFX; window.__V = V; window.__ready = true;
   }

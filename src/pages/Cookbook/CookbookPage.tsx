@@ -43,7 +43,23 @@ export function CookbookPage() {
             </div>
           </div>
 
-          <div className="cbi">{c.intro.map(p => <p key={p}>{p}</p>)}</div>
+          {/* the intro, each line in its place: the definition, the two tracks as a pair of cards (each opens its
+              filter), then the shape every recipe follows. The words are the intro's own, unchanged. */}
+          <div className="cbi">
+            <p className="cbi-lead">{c.intro[0]}</p>
+            <p className="cbi-h">{c.intro[1]}</p>
+            <div className="cbi-tracks">
+              {c.intro.slice(2, 4).map((line, i) => {
+                const cut = line.indexOf('. '), head = line.slice(0, cut), [tag, name] = head.split(': ')
+                return (
+                  <a key={tag} className="cbi-track" href={`#${trackAnchor(c.tracks[i].id)}`}>
+                    <span>{tag}</span><b>{name}.</b><p>{line.slice(cut + 2)}</p>
+                  </a>
+                )
+              })}
+            </div>
+            <p className="cbi-shape">{c.intro[4]}</p>
+          </div>
 
           <div className="cbt" role="tablist" aria-label="Show recipes from">
             {chips.map(t => (

@@ -1945,3 +1945,22 @@ h1, h2, .big, .hero h1.hx-h, .hs-l h2, .sk-head h2, .of .of-h h2, .sm-h h2 { fon
   .hv-r .acts { flex: 0 0 auto; }
 }
 h2.big, .big { font-size: clamp(28px, 3.1vw, 48px) !important; }
+
+/* v34: the Studio tour's play/pause, the launch film's own button (.lf-ctl .lf-pp), above the tour once it plays */
+.sk-st .sk-st-ctl { z-index: 5; opacity: 0; pointer-events: none; }
+.sk-st.playing .sk-st-ctl { opacity: 1; pointer-events: auto; }
+
+/* v35: the cookbook intro, each line in its place: the definition as the lead, the two tracks as a pair of cards
+   that open their filter, and the shape every recipe follows underneath. */
+#cookbook .cbi { display: block; max-width: none; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--cb-line); }
+#cookbook .cbi .cbi-lead { max-width: 34em; font: 400 clamp(18px, 1.5vw, 21px)/1.5 var(--display); color: var(--cb-ink); letter-spacing: -0.01em; }
+#cookbook .cbi .cbi-h { margin-top: 36px; font: 500 14px var(--text); color: var(--cb-mute); }
+#cookbook .cbi-tracks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 980px; margin-top: 14px; }
+#cookbook .cbi-track { display: grid; gap: 6px; align-content: start; padding: 22px 24px 24px; border-radius: 14px; background: var(--cb-card); box-shadow: inset 0 0 0 1px var(--cb-line); transition: box-shadow .2s ease, transform .2s ease; }
+#cookbook .cbi-track:hover { box-shadow: inset 0 0 0 1px var(--cb-ink); transform: translateY(-2px); }
+#cookbook .cbi-track span { font: 500 13px var(--text); color: var(--cb-mute); }
+#cookbook .cbi-track b { font: 600 clamp(20px, 1.7vw, 24px)/1.2 var(--display2); letter-spacing: -0.02em; color: var(--cb-ink); }
+#cookbook .cbi-track p { margin: 2px 0 0; font: 400 15.5px/1.55 var(--display); color: var(--cb-mute); }
+#cookbook .cbi .cbi-shape { max-width: 46em; margin-top: 28px; font: 400 15.5px/1.6 var(--display); color: var(--cb-mute); }
+@media (max-width: 640px) { #cookbook .cbi-tracks { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { #cookbook .cbi-track:hover { transform: none; } }
