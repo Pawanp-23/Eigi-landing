@@ -4,6 +4,12 @@
 
 ### Added
 
+- Rebuilt Our engineers (`/fde/`) as one of the site's own pages, in the home page's design. It was a separate app with its own look (dot grid, offset shadows, a mascot).
+  - It now has the same header, ticker, theme switch and footer as every page, and is pre-rendered like them.
+  - Every section uses a home page component: the four stages in the layers list (they play in turn), the disciplines in the stories list, the four stations in the dark grid, Embed/Engineer/Deploy in the pace cards, the building blocks in the claims grid, the Sherpas as photo cards and the FAQ as the cookbook's questions.
+  - The copy is the FDE page's own; the two capabilities stay labelled as project concepts.
+  - The Docker image no longer builds `fde/`, and nginx serves `/fde/` like any other page. The `fde/` folder is no longer used. (branch `feat/pages-redesign`)
+
 - Added Privacy Policy, Terms of Service and Data Deletion at `/privacy-policy/`, `/terms-of-service/` and `/data-deletion/`. The footer already linked to them; they now render instead of the 404 page. The text is Eigi's actual policy, carried over from the Agent360 site, in the home page's own design: landing.css's unused `.lgl` legal-document styles (headings, lists, the on-page contents box, callouts and the document tabs), in light and dark. Every page is pre-rendered. (branch `feat/pages-redesign`)
 
 - Added the new home page (the Halo Pro v3 design) as a React route. It covers:

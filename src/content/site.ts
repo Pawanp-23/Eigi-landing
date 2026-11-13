@@ -19,7 +19,7 @@ export const LINKS = {
   studio: import.meta.env.VITE_APP_STUDIO_BASE_URL || 'https://studio.eigi.ai/',
   docs: 'https://docs.eigi.ai/',
   /** our forward-deployed engineers, the sherpas, on their own site */
-  fde: '/fde/',   // the FDE site: its own build, served by this site at /fde/
+  fde: '/fde/',   // Our engineers: one of this site's own pages
   email: 'mailto:buddy@eigi.ai',
 }
 

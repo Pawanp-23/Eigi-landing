@@ -20,6 +20,10 @@ html[data-theme="dark"] .pc, html[data-theme="dark"] .ric, html[data-theme="dark
   background: #0c0c0c; box-shadow: 0 0 0 1px var(--line);
 }
 html[data-theme="dark"] .ric:hover, html[data-theme="dark"] .gdg a:hover { box-shadow: 0 0 0 1px var(--ink); }
+/* landing.css draws the stories list's text in a fixed brown, unreadable on black */
+main .sl p { color: var(--ink2); }
+/* an open question's minus sign: dark on its light circle in dark mode, not light on light */
+html[data-theme="dark"] .cbq[open] summary i::before { background: #000; }
 .pc p { margin-top: 6px; font-size: 13.5px; line-height: 1.45; color: var(--ink2); }
 .pg-lead { grid-template-columns: repeat(2, minmax(0, 300px)) !important; }
 .pg-lead .pc div { padding: 14px 16px 16px; font-size: 16px; }

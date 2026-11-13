@@ -2,12 +2,10 @@ import aman from '../../assets/founders/aman-khandelwal.webp'
 import mrunmay from '../../assets/founders/mrunmay-chichkhede.webp'
 import { FOUNDERS, TRIBE } from '../../content/people.ts'
 import { LINKS } from '../../content/site.ts'
+import { photoOf } from '../../lib/teamPhotos.ts'
 import { SitePage, Stats } from '../Landing/SitePage.tsx'
 
 const FOUNDER_PHOTOS = [aman, mrunmay]
-/** Team photos in src/assets/team, by file name: Riya Sharma -> riya-sharma.webp (or the teammate's `photo`). */
-const TEAM_PHOTOS = import.meta.glob<string>('../../assets/team/*.webp', { eager: true, import: 'default' })
-const photoOf = (name = '', photo?: string) => TEAM_PHOTOS[`../../assets/team/${photo ?? name.toLowerCase().replace(/\s+/g, '-')}.webp`]
 
 /** Humans at Eigi (/humans/): the mission, the Sensei who guide the tribe, and the Sherpas, our engineers. */
 export function HumansPage() {
