@@ -1,6 +1,7 @@
 // Window frames, and the light/dark theme toggle.
 // Imported from the Halo Pro v3 design (see ../README.md). Runs once, after the markup is in the page.
 /* eslint-disable */
+import { setTheme } from '../../../lib/theme.ts'
 export default function frames() {
 (function () {
   [['.sk-view', 'bz-sk'], ['.fm-box', 'bz-fm'], ['.of-st', 'bz-of']].forEach(function (p) {
@@ -11,8 +12,7 @@ export default function frames() {
   function label() { b.setAttribute('aria-label', h.getAttribute('data-theme') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); }
   b.addEventListener('click', function () {
     var t = h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; if (window.__eigiTrack) window.__eigiTrack('theme_toggle', { theme: t });
-    h.classList.add('thm-anim'); h.setAttribute('data-theme', t); try { localStorage.setItem('eigi-theme', t); } catch (e) {}
-    label(); setTimeout(function () { h.classList.remove('thm-anim'); }, 600);
+    setTheme(t); label();
   });
   label();
 })();

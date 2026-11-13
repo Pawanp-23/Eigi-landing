@@ -1896,7 +1896,10 @@ html[data-theme="dark"] .of-vw button[aria-pressed="true"] { background: #f3f0ea
   #about.pad { padding-top: 0 !important; }
 }
 
-/* v32b: phones and tablets line up on one left edge. The nav's buttons sit at the right edge once its links
+/* v32b: the film panel takes the text column's width at every size, so its edge lines up with the hero's. */
+#about .lf-pin { width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; }
+
+/* Phones and tablets line up on one left edge. The nav's buttons sit at the right edge once its links
    are hidden, the film lines up with the text column, the hero starts just under the bar, and its three
    buttons make a tidy grid instead of three ragged widths. */
 @media (max-width: 1000px) {
@@ -1905,7 +1908,6 @@ html[data-theme="dark"] .of-vw button[aria-pressed="true"] { background: #f3f0ea
 @media (max-width: 899px) {
   .nav .bar, .nav.mini .bar { padding: 0 max(32px, env(safe-area-inset-left, 0px)) !important; }
   .hero .w.hv { padding-top: 136px !important; }
-  #about .lf-pin { width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; }
 }
 @media (max-width: 760px) {
   .nav .bar, .nav.mini .bar { padding: 0 max(20px, env(safe-area-inset-left, 0px)) !important; }

@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { track } from '../../lib/analytics.ts'
+import { setTheme } from '../../lib/theme.ts'
 import { chromeHtml } from './landingHtml.ts'
 
 /** Footer links roll on hover: each label gets a copy of itself underneath that slides up (as on the home page). */
@@ -51,11 +52,8 @@ export function SiteHeader({ current }: { current?: string }) {
     theme?.addEventListener('click', () => {
       const next = root.dataset.theme === 'dark' ? 'light' : 'dark'
       track('theme_toggle', { theme: next })
-      root.classList.add('thm-anim')
-      root.dataset.theme = next
-      try { localStorage.setItem('eigi-theme', next) } catch { /* private mode: the switch still works for this visit */ }
+      setTheme(next)
       label()
-      setTimeout(() => root.classList.remove('thm-anim'), 600)
     }, on)
     label()
 
