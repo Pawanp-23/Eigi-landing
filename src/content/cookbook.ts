@@ -31,7 +31,7 @@ export const CHECKED = '29 Oct 2026'
 
 export const COOKBOOK = {
   "hero": {
-    "eyebrow": "THE AI-NATIVE FOUNDER COOKBOOK",
+    "eyebrow": "The AI-Native Founder Cookbook",
     "h1": "Run your business on AI. One recipe at a time.",
     "sub": "Copyable setups for founders, solopreneurs and teams under ten. Free tools first. Each one takes an afternoon, not a roadmap.",
     "cta": "Start with recipe 1 ↓"
@@ -97,7 +97,7 @@ export const COOKBOOK = {
     }
   ],
   "closing": {
-    "eyebrow": "RATHER NOT COOK?",
+    "eyebrow": "Rather not cook?",
     "h2": "You run your business. We run your AI.",
     "body": "Every recipe here works on your own. If you’d rather hand it over, an eigi sherpa sets it up with you, ships the first one fast, and stays until it sticks.",
     "cta": "Tell Buddy the job you’d hand over first ↗"

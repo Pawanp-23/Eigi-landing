@@ -35,7 +35,8 @@ export function SitePage({ id, path, crumb, labelledBy, closing = 'Start with on
   id: string
   /** the page's own path, so "Go deeper" shows the others */
   path?: string
-  crumb: string
+  /** the breadcrumb back to Eigi; leave it out for a page that opens straight on its hero */
+  crumb?: string
   labelledBy: string
   /** the closing band's headline */
   closing?: string
@@ -62,7 +63,7 @@ export function SitePage({ id, path, crumb, labelledBy, closing = 'Start with on
     <SiteHeader current={path} />
     <main id="top">
       <section className="pgv pgx" id={id} aria-labelledby={labelledBy}>
-        <div className="w pgb"><a className="back" href="/">&larr; Back to Eigi</a><span>{crumb}</span></div>
+        {crumb && <div className="w pgb"><a className="back" href="/">&larr; Back to Eigi</a><span>{crumb}</span></div>}
         {children}
 
         <section className="sec gd" aria-labelledby={`${id}-deeper`}>
