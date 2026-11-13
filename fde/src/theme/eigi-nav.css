@@ -3,12 +3,12 @@
    mono MENU pill, the same ink and the same lift on hover. Loaded last, so it
    settles the bar over the earlier theme files. */
 .e-header {
-  --nav-ink: #17211f;
-  --nav-ink-2: #4e5956;
-  --nav-line: #e3e2dc;
-  --nav-snow: #f7f6f2;
-  --nav-pop: 3px 3px 0 #17211f;
-  --nav-edge: 2px solid #17211f;
+  --nav-ink: #1f1813;
+  --nav-ink-2: #3a2e26;
+  --nav-line: #e7ddd0;
+  --nav-snow: #fbf7f0;
+  --nav-pop: 0 6px 16px rgba(31, 24, 19, 0.18);
+  --nav-edge: 2px solid #1f1813;
   background: var(--nav-snow);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -119,7 +119,7 @@
 }
 .e-header .e-btn-dark:hover {
   transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0 #e2a630;
+  box-shadow: 0 6px 16px rgba(242, 181, 68, 0.35);
 }
 .e-header .e-icon-btn:active,
 .e-header .e-btn:active {
@@ -130,7 +130,7 @@
 /* phones: as eigi.ai's bar, a finer line and a slightly roomier MENU */
 @media (max-width: 720px) {
   .e-header {
-    --nav-edge: 1.5px solid #17211f;
+    --nav-edge: 1.5px solid #1f1813;
   }
   .e-header .e-btn-mono {
     padding: 0 16px;

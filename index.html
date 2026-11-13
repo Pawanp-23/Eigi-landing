@@ -7,11 +7,10 @@
     <meta name="description" content="Eigi gives founders and small teams AI teammates that do real work in the tools they already use, and a real engineer who sets them up and stays. Built for teams under ten." />
     <meta name="theme-color" content="#f7f6f2" />
     <link rel="canonical" href="https://eigi.ai/" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2" />
     <!-- the home page's light/dark theme, set before anything paints -->
     <script>(function(){var t="light";try{t=localStorage.getItem("eigi-theme")||t}catch(e){}document.documentElement.setAttribute("data-theme",t)})();</script>
+    <!-- A page-to-page view transition the browser skips (a fast second click, a page still loading) rejects its promises: expected, so handled here, before the first paint -->
+    <script>["pageswap","pagereveal"].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch(function(){})})})});</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500&family=Wix+Madefor+Text:wght@400;500&family=DM+Mono:wght@400&family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap" />

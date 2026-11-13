@@ -116,42 +116,13 @@
   pointer-events: none;
 }
 
-/* Hills drift slower than the track: parallax depth */
-.tr-hills {
-  position: absolute;
-  left: 0;
-  bottom: 26px;
-  width: 200%;
-  height: 90px;
-  transform: translateX(calc(var(--pos, 0) * -24px));
-  fill: var(--e-snow);
-  stroke: var(--e-line-2);
-  stroke-width: 2;
-  stroke-linejoin: round;
-}
-
 .tr-ground {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 24px;
-  height: 2px;
-  background: var(--e-ink);
-}
-
-.tr-ground::after {
-  content: '';
-  position: absolute;
-  top: 2px;
-  left: 0;
-  right: 0;
-  height: 22px;
-  background: repeating-linear-gradient(
-    90deg,
-    transparent 0 22px,
-    var(--e-line) 22px 24px
-  );
-  transform: translateX(calc(var(--pos, 0) * -60px));
+  height: 1px;
+  background: var(--e-line);
 }
 
 /* The track: the middle of the window follows the camera position */
@@ -185,28 +156,35 @@
     opacity 0.18s ease;
 }
 
-.tr-avatar .mz-svg {
-  width: 104px;
+/* A plain initial, the same mark the rest of eigi.ai uses for a person with no photo. */
+.tr-initial {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--e-paper);
+  box-shadow: var(--e-pop-sm);
+  color: var(--e-ink);
+  font-family: var(--e-display);
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.tr-avatar[data-active] .tr-initial {
+  background: var(--e-ink);
+  color: var(--e-snow);
 }
 
 .tr-avatar:focus-visible {
   outline: 2px solid var(--e-ink);
   outline-offset: 4px;
-  border-radius: 12px;
+  border-radius: 50%;
 }
 
 /* The Sherpa who steps into the middle hops once. */
-.tr-avatar[data-active] .mz-svg {
+.tr-avatar[data-active] .tr-initial {
   animation: tr-hop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-/* Everyone marches while the page is scrolling. */
-.tr-run[data-moving] .tr-avatar .mz-leg-l {
-  animation: mz-swing 0.3s ease-in-out infinite alternate;
-}
-
-.tr-run[data-moving] .tr-avatar .mz-leg-r {
-  animation: mz-swing 0.3s ease-in-out infinite alternate-reverse;
 }
 
 /* The card: one Sherpa at a time */

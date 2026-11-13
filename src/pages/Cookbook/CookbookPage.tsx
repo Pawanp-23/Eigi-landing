@@ -28,7 +28,7 @@ export function CookbookPage() {
   ]
 
   return <>
-    <SiteHeader />
+    <SiteHeader current="/cookbook/" />
     <main id="top">
       <section className="pgv" id="cookbook" aria-labelledby="cb-title">
         <div className="w">
@@ -88,6 +88,6 @@ export function CookbookPage() {
         </div>
       </section>
     </main>
-    <SiteFooter />
+    <SiteFooter current="/cookbook/" />
   </>
 }

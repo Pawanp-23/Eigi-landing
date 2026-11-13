@@ -17,7 +17,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { useScrollFrame } from '@/hooks/useScrollFrame';
-import { Bot, type Look } from './mascot-parade';
+import type { Look } from './mascot-parade';
 
 // The Sherpas (eigi's forward-deployed engineers, from eigi.ai/humans) as
 // a scroll-driven stage, introduced one at a time.
@@ -308,14 +308,6 @@ export function Tribe({ still }: { still: boolean }) {
         </div>
 
         <div className="tr-world">
-          <svg
-            className="tr-hills"
-            viewBox="0 0 1600 120"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path d="M0 120 L120 46 L210 92 L330 24 L450 88 L560 40 L690 96 L800 30 L930 90 L1050 36 L1170 94 L1290 28 L1410 86 L1520 44 L1600 80 L1600 120 Z" />
-          </svg>
           <div className="tr-track">
             {sherpas.map((x, i) => (
               <button
@@ -327,11 +319,12 @@ export function Tribe({ still }: { still: boolean }) {
                 aria-current={i === active || undefined}
                 onClick={() => go(i)}
               >
-                <Bot
-                  crew="lead"
-                  arms={x.arms ?? 'rest'}
-                  look={x.look}
-                />
+                <span
+                  className="tr-initial"
+                  aria-hidden="true"
+                >
+                  {x.name.charAt(0)}
+                </span>
               </button>
             ))}
           </div>

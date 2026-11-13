@@ -12,9 +12,12 @@ export const landingHtml = (studio: string = LINKS.studio) => withStudio([header
  * The home page's header (ticker, nav, menu) or footer, for the site's other pages: links to home page sections
  * point back to the home page, the logo goes home, and the job card (a home page story) stays on the home page.
  */
-export function chromeHtml(part: 'header' | 'footer', studio: string = LINKS.studio) {
-  const html = part === 'header'
+export function chromeHtml(part: 'header' | 'footer', current?: string, studio: string = LINKS.studio) {
+  let html = part === 'header'
     ? header.replace(/<aside class="jb"[\s\S]*?<\/aside>/, '').replace('href="#top"', 'href="/"')
     : footer
-  return withStudio(html.replace(/href="#(?!top")([\w-]+)"/g, 'href="/#$1"'), studio)
+  html = html.replace(/href="#(?!top")([\w-]+)"/g, 'href="/#$1"')
+  // links to the page you're on say so (screen readers announce it; the menu can show it)
+  if (current) html = html.replaceAll(`href="${current}"`, `href="${current}" aria-current="page"`)
+  return withStudio(html, studio)
 }

@@ -15,20 +15,22 @@ src/
   main.tsx            mounts the app inside BrowserRouter
   App.tsx             the router; routes.tsx lists each path, page, title and description
   pages/<Page>/       one folder per route: the page, its sections, styles and tests
-    Home/ Stories/ Humans/ Careers/ SingularityClub/ NotFound/
-  components/         shared layout (Nav, Footer) and brand art
+    Landing/ Stories/ Humans/ Careers/ Cookbook/ NotFound/
+  components/         the doorway into the FDE page (the header and footer are pages/Landing's)
   content/            page copy and site-wide facts
   lib/                api.ts (backend calls), analytics, page meta, hooks
-  styles/             global CSS and design tokens
+  styles/             site-wide basics and the page-to-page transition (the design is pages/Landing/landing.css)
 ```
 
 ## Pages
 
-- `/`: interactive landing page and Singularity Club launch announcement.
+- `/`: the home page (the Halo Pro v3 design; see `src/pages/Landing/README.md`).
 - `/humans/`: Humans at Eigi, mission, leadership and the technical tribe.
-- `/singularity-club/`: 19 October 2026 launch at IIM Nagpur and registration form.
 - `/careers/`: GTM Intern, Sherpa (0–1 years), Sensei (3–4 years) and résumé upload.
 - `/stories/`: success stories.
+- `/cookbook/`: the AI-Native Founder Cookbook, ten recipes, each its own pre-rendered page.
+
+Every page uses the home page's design: its header, footer, light/dark theme and page system (`src/pages/Landing/SitePage.tsx`).
 
 The legal, Explore, demo and public agent routes are supplied by the existing
 agent-360 landing application in production, not this standalone marketing repo.
@@ -63,7 +65,6 @@ Both forms call the Agent360 API at `VITE_APP_BASE_URL` (see `src/lib/api.ts`):
 
 | Form | Endpoint | Body |
 |---|---|---|
-| Singularity Club registration | `POST /v1/events/eigi-singularity-club-2026-10-19/registrations` | JSON: name, contact, email, company, position |
 | Career application | `POST /v1/careers/openings/{role}/applications` | multipart: name, email, contact, `request_id`, PDF `resume` (5 MB max) |
 
 Storage, deduplication, rate limits, admin review and exports live in the

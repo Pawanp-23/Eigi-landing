@@ -4,6 +4,14 @@
 
 ### Added
 
+- Rebuilt Our engineers (`/fde/`) as one of the site's own pages, in the home page's design. It was a separate app with its own look (dot grid, offset shadows, a mascot).
+  - It now has the same header, ticker, theme switch and footer as every page, and is pre-rendered like them.
+  - Every section uses a home page component: the four stages in the layers list (they play in turn), the disciplines in the stories list, the four stations in the dark grid, Embed/Engineer/Deploy in the pace cards, the building blocks in the claims grid, the Sherpas as photo cards and the FAQ as the cookbook's questions.
+  - The copy is the FDE page's own; the two capabilities stay labelled as project concepts.
+  - The Docker image no longer builds `fde/`, and nginx serves `/fde/` like any other page. The `fde/` folder is no longer used. (branch `feat/pages-redesign`)
+
+- Added Privacy Policy, Terms of Service and Data Deletion at `/privacy-policy/`, `/terms-of-service/` and `/data-deletion/`. The footer already linked to them; they now render instead of the 404 page. The text is Eigi's actual policy, carried over from the Agent360 site, in the home page's own design: landing.css's unused `.lgl` legal-document styles (headings, lists, the on-page contents box, callouts and the document tabs), in light and dark. Every page is pre-rendered. (branch `feat/pages-redesign`)
+
 - Added the new home page (the Halo Pro v3 design) as a React route. It covers:
   - the launch film with its live device thumbnail
   - See it work, with the Slack film and the Studio tour
@@ -13,6 +21,12 @@
   - menu and footer links to the real Careers, Humans, Cookbook, Success stories and Engineers pages
 
   The old home page and its content files are removed. (branch `feat/new-landing`)
+
+- Every page now uses the home page's design: Success stories, Humans at Eigi, We are hiring and the 404 page.
+  - Each page has the home page's header, footer and light/dark theme switch, a hero, the numbers band where there are real figures, "Go deeper" cards to the other pages, and the home page's closing band.
+  - Careers keeps the résumé upload form, restyled.
+  - Humans shows the founders and the whole tribe as photo cards.
+  - The old site design is removed: its nav, footer, tribe deck and Sherpie art, global styles and four font packages. (branch `feat/new-landing`)
 
 - Added the AI-Native Founder Cookbook at `/cookbook/`, with 10 recipes in two tracks.
   - The pages use the home page's own cookbook design, in light and dark, with the same header and footer.
@@ -59,6 +73,8 @@
 - Fixed the deploy health check failing while nginx starts up. (PR [#11](https://github.com/eigi-ai/eigi-lp/pull/11))
 
 ### Removed
+
+- Removed the Eigi Singularity Club page and its registration form: the 19 October 2026 launch is over. nginx sends `/singularity-club` to the home page. (branch `feat/new-landing`)
 
 - Removed the `/revamp/` asset base (`VITE_ASSET_BASE`) and the `integration/agent-360/` deployment snapshots; the site always builds for the domain root. (PR [#5](https://github.com/eigi-ai/eigi-lp/pull/5))
 

@@ -19,12 +19,12 @@ export const LINKS = {
   studio: import.meta.env.VITE_APP_STUDIO_BASE_URL || 'https://studio.eigi.ai/',
   docs: 'https://docs.eigi.ai/',
   /** our forward-deployed engineers, the sherpas, on their own site */
-  fde: '/fde/',   // the FDE site: its own build, served by this site at /fde/
+  fde: '/fde/',   // Our engineers: one of this site's own pages
   email: 'mailto:buddy@eigi.ai',
 }
 
 /** The pages a link can mark as current. */
-export type Page = 'home' | 'stories' | 'humans' | 'singularity-club' | 'careers' | 'cookbook' | 'not-found'
+export type Page = 'home' | 'stories' | 'humans' | 'careers' | 'cookbook' | 'not-found'
 
 /** The site's map, shared by the menu and the footer so the two never drift apart. */
 export const SITE_NAV = {
@@ -43,7 +43,6 @@ export const SITE_NAV = {
     { href: '/cookbook/', label: 'Founder cookbook', page: 'cookbook' },
     { href: '/humans/', label: 'Humans at Eigi', page: 'humans' },
     { href: '/careers/', label: 'We are hiring', page: 'careers' },
-    { href: '/singularity-club/', label: 'Singularity Club', page: 'singularity-club' },
   ] as { href: string; label: string; page: Page }[],
   /** served by the main eigi.ai site */
   legal: [
