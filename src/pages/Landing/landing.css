@@ -1884,3 +1884,14 @@ html[data-theme="dark"] .of-g .of-q, html[data-theme="dark"] .of-g small, html[d
 html[data-theme="dark"] .of-vw button { color: #a9a49c !important; }
 html[data-theme="dark"] .of-vw button:hover { background: rgba(255, 255, 255, .08) !important; color: #f3f0ea !important; }
 html[data-theme="dark"] .of-vw button[aria-pressed="true"] { background: #f3f0ea !important; color: #0a0a0a !important; }
+
+/* v32: the hero in view, as on Linear. The headline sits high, the line and the buttons stack under it on the
+   left, and the film starts about halfway down the first screen, so a visitor sees both without scrolling.
+   Replaces the tall, bottom-aligned hero of v23 on desktop; phones keep their layout. */
+@media (min-width: 900px) {
+  .hero { min-height: 0 !important; display: block !important; }
+  .hero .w.hv { grid-template-columns: minmax(0, 1fr) !important; align-items: start; gap: 0; padding-top: calc(112px + clamp(32px, 6vh, 72px)) !important; padding-bottom: clamp(32px, 5vh, 56px) !important; }
+  .hv-r { max-width: 34em; margin-top: 22px; }
+  .hv-r p { margin-bottom: 26px; }
+  #about.pad { padding-top: 0 !important; }
+}
