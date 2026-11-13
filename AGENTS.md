@@ -28,10 +28,10 @@ file, so edit this one. The full handbook is in [`docs/handbook/`](docs/handbook
 
 - **Live site:** https://eigi.ai (no www). QA deploys automatically from `development`; production is a manual workflow from `main`, run by Aman or Mrunmay.
 - **Stack:** React 19, Vite 8, React Router 7, TypeScript, CSS Modules, Vitest, oxlint. Frontend only: the forms post to the Agent360 API at `VITE_APP_BASE_URL`.
-- **Structure:** `src/routes.tsx` (every path, title, description) · `src/pages/<Page>/` (page, sections, styles, tests) · `src/components/` (layout, brand art) · `src/content/` (all copy and site facts) · `src/lib/` (API, analytics, hooks) · `src/styles/` (tokens, global CSS).
-- **FDE page:** its own Vite app in `fde/`, built with `--base /fde/` and served at `/fde/`. It has its own [`fde/AGENTS.md`](fde/AGENTS.md).
-- **Server:** `nginx.conf` (single-page fallback, `/fde/`, cache rules), `Dockerfile`, `docker-compose-lp*.yml`, workflows in `.github/workflows/`.
-- **Analytics:** off unless its key is set at build time (`VITE_GA_ID`). Never send personal data or message text; Buddy links send only their `ref` tag.
+- **Structure:** `src/routes.tsx` (every path, title, description) · `src/pages/<Page>/` (page, sections, styles, tests) · `src/components/` (layout, brand art) · `src/content/` (all copy and site facts) · `src/lib/` (API, analytics, hooks) · `src/styles/` (site-wide basics and the page transition; the design itself is `src/pages/Landing/landing.css`).
+- **FDE page:** Our engineers, a page of this site at `src/pages/Fde/`, served at `/fde/` and reached through the console doorway. The old standalone app in `fde/` is no longer built or served (see ADR-008).
+- **Server:** `nginx.conf` (pre-rendered pages, single-page fallback, `.md` as text, cache rules, the `/ingest` PostHog proxy), `Dockerfile`, `docker-compose-lp*.yml`, workflows in `.github/workflows/`.
+- **Analytics:** PostHog, off unless `VITE_POSTHOG_KEY` is set at build time (see `docs/analytics.md`). Never send personal data or message text; Buddy links send only their `ref` tag.
 
 ## Build and test
 
@@ -48,7 +48,7 @@ Then serve the build locally and check it in a real browser: desktop 1440 px and
 ## Content and design
 
 - **Never invent** clients, results, numbers, quotes, team members or role terms. Copy lives in `src/content/` and says only what Eigi has approved.
-- Follow [BRAND](docs/handbook/BRAND.md): plain words, **no em dashes**, Buddy / Sherpa / Sensei / Sherpie spelled exactly, "Summit ink" look (paper, ink, inked outlines, offset shadows). Avoid the "AI-generated" look: no uppercase mono labels, filler text or gradient blobs.
+- Follow [BRAND](docs/handbook/BRAND.md): plain words, **no em dashes**, Buddy / Sherpa / Sensei spelled exactly, the home page's look (warm paper and ink, Wix Madefor and DM Mono, light and dark). Build new pages from `landing.css`'s components through `SitePage`; don't invent new styles. Avoid the "AI-generated" look: no new uppercase mono labels beyond the ones the design already has, filler text, gradient blobs or mascots.
 - Accessibility is required: labelled buttons and fields, real headings, keyboard use, reduced motion.
 
 ## Security

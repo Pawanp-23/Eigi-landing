@@ -8,7 +8,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { scrollProgress, useScrollFrame } from '@/hooks/useScrollFrame';
-import { Bot, type Role } from './mascot-parade';
+import type { Role } from './mascot-parade';
 
 // "The FDE machine": the four areas of expertise as stations on a production
 // line. Scrolling runs the belt; a problem rides it, each station's operator
@@ -132,16 +132,6 @@ export function Machine({ still }: { still: boolean }) {
             className="mc-station"
             data-state={state(i)}
           >
-            <span
-              className="mc-operator"
-              aria-hidden="true"
-            >
-              <Bot
-                crew={s.crew}
-                arms={state(i) === 'busy' ? 'wave' : 'rest'}
-                shadow={false}
-              />
-            </span>
             <div className="mc-head">
               <span className="mc-no">0{i + 1}</span>
               <span

@@ -30,7 +30,6 @@ export const PAGES = [
   { path: '/humans/', title: 'Humans at Eigi', about: 'The founders and the team of forward-deployed engineers (sherpas) behind Eigi.' },
   { path: '/fde/', title: 'Forward-deployed engineers', about: 'Eigi’s forward-deployed engineers, who turn complex workflows into AI systems that work in the real world.' },
   { path: '/careers/', title: 'Careers', about: 'Open roles: GTM Intern, Sherpa (AI forward-deployed engineer) and Sensei (FDE engineering lead).' },
-  { path: '/singularity-club/', title: 'Singularity Club', about: 'The Eigi Singularity Club, launched on 19 October 2026 at IIM Nagpur.' },
   { path: '/privacy-policy', title: 'Privacy policy', about: '' },
   { path: '/terms-of-service', title: 'Terms of service', about: '' },
   { path: '/data-deletion', title: 'Data deletion', about: '' },

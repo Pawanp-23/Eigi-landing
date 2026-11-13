@@ -31,7 +31,7 @@ export type EventName =
   // the cookbook
   | 'recipe_filter' | 'prompt_copy' | 'step_tick' | 'recipe_complete'
   // conversions besides Talk to Buddy (no personal details, only what was submitted for)
-  | 'apply_submit' | 'club_register'
+  | 'apply_submit'
 
 let posthog: PostHog | null = null
 const queued: [EventName, Record<string, string | number>][] = []
@@ -161,7 +161,6 @@ const CTAS: [cta: string, test: (url: URL) => boolean][] = [
   ['engineers', u => u.origin === location.origin && u.pathname.startsWith('/fde/')],
   ['stories', u => u.origin === location.origin && u.pathname.startsWith('/stories/')],
   ['humans', u => u.origin === location.origin && u.pathname.startsWith('/humans/')],
-  ['club', u => u.origin === location.origin && u.pathname.startsWith('/singularity-club/')],
 ]
 
 /** Where on the page a link sits: its section, or the ticker, nav, menu or footer. */

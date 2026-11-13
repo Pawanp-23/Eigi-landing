@@ -1,0 +1,69 @@
+/*
+ * Our engineers (/fde/). Built from the home page's own components: the layers list (.hs-list), the stories
+ * list (.sl), the role write-ups (.role), the dark grid (.bg4/.gc), the pace cards (.pace), the claims grid
+ * (.pts), the team cards (.pc) and the FAQ (.cbq). This file only adds the few things those don't cover.
+ * Colour comes from landing.css's tokens, so light and dark follow the rest of the site.
+ */
+
+/* hero: the four stages sit in a card beside the headline */
+.fe-hero { align-items: start; }
+.fe-stages {
+  padding: clamp(22px, 2.6vw, 34px); border-radius: 18px; background: #fff;
+  box-shadow: 0 0 0 1px var(--line), 0 24px 60px rgba(122, 76, 40, 0.08);
+}
+.fe-stages-h {
+  display: flex; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line);
+  font: 500 12px var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--mute);
+}
+.fe-stages .hs-list { margin-top: 18px; }
+/* the open stage's bar fills while it plays, then the next one opens */
+.fe-stages .hs-s[data-auto] .hs-bar b { animation: fe-fill 5.2s linear forwards; }
+@keyframes fe-fill { from { height: 0; } to { height: 100%; } }
+html[data-theme="dark"] .fe-stages { background: #0c0c0c; box-shadow: 0 0 0 1px var(--line); }
+
+/* approach: an engagement, five steps in a row */
+.fe-wide { max-width: 34em; margin-top: 24px; }
+.fe-run {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; margin: 48px 0 0; padding: 0; list-style: none;
+}
+.fe-run li { display: grid; gap: 8px; align-content: start; padding-top: 16px; border-top: 1px solid var(--line); }
+.fe-run .hs-tag { justify-self: start; }
+.fe-run b { font: 400 22px/1.2 var(--display); letter-spacing: -0.01em; }
+.fe-run li > span:last-child { color: var(--mute); font-size: 15px; }
+.fe-run + .sec-p { margin-top: 36px; }
+
+/* disciplines: the skills underneath */
+.sl article > div .tags { margin-top: 16px; }
+.fe-focus-h { margin-top: 44px; font: 500 12.5px var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--mute); }
+.fe-focus { margin-top: 14px; }
+
+/* possibilities: each concept's steps, numbered */
+.fe-steps { margin: 0; padding: 0; list-style: none; counter-reset: fe; }
+.fe-steps li { counter-increment: fe; display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 16px; }
+.fe-steps li::before { content: "0" counter(fe); font: 500 13px/1.7 var(--mono); color: var(--mute); }
+#possibilities .role:first-of-type { margin-top: 48px; }
+
+/* expertise: the dark grid's intro line */
+.fe-machine .bh p { max-width: 36em; margin-top: 16px; color: var(--d-mute); }
+
+/* building blocks: two rows of four */
+.fe-blocks { row-gap: 36px; }
+
+/* sherpas: the closing line under the cards */
+.fe-quote { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); }
+.fe-quote .lede { max-width: 30em; }
+
+/* FAQ: the heading beside the questions */
+.fe-faq { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+
+@media (max-width: 900px) {
+  .fe-run { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fe-faq { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .fe-run { grid-template-columns: minmax(0, 1fr); }
+  .fe-stages-h { flex-direction: column; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fe-stages .hs-s[data-auto] .hs-bar b { animation: none; height: 100%; }
+}

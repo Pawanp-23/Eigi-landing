@@ -23,8 +23,8 @@
 
 :root,
 .dark {
-  --font-geist-sans: Inter, Arial, sans-serif;
-  --font-geist-mono: 'SFMono-Regular', Consolas, monospace;
+  --font-geist-sans: 'Wix Madefor Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-geist-mono: 'DM Mono', ui-monospace, Menlo, Consolas, monospace;
   --background: #f1f1f7;
   --foreground: #14151a;
   --popover: #f1f1f7;

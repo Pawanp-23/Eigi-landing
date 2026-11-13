@@ -38,7 +38,6 @@ export const STORY_FILM = {
   hook: ['It started as a spark.', 'It’s becoming a volcano.'],
   line: 'Every story on this page started where you are. So did ours.',
   watch: 'Watch with sound',
-  fuse: ['Spark', 'Singularity'],
   alt: 'The Eigi story: our founder on why we started, our mission, and the team at work. A short black-and-white film with subtitles.',
 }
 

@@ -18,24 +18,26 @@ src/
   main.tsx            mounts the app inside BrowserRouter
   App.tsx             the router; routes.tsx lists each path, page, title and description
   pages/<Page>/       one folder per route: the page, its sections, styles and tests
-    Home/ Stories/ Humans/ Careers/ SingularityClub/ NotFound/
-  components/         shared layout (Nav, Footer) and brand art
+    Landing/ Stories/ Humans/ Careers/ Fde/ Cookbook/ Legal/ NotFound/
+  components/         the doorway into the FDE page (the header and footer are pages/Landing's)
   content/            page copy and site-wide facts
   lib/                api.ts (backend calls), analytics, page meta, hooks
-  styles/             global CSS and design tokens
+  styles/             site-wide basics and the page-to-page transition (the design is pages/Landing/landing.css)
 ```
 
 ## Pages
 
-- `/`: interactive landing page.
+- `/`: the home page (the Halo Pro v3 design; see `src/pages/Landing/README.md`).
 - `/humans/`: Humans at Eigi, mission, leadership and the technical tribe.
-- `/singularity-club/`: 19 October 2026 launch at IIM Nagpur and registration form.
 - `/careers/`: GTM Intern, Sherpa (0–1 years), Sensei (3–4 years) and résumé upload.
 - `/stories/`: success stories.
-- `/fde/`: the FDE page, its own Vite app in `fde/` (see `fde/README.md`), reached through the console doorway.
+- `/fde/`: Our engineers, the forward-deployed engineers, reached through the console doorway.
+- `/cookbook/`: the AI-Native Founder Cookbook, ten recipes, each its own pre-rendered page.
+- `/privacy-policy/`, `/terms-of-service/`, `/data-deletion/`: the legal pages, Eigi's actual policy text.
 
-The legal pages (privacy, terms, data deletion) were served by the old agent-360 landing app; they are
-being restored here unchanged. Decisions that shape the repo are in [`docs/ADR.md`](docs/ADR.md).
+Every page uses the home page's design: its header, footer, light/dark theme and page system (`src/pages/Landing/SitePage.tsx`).
+
+Decisions that shape the repo are in [`docs/ADR.md`](docs/ADR.md).
 
 ## Local development
 
@@ -67,7 +69,6 @@ Both forms call the Agent360 API at `VITE_APP_BASE_URL` (see `src/lib/api.ts`):
 
 | Form | Endpoint | Body |
 |---|---|---|
-| Singularity Club registration | `POST /v1/events/eigi-singularity-club-2026-10-19/registrations` | JSON: name, contact, email, company, position |
 | Career application | `POST /v1/careers/openings/{role}/applications` | multipart: name, email, contact, `request_id`, PDF `resume` (5 MB max) |
 
 Storage, deduplication, rate limits, admin review and exports live in the

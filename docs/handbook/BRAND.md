@@ -8,7 +8,6 @@
 | **eigi.ai** (the address, no www) | www.eigi.ai |
 | **Buddy** (our own Eigi on WhatsApp) | other names for Buddy |
 | **Sherpa** (forward-deployed engineer), **Sensei** (FDE engineering lead) | Sherpas as a product; "Sensie" |
-| **Sherpie** (the mascot) | other names for the mascot |
 | **Gondia** (the community story's town) | misspellings |
 
 ## Voice
@@ -24,13 +23,13 @@
 
 > Eigi gives founders and small teams AI teammates that do real work across operations, support, sales and admin, inside the tools they already use, set up by a forward-deployed engineer who stays to improve them.
 
-## Look: "Summit ink"
+## Look: the home page (Halo Pro v3)
 
-- **Paper and ink:** snow `#f7f6f2`, paper `#ffffff`, ink `#17211f`, with red, green, blue and yellow plus their soft tints.
-- **Type:** Bricolage Grotesque for headlines, Instrument Serif italic for the one contrasting phrase, Geist for body text. Geist Mono only for numbers, never for shouting labels.
-- **Inked details:** 2 px ink outlines and crisp offset shadows; buttons lift on hover and press flat.
-- **Sherpie** brings the play: peeking, waving, climbing. Playful in moments, calm overall.
-- **Avoid the "AI-generated" look:** uppercase mono labels, filler text, purple gradients, floating glassy cards, emoji as decoration, everything centred.
+- **Warm paper and ink:** paper `#fbf7f0`, cream, sand, blush and peach; ink `#1f1813`; saffron and clay as the two accents; espresso for the dark bands. Every page has a light and a dark theme.
+- **Type:** Wix Madefor Display for headlines, Wix Madefor Text for body text, DM Mono for the nav, buttons and small labels.
+- **One source:** the tokens and components are in `src/pages/Landing/landing.css`. Other pages are built from them through `SitePage` (`pages.css` adds only what a page needs); a new page reuses a component before it adds one.
+- **People, not mascots:** the team appears as real photos. No mascots or cartoon characters.
+- **Avoid the "AI-generated" look:** filler text, purple gradients, floating glassy cards, emoji as decoration, everything centred, new uppercase labels the design doesn't already have.
 
 ## Motion
 

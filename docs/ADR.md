@@ -5,12 +5,13 @@ Decisions that shape this repository, newest last. Add an entry when a change in
 | ID | Decision | Date | Status |
 |---|---|---|---|
 | [ADR-001](#adr-001-a-frontend-only-single-page-app) | A frontend-only single-page app | 2026-10-11 | Accepted |
-| [ADR-002](#adr-002-the-fde-page-lives-in-this-repo-at-fde) | The FDE page lives in this repo at `/fde/` | 2026-10-15 | Accepted |
-| [ADR-003](#adr-003-crawler-readable-content-before-server-rendering) | Crawler-readable content before server rendering | 2026-10-21 | Proposed (PR #16) |
-| [ADR-004](#adr-004-eigiai-without-www-is-the-one-official-address) | eigi.ai without www is the one official address | 2026-10-24 | Proposed (PR #16) |
-| [ADR-005](#adr-005-posthog-cookieless-through-our-own-domain) | PostHog, cookieless, through our own domain | 2026-10-24 | Proposed (PR #17) |
+| [ADR-002](#adr-002-the-fde-page-lives-in-this-repo-at-fde) | The FDE page lives in this repo at `/fde/` | 2026-10-15 | Superseded by ADR-008 |
+| [ADR-003](#adr-003-crawler-readable-content-before-server-rendering) | Crawler-readable content before server rendering | 2026-10-21 | Accepted (PR #16, merged in #22) |
+| [ADR-004](#adr-004-eigiai-without-www-is-the-one-official-address) | eigi.ai without www is the one official address | 2026-10-24 | Accepted (PR #16, merged in #22) |
+| [ADR-005](#adr-005-posthog-cookieless-through-our-own-domain) | PostHog, cookieless, through our own domain | 2026-10-24 | Accepted (PR #17, merged in #22) |
 | [ADR-006](#adr-006-the-ai-visibility-tracker-is-manual) | The AI visibility tracker is manual | 2026-10-24 | Accepted |
 | [ADR-007](#adr-007-one-change-workflow-for-every-eigi-repo) | One change workflow for every Eigi repo | 2026-10-29 | Accepted (issue #18) |
+| [ADR-008](#adr-008-the-fde-page-is-a-page-of-the-main-site) | The FDE page is a page of the main site | 2026-11-13 | Accepted (PR #23) |
 
 ---
 
@@ -59,3 +60,9 @@ Decisions that shape this repository, newest last. Add an entry when a change in
 - **Decision:** the same workflow as LRN: issue → worktree from `development` → `feat/<N>-<slug>` → PR into `development` → review → `CHANGELOG.md` → merge commit (never squash). Agents may prepare `development` → `main` PRs; a human merges them, with explicit permission. Rules live in `AGENTS.md` and `docs/handbook/`.
 - **Consequences:** every change is tracked, reviewed and release-noted; slightly more ceremony for small changes.
 - **References:** issue #18.
+
+## ADR-008: The FDE page is a page of the main site
+- **Context:** after the home page moved to the Halo Pro v3 design, the FDE app in `fde/` (ADR-002) kept its own components and look. Restyling it could not make it match.
+- **Decision:** `/fde/` is rebuilt as a page of the main app (`src/pages/Fde/`), on `SitePage` and `landing.css`, with its copy in `src/content/fde.ts`. It is pre-rendered like every page. The Docker image no longer builds `fde/` and nginx no longer serves it. The console doorway into `/fde/` stays. Supersedes ADR-002.
+- **Consequences:** one app, one design, one set of checks; the page shares the site's header, footer, themes and components. The `fde/` folder stays in the repo, unused, until the team decides to remove it.
+- **References:** PR #23.

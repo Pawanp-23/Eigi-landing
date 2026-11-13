@@ -34,7 +34,7 @@
 |---|---|
 | Website code | GitHub `eigi-ai/eigi-lp` (private) |
 | Live site | **https://eigi.ai** (no www; www redirects to it) |
-| FDE page | eigi.ai/fde/ (its own Vite app inside `eigi-lp/fde`) |
+| FDE page | eigi.ai/fde/, a page of this site (`src/pages/Fde/`). The old standalone app in `fde/` is no longer built. |
 | Old Agent360 app | GitHub `eigi-ai/agent-360` (private). Hosted the previous site's legal pages. **Do not change without permission.** |
 | Branches | `main` (live), `development` (integration), `feature/*` (all work) |
 | Deploys | QA deploys automatically from `development`; production is a manual workflow from `main`, run by Aman or Mrunmay |

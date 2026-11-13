@@ -899,13 +899,13 @@ body.tk-off .tk, body.tk-off .peek { transform: translateY(140%) !important; opa
 .lf { position: relative; margin-top: 56px; border-radius: 20px; overflow: hidden; background: #0a0a0a; aspect-ratio: 16 / 9; box-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 40px 90px -40px rgba(0, 0, 0, .45); transform: translateZ(0); }
 .lf iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; opacity: 0; transition: opacity .5s ease; }
 .lf iframe.on { opacity: 1; }
-.lf-ctl { position: absolute; right: 18px; bottom: 18px; display: flex; gap: 8px; z-index: 2; }
+.lf-ctl { position: absolute; right: 18px; bottom: 18px; display: flex; align-items: center; gap: 8px; z-index: 2; }
 .lf-ctl button { display: inline-flex; align-items: center; gap: 9px; height: 42px; padding: 0 18px 0 14px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .94); color: #0a0a0a; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; box-shadow: 0 8px 24px -10px rgba(0, 0, 0, .5); transition: transform .3s cubic-bezier(.2, .8, .2, 1), background-color .2s ease; }
 .lf-ctl button:hover { transform: translateY(-1px) scale(1.03); background: #fff; }
 .lf-ctl button svg { width: 17px; height: 17px; }
 .lf-ctl .lf-re { width: 42px; padding: 0; justify-content: center; }
 .lf-ctl button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-@media (max-width: 640px) { .lf { margin-top: 36px; border-radius: 14px; } .lf-ctl { right: 10px; bottom: 10px; } .lf-ctl button { height: 36px; font-size: 13px; padding: 0 14px 0 11px; } .lf-ctl .lf-re { width: 36px; } }
+@media (max-width: 640px) { .lf { margin-top: 36px; border-radius: 14px; } .lf-ctl { right: 10px; bottom: 10px; } .lf-ctl button { height: 36px; font-size: 13px; padding: 0 14px 0 11px; } .lf-ctl .lf-re, .lf-ctl .lf-pp { width: 36px; padding: 0; } }
 /* v17: the hero stays whole. About opens with the film as a 3D display: tilted back, it rises flat as you scroll, then locks for a while */
 .hero-fade { display: none; }
 #about.pad { padding-top: clamp(64px, 10vh, 120px); }
@@ -1115,7 +1115,8 @@ body { font-size: 16px; }
 .lf-big:hover { transform: scale(1.07); }
 .lf-big:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 .lf.playing .lf-big { opacity: 0; pointer-events: none; transform: scale(.9); }
-.lf-ctl .lf-pp { width: 42px; padding: 0; justify-content: center; }
+.lf-ctl .lf-pp { width: 42px; margin: 0; padding: 0; justify-content: center; }   /* the pause button shares its class with the poster's play prompt: none of its spacing */
+@media (max-width: 640px) { .lf-ctl .lf-pp { width: 36px; } }
 .lf:not(.started) .lf-ctl { opacity: 0; pointer-events: none; }
 .lf-ctl { transition: opacity .3s ease; }
 /* v23: smoother layers: lighter shadows, isolated painting */
