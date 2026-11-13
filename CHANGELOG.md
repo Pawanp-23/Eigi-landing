@@ -4,6 +4,8 @@
 
 ### Added
 
+- Added Privacy Policy, Terms of Service and Data Deletion at `/privacy-policy/`, `/terms-of-service/` and `/data-deletion/`. The footer already linked to them; they now render instead of the 404 page. The text is Eigi's actual policy, carried over from the Agent360 site, in the home page's own design: landing.css's unused `.lgl` legal-document styles (headings, lists, the on-page contents box, callouts and the document tabs), in light and dark. Every page is pre-rendered. (branch `feat/pages-redesign`)
+
 - Added the new home page (the Halo Pro v3 design) as a React route. It covers:
   - the launch film with its live device thumbnail
   - See it work, with the Slack film and the Studio tour

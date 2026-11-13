@@ -4,7 +4,7 @@ import { RECIPES } from './content/cookbook.ts'
 import { INDEX_DESCRIPTION, INDEX_TITLE, metaDescription, recipePath, recipeTitle } from './lib/cookbook.ts'
 import { CookbookPage } from './pages/Cookbook/CookbookPage.tsx'
 import { RecipePage } from './pages/Cookbook/RecipePage.tsx'
-import { CareersPage, HumansPage, LandingPage, StoriesPage } from './pages/index.ts'
+import { CareersPage, DataDeletionPage, HumansPage, LandingPage, PrivacyPolicyPage, StoriesPage, TermsOfServicePage } from './pages/index.ts'
 
 /** Every route on the site, with the title and description the browser tab and crawlers see. */
 export const ROUTES: (PageMeta & { path: string; element: ReactNode })[] = [
@@ -33,6 +33,21 @@ export const ROUTES: (PageMeta & { path: string; element: ReactNode })[] = [
   // The AI-Native Founder Cookbook: the index and a page per recipe.
   { path: '/cookbook/', element: <CookbookPage />, title: INDEX_TITLE, description: INDEX_DESCRIPTION },
   ...RECIPES.map(r => ({ path: recipePath(r), element: <RecipePage recipe={r} />, title: recipeTitle(r), description: metaDescription(r.shortAnswer) })),
+  {
+    path: '/privacy-policy/', element: <PrivacyPolicyPage />,
+    title: 'Eigi · Privacy policy',
+    description: 'How Eigi collects, uses, shares, retains and protects personal data, including voice and audio data and anything processed through the Eigi browser extension.',
+  },
+  {
+    path: '/terms-of-service/', element: <TermsOfServicePage />,
+    title: 'Eigi · Terms of service',
+    description: 'The terms that govern access to and use of the Eigi website, agent studio and related services.',
+  },
+  {
+    path: '/data-deletion/', element: <DataDeletionPage />,
+    title: 'Eigi · Data deletion',
+    description: 'How to delete the data Eigi holds about you, including data from a connected Instagram account and the Eigi browser extension.',
+  },
 ]
 
 /** Shown for any path not listed above. No path: it gets no canonical URL and is marked noindex. */
