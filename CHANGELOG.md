@@ -66,6 +66,8 @@
 
 ### Fixed
 
+- Fixed the FDE doorway logging an unhandled `AbortError` on every visit to `/fde/`: skipping the page-to-page view transition is expected there, so its rejection is now handled. (PR [#21](https://github.com/eigi-ai/eigi-lp/pull/21))
+
 - The Studio tour and the 3D office now name the sample workspace Eigi Studio. It was "Lantern Studio", and its addresses were at lanternstudio.co.
 
 - Visits from AI answer engines now tag their first page view with `ai_source` too. It is registered when PostHog loads, before that page view is sent. (branch `feat/new-landing`)
