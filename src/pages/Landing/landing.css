@@ -1945,3 +1945,7 @@ h1, h2, .big, .hero h1.hx-h, .hs-l h2, .sk-head h2, .of .of-h h2, .sm-h h2 { fon
   .hv-r .acts { flex: 0 0 auto; }
 }
 h2.big, .big { font-size: clamp(28px, 3.1vw, 48px) !important; }
+
+/* v34: the Studio tour's play/pause, the launch film's own button (.lf-ctl .lf-pp), above the tour once it plays */
+.sk-st .sk-st-ctl { z-index: 5; opacity: 0; pointer-events: none; }
+.sk-st.playing .sk-st-ctl { opacity: 1; pointer-events: auto; }
