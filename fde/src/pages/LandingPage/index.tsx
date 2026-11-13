@@ -37,8 +37,6 @@ import {
   ClosingCta,
   type Capability,
 } from './sections/EigiSections';
-import { MascotParade } from './sections/EigiSections/mascot-parade';
-import { RopeClimber } from './sections/EigiSections/rope-climber';
 import { BUDDY_EMAIL, buddy } from '@/lib/buddy';
 import wordmark from '@/assets/eigi-wordmark.png';
 
@@ -313,8 +311,6 @@ export default function Home() {
         still={still}
       />
       <EngagementSection still={still} />
-      <MascotParade still={still} />
-      <RopeClimber still={still} />
       <Approach />
       <Disciplines />
       <FocusStrip />

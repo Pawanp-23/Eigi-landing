@@ -1,5 +1,5 @@
-/* Eigi FDE — clean design, aligned with the main eigi.ai site.
-   Warm paper, ink outlines, offset "pop" shadows, mono eyebrows, serif accents. */
+/* Eigi FDE — the main eigi.ai site's own design: warm paper, soft lifted
+   shadows (no offset "pop" shadows, no mascot illustration), mono eyebrows. */
 
 :root {
   /* The eigi.ai warm-paper palette (landing.css's --paper/--ink family), not a lookalike. */
@@ -30,9 +30,10 @@
   --e-wrap: 1200px;
   --e-gutter: clamp(16px, 4vw, 40px);
   --e-radius: 18px;
-  --e-pop: 4px 4px 0 var(--e-pop-c);
-  --e-pop-sm: 3px 3px 0 var(--e-pop-c);
-  --e-pop-lg: 6px 6px 0 var(--e-pop-c);
+  /* Soft lifted shadows, the same shape as landing.css's card shadows, not an offset "pop" outline. */
+  --e-pop: 0 0 0 1px var(--e-line), 0 10px 24px rgba(31, 24, 19, 0.12);
+  --e-pop-sm: 0 0 0 1px var(--e-line), 0 6px 16px rgba(31, 24, 19, 0.1);
+  --e-pop-lg: 0 0 0 1px var(--e-line), 0 24px 60px rgba(31, 24, 19, 0.14);
   --e-nav-h: 66px;
 
   /* Base UI primitives (accordion, sheet, dialog) */
@@ -258,7 +259,7 @@ body {
 }
 
 :root[data-theme='dark'] .e-btn:hover {
-  box-shadow: 3px 3px 0 var(--e-line-2);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
 }
 
 .e-btn-light {

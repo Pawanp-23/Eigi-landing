@@ -12,7 +12,6 @@ import './theme/eigi-clean.css';
 import './theme/eigi-motion.css';
 import './theme/eigi-scroll.css';
 import './theme/eigi-engagement.css';
-import './theme/eigi-mascots.css';
 import './theme/eigi-tribe.css';
 import './theme/eigi-machine.css';
 import './theme/eigi-nav.css';

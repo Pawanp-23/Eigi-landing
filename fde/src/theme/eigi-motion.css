@@ -374,7 +374,7 @@
 
 .e-console:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 8px 8px 0 var(--e-pop-c);
+  box-shadow: 0 16px 40px rgba(31, 24, 19, 0.18);
 }
 
 .e-console-tabs button {

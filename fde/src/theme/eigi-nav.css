@@ -7,7 +7,7 @@
   --nav-ink-2: #3a2e26;
   --nav-line: #e7ddd0;
   --nav-snow: #fbf7f0;
-  --nav-pop: 3px 3px 0 #1f1813;
+  --nav-pop: 0 6px 16px rgba(31, 24, 19, 0.18);
   --nav-edge: 2px solid #1f1813;
   background: var(--nav-snow);
   -webkit-backdrop-filter: none;
@@ -119,7 +119,7 @@
 }
 .e-header .e-btn-dark:hover {
   transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0 #f2b544;
+  box-shadow: 0 6px 16px rgba(242, 181, 68, 0.35);
 }
 .e-header .e-icon-btn:active,
 .e-header .e-btn:active {
