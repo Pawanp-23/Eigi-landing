@@ -4,7 +4,8 @@ import { RECIPES } from './content/cookbook.ts'
 import { INDEX_DESCRIPTION, INDEX_TITLE, metaDescription, recipePath, recipeTitle } from './lib/cookbook.ts'
 import { CookbookPage } from './pages/Cookbook/CookbookPage.tsx'
 import { RecipePage } from './pages/Cookbook/RecipePage.tsx'
-import { CareersPage, DataDeletionPage, HumansPage, LandingPage, PrivacyPolicyPage, StoriesPage, TermsOfServicePage } from './pages/index.ts'
+import { DATA_DELETION, PRIVACY_POLICY, TERMS_OF_SERVICE } from './content/legal/index.ts'
+import { CareersPage, HumansPage, LandingPage, LegalPage, StoriesPage } from './pages/index.ts'
 
 /** Every route on the site, with the title and description the browser tab and crawlers see. */
 export const ROUTES: (PageMeta & { path: string; element: ReactNode })[] = [
@@ -33,18 +34,19 @@ export const ROUTES: (PageMeta & { path: string; element: ReactNode })[] = [
   // The AI-Native Founder Cookbook: the index and a page per recipe.
   { path: '/cookbook/', element: <CookbookPage />, title: INDEX_TITLE, description: INDEX_DESCRIPTION },
   ...RECIPES.map(r => ({ path: recipePath(r), element: <RecipePage recipe={r} />, title: recipeTitle(r), description: metaDescription(r.shortAnswer) })),
+  // The site's legal documents: one LegalPage component, three sets of content.
   {
-    path: '/privacy-policy/', element: <PrivacyPolicyPage />,
+    path: PRIVACY_POLICY.path, element: <LegalPage doc={PRIVACY_POLICY} crumb="Privacy policy" id="privacy-policy" />,
     title: 'Eigi · Privacy policy',
     description: 'How Eigi collects, uses, shares, retains and protects personal data, including voice and audio data and anything processed through the Eigi browser extension.',
   },
   {
-    path: '/terms-of-service/', element: <TermsOfServicePage />,
+    path: TERMS_OF_SERVICE.path, element: <LegalPage doc={TERMS_OF_SERVICE} crumb="Terms of service" id="terms-of-service" />,
     title: 'Eigi · Terms of service',
     description: 'The terms that govern access to and use of the Eigi website, agent studio and related services.',
   },
   {
-    path: '/data-deletion/', element: <DataDeletionPage />,
+    path: DATA_DELETION.path, element: <LegalPage doc={DATA_DELETION} crumb="Data deletion" id="data-deletion" />,
     title: 'Eigi · Data deletion',
     description: 'How to delete the data Eigi holds about you, including data from a connected Instagram account and the Eigi browser extension.',
   },
