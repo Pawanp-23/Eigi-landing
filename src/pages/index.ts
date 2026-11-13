@@ -3,5 +3,4 @@
 export { CareersPage } from './Careers/CareersPage.tsx'
 export { HumansPage } from './Humans/HumansPage.tsx'
 export { LandingPage } from './Landing/LandingPage.tsx'
-export { SingularityClubPage } from './SingularityClub/SingularityClubPage.tsx'
 export { StoriesPage } from './Stories/StoriesPage.tsx'

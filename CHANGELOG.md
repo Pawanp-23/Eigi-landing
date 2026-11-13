@@ -14,6 +14,12 @@
 
   The old home page and its content files are removed. (branch `feat/new-landing`)
 
+- Every page now uses the home page's design: Success stories, Humans at Eigi, We are hiring and the 404 page.
+  - Each page has the home page's header, footer and light/dark theme switch, a hero, the numbers band where there are real figures, "Go deeper" cards to the other pages, and the home page's closing band.
+  - Careers keeps the résumé upload form, restyled.
+  - Humans shows the founders and the whole tribe as photo cards.
+  - The old site design is removed: its nav, footer, tribe deck and Sherpie art, global styles and four font packages. (branch `feat/new-landing`)
+
 - Added the AI-Native Founder Cookbook at `/cookbook/`, with 10 recipes in two tracks.
   - The pages use the home page's own cookbook design, in light and dark, with the same header and footer.
   - Filter chips show one track or both, and each card opens its recipe's page.
@@ -59,6 +65,8 @@
 - Fixed the deploy health check failing while nginx starts up. (PR [#11](https://github.com/eigi-ai/eigi-lp/pull/11))
 
 ### Removed
+
+- Removed the Eigi Singularity Club page and its registration form: the 19 October 2026 launch is over. nginx sends `/singularity-club` to the home page. (branch `feat/new-landing`)
 
 - Removed the `/revamp/` asset base (`VITE_ASSET_BASE`) and the `integration/agent-360/` deployment snapshots; the site always builds for the domain root. (PR [#5](https://github.com/eigi-ai/eigi-lp/pull/5))
 

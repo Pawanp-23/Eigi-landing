@@ -1,0 +1,114 @@
+/*
+ * The site's other pages (SitePage) in the home page's design. They use landing.css's page system: .pgv/.pgx,
+ * .pgb, .pgh, .pgn, .pgt, the team cards (.pg/.pc), the role cards (.ri/.ric/.role/.two/.proof) and .cin. These
+ * rules add what those pages need on top, in light and dark.
+ */
+
+.mu { color: var(--mute); }
+.pgh .lab + h1 { margin-top: 16px; }
+.pgh h1 { max-width: 15em; }
+.pgh .acts { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 28px; }
+.sec { padding-top: clamp(72px, 10vh, 120px); }
+.sec h2.big { margin-top: 22px; }
+.sec-p { max-width: 640px; margin-top: 18px; font-size: 17px; color: var(--ink2); }
+.sec-p + .sec-p { margin-top: 12px; }
+.ul { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.ul:hover { text-decoration-color: currentColor; }
+
+/* the cards were drawn white: in dark they take the page's near-black, with a hairline */
+html[data-theme="dark"] .pc, html[data-theme="dark"] .ric, html[data-theme="dark"] .pf-card, html[data-theme="dark"] .gdg a {
+  background: #0c0c0c; box-shadow: 0 0 0 1px var(--line);
+}
+html[data-theme="dark"] .ric:hover, html[data-theme="dark"] .gdg a:hover { box-shadow: 0 0 0 1px var(--ink); }
+.pc p { margin-top: 6px; font-size: 13.5px; line-height: 1.45; color: var(--ink2); }
+.pg-lead { grid-template-columns: repeat(2, minmax(0, 300px)) !important; }
+.pg-lead .pc div { padding: 14px 16px 16px; font-size: 16px; }
+
+/* ---------- stories ---------- */
+.sth { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 4vw, 64px); align-items: center; }
+.sth-line { margin-top: 22px; padding-left: 14px; border-left: 2px solid var(--line); font-size: 16px; color: var(--mute); }
+.sfm { position: relative; margin: 0; border-radius: 18px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--line), 0 24px 60px rgba(31, 24, 19, 0.12); }
+.sfm video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
+.sfm .sfm-play { position: absolute; left: 50%; top: calc(50% - 26px); transform: translate(-50%, -50%); border: 0; cursor: pointer; background: #f3f0ea; color: #0a0a0a; }
+.sfm .sfm-play:hover { background: #fff; }
+.sfm-bar { height: 3px; background: rgba(255, 255, 255, 0.14); }
+.sfm-bar i { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: #2fa36f; }
+.sfm figcaption { display: flex; justify-content: space-between; gap: 16px; padding: 14px 18px; background: #0c0c0c; color: #f3f0ea; font: 400 15px var(--display); }
+.sfm figcaption span { color: #9a958d; }
+.sto .sto-status { display: inline-block; margin-top: 14px; padding: 3px 10px; border-radius: 999px; background: var(--sand); font-size: 13px; color: var(--ink2); }
+.role.sto h2 { font-size: clamp(30px, 3vw, 44px); line-height: 1.1; }
+.sto-agent { margin: 14px 0 24px; color: var(--mute); }
+.two p { padding-top: 10px; border-top: 1px solid var(--line); font-size: 16px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 24px 0 0; padding: 0; list-style: none; }
+.tags li { padding: 6px 12px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); font-size: 14px; }
+.sto-small { margin-top: 16px; font-size: 13.5px; color: var(--mute); }
+
+/* ---------- forms (careers) ---------- */
+.pf-card { padding: clamp(24px, 3vw, 40px); border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 24px 60px rgba(122, 76, 40, 0.08); }
+.pf fieldset { display: grid; gap: 16px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.pf label { display: grid; gap: 8px; font: 400 14px var(--display); color: var(--ink2); }
+.pf input, .pf select {
+  width: 100%; height: 50px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--paper); color: var(--ink); font: 400 16px var(--text); transition: border-color 0.2s ease;
+}
+.pf input[type="file"] { height: auto; padding: 12px 16px; }
+.pf input:hover, .pf select:hover { border-color: var(--mute); }
+.pf input:focus-visible, .pf select:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.pf-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.pf-help { font-size: 13.5px; color: var(--mute); }
+.pf-help a, .pf-err a { text-decoration: underline; text-underline-offset: 3px; }
+.pf-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.pf-err { padding: 12px 14px; border-radius: 10px; background: rgba(192, 68, 44, 0.1); color: #b23a24; font-size: 15px; }
+html[data-theme="dark"] .pf-err { color: #ff9a85; }
+.pf .pill { justify-self: start; border: 0; cursor: pointer; }
+.pf fieldset:disabled .pill { opacity: 0.6; cursor: progress; }
+.pf-ok h2, .pf-ok h3 { font: 400 clamp(26px, 2.6vw, 36px)/1.15 var(--display); letter-spacing: -0.015em; }
+.pf-ok p { margin-top: 12px; color: var(--ink2); }
+.pf-ok .pill { margin-top: 22px; }
+.pf-ref { font: 400 13px var(--mono); color: var(--mute); }
+
+/* careers: where the form sits */
+.apply { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 40px; align-items: start; margin-top: clamp(90px, 12vh, 140px); padding-top: 30px; border-top: 1px solid var(--ink); scroll-margin-top: 110px; }
+.apply h2.big { margin-top: 12px; }
+.apply .sec-p { font-size: 16px; }
+
+@media (max-width: 900px) {
+  .sth, .apply { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .pf-row { grid-template-columns: minmax(0, 1fr); }
+  .pg-lead { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .sfm figcaption { flex-direction: column; gap: 4px; }
+}
+
+/* ---------- arriving: things rise in as they scroll into view (only once the page's script has switched it on) ---------- */
+html.rv-on :is(.pgh > *, .sec h2, .sec .sec-p, .rbl li, .pc, .ric, .role, .gdg a, .pf-card, .mos img):not(.rv-in) {
+  opacity: 0; transform: translateY(18px);
+}
+html.rv-on :is(.pgh > *, .sec h2, .sec .sec-p, .rbl li, .pc, .ric, .role, .gdg a, .pf-card, .mos img) {
+  transition: opacity .7s cubic-bezier(.2, .8, .2, 1) var(--d, 0ms), transform .7s cubic-bezier(.2, .8, .2, 1) var(--d, 0ms);
+}
+
+/* a page hero with something to look at beside the headline */
+.pg-hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+.pg-hero .cin { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 28px; }
+.pgv .rb { margin-top: 8px; }
+
+/* Humans: the tribe, as a loose stack of portraits */
+.mos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.mos img {
+  width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 18%; border-radius: 14px;
+  filter: grayscale(1) contrast(1.04); box-shadow: 0 0 0 1px var(--line), 0 16px 36px rgba(31, 24, 19, 0.1);
+  transition: filter .4s ease, opacity .7s cubic-bezier(.2, .8, .2, 1) var(--d, 0ms), transform .7s cubic-bezier(.2, .8, .2, 1) var(--d, 0ms);
+}
+.mos img:nth-child(3n + 2) { translate: 0 28px; }
+.mos img:hover { filter: none; }
+
+/* the closing band, sized for a page that has already said a lot */
+.pgv + .book { min-height: 0; padding-block: clamp(96px, 14vh, 150px); }
+
+@media (max-width: 900px) {
+  .pg-hero { grid-template-columns: minmax(0, 1fr); }
+  .mos img:nth-child(3n + 2) { translate: none; }
+}
+.pgv .gd { padding-bottom: clamp(72px, 10vh, 120px); }

@@ -16,7 +16,7 @@ export function RecipePage({ recipe: r }: { recipe: Recipe }) {
   const done = useTicked()[r.slug] ?? []
 
   return <>
-    <SiteHeader />
+    <SiteHeader current="/cookbook/" />
     <main id="top">
       <section className="pgv reading" id="cookbook">
         <div className="w">
@@ -77,6 +77,6 @@ export function RecipePage({ recipe: r }: { recipe: Recipe }) {
         </div>
       </section>
     </main>
-    <SiteFooter />
+    <SiteFooter current="/cookbook/" />
   </>
 }

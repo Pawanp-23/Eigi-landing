@@ -8,7 +8,6 @@ const BASE_URL = String(import.meta.env.VITE_APP_BASE_URL || '').replace(/\/+$/,
 /** The public endpoints the site calls. Both accept requests from Eigi origins only (CORS). */
 export const ENDPOINTS = {
   /** JSON registration for an event, chosen by its slug. Replies `{ registered: true, id }`. */
-  eventRegistrations: (event: string) => `/v1/events/${encodeURIComponent(event)}/registrations`,
   /** Multipart application with a PDF résumé, for a role chosen by its slug. Replies `{ applied: true, id }`. */
   careerApplications: (role: string) => `/v1/careers/openings/${encodeURIComponent(role)}/applications`,
 }

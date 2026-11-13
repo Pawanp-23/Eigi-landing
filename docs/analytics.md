@@ -21,7 +21,7 @@ All the code is in `src/lib/analytics.ts`. Every event goes through `track()`.
 | `ai_visit` | `source`, `landing` | A visit arrives from an AI answer engine |
 | `section_view` | `section` (hero, about, layers, system, slack, office, build, pace, security, tools, stories, explore, book…) | A home page section reaches the upper half of the screen, once per visit |
 | `talk_to_buddy` | `ref`: the section or place (hero, nav, menu, ticker, job-card, footer, cookbook…) | Any Talk to Buddy / WhatsApp link, left or middle click. **The main conversion.** |
-| `cta_click` | `cta` (studio, docs, email, cookbook, careers, engineers, stories, humans, club), `where`, `target` | Any other call to action |
+| `cta_click` | `cta` (studio, docs, email, cookbook, careers, engineers, stories, humans), `where`, `target` | Any other call to action |
 | `film_play` | `film` | The launch film in About starts |
 | `studio_tour` | | The Studio tab in See it work opens |
 | `theme_toggle` | `theme` | Light/dark switch, on any page |
@@ -31,7 +31,6 @@ All the code is in `src/lib/analytics.ts`. Every event goes through `track()`.
 | `step_tick` | `recipe`, `step`, `done` (1 ticked, 0 unticked) | A recipe step is ticked |
 | `recipe_complete` | `recipe` | Every step of a recipe is ticked |
 | `apply_submit` | `role` | A careers application is saved (the API confirmed it) |
-| `club_register` | | A Singularity Club registration is saved |
 | `story_film` | `action` | The Stories film plays |
 
 ## Dashboards to build in PostHog

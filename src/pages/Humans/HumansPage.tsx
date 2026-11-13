@@ -1,70 +1,77 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { Footer } from '../../components/layout/Footer.tsx'
-import { Nav } from '../../components/layout/Nav.tsx'
-import { useLookAt } from '../../lib/useLookAt.ts'
-import { Founders } from './sections/Founders.tsx'
+import aman from '../../assets/founders/aman-khandelwal.webp'
+import mrunmay from '../../assets/founders/mrunmay-chichkhede.webp'
+import { FOUNDERS, TRIBE } from '../../content/people.ts'
 import { LINKS } from '../../content/site.ts'
-import styles from './HumansPage.module.css'
+import { SitePage, Stats } from '../Landing/SitePage.tsx'
 
-const TribeDeck = lazy(() => import('./sections/TribeDeck.tsx').then(m => ({ default: m.TribeDeck })))
+const FOUNDER_PHOTOS = [aman, mrunmay]
+/** Team photos in src/assets/team, by file name: Riya Sharma -> riya-sharma.webp (or the teammate's `photo`). */
+const TEAM_PHOTOS = import.meta.glob<string>('../../assets/team/*.webp', { eager: true, import: 'default' })
+const photoOf = (name = '', photo?: string) => TEAM_PHOTOS[`../../assets/team/${photo ?? name.toLowerCase().replace(/\s+/g, '-')}.webp`]
 
+/** Humans at Eigi (/humans/): the mission, the Sensei who guide the tribe, and the Sherpas, our engineers. */
 export function HumansPage() {
-  useLookAt()
-  return <>
-    <Nav page="humans" />
-    <main id="top" data-paper>
-      <section className={`section ${styles.mission}`} aria-labelledby="humans-title">
-        <div className={`wrap ${styles.missionGrid}`}>
-          <div className={styles.intro}>
-            <p className="eyebrow dot">One mission. One technical tribe.</p>
-            <h1 id="humans-title">Humans <span className="serif">at Eigi.</span></h1>
-            <p className={styles.promise}>We’re on a mission to make AI work for everyone.</p>
-          </div>
-          <div className={styles.story}>
-            <p>AI is changing how work gets done, faster than most businesses can keep up. Something this big should help better our society, not just the biggest companies.</p>
-            <p>That’s why we’re building a technical tribe: people who care about turning AI’s possibilities into something useful in everyday life.</p>
-            <p>Our Sensei and Sherpas are all members of this tribe. Different roles, one shared purpose: to help people and communities move forward with AI.</p>
-            <a className="btn ghost" href="#people">Meet the tribe ↓</a>
+  return (
+    <SitePage id="humans" path="/humans/" crumb="Humans at Eigi" labelledBy="humans-title">
+      <div className="w pgh pg-hero">
+        <div>
+          <span className="lab">One mission. One technical tribe.</span>
+          <h1 className="big" id="humans-title">Humans at Eigi. <span className="mu">We’re on a mission to make AI work for everyone.</span></h1>
+          <div className="cin">
+            <p className="lede">AI is changing how work gets done, faster than most businesses can keep up. Something this big should help better our society, not just the biggest companies.</p>
+            <div>
+              <p>That’s why we’re building a technical tribe: people who care about turning AI’s possibilities into something useful in everyday life.</p>
+              <p>Our Sensei and Sherpas are all members of this tribe. Different roles, one shared purpose: to help people and communities move forward with AI.</p>
+              <p><a className="ul" href="#people">Meet the tribe ↓</a></p>
+            </div>
           </div>
         </div>
-      </section>
-      <Founders />
-      <section id="sherpas" className={`section ${styles.sherpas}`} aria-labelledby="sherpas-title">
-        <div className={`wrap ${styles.sherpasGrid}`}>
-          <div className={styles.intro}>
-            <p className="eyebrow dot">Our forward-deployed engineers</p>
-            <h2 id="sherpas-title">Sherpas. <span className="serif">With you on the climb.</span></h2>
-          </div>
-          <div className={styles.team}>
-            <p className="eyebrow">Members of our technical tribe</p>
-            <h3>People who make AI work in the real world.</h3>
-            <p className="lede">Our FDE teammates work alongside your team: understanding the work, building around real needs, and helping AI become part of the everyday.</p>
-            <p className="lede">They bring our mission to life, one workflow and one working relationship at a time.</p>
-            <a className="btn ghost" href={LINKS.email}>Say hello to the tribe ↗</a>
-          </div>
+        <div className="mos" aria-hidden="true">
+          {TRIBE.filter(t => photoOf(t.name, t.photo)).slice(0, 6).map(t => <img key={t.name} src={photoOf(t.name, t.photo)} alt="" width="200" height="250" decoding="async" />)}
         </div>
-        <DeckWhenNear />
-      </section>
-    </main>
-    <Footer page="humans" />
-  </>
-}
+      </div>
 
-/**
- * The tribe deck is the heaviest thing on the page (twelve cards, photos and animated Sherpies), so its code loads
- * and it renders only when the visitor scrolls near it. Its space is held in the meantime, so nothing jumps.
- */
-function DeckWhenNear() {
-  const [near, setNear] = useState(false)
-  const hold = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const el = hold.current
-    if (!el || typeof IntersectionObserver === 'undefined') { setNear(true); return }
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect() } }, { rootMargin: '1200px 0px' })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
-  return <div ref={hold} style={{ minHeight: near ? undefined : 'clamp(560px, 70vw, 760px)' }}>
-    {near && <Suspense fallback={null}><TribeDeck /></Suspense>}
-  </div>
+      <Stats label="The tribe in numbers" items={[
+        { value: String(FOUNDERS.length), what: 'co-founders guiding the tribe', source: FOUNDERS.map(f => f.name).join(' and ') },
+        { value: String(TRIBE.filter(t => t.team === 'sherpa').length), what: 'Sherpas across engineering, research, operations and marketing', source: 'Every one of them, below' },
+        { value: '1', what: 'mission: make AI work for everyone', source: 'The reason the tribe exists' },
+      ]} />
+
+      <section className="sec" id="people" aria-labelledby="people-title">
+        <div className="w">
+          <div className="hair" /><span className="lab">Our senior leadership</span>
+          <h2 className="big" id="people-title">Sensei. <span className="mu">Guiding the tribe.</span></h2>
+          <p className="sec-p">Our Sensei bring the direction and care that guide our technical tribe. Together with our Sherpas, they’re building towards one mission: making AI work for everyone.</p>
+          <div className="pg pg-lead">
+            {FOUNDERS.map((f, i) => (
+              <article key={f.name} className="pc">
+                <figure><img src={FOUNDER_PHOTOS[i]} alt={`${f.name}, ${f.role}`} width="320" height="372" loading="lazy" decoding="async" /></figure>
+                <div>{f.name}<span>{f.role}</span><p>{f.line}</p></div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="sec" id="sherpas" aria-labelledby="sherpas-title">
+        <div className="w">
+          <div className="hair" /><span className="lab">Our forward-deployed engineers</span>
+          <h2 className="big" id="sherpas-title">Sherpas. <span className="mu">With you on the climb.</span></h2>
+          <p className="sec-p">Our FDE teammates work alongside your team: understanding the work, building around real needs, and helping AI become part of the everyday.</p>
+          <p className="sec-p">They bring our mission to life, one workflow and one working relationship at a time. <a className="ul" href={LINKS.email}>Say hello to the tribe ↗</a></p>
+          <div className="pg">
+            {TRIBE.map(t => {
+              const src = photoOf(t.name, t.photo)
+              return (
+                <article key={t.name} className="pc">
+                  <figure>{src && <img src={src} alt={`${t.name}, ${t.role}`} width="240" height="279" loading="lazy" decoding="async" />}</figure>
+                  <div>{t.name}<span>{t.role}</span>{t.hook && <p>{t.hook}</p>}</div>
+                </article>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+    </SitePage>
+  )
 }

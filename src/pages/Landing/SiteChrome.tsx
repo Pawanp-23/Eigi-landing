@@ -24,7 +24,7 @@ function rollFooterLinks() {
  * on the way up, the progress line follows the page, the theme switch flips light and dark and remembers it, and
  * footer links roll on hover.
  */
-export function SiteHeader() {
+export function SiteHeader({ current }: { current?: string }) {
   useEffect(() => {
     const nav = document.getElementById('nav'), menuBtn = document.getElementById('mbtn'), theme = document.getElementById('thm')
     const bar = document.querySelector<HTMLElement>('#nav .bar'), root = document.documentElement
@@ -62,10 +62,10 @@ export function SiteHeader() {
     rollFooterLinks()
     return () => off.abort()
   }, [])
-  return <div dangerouslySetInnerHTML={{ __html: chromeHtml('header') }} />
+  return <div dangerouslySetInnerHTML={{ __html: chromeHtml('header', current) }} />
 }
 
 /** The home page's footer, for the site's other pages. */
-export function SiteFooter() {
-  return <div dangerouslySetInnerHTML={{ __html: chromeHtml('footer') }} />
+export function SiteFooter({ current }: { current?: string }) {
+  return <div dangerouslySetInnerHTML={{ __html: chromeHtml('footer', current) }} />
 }

@@ -4,7 +4,7 @@ import { RECIPES } from './content/cookbook.ts'
 import { INDEX_DESCRIPTION, INDEX_TITLE, metaDescription, recipePath, recipeTitle } from './lib/cookbook.ts'
 import { CookbookPage } from './pages/Cookbook/CookbookPage.tsx'
 import { RecipePage } from './pages/Cookbook/RecipePage.tsx'
-import { CareersPage, HumansPage, LandingPage, SingularityClubPage, StoriesPage } from './pages/index.ts'
+import { CareersPage, HumansPage, LandingPage, StoriesPage } from './pages/index.ts'
 
 /** Every route on the site, with the title and description the browser tab and crawlers see. */
 export const ROUTES: (PageMeta & { path: string; element: ReactNode })[] = [
@@ -29,11 +29,6 @@ export const ROUTES: (PageMeta & { path: string; element: ReactNode })[] = [
     path: '/careers/', element: <CareersPage />,
     title: 'Eigi · We are hiring',
     description: 'Join Eigi as a GTM Intern, Sherpa AI Forward Deployed Engineer, or Sensei FDE Engineering Lead. Help make AI work for everyone.',
-  },
-  {
-    path: '/singularity-club/', element: <SingularityClubPage />,
-    title: 'Eigi · Eigi Singularity Club',
-    description: 'Unlock the abundance mindset. Join the Eigi Singularity Club launch on 19 October 2026 at IIM Nagpur.',
   },
   // The AI-Native Founder Cookbook: the index and a page per recipe.
   { path: '/cookbook/', element: <CookbookPage />, title: INDEX_TITLE, description: INDEX_DESCRIPTION },
