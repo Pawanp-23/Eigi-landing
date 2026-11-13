@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eigi Launch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root { --ink: #0d0d0d; --sub: #6b6b6b; --line: #ececec; --soft: #f6f6f6; --acc: #1f8a57; --acc2: #2fa36f; color-scheme: light; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #fff; color: var(--ink); font: 400 14px/1.4 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; }
+.player { position: fixed; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.frame { position: relative; overflow: hidden; background: #fff; }
+.stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; background: #fff; }
+.L { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; }
+.cen { position: absolute; left: 50%; top: 50%; transform-origin: 50% 50%; }
+/* titles */
+.title { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; font: 600 72px/1.12 Inter, sans-serif; letter-spacing: -0.03em; }
+.title .w { display: inline-block; white-space: pre; }
+.caret { display: inline-block; width: 5px; height: .9em; margin-left: 6px; vertical-align: -.08em; background: var(--acc2); border-radius: 2px; animation: cb 1s steps(1) infinite; }
+@keyframes cb { 50% { opacity: 0; } }
+.title.cam { top: 0; bottom: 0; transform: none; display: flex; align-items: center; justify-content: center; }
+.title.cam .ln { position: relative; white-space: pre; display: inline-block; }
+.title.cam .ch { display: inline-block; opacity: 0; white-space: pre; }
+.title.cam .caret { position: absolute; top: .12em; margin: 0; }
+.reel { position: relative; height: 84px; margin: 6px auto; overflow: hidden; width: 1000px; -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent); }
+.reel ul { list-style: none; margin: 0; padding: 0; }
+.reel li { height: 84px; display: flex; align-items: center; justify-content: center; gap: 14px; font: 600 34px Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+.reel li i { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; color: #fff; font: 600 18px Inter; font-style: normal; letter-spacing: 0; }
+/* floating tiles */
+.tile { position: absolute; width: 132px; height: 132px; border-radius: 34px; display: grid; place-items: center; box-shadow: 0 30px 50px -24px rgba(0, 0, 0, .35), inset 0 -6px 0 rgba(0, 0, 0, .12), inset 0 2px 0 rgba(255, 255, 255, .35); }
+.tile svg { width: 64px; height: 64px; color: #fff; }
+/* cards */
+.card { background: #fff; border-radius: 22px; box-shadow: 0 0 0 1px var(--line), 0 30px 70px -30px rgba(0, 0, 0, .22); overflow: hidden; }
+.row { display: flex; align-items: center; gap: 14px; padding: 15px 0; font-size: 19px; }
+.row svg { width: 22px; height: 22px; flex: 0 0 auto; }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 54px; padding: 0 26px; border-radius: 999px; background: var(--ink); color: #fff; font: 600 18px Inter; }
+.muted { color: var(--sub); }
+.field { border-radius: 12px; background: var(--soft); padding: 14px 16px; font-size: 18px; }
+.lab { font: 600 15px Inter; margin: 0 0 8px; }
+.sm { font-size: 14px; color: var(--sub); }
+.tog { width: 52px; height: 30px; border-radius: 15px; background: #e2e2e2; position: relative; flex: 0 0 auto; transition: background-color .25s ease; }
+.tog::after { content: ""; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform .25s ease; }
+.tog.on { background: var(--acc2); } .tog.on::after { transform: translateX(22px); }
+.cursor { position: absolute; left: 0; top: 0; width: 40px; height: 40px; z-index: 50; visibility: hidden; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .3)); }
+.ripple { position: absolute; z-index: 49; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; background: rgba(31, 138, 87, .22); visibility: hidden; }
+.chk { display: grid; place-items: center; border-radius: 50%; background: var(--acc2); color: #fff; }
+.chk svg { width: 55%; height: 55%; }
+/* phone */
+.ph { width: 380px; height: 760px; border-radius: 48px; background: #111; padding: 10px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .45); }
+.ph .s { width: 100%; height: 100%; border-radius: 39px; overflow: hidden; background: #efeae2; display: flex; flex-direction: column; }
+.ph .hd { background: #075e54; color: #fff; padding: 46px 18px 14px; display: flex; align-items: center; gap: 12px; }
+.ph .hd i { width: 40px; height: 40px; border-radius: 50%; background: #f2b544; display: grid; place-items: center; font: 600 17px Inter; font-style: normal; color: #1a1a1a; }
+.ph .hd b { display: block; font: 600 17px Inter; } .ph .hd small { opacity: .8; font-size: 13px; }
+.ph .ch { flex: 1; padding: 16px 12px; display: flex; flex-direction: column; gap: 10px; justify-content: flex-end; }
+.bub { max-width: 82%; padding: 10px 13px; border-radius: 14px; background: #fff; font-size: 16px; line-height: 1.4; box-shadow: 0 1px 1px rgba(0, 0, 0, .08); visibility: hidden; }
+.bub.me { align-self: flex-end; background: #d9fdd3; }
+.slots { display: flex; gap: 8px; margin-top: 10px; } .slots span { flex: 1; text-align: center; padding: 9px 0; border-radius: 10px; background: #f0f2f0; font: 600 14px Inter; color: #075e54; transition: background-color .25s, color .25s; } .slots span.pick { background: #075e54; color: #fff; }
+.typing { align-self: flex-start; display: flex; gap: 5px; padding: 13px 15px; border-radius: 14px; background: #fff; visibility: hidden; }
+.typing i { width: 8px; height: 8px; border-radius: 50%; background: #9a9a9a; animation: ty 1s infinite; } .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes ty { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-4px); opacity: 1; } }
+.ph .in { margin: 0 10px 14px; border-radius: 22px; background: #fff; padding: 12px 16px; color: #9a9a9a; font-size: 15px; }
+/* player */
+.bar { display: flex; align-items: center; gap: 14px; padding: 12px 18px; background: #111; }
+.bar button { width: 38px; height: 38px; border: 0; border-radius: 50%; background: #fff; color: #111; cursor: pointer; font: 600 14px Inter; }
+.scrub { flex: 1; height: 4px; border-radius: 2px; background: #333; position: relative; cursor: pointer; } .scrub i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #fff; border-radius: 2px; }
+.tc { color: #aaa; font: 500 12.5px Inter; font-variant-numeric: tabular-nums; min-width: 80px; text-align: right; }
+.L.dark { background: #0a0a0a; color: #fff; }
+#X0 { opacity: 1; }
+#M .title img { height: 150px; display: inline-block; }
+.iris { position: absolute; left: 0; top: 0; width: 100px; height: 100px; margin: -50px 0 0 -50px; border-radius: 50%; background: var(--acc2); z-index: 45; transform: translate(960px, 540px) scale(0); }
+.big { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center; background: rgba(0, 0, 0, .5); border: 0; color: #fff; font: 600 18px Inter; cursor: pointer; }
+.big span { display: inline-flex; align-items: center; gap: 12px; padding: 18px 30px; border-radius: 999px; background: #fff; color: #0a0a0a; transition: transform .2s ease; }
+.big:hover span { transform: scale(1.04); }
+.big[hidden] { display: none; }
+.render .big, .inline .big, .inline .bar { display: none; } .inline .player { grid-template-rows: 1fr; } .inline body, html.inline { background: #0a0a0a; }
+.render .bar { display: none; } .render .player { grid-template-rows: 1fr; }
+</style>
+</head>
+<body>
+<div class="player">
+<div class="frame" id="frame"><div class="stage" id="stage" role="img" aria-label="A walkthrough of hiring an Eigi: set it up, teach it your business, connect Slack, Discord, WhatsApp and calls, answer customers, and see what it handled.">
+
+  <div class="L dark" id="X0"><div id="tiles0"></div><div class="title" id="x0a"></div><div class="title" id="x0b"></div><div class="iris" id="ir0" style="background:#fff"></div></div>
+  <div class="L" id="M"><div id="tilesM"></div><div id="Mc" class="L" style="opacity:1"><div class="title" id="mMeet" style="font-size:110px">Meet</div><div class="title" id="mLogo"><img src="a/logo.png" alt="Eigi"></div></div></div>
+  <div class="L dark" id="X7"><div class="title" id="x7a"></div></div>
+  <!-- A: intro -->
+  <div class="L" id="A">
+    <div id="tiles"></div>
+    <div class="title"><div id="tA1">Your business,</div><div class="reel"><ul id="reel"></ul></div><div id="tA2">now runs on Eigi</div></div>
+  </div>
+
+  <!-- B: hire card, then hired -->
+  <div class="L" id="B">
+    <div class="cen" id="B1" style="width:600px;margin-left:-300px;margin-top:-330px">
+      <div class="card">
+        <div style="height:190px;background:#e9e4dc"></div>
+        <div style="padding:0 30px 26px">
+          <div style="width:74px;height:74px;margin-top:-37px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line),0 8px 20px -8px rgba(0,0,0,.3);display:grid;place-items:center;font:600 34px Inter;color:var(--acc)">e</div>
+          <div style="margin-top:16px;font:600 26px Inter;letter-spacing:-.01em">Eigi Studio</div>
+          <div class="muted" style="font-size:17px">AI teammates for lean founders</div>
+          <div style="margin-top:14px;border-top:1px solid var(--line)">
+            <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.3 3 14.7 0 18M12 3c-3 3.3-3 14.7 0 18"/></svg>studio.eigi.ai</div>
+            <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>buddy@eigi.ai</div>
+            <div class="row" id="hireLink" style="color:var(--acc);font-weight:500"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16.5 9"/></svg>Hire your first Eigi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cen" id="B2" style="width:640px;margin-left:-320px;margin-top:-300px">
+      <div class="card" style="padding:0 0 26px">
+        <div style="height:170px;background:#eaf6ef;display:grid;place-items:center"><div class="chk" id="bChk" style="width:84px;height:84px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M6 12.5l4 4L18 8"/></svg></div></div>
+        <div style="padding:0 30px">
+          <div style="margin-top:24px;text-align:center;font:600 26px Inter;letter-spacing:-.01em">You hired Buddy for Eigi Studio</div>
+          <div style="margin-top:20px;border-top:1px solid var(--line)">
+            <div class="row" style="justify-content:space-between"><div><div style="font-weight:500">Teach it how you work</div><div class="sm">Your services, prices, tone and rules</div></div><span class="muted">&rsaquo;</span></div>
+            <div class="row" style="justify-content:space-between;border-top:1px solid var(--line)"><div><div style="font-weight:500">Connect your channels</div><div class="sm">Slack, Discord, WhatsApp and calls</div></div><span class="muted">&rsaquo;</span></div>
+          </div>
+          <div class="btn" id="setupBtn" style="width:100%;margin-top:14px">Set up Buddy</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="L" id="T1"><div class="title" data-t="Teach it how you work"></div></div>
+
+  <!-- D: forms -->
+  <div class="L" id="D"><div id="Dc" class="cen" style="width:620px;margin-left:-310px;margin-top:-260px">
+    <div class="card" style="padding:26px 28px"><div class="lab">About your business</div><div class="sm" style="margin:-4px 0 10px">What Buddy should know</div><div class="field" style="min-height:150px" id="about"></div></div>
+    <div class="card" style="padding:26px 28px;margin-top:22px"><div class="lab">What we offer</div>
+      <div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line)"><span>Your first Eigi, set up</span><b>1 week</b></div>
+      <div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line)"><span>Weekly tune-up with a Sherpa</span><b>Thursdays</b></div>
+      <div class="row" style="justify-content:space-between"><span>Channels</span><b>Slack, Discord, WhatsApp, calls</b></div></div>
+    <div class="card" style="padding:26px 28px;margin-top:22px"><div class="lab">Rules</div>
+      <div class="row" style="justify-content:space-between"><span>Send anything in my name without asking</span><span class="tog"></span></div>
+      <div class="row" style="justify-content:space-between"><span>Book calls on my calendar</span><span class="tog on"></span></div>
+      <div class="row" style="justify-content:space-between"><span>Reply in my tone</span><span class="tog on"></span></div></div>
+  </div></div>
+
+  <div class="L" id="T2"><div class="title" data-t="Answer on every channel"></div></div>
+
+  <!-- F: channels -->
+  <div class="L" id="F"><div id="Fc" class="cen" style="width:700px;margin-left:-350px;margin-top:-250px">
+    <div class="card" style="padding:28px 30px"><div style="font:600 24px Inter;letter-spacing:-.01em">Where Buddy works</div><div class="sm" style="margin-top:4px">One Eigi, every place your customers reach you</div>
+      <div style="margin-top:16px" id="chans"></div></div>
+  </div></div>
+
+  <div class="L" id="T3"><div class="title" data-t="Customers get answers in minutes"></div></div>
+
+  <!-- H: builder and phone -->
+  <div class="L" id="H"><div id="Hc" class="cen" style="width:1240px;margin-left:-620px;margin-top:-400px">
+    <div class="card" style="display:grid;grid-template-columns:1fr 470px;height:800px">
+      <div style="padding:28px 32px;border-right:1px solid var(--line)">
+        <div style="display:flex;align-items:center;gap:12px"><b style="font:600 20px Inter">Agent builder</b><span style="margin-left:auto;display:flex;align-items:center;gap:8px" class="sm" id="liveTxt"><i id="liveDot" style="width:9px;height:9px;border-radius:50%;background:#bbb;display:inline-block"></i><span>Not live</span></span><span class="btn" id="goLive" style="height:42px;font-size:15px;padding:0 18px">Go live</span></div>
+        <div class="lab" style="margin-top:30px">What customers see</div><div class="field" style="display:flex;gap:10px;align-items:center"><b style="width:28px;height:28px;border-radius:8px;background:var(--acc);color:#fff;display:grid;place-items:center">e</b>Buddy for Eigi Studio</div>
+        <div class="lab" style="margin-top:22px">How Buddy behaves</div><div class="field" style="font-size:16px;line-height:1.55">Reply warmly and briefly. Offer two intro call times from my calendar. Never promise pricing without my approval.</div>
+        <div class="lab" style="margin-top:22px">What Buddy knows</div><div class="field" style="font-size:16px;line-height:1.55">First Eigi live in a week. A Sherpa tunes it every Thursday. Intro calls Tuesday to Thursday.</div>
+        <div class="sm" style="margin-top:16px">Connected: Slack, Discord, WhatsApp, Calls</div>
+      </div>
+      <div style="display:grid;place-items:center;background:#fafafa"><div class="ph" id="phone"><div class="s">
+        <div class="hd"><i>B</i><div><b>Eigi Studio</b><small>Buddy, usually replies in minutes</small></div></div>
+        <div class="ch"><div class="bub me" id="m1">Hi! Can we get a call this week about setting up an Eigi?</div><div class="typing" id="ty"><i></i><i></i><i></i></div>
+          <div class="bub" id="m2">Of course. Your first Eigi can be live in a week. Which works for a 20 minute intro call?<div class="slots"><span>Wed 11:00</span><span id="slot">Thu 4:00</span></div></div>
+          <div class="bub" id="m3">Booked for Thursday at 4:00. A calendar invite is on its way.</div></div>
+        <div class="in">Message</div></div></div></div>
+    </div>
+  </div></div>
+
+  <div class="L" id="T4"><div class="title" data-t="See everything it handled"></div></div>
+
+  <!-- J: stats -->
+  <div class="L" id="J"><div id="Jc" class="cen" style="width:1240px;margin-left:-620px;margin-top:-330px">
+    <div class="card" style="width:820px;display:grid;grid-template-columns:repeat(3,1fr);padding:22px 0">
+      <div style="padding:0 30px"><div class="sm">Conversations</div><div style="font:500 44px Inter;letter-spacing:-.02em;font-variant-numeric:tabular-nums" class="num" data-to="1284">0</div></div>
+      <div style="padding:0 30px;border-left:1px solid var(--line)"><div class="sm">Answered without you</div><div style="font:500 44px Inter;letter-spacing:-.02em;font-variant-numeric:tabular-nums"><span class="num" data-to="91">0</span>%</div></div>
+      <div style="padding:0 30px;border-left:1px solid var(--line)"><div class="sm">Hours saved</div><div style="font:500 44px Inter;letter-spacing:-.02em;font-variant-numeric:tabular-nums"><span class="num" data-to="41">0</span> h</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:600px 1fr;gap:24px;margin-top:24px">
+      <div class="card" style="padding:28px 30px"><div style="font:600 22px Inter">Where customers reached you</div><div class="sm">Last 30 days</div>
+        <div style="display:flex;align-items:center;gap:30px;margin-top:18px"><svg viewBox="0 0 120 120" width="200" height="200" id="donut"><circle cx="60" cy="60" r="44" fill="none" stroke="#eee" stroke-width="22"/></svg>
+          <div style="flex:1" id="leg"></div></div></div>
+      <div class="card" style="padding:28px 30px"><div style="font:600 22px Inter">Edit what Buddy knows</div><div class="sm" style="margin-bottom:14px">Changes go live right away</div><div class="field" style="min-height:170px;font-size:16px;line-height:1.55" id="kb">First Eigi live in a week. A Sherpa tunes it every Thursday. Intro calls Tuesday to Thursday.</div>
+        <div style="display:flex;gap:10px;margin-top:16px;justify-content:flex-end"><span class="btn" style="height:44px;font-size:15px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)">Discard</span><span class="btn" id="save" style="height:44px;font-size:15px">Save</span></div></div>
+    </div>
+  </div></div>
+
+  <!-- K: end -->
+  <div class="L" id="K"><div id="Kc" class="L" style="opacity:1"><div id="tiles2"></div><div class="title" id="tK" data-t="Put an Eigi to work"></div><div class="title" id="tK2" style="top:60%;font:500 28px Inter;color:#6b6b6b;letter-spacing:-.01em"></div>
+    <div class="cen chk" id="kChk" style="width:120px;height:120px;margin:-250px 0 0 -60px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M6 12.5l4 4L18 8"/></svg></div>
+    <div class="title" id="logo"><img src="a/logo.png" alt="eigi.ai" style="height:118px;display:inline-block"></div></div></div>
+
+  <svg class="cursor" id="cur" viewBox="0 0 24 24"><path d="M4 2.5l15.5 8.6-6.7 1.7-3.2 6.7z" fill="#1f8a57" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+  <div class="ripple" id="rip"></div>
+  <div class="iris" id="irG"></div>
+</div></div>
+<audio id="au" src="a/eigi-launch.mp3" preload="auto"></audio><button class="big" id="big" aria-label="Play with sound"><span>&#9654;&nbsp; Play with sound</span></button>
+<div class="bar"><button id="pp" aria-label="Pause">&#10074;&#10074;</button><div class="scrub" id="scrub"><i id="prog"></i></div><span class="tc" id="tc">0:00</span></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+var LOGOS = {"slack": "<svg fill=\"currentColor\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z\"/></svg>", "discord": "<svg fill=\"currentColor\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z\"/></svg>", "whatsapp": "<svg fill=\"currentColor\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z\"/></svg>", "gmail": "<svg fill=\"currentColor\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z\"/></svg>", "hubspot": "<svg fill=\"currentColor\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z\"/></svg>", "notion": "<svg fill=\"currentColor\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z\"/></svg>", "telegram": "<svg fill=\"currentColor\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z\"/></svg>"};
+var CH = "all";
+Promise.all([document.fonts.ready].concat([].slice.call(document.images).map(function (im) { return im.decode ? im.decode().catch(function () {}) : 0; }))).then(function () {
+  var G = gsap, $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
+  var stage = $('#stage'), frame = $('#frame'), K = 1;
+  if (/render/.test(location.hash)) document.documentElement.classList.add('render');
+  function fit() { K = Math.min(frame.clientWidth / 1920, frame.clientHeight / 1080); G.set(stage, { scale: K, x: (frame.clientWidth - 1920 * K) / 2, y: (frame.clientHeight - 1080 * K) / 2 }); }
+  fit(); addEventListener('resize', fit);
+  var BRAND = { slack: '#4a154b', discord: '#5865f2', whatsapp: '#25d366', gmail: '#ea4335', hubspot: '#ff7a59', notion: '#111111', telegram: '#229ed9', stripe: '#635bff', googleworkspace: '#1a73e8', instagram: '#e1306c' };
+  var PHONE = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>';
+  function icon(k) { return k === 'phone' ? PHONE : LOGOS[k]; }
+  // floating tiles
+  function tiles(host, list) { host.innerHTML = list.map(function (t, i) { return '<div class="tile" data-i="' + i + '" style="left:' + t[1] + 'px;top:' + t[2] + 'px;background:' + (t[0] === 'phone' ? '#111' : BRAND[t[0]]) + ';transform:rotate(' + t[3] + 'deg) scale(' + (t[4] || 1) + ')">' + icon(t[0]) + '</div>'; }).join(''); return [].slice.call(host.children); }
+  var T1 = tiles($('#tiles'), [['slack', 230, 120, -12], ['discord', 1560, 150, 10], ['whatsapp', 140, 700, 8, .9], ['phone', 1640, 690, -9], ['gmail', 520, 860, 6, .7], ['hubspot', 1300, 880, -6, .75], ['notion', 1250, 60, 5, .6], ['telegram', 560, 90, -4, .6]]);
+  var T2 = tiles($('#tiles2'), [['slack', 360, 220, -10, .8], ['discord', 1440, 230, 9, .8], ['whatsapp', 300, 700, 7, .8], ['phone', 1500, 680, -8, .8]]);
+  // reel
+  var BIZ = [['Riverside Dental', '#2f86e6'], ['Northwind Supply', '#e8663f'], ['Bright Bay Fitness', '#d4a017'], ['Acme Billing', '#7b5ea7'], ['Eigi Studio', '#1f8a57']];
+  $('#reel').innerHTML = BIZ.map(function (b) { return '<li style="color:' + b[1] + '"><i style="background:' + b[1] + '">' + b[0][0] + '</i>' + b[0] + '</li>'; }).join('');
+  // channels
+  var CHS = [['slack', 'Slack', '#support and DMs'], ['discord', 'Discord', 'Community server'], ['whatsapp', 'WhatsApp', '+1 (415) 555 0147'], ['phone', 'Calls', 'Answers your business line']];
+  $('#chans').innerHTML = CHS.map(function (c, i) { return '<div class="row" style="border-top:1px solid var(--line);padding:18px 0" data-c="' + c[0] + '"><span style="width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:#fff;background:' + (c[0] === 'phone' ? '#111' : BRAND[c[0]]) + '">' + icon(c[0]).replace('<svg', '<svg style="width:24px;height:24px"') + '</span><div style="flex:1"><div style="font-weight:600">' + c[1] + '</div><div class="sm st">' + c[2] + '</div></div><span class="tog" id="tg' + i + '"></span></div>'; }).join('');
+  // donut
+  var SEG = [['WhatsApp', 42, '#25d366'], ['Slack', 26, '#4a154b'], ['Calls', 19, '#111'], ['Discord', 13, '#5865f2']], C = 2 * Math.PI * 44, acc = 0;
+  $('#donut').innerHTML += SEG.map(function (s) { var d = s[1] / 100 * C, h = '<circle class="seg" cx="60" cy="60" r="44" fill="none" stroke="' + s[2] + '" stroke-width="22" stroke-dasharray="' + d + ' ' + (C - d) + '" stroke-dashoffset="' + (-acc) + '" transform="rotate(-90 60 60)"/>'; acc += d; return h; }).join('');
+  $('#leg').innerHTML = SEG.map(function (s, i) { return '<div class="row" id="lg' + i + '" style="justify-content:space-between;padding:11px 12px;border-radius:10px;font-size:17px"><span style="display:flex;align-items:center;gap:10px"><i style="width:12px;height:12px;border-radius:3px;background:' + s[2] + '"></i>' + s[0] + '</span><b>' + s[1] + '%</b></div>'; }).join('');
+
+  // helpers
+  function words(el, text) { el.innerHTML = text.split(' ').map(function (w) { return '<span class="w">' + w + ' </span>'; }).join(''); return el.querySelectorAll('.w'); }
+  function reveal(tl, el, text, at, hold) {
+    el.innerHTML = '<span class="ty"></span><i class="caret"></i>'; var tx = el.firstChild, o = { n: 0 }, d = text.length * .045;
+    tl.set(el, { autoAlpha: 1, scale: 1 }, at - .01);
+    tl.to(o, { n: text.length, duration: d, ease: 'none', onUpdate: function () { tx.textContent = text.slice(0, Math.round(o.n)); } }, at);
+    tl.fromTo(el, { scale: 1 }, { scale: 1.07, duration: (hold || 2) + .3, ease: 'sine.inOut', immediateRender: false }, at);
+    if (hold) tl.to(el, { autoAlpha: 0, scale: 1.12, duration: .4, ease: 'power2.in' }, at + hold);
+    return at + d; }
+  function revealCam(tl, el, text, at, hold) {
+    var S = 1.8, FX = 1010, N = text.length, sp = .036;
+    el.classList.add('cam');
+    el.innerHTML = '<span class="ln">' + text.split('').map(function (c) { return '<span class="ch">' + c + '</span>'; }).join('') + '<i class="caret"></i></span>';
+    var ch = [].slice.call(el.querySelectorAll('.ch')), car = el.querySelector('.caret');
+    var L = ch.map(function (c) { return pos(c, 0, .5).x; }), R = ch.map(function (c) { return pos(c, 1, .5).x; }), OR = ch.map(function (c) { return c.offsetLeft + c.offsetWidth; });
+    var ws = [], k = -1; for (var i = 0; i < N; i++) { if (text[i] !== ' ' && (i === 0 || text[i - 1] === ' ')) { ws.push({ a: i, b: i }); k++; } if (k >= 0) ws[k].b = i; }
+    var wc = ws.map(function (w) { return (L[w.a] + R[w.b]) / 2; }), wi = []; ws.forEach(function (w, j) { for (var i = w.a; i <= (j + 1 < ws.length ? ws[j + 1].a - 1 : N - 1); i++) wi[i] = j; });
+    function ease(f) { return f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2; }
+    function focus(n) { var i = Math.min(N - 1, Math.max(0, Math.floor(n))), j = wi[i] || 0, w = ws[j], f = Math.min(1, Math.max(0, (n - w.a) / (w.b - w.a + 1))), p = j ? wc[j - 1] : L[0]; return p + (wc[j] - p) * ease(f); }
+    function cam(n) { G.set(el, { transformOrigin: '0 0', scale: S, x: FX - focus(n) * S, y: 540 - 540 * S }); }
+    var o = { n: 0 }, d = N * sp;
+    tl.set(el, { autoAlpha: 1 }, at - .02); tl.call(function () { cam(0); }, null, at - .02);
+    tl.to(o, { n: N, duration: d, ease: 'none', onUpdate: function () { var n = o.n; for (var i = 0; i < N; i++) { var op = Math.max(0, Math.min(1, (n - i) * 1.4)); ch[i].style.opacity = op; ch[i].style.transform = 'translateY(' + ((1 - op) * .14).toFixed(3) + 'em)'; } var c = Math.floor(n); car.style.left = (c > 0 ? OR[c - 1] + 4 : 0) + 'px'; cam(n); } }, at);
+    var e = at + d;
+    tl.fromTo(el, { scale: S, x: FX - wc[wc.length - 1] * S, y: 540 - 540 * S }, { scale: 1, x: 0, y: 0, duration: .62, ease: 'power3.inOut', immediateRender: false }, e);
+    tl.to(el, { scale: 1.035, x: 960 * -.035, y: 540 * -.035, duration: Math.max(.3, hold - d - .62), ease: 'sine.out' }, e + .62);
+    if (hold) tl.to(el, { autoAlpha: 0, scale: 1.1, x: 960 * -.1, y: 540 * -.1, duration: .4, ease: 'power2.in' }, at + hold);
+    return e; }
+  function revealWords(tl, el, text, at, hold) { var w = words(el, text); tl.fromTo(w, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: .7, ease: 'power3.out', stagger: .08 }, at); if (hold) tl.to(w, { autoAlpha: 0, y: -14, duration: .45, ease: 'power2.in', stagger: .03 }, at + hold); return at + .7 + w.length * .08; }
+  function type(tl, el, text, at, cps) { var o = { n: 0 }; tl.to(o, { n: text.length, duration: text.length / (cps || 34), ease: 'none', onUpdate: function () { el.textContent = text.slice(0, Math.round(o.n)); } }, at); }
+  function pos(el, fx, fy) { if (typeof el === "string") el = $(el); var r = el.getBoundingClientRect(), s = stage.getBoundingClientRect(); return { x: (r.left - s.left) / K + r.width / K * (fx == null ? .5 : fx), y: (r.top - s.top) / K + r.height / K * (fy == null ? .5 : fy) }; }
+  var MOVES = [];
+  function move(tl, el, at, d, fx, fy) { MOVES.push([el, at, d || 1, fx, fy]); }
+  function move0(tl, el, at, d, fx, fy) { tl.to('#cur', { x: function () { return pos(el, fx, fy).x - 6; }, duration: d || 1, ease: 'power2.inOut' }, at); tl.to('#cur', { y: function () { return pos(el, fx, fy).y - 4; }, duration: d || 1, ease: 'power3.inOut' }, at); }
+  function click(tl, at) { tl.set('#rip', { x: function () { return G.getProperty('#cur', 'x') + 6; }, y: function () { return G.getProperty('#cur', 'y') + 4; }, scale: .3, autoAlpha: 1 }, at); tl.to('#rip', { scale: 1.4, autoAlpha: 0, duration: .5, ease: 'power2.out' }, at); tl.to('#cur', { scale: .84, duration: .09, yoyo: true, repeat: 1 }, at); }
+  function show(tl, id, at) { tl.set(id, { opacity: 1 }, at); } function hide(tl, id, at) { tl.set(id, { opacity: 0 }, at); }
+
+  var VO = [{"text": "You started a business.", "words": [["You", 0.094, 0.059], ["started", 0.165, 0.248], ["a", 0.425, 0.035], ["business", 0.472, 0.507]]}, {"text": "Not a call center.", "words": [["Not", 0.094, 0.106], ["a", 0.212, 0.035], ["call", 0.259, 0.212], ["center", 0.483, 0.342]]}, {"text": "Meet Eigi.", "words": [["Meet", 0.094, 0.2], ["Eigi", 0.377, 0.342]]}, {"text": "AI teammates that answer on Slack, Discord, WhatsApp, and your phone line.", "words": [["AI", 0.094, 0.271], ["teammates", 0.377, 0.448], ["that", 0.837, 0.141], ["answer", 0.991, 0.307], ["on", 1.309, 0.106], ["Slack", 1.427, 0.46], ["Discord", 2.134, 0.483], ["WhatsApp", 2.913, 0.472], ["and", 3.608, 0.059], ["your", 3.679, 0.094], ["phone", 3.785, 0.236], ["line", 4.033, 0.271]]}, {"text": "Teach it how you work, once.", "words": [["Teach", 0.094, 0.165], ["it", 0.271, 0.059], ["how", 0.342, 0.118], ["you", 0.472, 0.13], ["work", 0.613, 0.271], ["once", 1.215, 0.425]]}, {"text": "It replies in minutes, in your tone, and books the call.", "words": [["It", 0.094, 0.094], ["replies", 0.2, 0.472], ["in", 0.684, 0.094], ["minutes", 0.79, 0.472], ["in", 1.439, 0.106], ["your", 1.557, 0.141], ["tone", 1.71, 0.425], ["and", 2.417, 0.094], ["books", 2.524, 0.236], ["the", 2.771, 0.083], ["call", 2.866, 0.307]]}, {"text": "A real engineer sets it up. Your first Eigi goes live in a week.", "words": [["A", 0.094, 0.059], ["real", 0.165, 0.224], ["engineer", 0.401, 0.389], ["sets", 0.802, 0.236], ["it", 1.05, 0.071], ["up", 1.132, 0.212], ["Your", 1.734, 0.106], ["first", 1.851, 0.354], ["Eigi", 2.335, 0.236], ["goes", 2.583, 0.236], ["live", 2.83, 0.283], ["in", 3.125, 0.059], ["a", 3.196, 0.059], ["week", 3.267, 0.366]]}, {"text": "Run a bigger business than your headcount.", "words": [["Run", 0.094, 0.141], ["a", 0.248, 0.071], ["bigger", 0.33, 0.307], ["business", 0.649, 0.366], ["than", 1.026, 0.106], ["your", 1.144, 0.094], ["headcount", 1.25, 0.507]]}, {"text": "Put an Eigi to work.", "words": [["Put", 0.106, 0.094], ["an", 0.212, 0.106], ["Eigi", 0.33, 0.212], ["to", 0.554, 0.083], ["work", 0.649, 0.366]]}], V = [0.5, 2.0, 3.9, 5.8, 10.8, 14.2, 18.0, 23.5, 26.1], SFX = [];
+  function W(i, j) { return V[i] + VO[i].words[j][1]; }
+  function fx(type, t, v, d) { SFX.push([type, +t.toFixed(3), v == null ? 1 : v, d || 0]); }
+  var click0 = click; click = function (tl, at) { click0(tl, at); fx('click', at, 1); };
+  var type0 = type; type = function (tl, el, text, at, cps) { type0(tl, el, text, at, cps); for (var i = 0; i < text.length; i += 2) if (text[i] !== ' ') fx('key', at + i / (cps || 34), .45); };
+  function aim(sel, box, sc, sx, sy) { var prev = { scale: G.getProperty(box, 'scale'), x: G.getProperty(box, 'x'), y: G.getProperty(box, 'y') }; G.set(box, { scale: sc, x: 0, y: 0 }); var p = pos(sel); G.set(box, prev); return { scale: sc, x: sx - p.x, y: sy - p.y }; }
+  // typing that follows the voice: each word types as it is spoken, the camera glides word to word, then pulls back
+  function revealVO(tl, el, li, o) {
+    var S = o.S || 1.8, FX = 1010, text = VO[li].text, N = text.length, wd = VO[li].words;
+    el.classList.add('cam');
+    el.innerHTML = '<span class="ln">' + text.split('').map(function (c) { return '<span class="ch">' + c + '</span>'; }).join('') + '<i class="caret"></i></span>';
+    var ch = [].slice.call(el.querySelectorAll('.ch')), car = el.querySelector('.caret');
+    var L = ch.map(function (c) { return pos(c, 0, .5).x; }), R = ch.map(function (c) { return pos(c, 1, .5).x; }), OR = ch.map(function (c) { return c.offsetLeft + c.offsetWidth; });
+    var ws = [], a = 0; text.split(' ').forEach(function (w, j) { ws.push({ a: a, b: a + w.length - 1, t: V[li] + (wd[j] ? wd[j][1] : wd[wd.length - 1][1] + .2) }); a += w.length + 1; });
+    ws.forEach(function (w, j) { var nx = j + 1 < ws.length ? ws[j + 1].t : w.t + .5; w.d = Math.max(.08, Math.min(.26, (nx - w.t) * .85)); });
+    if (o.accent != null) { var aw = ws[o.accent]; for (var i = aw.a; i <= aw.b; i++) ch[i].style.color = 'var(--acc2)'; }
+    var wc = ws.map(function (w) { return (L[w.a] + R[w.b]) / 2; });
+    function ease(f) { return f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2; }
+    function state(t) { var j = 0; while (j + 1 < ws.length && t >= ws[j + 1].t) j++; var w = ws[j]; if (t < ws[0].t) return { n: 0, f: L[0] }; var n = t < w.t + w.d ? w.a + (w.b - w.a + 1) * (t - w.t) / w.d : (j + 1 < ws.length ? ws[j + 1].a : N); var nx = j + 1 < ws.length ? ws[j + 1].t : w.t + w.d + .2, f = Math.min(1, (t - w.t) / Math.max(.2, nx - w.t)), p = j ? wc[j - 1] : L[0]; return { n: n, f: p + (wc[j] - p) * ease(f) }; }
+    function draw(t) { var s = state(t), n = s.n; for (var i = 0; i < N; i++) { var op = Math.max(0, Math.min(1, (n - i) * 1.5)); ch[i].style.opacity = op; ch[i].style.transform = 'translateY(' + ((1 - op) * .16).toFixed(3) + 'em)'; } var c = Math.floor(n); car.style.left = (c > 0 ? OR[Math.min(N, c) - 1] + 4 : 0) + 'px'; G.set(el, { transformOrigin: '0 0', scale: S, x: FX - s.f * S, y: 540 - 540 * S }); }
+    var T0 = ws[0].t - .25, lw = ws[ws.length - 1], T1 = lw.t + lw.d + .05, k = { t: T0 };
+    tl.set(el, { autoAlpha: 1 }, T0 - .02); tl.call(function () { draw(T0); }, null, T0 - .02);
+    tl.to(k, { t: T1, duration: T1 - T0, ease: 'none', onUpdate: function () { draw(k.t); } }, T0);
+    ws.forEach(function (w) { for (var i = w.a; i <= w.b; i++) fx('key', w.t + w.d * (i - w.a) / (w.b - w.a + 1), .55); });
+    var e = T1 + .05, fs = state(T1).f;
+    tl.fromTo(el, { scale: S, x: FX - fs * S, y: 540 - 540 * S }, { scale: 1, x: 0, y: 0, duration: .55, ease: 'power3.inOut', immediateRender: false }, e); fx('swish', e, .5);
+    tl.to(el, { scale: 1.04, x: 960 * -.04, y: 540 * -.04, duration: Math.max(.3, o.out - e - .55), ease: 'sine.out' }, e + .55);
+    tl.to(el, { autoAlpha: 0, scale: 1.12, x: 960 * -.12, y: 540 * -.12, duration: .3, ease: 'power2.in' }, o.out);
+    return e; }
+  function at(sel, box, st) { var prev = { scale: G.getProperty(box, 'scale'), x: G.getProperty(box, 'x'), y: G.getProperty(box, 'y') }; G.set(box, st); var p = pos(sel); G.set(box, prev); return p; }
+  function pop(tl, t, at, v) { tl.fromTo(t, { scale: 0, autoAlpha: 0 }, { scale: G.getProperty(t, 'scale') || 1, autoAlpha: 1, duration: .5, ease: 'back.out(2)' }, at); fx('pop', at, v || .7); }
+
+  var tl = G.timeline({ paused: true, defaults: { ease: 'power3.inOut' } });
+  tl.set('.L', { opacity: 0 }, 0).set(['#Mc', '#Kc'], { opacity: 1 }, 0).set(['#M', '#X7', '#K'], { zIndex: 0 }, 0).set('#irG', { autoAlpha: 0 }, 0).set(['#cur', '#rip'], { autoAlpha: 0 }, 0).set(['#m1', '#m2', '#m3', '#ty'], { autoAlpha: 0 }, 0);
+  tl.call(function () { $('#about').textContent = ''; $$('#chans .tog').forEach(function (t) { t.classList.remove('on'); }); $$('#chans .st').forEach(function (s, i) { s.textContent = CHS[i][2]; s.style.color = ''; }); $('#slot').classList.remove('pick'); $('#liveDot').style.background = '#bbb'; $('#liveTxt span').textContent = 'Not live'; $('#goLive').textContent = 'Go live'; $$('.num').forEach(function (n) { n.textContent = '0'; }); $('#ty').style.display = 'flex'; }, null, 0);
+
+  // 1. Dark open: the founder's problem
+  show(tl, '#X0', 0); fx('riser', .2, .8, 3.8);
+  revealVO(tl, $('#x0a'), 0, { S: 1.9, out: 1.9 });
+  revealVO(tl, $('#x0b'), 1, { S: 1.9, out: 3.72 });
+  var X0 = tiles($('#tiles0'), [['whatsapp', 210, 150, -10, .9], ['phone', 1580, 170, 9], ['slack', 330, 760, 7, .85], ['discord', 1500, 760, -8, .9], ['gmail', 820, 110, 4, .7], ['phone', 980, 840, -5, .75], ['whatsapp', 1240, 90, 8, .6], ['slack', 600, 880, -6, .6], ['hubspot', 90, 470, 5, .6], ['telegram', 1760, 470, -5, .6]]);
+  X0.forEach(function (t, i) { pop(tl, t, 2.15 + i * .12, .55); tl.to(t, { rotation: '+=' + (i % 2 ? 9 : -9), y: '+=' + (i % 2 ? -14 : 14), duration: .14, yoyo: true, repeat: 5, ease: 'sine.inOut' }, 2.7 + i * .05); });
+  X0.forEach(function (t, i) { tl.to(t, { x: 960 - t.offsetLeft - 66, y: 540 - t.offsetTop - 66, scale: 0, autoAlpha: 0, duration: .38, ease: 'power3.in' }, 3.58 + (i % 3) * .03); });
+  // transition: everything gets sucked into the centre and opens as a white iris into the logo
+  tl.fromTo('#ir0', { x: 960, y: 540, scale: 0 }, { scale: 24, duration: .34, ease: 'power3.in' }, 3.68);
+  fx('whoosh', 3.55, .9); hide(tl, '#X0', 4.03);
+
+  // 2. Meet Eigi: logo slam
+  show(tl, '#M', 4.0); fx('impact', W(2, 1) - .02, 1);
+  tl.fromTo('#mMeet', { autoAlpha: 0, scale: .9 }, { autoAlpha: 1, scale: 1, duration: .25, ease: 'power3.out' }, 3.98);
+  tl.to('#mMeet', { autoAlpha: 0, scale: 1.25, duration: .18, ease: 'power2.in' }, W(2, 1) - .1);
+  tl.fromTo('#mLogo', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 1, scale: 1, duration: .5, ease: 'expo.out' }, W(2, 1) - .04);
+  var XM = tiles($('#tilesM'), [['slack', 300, 220, -12, .85], ['discord', 1500, 230, 10, .85], ['whatsapp', 260, 690, 8, .85], ['phone', 1530, 680, -9, .85]]);
+  XM.forEach(function (t, i) { tl.fromTo(t, { x: 960 - t.offsetLeft - 66, y: 540 - t.offsetTop - 66, scale: 0, autoAlpha: 0 }, { x: 0, y: 0, scale: .85, autoAlpha: 1, duration: .8, ease: 'expo.out' }, W(2, 1) + .05 + i * .04); tl.to(t, { y: (i % 2 ? '-=' : '+=') + 18, duration: 1.2, ease: 'sine.inOut' }, 5.0); });
+  tl.fromTo('#Mc', { scale: 1 }, { scale: 1.07, duration: 1.2, ease: 'sine.inOut' }, 4.2);
+  // transition: the four app tiles fly into the channel card and become its icons
+  tl.set('#M', { zIndex: 3 }, 5.2);
+  tl.to('#Mc', { scale: .86, autoAlpha: 0, duration: .32, ease: 'power2.in' }, 5.28);
+  var FI = CHS.map(function (c) { return at('[data-c="' + c[0] + '"] > span', '#Fc', { scale: 1.12, x: 0, y: 0 }); });
+  XM.forEach(function (t, i) { tl.to(t, { x: FI[i].x - t.offsetLeft - 66, y: FI[i].y - t.offsetTop - 66, scale: 46 * 1.12 / 132, rotation: 0, duration: .6, ease: 'power3.inOut' }, 5.22 + i * .04); tl.to(t, { autoAlpha: 0, duration: .08 }, 5.92); });
+  fx('swish', 5.22, .9); fx('pop', 5.84, .5); hide(tl, '#M', 6.02);
+
+  // 3. Channels: each toggle clicks on the spoken word
+  show(tl, '#F', 5.5);
+  tl.fromTo('#Fc', { y: 0, x: 0, scale: 1.12, autoAlpha: 0 }, { autoAlpha: 1, duration: .32, ease: 'power2.out' }, 5.55);
+  tl.set('#cur', { x: 1500, y: 1000, autoAlpha: 1 }, 6.3);
+  [W(3, 5), W(3, 6), W(3, 7), W(3, 10)].forEach(function (wt, i) {
+    var c = CHS[i], cam = { scale: 1.45, x: -170, y: 150 - 135 * i };
+    tl.to('#Fc', { scale: cam.scale, x: cam.x, y: cam.y, duration: i ? .42 : .7, ease: 'power2.inOut' }, wt - (i ? .6 : .95)); fx('swish', wt - (i ? .6 : .95), .3);
+    move(tl, '#tg' + i, wt - (i ? .48 : .7), i ? .42 : .6); click(tl, wt + .02);
+    tl.call(function () { $('#tg' + i).classList.add('on'); var st = document.querySelector('[data-c="' + c[0] + '"] .st'); st.textContent = 'Connected'; st.style.color = '#1f8a57'; }, null, wt + .06); fx('toggle', wt + .06, .8);
+  });
+  tl.to('#cur', { autoAlpha: 0, duration: .25 }, 10.0);
+  tl.to('#Fc', { scale: 1.12, x: 0, y: 0, duration: .45 }, 9.95);
+  // transition: whip pan left into the next line
+  tl.to('#Fc', { x: -1700, duration: .3, ease: 'power3.in' }, 10.42); fx('whoosh', 10.36, .9); hide(tl, '#F', 10.74);
+
+  // 4. Teach it
+  revealVO(tl, $('#T1 .title'), 4, { S: 1.85, out: 12.9, accent: 5 });
+  show(tl, '#T1', 10.7); tl.fromTo('#T1', { x: 1700, y: 0 }, { x: 0, duration: .42, ease: 'power3.out' }, 10.7);
+  // transition: whip pan down, the form rises in
+  tl.to('#T1', { y: -1150, duration: .3, ease: 'power3.in' }, 12.36); fx('whoosh', 12.3, .8); hide(tl, '#T1', 12.68);
+  show(tl, '#D', 12.62);
+  tl.fromTo('#Dc', { scale: 1.55, y: 1350, autoAlpha: 1 }, { y: 250, duration: .45, ease: 'power3.out' }, 12.64);
+  type(tl, $('#about'), 'Eigi gives lean founders AI teammates and a real engineer who sets them up.', 12.8, 80);
+  tl.to('#Dc', { y: -330, duration: .45, ease: 'power3.inOut' }, 13.3); fx('swish', 13.3, .45);
+  tl.to('#Dc', { y: -1750, duration: .3, ease: 'power3.in' }, 13.78); fx('whoosh', 13.72, .8); hide(tl, '#D', 14.1);
+
+  // 5. It replies: phone, typed bubbles, booking on "books the call"
+  show(tl, '#H', 14.06); tl.set('#ty', { display: 'flex' }, 14.06);
+  tl.fromTo('#Hc', { scale: 1.45, x: -560, y: 1150, autoAlpha: 1 }, { y: -10, duration: .45, ease: 'power3.out' }, 14.06);
+  tl.fromTo('#m1', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: .35, ease: 'back.out(1.6)' }, 14.25); fx('msgout', 14.25, .7);
+  tl.fromTo('#ty', { autoAlpha: 0 }, { autoAlpha: 1, duration: .15 }, 14.6); tl.set('#ty', { display: 'none' }, W(5, 3) - .05);
+  tl.fromTo('#m2', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: .35, ease: 'back.out(1.6)' }, W(5, 3) - .05); fx('msgin', W(5, 3) - .05, .8);
+  (function () { var el = $('#m2'), node = el.firstChild, full = node.textContent, o = { n: 0 }; tl.to(o, { n: full.length, duration: .8, ease: 'none', onUpdate: function () { node.textContent = full.slice(0, Math.round(o.n)); } }, W(5, 3)); for (var i = 0; i < full.length; i += 3) fx('key', W(5, 3) + .8 * i / full.length, .3); })();
+  tl.to('#Hc', { scale: 1.62, x: -560, y: -90, duration: .9, ease: 'power2.inOut' }, 15.75); fx('swish', 15.75, .4);
+  tl.set('#cur', { x: 1350, y: 1010, autoAlpha: 1 }, 15.9); move(tl, '#slot', 16.05, .6); click(tl, W(5, 8) + .02);
+  tl.call(function () { $('#slot').classList.add('pick'); }, null, W(5, 8) + .06); fx('toggle', W(5, 8) + .06, .6);
+  tl.to('#cur', { autoAlpha: 0, duration: .2 }, 17.0);
+  tl.fromTo('#m3', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: .35, ease: 'back.out(1.6)' }, 17.0); fx('msgin', 17.0, .8);
+  (function () { var el = $('#m3'), full = el.textContent, o = { n: 0 }; tl.to(o, { n: full.length, duration: .55, ease: 'none', onUpdate: function () { el.textContent = full.slice(0, Math.round(o.n)); } }, 17.05); })();
+  // transition: a green circle opens from the booked slot and closes into the hired check
+  var SP = at('#slot', '#Hc', { scale: 1.62, x: -560, y: -90 }), BP = at('#bChk', '#B2', { scale: 1.2, x: 0, y: -90 });
+  tl.set('#irG', { x: SP.x, y: SP.y, scale: 0, autoAlpha: 1 }, 17.46);
+  tl.to('#irG', { scale: 48, duration: .44, ease: 'power3.in' }, 17.46); fx('whoosh', 17.4, .9); hide(tl, '#H', 17.92);
+  show(tl, '#B', 17.9); tl.set('#B1', { autoAlpha: 0 }, 17.9); tl.set('#B2', { scale: 1.2, x: 0, y: -90, autoAlpha: 1 }, 17.9); tl.set('#bChk', { scale: 1, rotation: 0 }, 17.9); tl.set('#bChk svg', { scale: 0, transformOrigin: '50% 50%' }, 17.9);
+  tl.set('#irG', { x: BP.x, y: BP.y }, 17.91);
+  tl.to('#irG', { scale: 84 * 1.2 / 100, duration: .5, ease: 'power3.out' }, 17.92); fx('swish', 17.92, .7);
+  tl.set('#irG', { autoAlpha: 0 }, 18.42);
+  tl.to('#bChk svg', { scale: 1, duration: .45, ease: 'back.out(3)' }, 18.42); fx('pop', 18.42, .8);
+
+  // 6. A real engineer sets it up, goes live
+  tl.set('#cur', { x: 1300, y: 1000, autoAlpha: 1 }, 18.25); move(tl, '#setupBtn', 18.3, .5, .6, .5); click(tl, W(6, 3) + .02);
+  tl.to('#setupBtn', { scale: .96, duration: .09, yoyo: true, repeat: 1 }, W(6, 3) + .02);
+  tl.to('#cur', { autoAlpha: 0, duration: .2 }, 19.2);
+  // transition: dive into the Set up Buddy button, come out of the Go live button in the same spot
+  var SB = aim('#setupBtn', '#B2', 2.6, 1180, 560), GL = aim('#goLive', '#Hc', 1.7, 1180, 560), GL2 = aim('#goLive', '#Hc', 1.7 * 2.4, 1180, 560);
+  tl.to('#B2', { scale: SB.scale, x: SB.x, y: SB.y, duration: .4, ease: 'power3.in' }, 19.28); fx('whoosh', 19.22, .9); hide(tl, '#B', 19.68);
+  show(tl, '#H', 19.68);
+  tl.call(function () { $('#liveDot').style.background = '#bbb'; $('#liveTxt span').textContent = 'Not live'; $('#goLive').textContent = 'Go live'; }, null, 19.6);
+  tl.fromTo('#Hc', { scale: GL2.scale, x: GL2.x, y: GL2.y, autoAlpha: 1 }, { scale: GL.scale, x: GL.x, y: GL.y, duration: .55, ease: 'power3.out', immediateRender: false }, 19.68);
+  tl.set('#cur', { x: 1500, y: 950, autoAlpha: 1 }, 19.9); move(tl, '#goLive', 20.1, .62); click(tl, W(6, 10) + .02);
+  tl.call(function () { $('#liveDot').style.background = '#2fa36f'; $('#liveTxt span').textContent = 'Live'; $('#goLive').textContent = 'Live'; }, null, W(6, 10) + .06); fx('chime', W(6, 10) + .08, .8);
+  tl.to('#cur', { autoAlpha: 0, duration: .2 }, 21.1);
+  tl.to('#Hc', { scale: GL.scale * .8, x: GL.x * .8, y: GL.y * .8, duration: .3 }, 20.98);
+  // transition: whip pan left into the numbers
+  tl.to('#Hc', { x: '-=1800', duration: .3, ease: 'power3.in' }, 21.28); fx('whoosh', 21.22, .9); hide(tl, '#H', 21.6);
+
+  // 7. Numbers
+  show(tl, '#J', 21.58);
+  tl.fromTo('#Jc', { scale: 1.45, x: 330 + 1800, y: 400, autoAlpha: 1 }, { x: 330, duration: .45, ease: 'power3.out' }, 21.58);
+  $$('.num').forEach(function (n) { var o = { v: 0 }; tl.to(o, { v: +n.dataset.to, duration: 1.0, ease: 'power3.out', onUpdate: function () { n.textContent = Math.round(o.v).toLocaleString('en-US'); } }, 21.7); });
+  for (var q = 0; q < 12; q++) fx('tick', 21.7 + Math.pow(q / 12, 1.8) * 1.0, .5);
+  tl.fromTo('.seg', { strokeDasharray: function () { return '0 ' + C; } }, { strokeDasharray: function (i) { var d = SEG[i][1] / 100 * C; return d + ' ' + (C - d); }, duration: .9, ease: 'power3.out', stagger: .08 }, 22.3);
+  tl.to('#Jc', { scale: 1.2, x: 320, y: 60, duration: .55, ease: 'power2.inOut' }, 22.4); fx('swish', 22.4, .4);
+  // transition: the dark scene wipes up over the numbers as they keep rising
+  tl.to('#Jc', { y: '-=260', duration: .44, ease: 'power3.in' }, 22.98);
+  show(tl, '#X7', 22.98); tl.set('#X7', { zIndex: 6 }, 22.98);
+  tl.fromTo('#X7', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: .44, ease: 'power3.inOut' }, 22.98); fx('whoosh', 22.92, .8); hide(tl, '#J', 23.44);
+
+  // 8. Dark: the promise
+  fx('riser', 23.6, .9, 2.4);
+  revealVO(tl, $('#x7a'), 7, { S: 1.75, out: 26.3, accent: 2 });
+
+  // 9. End: a white iris opens on the drop
+  show(tl, '#K', 25.7); tl.set('#K', { zIndex: 7, backgroundColor: '#fff' }, 25.7); tl.set(['#logo', '#kChk'], { autoAlpha: 0 }, 25.7);
+  tl.fromTo('#K', { clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(75% at 50% 50%)', duration: .34, ease: 'power3.in' }, 25.7); fx('impact', 26.04, .8); hide(tl, '#X7', 26.08);
+  T2.forEach(function (t, i) { tl.fromTo(t, { y: '+=120', autoAlpha: 0, scale: .5 }, { y: '-=120', autoAlpha: 1, scale: .8, duration: .8, ease: 'back.out(1.6)' }, 26.15 + i * .07); fx('pop', 26.15 + i * .07, .5); });
+  revealVO(tl, $('#tK'), 8, { S: 1.7, out: 27.6, accent: 2 });
+  T2.forEach(function (t) { tl.to(t, { x: 960 - t.offsetLeft - 66, y: 540 - t.offsetTop - 66, scale: 0, autoAlpha: 0, duration: .5, ease: 'power3.in' }, 27.45); }); fx('whoosh', 27.4, .9);
+  tl.fromTo('#logo', { autoAlpha: 0, scale: 1.5 }, { autoAlpha: 1, scale: 1, duration: .6, ease: 'expo.out' }, 27.92); fx('impact', 27.94, 1);
+  (function () { var el = $('#tK2'), full = 'AI teammates for lean founders.  eigi.ai', o = { n: 0 }; tl.set(el, { autoAlpha: 1, top: '62%' }, 28.6); tl.to(o, { n: full.length, duration: 1.1, ease: 'none', onUpdate: function () { el.textContent = full.slice(0, Math.round(o.n)); } }, 28.6); for (var i = 0; i < full.length; i += 2) fx('key', 28.6 + 1.1 * i / full.length, .4); tl.call(function () { el.textContent = ''; }, null, 0); })();
+  tl.fromTo('#Kc', { scale: 1 }, { scale: 1.05, duration: 3.2, ease: 'sine.out' }, 27.9);
+  tl.to({}, { duration: .1 }, 31.0);
+  MOVES.forEach(function (m) { tl.time(m[1] + m[2], true); var p = pos(m[0], m[3], m[4]); tl.to('#cur', { x: p.x - 6, duration: m[2], ease: 'power2.inOut' }, m[1]); tl.to('#cur', { y: p.y - 4, duration: m[2], ease: 'power3.inOut' }, m[1]); fx('hover', m[1] + m[2] - .06, .6); var el = typeof m[0] === 'string' ? $(m[0]) : m[0]; tl.to(el, { scale: 1.07, duration: .16, ease: 'power2.out' }, m[1] + m[2] - .12); tl.to(el, { scale: 1, duration: .22, ease: 'power2.out' }, m[1] + m[2] + .3); });
+  tl.time(0, true);
+  // player: the soundtrack is the clock
+  var D = tl.duration(), pp = $('#pp'), prog = $('#prog'), tc = $('#tc'), sc = $('#scrub'), au = $('#au'), big = $('#big');
+  function mm(x) { x = Math.max(0, Math.round(x)); return Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0'); }
+  function paint() { prog.style.width = (tl.time() / D * 100) + '%'; tc.textContent = mm(tl.time()) + ' / ' + mm(D); }
+  tl.eventCallback('onUpdate', paint);
+  var playing = false;
+  function loop() { if (!playing) return; var now = performance.now(); if (!loop.s) { loop.s = now; loop.b = tl.time(); } var t = loop.b + (now - loop.s) / 1000; if (t >= D - .02) { t = 0; loop.s = now; loop.b = 0; try { au.currentTime = 0; } catch (e) {} } if (au.paused && au.readyState >= 2 && (loop.k = (loop.k || 0) + 1) % 20 === 0) au.play().catch(function () { au.muted = true; au.play().catch(function () {}); }); if (!au.paused && au.readyState >= 3 && Math.abs(au.currentTime - t) > .3) { if (au.currentTime > .05 && au.currentTime < D - .3) { loop.s = now; loop.b = au.currentTime; t = au.currentTime; } else { try { au.currentTime = t; } catch (e) {} } } tl.time(Math.max(.001, Math.min(D, t))); requestAnimationFrame(loop); }
+  function setPlay(on) { playing = on; loop.s = 0; if (on) { big.hidden = true; au.play().catch(function () { playing = false; big.hidden = false; }); requestAnimationFrame(loop); } else au.pause(); pp.innerHTML = on ? '&#10074;&#10074;' : '&#9654;'; pp.setAttribute('aria-label', on ? 'Pause' : 'Play'); }
+  pp.onclick = function () { setPlay(!playing); };
+  big.onclick = function () { au.currentTime = 0; setPlay(true); };
+  sc.addEventListener('pointerdown', function (e) { var r = sc.getBoundingClientRect(), t = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * D; au.currentTime = t; tl.time(t); loop.s = 0; });
+  window.__film = tl; window.__sfx = SFX; window.__V = V;
+  if (/inline/.test(location.hash)) {
+    document.documentElement.classList.add('inline'); big.hidden = true; fit(); tl.time(.001); paint();
+    setPlay = function (on) { playing = on; loop.s = 0; if (on) { au.play().catch(function () { au.muted = true; au.play().catch(function () {}); }); requestAnimationFrame(loop); } else au.pause(); };
+    addEventListener('message', function (e) { var d = e.data;
+      if (d === 'eigi-play') { if (!playing) { au.muted = !!window.__userMuted; playing = true; loop.s = 0; au.play().then(function () { parent.postMessage('eigi-film-sound:' + (au.muted ? 'off' : 'on'), '*'); }, function () { au.muted = true; au.play().catch(function () {}); parent.postMessage('eigi-film-sound:off', '*'); }); requestAnimationFrame(loop); } }
+      else if (d === 'eigi-pause') setPlay(false);
+      else if (d === 'eigi-sound') { window.__userMuted = false; au.muted = false; au.currentTime = 0; tl.time(.001); loop.s = 0; setPlay(true); }
+      else if (d === 'eigi-sound-keep') { window.__userMuted = false; au.muted = false; if (!playing) setPlay(true); else if (au.paused) au.play().catch(function () {}); parent.postMessage('eigi-film-sound:on', '*'); }
+      else if (d === 'eigi-poster') { if (!playing) tl.time(4.9); }
+      else if (d === 'eigi-resume') { au.muted = !!window.__userMuted; if (!playing) setPlay(true); }
+      else if (d === 'eigi-unmute') { window.__userMuted = false; au.muted = false; }
+      else if (d === 'eigi-mute') { window.__userMuted = true; au.muted = true; parent.postMessage('eigi-film-sound:off', '*'); }
+      else if (d === 'eigi-restart') { au.currentTime = 0; tl.time(.001); loop.s = 0; if (!playing) setPlay(true); } });
+    parent.postMessage('eigi-film-ready', '*');
+  } else if (/autoplay/.test(location.hash)) { tl.time(.001); paint(); setPlay(true); } else { tl.time(/render/.test(location.hash) ? 0 : 28.7); paint(); pp.innerHTML = '&#9654;'; }
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && parent !== window) parent.postMessage('eigi-film-close', '*'); if (e.key === ' ' && e.target === document.body) { e.preventDefault(); setPlay(!playing); } });
+});
+</script>
+</body>
+</html>

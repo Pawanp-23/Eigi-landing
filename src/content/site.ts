@@ -2,6 +2,7 @@
  * Site-wide facts: the Eigi roles and their colours, outside links, and the WhatsApp link to Buddy.
  * All copy comes from Rashmin's Eigi landing (rashcasm/Eigi-landing). No em dashes, by house rule.
  */
+import { COMPANY } from './company.ts'
 
 export type Role = 'ops' | 'support' | 'sales' | 'finance'
 
@@ -23,22 +24,23 @@ export const LINKS = {
 }
 
 /** The pages a link can mark as current. */
-export type Page = 'home' | 'stories' | 'humans' | 'singularity-club' | 'careers' | 'not-found'
+export type Page = 'home' | 'stories' | 'humans' | 'singularity-club' | 'careers' | 'cookbook' | 'not-found'
 
 /** The site's map, shared by the menu and the footer so the two never drift apart. */
 export const SITE_NAV = {
   /** the home page's chapters, in the order you scroll through them */
   explore: [
-    { href: '#why', label: 'Why Eigi' },
-    { href: '#trap', label: 'The trap', wide: true },
-    { href: '#computer', label: 'The Eigi computer', wide: true },
-    { href: '#plate', label: 'Your plate', wide: true },
-    { href: '#gateway', label: 'What Eigi is' },
-    { href: '#climb', label: 'Your sherpas' },
-    { href: '#faq', label: 'Questions' },
+    { href: '#about', label: 'About Eigi' },
+    { href: '#layers', label: 'How it is built' },
+    { href: '#system', label: 'How it fits together' },
+    { href: '#slack', label: 'See it work' },
+    { href: '#office', label: 'The office', wide: true },
+    { href: '#build', label: 'Build with Eigi' },
+    { href: '#security', label: 'Security and control' },
   ] as { href: string; label: string; wide?: boolean }[],
   company: [
     { href: '/stories/', label: 'Success stories', page: 'stories' },
+    { href: '/cookbook/', label: 'Founder cookbook', page: 'cookbook' },
     { href: '/humans/', label: 'Humans at Eigi', page: 'humans' },
     { href: '/careers/', label: 'We are hiring', page: 'careers' },
     { href: '/singularity-club/', label: 'Singularity Club', page: 'singularity-club' },
@@ -51,7 +53,7 @@ export const SITE_NAV = {
   ],
 }
 
-const BUDDY_NUMBER = '918956086025'   // +91 89560 86025
+const BUDDY_NUMBER = COMPANY.whatsapp
 /** A wa.me link that opens a chat with Buddy, first message already typed. */
 export const buddy = (text: string, ref = 'play') =>
   `https://wa.me/${BUDDY_NUMBER}?text=${encodeURIComponent(`Hi Buddy, ${text}\n\nref: ${ref}`)}`

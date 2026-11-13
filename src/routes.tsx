@@ -1,15 +1,19 @@
 import type { ReactNode } from 'react'
 import type { PageMeta } from './lib/usePageMeta.ts'
-import { CareersPage, HomePage, HumansPage, SingularityClubPage, StoriesPage } from './pages/index.ts'
+import { RECIPES } from './content/cookbook.ts'
+import { INDEX_DESCRIPTION, INDEX_TITLE, metaDescription, recipePath, recipeTitle } from './lib/cookbook.ts'
+import { CookbookPage } from './pages/Cookbook/CookbookPage.tsx'
+import { RecipePage } from './pages/Cookbook/RecipePage.tsx'
+import { CareersPage, HumansPage, LandingPage, SingularityClubPage, StoriesPage } from './pages/index.ts'
 
 /** Every route on the site, with the title and description the browser tab and crawlers see. */
 export const ROUTES: (PageMeta & { path: string; element: ReactNode })[] = [
   {
-    path: '/', element: <HomePage />,
+    path: '/', element: <LandingPage />,
     title: 'Eigi · AI teammates and the engineers who make them stick',
-    description: 'Everyone sold you AI. Nobody showed you how. Eigi gives your business AI teammates that do real work, and a real engineer who sets them up and stays. Built for teams under ten.',
-    ogTitle: 'Everyone sold you AI. Nobody showed you how.',
-    ogDescription: 'AI teammates that do the real work, and a real engineer who sets them up and stays. Built for teams under ten.',
+    description: 'Eigi gives founders and small teams AI teammates that do real work in the tools they already use, and a real engineer who sets them up and stays. Built for teams under ten.',
+    ogTitle: 'Run a bigger business than your headcount.',
+    ogDescription: 'AI teammates that answer your leads, chase your invoices and keep your CRM current, in the tools you already use. You approve what goes out.',
   },
   {
     path: '/stories/', element: <StoriesPage />,
@@ -31,6 +35,9 @@ export const ROUTES: (PageMeta & { path: string; element: ReactNode })[] = [
     title: 'Eigi · Eigi Singularity Club',
     description: 'Unlock the abundance mindset. Join the Eigi Singularity Club launch on 19 October 2026 at IIM Nagpur.',
   },
+  // The AI-Native Founder Cookbook: the index and a page per recipe.
+  { path: '/cookbook/', element: <CookbookPage />, title: INDEX_TITLE, description: INDEX_DESCRIPTION },
+  ...RECIPES.map(r => ({ path: recipePath(r), element: <RecipePage recipe={r} />, title: recipeTitle(r), description: metaDescription(r.shortAnswer) })),
 ]
 
 /** Shown for any path not listed above. No path: it gets no canonical URL and is marked noindex. */
