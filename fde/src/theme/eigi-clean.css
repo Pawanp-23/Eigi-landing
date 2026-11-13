@@ -2,30 +2,30 @@
    Warm paper, ink outlines, offset "pop" shadows, mono eyebrows, serif accents. */
 
 :root {
-  --e-snow: #f7f6f2;
+  /* The eigi.ai warm-paper palette (landing.css's --paper/--ink family), not a lookalike. */
+  --e-snow: #fbf7f0;
   --e-paper: #ffffff;
-  --e-ink: #141414;
-  --e-ink-2: #555555;
-  --e-ink-3: #6b6b6b;
-  --e-line: #e3e2dc;
-  --e-line-2: #cbcbc3;
-  --e-edge: #141414;
-  --e-pop-c: #141414;
-  --e-band: #141414;
-  --e-band-ink: #f7f6f2;
-  --e-red: #d45b42;
+  --e-ink: #1f1813;
+  --e-ink-2: #3a2e26;
+  --e-ink-3: #6f655c;
+  --e-line: #e7ddd0;
+  --e-line-2: #d8c4ad;
+  --e-edge: #1f1813;
+  --e-pop-c: #1f1813;
+  --e-band: #1f1813;
+  --e-band-ink: #f4ede2;
+  --e-red: #d2593a;
   /* Accent "green" retired: status and success cues use the eigi ink. */
   --e-green: var(--e-ink);
-  --e-green-t: #e9e8e4;
-  --e-yellow-t: #fbf0d6;
+  --e-green-t: #f1e2cf;
+  --e-yellow-t: #f7cfb1;
 
-  --e-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque',
-    'Avenir Next', 'Segoe UI', system-ui, sans-serif;
-  --e-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-  --e-body: 'Geist Variable', 'Geist', 'Segoe UI', system-ui, -apple-system,
+  --e-display: 'Wix Madefor Display', 'Helvetica Neue', Helvetica, Arial,
     sans-serif;
-  --e-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'Cascadia Mono',
-    Consolas, monospace;
+  --e-serif: 'Wix Madefor Display', 'Helvetica Neue', Helvetica, Arial,
+    sans-serif;
+  --e-body: 'Wix Madefor Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --e-mono: 'DM Mono', ui-monospace, Menlo, Consolas, monospace;
 
   --e-wrap: 1200px;
   --e-gutter: clamp(16px, 4vw, 40px);
@@ -41,6 +41,8 @@
   --popover: var(--e-paper);
   --border: var(--e-line);
   --ring: var(--e-ink);
+  --primary: var(--e-ink);
+  --accent: var(--e-green-t);
   --muted-foreground: var(--e-ink-3);
   --blue: var(--e-ink);
 }
@@ -49,20 +51,20 @@
    step lighter, and the snow/paper of the light theme become the text. */
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --e-snow: #141414;
-  --e-paper: #1c1c1c;
-  --e-ink: #f7f6f2;
-  --e-ink-2: #c8c8c8;
-  --e-ink-3: #9a9a9a;
-  --e-line: #2a2a2a;
-  --e-line-2: #3a3a3a;
-  --e-edge: #f7f6f2;
+  --e-snow: #000000;
+  --e-paper: #0c0c0c;
+  --e-ink: #f3f0ea;
+  --e-ink-2: #c8c3ba;
+  --e-ink-3: #8d8880;
+  --e-line: #262626;
+  --e-line-2: #363636;
+  --e-edge: #f3f0ea;
   --e-pop-c: #000000;
-  --e-band: #0a0a0a;
-  --e-band-ink: #f7f6f2;
+  --e-band: #000000;
+  --e-band-ink: #f3f0ea;
   --e-green: var(--e-ink);
-  --e-green-t: #2a2a2a;
-  --e-yellow-t: #3a3220;
+  --e-green-t: rgba(255, 255, 255, 0.05);
+  --e-yellow-t: #161616;
 }
 
 html {
