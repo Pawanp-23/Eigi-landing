@@ -19,7 +19,7 @@ it('introduces the mission and the leadership and FDE members of one tribe', () 
 it('has an accessible headline and working page and home navigation', () => {
   expect(html.match(/<h1\b/g)).toHaveLength(1)
   expect(html).toContain('href="/humans/" aria-current="page"')
-  expect(html).toContain('href="/#why"')
+  expect(html).toContain('href="/#about"')
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1])
   expect(new Set(ids).size).toBe(ids.length)
   for (const [, anchor] of html.matchAll(/href="#([^"]+)"/g)) expect(ids).toContain(anchor)

@@ -16,7 +16,7 @@ it('shows the real stories, and only those', () => {
 it('has one headline, marks itself in the menu, and links home sections back to the landing page', () => {
   expect(html.match(/<h1\b/g)).toHaveLength(1)
   expect(html).toMatch(/href="\/stories\/" aria-current="page"/)
-  expect(html).toContain('href="/#why"')
+  expect(html).toContain('href="/#about"')
   for (const [tag] of html.matchAll(/<a [^>]*target="_blank"[^>]*>/g)) expect(tag).toContain('noopener')
 })
 

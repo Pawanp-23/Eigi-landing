@@ -36,6 +36,7 @@ jobs:
           VITE_APP_BASE_URL: ${{ secrets.VITE_APP_BASE_URL }}
           VITE_APP_STUDIO_BASE_URL: ${{ secrets.VITE_APP_STUDIO_BASE_URL }}
           VITE_GA_ID: ${{ secrets.VITE_GA_ID }}
+          VITE_POSTHOG_KEY: ${{ secrets.VITE_POSTHOG_KEY }}
         run: docker compose -f "$COMPOSE_FILE" build
 
       - name: Push to Docker Hub
