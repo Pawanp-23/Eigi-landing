@@ -212,7 +212,7 @@ export default function office() {
     chair(-9.2, 5.95, Math.PI);
     var sign = screenTex(512, 128);
     var signM = new T.Mesh(new T.PlaneGeometry(1.6, 0.4), new T.MeshBasicMaterial({ map: sign.t, toneMapped: false })); signM.position.set(-9.2, 0.6, 7.46); scene.add(signM);
-    function drawSign() { sign.x.fillStyle = '#1f1813'; sign.x.fillRect(0, 0, 512, 128); sign.x.fillStyle = '#f4ede2'; sign.x.font = '500 54px "Wix Madefor Display", Arial'; sign.x.fillText('eigi', 34, 82); sign.x.font = '400 26px "DM Mono", monospace'; sign.x.fillStyle = '#b2a89d'; sign.x.fillText('front desk', 170, 80); sign.t.needsUpdate = true; }
+    function drawSign() { sign.x.fillStyle = '#1f1813'; sign.x.fillRect(0, 0, 512, 128); sign.x.fillStyle = '#f4ede2'; sign.x.font = '500 54px "Inter", Arial'; sign.x.fillText('eigi', 34, 82); sign.x.font = '400 26px "DM Mono", monospace'; sign.x.fillStyle = '#b2a89d'; sign.x.fillText('front desk', 170, 80); sign.t.needsUpdate = true; }
     drawSign();
 
     var MR = { x0: 5.2, x1: 12.9, z0: -9, z1: -2.8 }, gH = 2.75;
@@ -230,11 +230,11 @@ export default function office() {
     var guest = person(0x6aad86, {}); guest.g.position.set(9.0, 0, -6.95); guest.ring.visible = guest.glow.visible = false;
     function drawWB(t) {
       var x = wb.x; x.fillStyle = '#fbfaf7'; x.fillRect(0, 0, 640, 360);
-      x.fillStyle = '#1f1813'; x.font = '500 30px "Wix Madefor Display", Arial'; x.fillText('Thursday tune-up', 28, 52);
+      x.fillStyle = '#1f1813'; x.font = '500 30px "Inter", Arial'; x.fillText('Thursday tune-up', 28, 52);
       x.fillStyle = '#6b625a'; x.font = '400 18px "DM Mono", monospace'; x.fillText('front desk v14 → v15', 28, 84);
       var k = Math.floor(t / 3) % 4;
-      ['Map', 'Build', 'Test', 'Stay'].forEach(function (n, i) { x.fillStyle = i < k ? '#1f1813' : i === k ? '#d2593a' : '#ddd5ca'; x.fillRect(28 + i * 148, 120, 136, 6); x.fillStyle = i === k ? '#d2593a' : '#1f1813'; x.font = '400 22px "Wix Madefor Text", Arial'; x.fillText(n, 28 + i * 148, 158); });
-      x.fillStyle = '#1f1813'; x.font = '400 20px "Wix Madefor Text", Arial';
+      ['Map', 'Build', 'Test', 'Stay'].forEach(function (n, i) { x.fillStyle = i < k ? '#1f1813' : i === k ? '#d2593a' : '#ddd5ca'; x.fillRect(28 + i * 148, 120, 136, 6); x.fillStyle = i === k ? '#d2593a' : '#1f1813'; x.font = '400 22px "Inter", Arial'; x.fillText(n, 28 + i * 148, 158); });
+      x.fillStyle = '#1f1813'; x.font = '400 20px "Inter", Arial';
       ['Callers who say “resched” go to rebooking', 'Ask the caller’s name before any transfer', 'Next job: support inbox'].forEach(function (l, i) { x.fillText('· ' + l, 28, 214 + i * 38); });
       wb.t.needsUpdate = true;
     }
@@ -248,13 +248,13 @@ export default function office() {
     var TINT = {}; AG.forEach(function (a) { TINT[a.id] = '#' + ('000000' + a.tint.toString(16)).slice(-6); });
     function drawBoard() {
       var x = bd.x; x.fillStyle = '#fbfaf7'; x.fillRect(0, 0, 1024, 560);
-      x.fillStyle = '#1f1813'; x.font = '500 34px "Wix Madefor Display", Arial'; x.fillText('This week', 30, 56);
+      x.fillStyle = '#1f1813'; x.font = '500 34px "Inter", Arial'; x.fillText('This week', 30, 56);
       ['To do', 'Doing', 'Waits for you', 'Done'].forEach(function (n, ci) {
-        var cx = 30 + ci * 248; x.fillStyle = ci === 2 ? '#d2593a' : '#6b625a'; x.font = '500 20px "Wix Madefor Text", Arial'; x.fillText(n, cx, 104);
+        var cx = 30 + ci * 248; x.fillStyle = ci === 2 ? '#d2593a' : '#6b625a'; x.font = '500 20px "Inter", Arial'; x.fillText(n, cx, 104);
         x.fillStyle = '#e7e0d6'; x.fillRect(cx, 116, 232, 2);
         CARDS.filter(function (k) { return k.c === ci; }).slice(0, 5).forEach(function (k, ri) {
           var y = 132 + ri * 80; x.fillStyle = '#ffffff'; x.fillRect(cx, y, 232, 68); x.fillStyle = TINT[k.who] || '#999'; x.fillRect(cx, y, 6, 68);
-          x.fillStyle = '#1f1813'; x.font = '400 17px "Wix Madefor Text", Arial';
+          x.fillStyle = '#1f1813'; x.font = '400 17px "Inter", Arial';
           var line = '', ly = y + 28; k.t.split(' ').forEach(function (wd) { if (x.measureText(line + wd).width > 200) { x.fillText(line, cx + 16, ly); line = ''; ly += 22; } line += wd + ' '; }); x.fillText(line, cx + 16, ly);
         });
       });
@@ -291,9 +291,9 @@ export default function office() {
       x.fillStyle = '#16130f'; x.fillRect(0, 0, W, H2);
       x.fillStyle = '#2a2420'; x.fillRect(0, 0, W, 26);
       x.fillStyle = TINT[a.id]; x.beginPath(); x.arc(14, 13, 5, 0, 7); x.fill();
-      x.fillStyle = '#f4ede2'; x.font = '500 13px "Wix Madefor Text", Arial'; x.fillText(a.name, 26, 18);
+      x.fillStyle = '#f4ede2'; x.font = '500 13px "Inter", Arial'; x.fillText(a.name, 26, 18);
       x.fillStyle = '#9a928a'; x.font = '400 11px "DM Mono", monospace'; x.fillText(a.tools.join(' · '), 150, 18);
-      if (a.state === 'need') { x.fillStyle = '#d2593a'; x.fillRect(12, 40, W - 24, 46); x.fillStyle = '#fff'; x.font = '500 14px "Wix Madefor Text", Arial'; x.fillText('Waiting for your approval', 22, 60); x.font = '400 12px "Wix Madefor Text", Arial'; x.fillText(a.steps[a.step].replace('Waiting for your tap: ', ''), 22, 78); }
+      if (a.state === 'need') { x.fillStyle = '#d2593a'; x.fillRect(12, 40, W - 24, 46); x.fillStyle = '#fff'; x.font = '500 14px "Inter", Arial'; x.fillText('Waiting for your approval', 22, 60); x.font = '400 12px "Inter", Arial'; x.fillText(a.steps[a.step].replace('Waiting for your tap: ', ''), 22, 78); }
       var y0 = a.state === 'need' ? 104 : 46;
       a.lines = a.lines.slice(-6);
       a.lines.forEach(function (l, i) { x.fillStyle = i === a.lines.length - 1 ? '#f4ede2' : '#8c837a'; x.font = '400 12px "DM Mono", monospace'; x.fillText(l.slice(0, 40), 14, y0 + i * 17); });

@@ -11,3 +11,11 @@
 
 @keyframes page-out { to { translate: 0 -8vh; scale: 0.98; opacity: 0; } }
 @keyframes page-in { from { translate: 0 14vh; opacity: 0; } }
+
+/* Light and dark (src/lib/theme.ts): the new theme fades in over the old one as one picture, so gradients,
+   images and text change together. Scoped to .thm-vt so page-to-page transitions keep their own motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html.thm-vt::view-transition-old(root) { animation: none; }
+  html.thm-vt::view-transition-new(root) { animation: thm-in 0.5s cubic-bezier(.4, 0, .2, 1) both; }
+}
+@keyframes thm-in { from { opacity: 0; } }
