@@ -1895,3 +1895,22 @@ html[data-theme="dark"] .of-vw button[aria-pressed="true"] { background: #f3f0ea
   .hv-r p { margin-bottom: 26px; }
   #about.pad { padding-top: 0 !important; }
 }
+
+/* v32b: phones and tablets line up on one left edge. The nav's buttons sit at the right edge once its links
+   are hidden, the film lines up with the text column, the hero starts just under the bar, and its three
+   buttons make a tidy grid instead of three ragged widths. */
+@media (max-width: 1000px) {
+  .nav .bar .logo { margin-right: auto !important; }
+}
+@media (max-width: 899px) {
+  .nav .bar, .nav.mini .bar { padding: 0 max(32px, env(safe-area-inset-left, 0px)) !important; }
+  .hero .w.hv { padding-top: 136px !important; }
+  #about .lf-pin { width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; }
+}
+@media (max-width: 760px) {
+  .nav .bar, .nav.mini .bar { padding: 0 max(20px, env(safe-area-inset-left, 0px)) !important; }
+  .hero .w.hv { padding-top: 124px !important; }
+  .hv-r .acts { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .hv-r .acts .sq { justify-content: center; }
+  .hv-r .acts .sq.pri { grid-column: 1 / -1; }
+}
