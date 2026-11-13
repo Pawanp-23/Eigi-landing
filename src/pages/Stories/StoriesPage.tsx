@@ -24,6 +24,19 @@ export function StoriesPage() {
         { value: '<20%', what: 'of US businesses with four or fewer people use AI', source: <a href="https://www.census.gov/library/stories/2026/05/ai-use-businesses.html" target="_blank" rel="noopener noreferrer">US Census Bureau, 2026 ↗</a> },
       ]} />
 
+      <section className="bg4" aria-labelledby="built-title">
+        <div className="bh"><div className="hair" /><span className="lab">What we have built so far</span><h2 className="big" id="built-title">Real work, with real Eigis.</h2></div>
+        <div className="g2">
+          {STORIES.map((s, i) => (
+            <a key={s.title} className="gc" href={`#story-${i + 1}`}>
+              <h3>{s.label}</h3>
+              <ul>{(s.tags ?? [s.agent]).slice(0, 3).map(t => <li key={t}>{t}</li>)}</ul>
+              <p>{s.status}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+
       <div className="w" id="real-stories">
         {STORIES.map((s, i) => (
           <article key={s.title} className="role sto" data-kind="story" aria-labelledby={`story-${i + 1}`}>

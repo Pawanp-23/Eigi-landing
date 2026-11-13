@@ -34,6 +34,19 @@ export function CareersPage() {
         </nav>
       </div>
 
+      <section className="bg4" aria-labelledby="roles-glance-title">
+        <div className="bh"><div className="hair" /><span className="lab">At a glance</span><h2 className="big" id="roles-glance-title">Three roles, one mission.</h2></div>
+        <div className="g2">
+          {OPEN_ROLES.map(role => (
+            <a key={role.id} className="gc" href={`#${role.id}`}>
+              <h3>{role.title}</h3>
+              <ul>{role.work.slice(0, 3).map(item => <li key={item}>{item}</li>)}</ul>
+              <p>{role.promise}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+
       <div className="w">
         {OPEN_ROLES.map(role => (
           <article key={role.id} id={role.id} className="role" aria-labelledby={`${role.id}-title`}>
