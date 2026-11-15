@@ -20,7 +20,7 @@ export const OPEN_ROLES = [
     proof: 'Send work you’re proud of: a video, a creator collaboration, or a growth experiment. Add one short idea for introducing an Eigi to the world.',
   },
   {
-    id: 'sherpa-fde', title: 'Sherpa', track: 'AI Forward Deployed Engineer', experience: '0–1 years of experience',
+    id: 'sherpa-fde', title: 'AI Forward Deployed Engineer', track: 'Sherpa', experience: '0–1 years of experience',
     promise: 'Build AI around how a business really works.',
     summary: 'Become an AI transformation partner. Work with clients to understand their business, then use the Eigi stack to build a solution that fits their entire workflow.',
     mission: 'You’re an AI-native builder with product taste and engineering curiosity. You can move between a conversation about the business and the code that makes the solution real, with a Sensei to learn from.',
@@ -39,7 +39,7 @@ export const OPEN_ROLES = [
     proof: 'Share a working project, demo, or repository. Tell us the problem, who it helps, how you built it, and one trade-off you made.',
   },
   {
-    id: 'sensei-fde', title: 'Sensei', track: 'FDE Engineering Lead', experience: '3–4 years of experience',
+    id: 'sensei-fde', title: 'FDE Engineering Lead', track: 'Sensei', experience: '3–4 years of experience',
     promise: 'Lead the delivery. Grow the builders.',
     summary: 'Lead client transformations while staying hands-on. Bring production engineering judgment and help a team of Sherpas deliver an AI-native experience that works in the real world.',
     mission: 'You’ve worked on production systems and understand how enterprise software fits together. You can turn an ambiguous business need into a clear delivery plan, coach younger engineers, and own the quality of the result.',
