@@ -7,7 +7,7 @@ import { OPEN_ROLES, applicationLink } from '../../content/careers.ts'
 const html = renderToStaticMarkup(<CareersPage />)
 
 it('publishes all three roles with distinct experience bands and application requests', () => {
-  expect(OPEN_ROLES.map(role => role.title)).toEqual(['GTM Intern', 'Sherpa', 'Sensei'])
+  expect(OPEN_ROLES.map(role => role.title)).toEqual(['GTM Intern', 'AI Forward Deployed Engineer', 'FDE Engineering Lead'])
   expect(html).toContain('0–1 years of experience')
   expect(html).toContain('3–4 years of experience')
   for (const role of OPEN_ROLES) {

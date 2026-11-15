@@ -64,6 +64,8 @@
 
 ### Changed
 
+- The hiring page now leads with the job name: AI Forward Deployed Engineer (Sherpa) and FDE Engineering Lead (Sensei). The cards, role headings, Apply buttons and the application form's role list all follow. (branch `fix/careers-role-titles`)
+
 - Matched the FDE page's top bar to eigi.ai's, and fixed the rope climber losing its seat after pause and play.
 
 - Simplified the deploy step: one short SSH script per workflow, with a health check and `docker image prune -af`. (PR [#9](https://github.com/eigi-ai/eigi-lp/pull/9))
