@@ -28,6 +28,8 @@ export type EventName =
   | 'film_play' | 'studio_tour' | 'theme_toggle' | 'job_card_open' | 'approve_draft'
   // the funnel on every page: which home page sections are seen, and which call to action is clicked where
   | 'section_view' | 'cta_click'
+  // the desktop app's download page: which build was taken
+  | 'download_click'
   // the cookbook
   | 'recipe_filter' | 'prompt_copy' | 'step_tick' | 'recipe_complete'
   // conversions besides Talk to Buddy (no personal details, only what was submitted for)

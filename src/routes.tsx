@@ -5,7 +5,7 @@ import { INDEX_DESCRIPTION, INDEX_TITLE, metaDescription, recipePath, recipeTitl
 import { CookbookPage } from './pages/Cookbook/CookbookPage.tsx'
 import { RecipePage } from './pages/Cookbook/RecipePage.tsx'
 import { DATA_DELETION, PRIVACY_POLICY, TERMS_OF_SERVICE } from './content/legal/index.ts'
-import { CareersPage, FdePage, HumansPage, LandingPage, LegalPage, StoriesPage } from './pages/index.ts'
+import { CareersPage, DownloadPage, FdePage, HumansPage, LandingPage, LegalPage, StoriesPage } from './pages/index.ts'
 
 /** Every route on the site, with the title and description the browser tab and crawlers see. */
 export const ROUTES: (PageMeta & { path: string; element: ReactNode })[] = [
@@ -15,6 +15,12 @@ export const ROUTES: (PageMeta & { path: string; element: ReactNode })[] = [
     description: 'Eigi gives founders and small teams AI teammates that do real work in the tools they already use, and a real engineer who sets them up and stays. Built for teams under ten.',
     ogTitle: 'Run a bigger business than your headcount.',
     ogDescription: 'AI teammates that answer your leads, chase your invoices and keep your CRM current, in the tools you already use. You approve what goes out.',
+  },
+  {
+    path: '/download/', element: <DownloadPage />,
+    title: 'Eigi · Download the desktop app',
+    description: 'Eigi for macOS, Windows and Ubuntu: the whole of Eigi in one app on your own machine, with your files, your terminal and the apps you already use.',
+    ogTitle: 'Eigi, on your own machine.',
   },
   {
     path: '/stories/', element: <StoriesPage />,

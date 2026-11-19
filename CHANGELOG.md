@@ -4,6 +4,15 @@
 
 ### Added
 
+- Added Download (`/download/`), where a person gets the Eigi desktop app, in the home page's design.
+  - The visitor's own machine leads: one button with the version, the size and what the build needs beside it. All three machines stay on the page, because people download for a machine they are not sitting at.
+  - Nothing about a release is written into the site. The version, the link, the size and the checksum are read in the browser from the publishing job's own feed (`stable/latest.json`), so the page is right the moment a release goes out.
+  - It tells the truth in every state the feed can be in: nothing published yet, one platform published weeks before another, a feed it cannot reach, and a phone. None of them leaves a dead button.
+  - Only Apple Silicon is built, so the requirement is written beside the Mac button every time, and a Mac whose browser says it is Intel is offered Studio instead of a file it cannot open.
+  - Ubuntu gets the two lines that install the package and register Eigi's signed repository, so `apt upgrade` keeps it current, with the plain `.deb` as the lesser route.
+  - A download link is used only when it sits on the feed's own origin, so a feed that had been tampered with could not point a download button elsewhere.
+  - Reached from the nav, the menu, the footer and the "Go deeper" cards, listed in `sitemap.xml` and `llms.txt`, and pre-rendered like every other page. New PostHog event: `download_click`. (branch `feat/download-page`)
+
 - Added the Eigi handbook to the repo: `AGENTS.md` (with `CLAUDE.md`), `docs/handbook/` (context, workflow, culture, brand, AEO), a decision log in `docs/ADR.md` and a pull request template. Every change now follows one workflow: issue, branch from `development`, PR, review, changelog, merge commit. (PR [#19](https://github.com/eigi-ai/eigi-lp/pull/19))
 
 - Rebuilt Our engineers (`/fde/`) as one of the site's own pages, in the home page's design. It was a separate app with its own look (dot grid, offset shadows, a mascot).
