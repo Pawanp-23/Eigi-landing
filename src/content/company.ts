@@ -30,6 +30,7 @@ export const PAGES = [
   { path: '/humans/', title: 'Humans at Eigi', about: 'The founders and the team of forward-deployed engineers (sherpas) behind Eigi.' },
   { path: '/fde/', title: 'Forward-deployed engineers', about: 'Eigi’s forward-deployed engineers, who turn complex workflows into AI systems that work in the real world.' },
   { path: '/careers/', title: 'Careers', about: 'Open roles: GTM Intern, Sherpa (AI forward-deployed engineer) and Sensei (FDE engineering lead).' },
+  { path: '/download/', title: 'Download the desktop app', about: 'Eigi for macOS, Windows and Ubuntu: the whole of Eigi in one app on your own machine, with your files, your terminal and the apps you already use.' },
   { path: '/privacy-policy', title: 'Privacy policy', about: '' },
   { path: '/terms-of-service', title: 'Terms of service', about: '' },
   { path: '/data-deletion', title: 'Data deletion', about: '' },

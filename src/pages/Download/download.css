@@ -1,0 +1,60 @@
+/*
+ * Download (/download/). The page is built from the home page's own components: the hairline and label, the
+ * big headline, the square buttons and the "Go deeper" card (.gdg), which carries the three machines. What is
+ * here is only what those components do not already say: the line of action under the headline, the mono
+ * detail inside a machine's card, the two Ubuntu commands, and the checksums.
+ */
+
+/* the action under the headline, in whichever of its shapes */
+.dl-lead { margin-top: 34px; }
+.dl-say { max-width: 620px; font: 400 clamp(21px, 2vw, 25px)/1.35 var(--display); letter-spacing: -0.012em; }
+.dl-acts { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.dl-say + .dl-acts { margin-top: 22px; }
+.dl-meta { max-width: 42ch; font-size: 15px; color: var(--mute); }
+.dl-note { margin-top: 14px; max-width: 56ch; font-size: 15px; color: var(--mute); }
+.dl-get svg { width: 15px; height: 15px; }
+/* .sq is written for links; on a button it still needs the browser's own chrome taken off */
+button.sq { border: 0; cursor: pointer; }
+
+/* while the feed is being read, the same space, so the page does not jump when the numbers land */
+.dl-wait { display: flex; align-items: center; gap: 18px; }
+.dl-wait span { display: block; height: 44px; width: 230px; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.dl-wait span + span { height: 12px; width: min(300px, 50vw); }
+
+/* the three machines, in the site's card */
+.dl-cards small { font: 400 13px var(--mono); color: var(--mute); }
+.dl-cards .dl-mine { box-shadow: 0 0 0 1px var(--ink); }
+.dl-cards .dl-soon { opacity: 0.66; }
+.dl-cards .dl-soon:hover { transform: none; box-shadow: 0 0 0 1px var(--line); }
+html[data-theme="dark"] .dl-cards .dl-mine { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45); }
+html[data-theme="dark"] .dl-cards .dl-soon:hover { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1); }
+
+/* the two lines an Ubuntu visitor runs */
+.dl-cmd { position: relative; max-width: 780px; margin-top: 26px; padding: 22px 56px 22px 24px; border-radius: 14px; background: var(--cream); box-shadow: 0 0 0 1px var(--line); }
+.dl-cmd pre { margin: 0; overflow-x: auto; }
+.dl-cmd code { font: 400 13.5px/2.05 var(--mono); }
+.dl-copy { position: absolute; top: 14px; right: 14px; height: 32px; padding: 0 12px; font-size: 12px; }
+.dl-copy::after { content: none; }
+html[data-theme="dark"] .dl-cmd { background: #0a0a0a; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1); }
+.sec-p code { font: 400 15px var(--mono); }
+
+/* what people who check a download are after */
+.dl-sums { max-width: 780px; margin-top: 22px; }
+.dl-sums summary { display: inline-flex; align-items: center; gap: 10px; font-size: 19px; cursor: pointer; list-style: none; }
+.dl-sums summary::-webkit-details-marker { display: none; }
+.dl-sums summary em { font-style: normal; font-size: 15px; color: var(--mute); transition: transform .25s ease; }
+.dl-sums[open] summary em { transform: rotate(180deg); }
+.dl-sums ul { display: grid; gap: 14px; margin-top: 20px; }
+.dl-sums li { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.dl-sums li span { flex: 1 1 260px; font-size: 15px; }
+.dl-sums li code { font: 400 13px var(--mono); color: var(--mute); }
+.dl-sums li .sq { height: 32px; padding: 0 12px; font-size: 12px; }
+.dl-sums li .sq::after { content: none; }
+.dl-fine { margin-top: 24px; font: 400 13px var(--mono); color: var(--mute); }
+
+@media (max-width: 600px) {
+  .dl-get { width: 100%; justify-content: center; }
+  .dl-wait span { width: 100%; }
+  .dl-cmd { padding: 46px 18px 18px; }
+  .dl-copy { top: 10px; right: 10px; }
+}

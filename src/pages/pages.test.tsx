@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { LandingPage } from './Landing/LandingPage.tsx'
 import { CareersPage } from './Careers/CareersPage.tsx'
+import { DownloadPage } from './Download/DownloadPage.tsx'
 import { HumansPage } from './Humans/HumansPage.tsx'
 import { StoriesPage } from './Stories/StoriesPage.tsx'
 
@@ -10,6 +11,7 @@ const PAGES = {
   home: renderToStaticMarkup(<LandingPage />),
   stories: renderToStaticMarkup(<StoriesPage />),
   careers: renderToStaticMarkup(<CareersPage />),
+  download: renderToStaticMarkup(<DownloadPage />),
   humans: renderToStaticMarkup(<HumansPage />),
 }
 
@@ -33,7 +35,7 @@ describe.each(Object.entries(PAGES))('the %s page', (_, html) => {
 
   it('links only to pages that exist', () => {
     // this site's pages, the cookbook, the FDE site (its own build, served at /fde/), and the policies, which eigi.ai serves from the main site
-    const pages = ['/', '/stories/', '/careers/', '/humans/', '/cookbook/', '/fde/', '/privacy-policy', '/terms-of-service', '/data-deletion']
+    const pages = ['/', '/stories/', '/careers/', '/humans/', '/cookbook/', '/download/', '/fde/', '/privacy-policy', '/terms-of-service', '/data-deletion']
     const internal = [...html.matchAll(/<a\b[^>]*href="(\/[^"#?]*)/g)].map(m => m[1])
     for (const path of internal) expect(pages).toContain(path)
   })
@@ -56,7 +58,7 @@ describe('the site as a whole', () => {
   })
 
   it('reaches every page from the home page', () => {
-    for (const path of ['/stories/', '/careers/', '/humans/']) expect(PAGES.home).toContain(`href="${path}"`)
+    for (const path of ['/stories/', '/careers/', '/humans/', '/download/']) expect(PAGES.home).toContain(`href="${path}"`)
   })
 
   it('gives every page the home page design: its header with the theme switch, its footer, its page system', () => {
@@ -66,7 +68,7 @@ describe('the site as a whole', () => {
       expect(html, name).toContain('<footer class="fx"')        // the footer
       expect(html, name).not.toContain('data-paper')            // nothing left of the old design
     }
-    for (const page of ['stories', 'careers', 'humans'] as const) {
+    for (const page of ['stories', 'careers', 'humans', 'download'] as const) {
       expect(PAGES[page], page).toMatch(/<section class="pgv pgx"/)   // the artifact's page layout
       expect(PAGES[page], page).toContain('class="gdg"')                // "Go deeper", as on the home page
       expect(PAGES[page], page).toMatch(/<section class="book"/)        // the home page's closing band

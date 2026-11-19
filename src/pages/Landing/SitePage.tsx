@@ -5,6 +5,7 @@ import './pages.css'
 
 /** The site's pages, as the "Go deeper" cards at the foot of each page show them. */
 const PAGES = [
+  { path: '/download/', name: 'Eigi desktop', line: 'The whole of Eigi, in one app on your own machine.' },
   { path: '/stories/', name: 'Success stories', line: 'Real businesses with Eigis and our engineers at work.' },
   { path: '/humans/', name: 'Humans at Eigi', line: 'The engineers who set it up and stay.' },
   { path: '/cookbook/', name: 'The Cookbook', line: 'Copyable recipes for running a business on AI.' },
