@@ -18,6 +18,8 @@ export const ROLE_ORDER: readonly Role[] = ['ops', 'support', 'sales', 'finance'
 export const LINKS = {
   studio: import.meta.env.VITE_APP_STUDIO_BASE_URL || 'https://studio.eigi.ai/',
   docs: 'https://docs.eigi.ai/',
+  /** the desktop app's downloads, published by the release job in the eigi-agent repository */
+  downloads: 'https://downloads.eigi.ai/desktop/',
   /** our forward-deployed engineers, the sherpas, on their own site */
   fde: '/fde/',   // Our engineers: one of this site's own pages
   email: 'mailto:buddy@eigi.ai',
@@ -56,3 +58,10 @@ const BUDDY_NUMBER = COMPANY.whatsapp
 /** A wa.me link that opens a chat with Buddy, first message already typed. */
 export const buddy = (text: string, ref = 'play') =>
   `https://wa.me/${BUDDY_NUMBER}?text=${encodeURIComponent(`Hi Buddy, ${text}\n\nref: ${ref}`)}`
+
+/**
+ * What the desktop release job publishes about the latest release: the version, link, size and checksum of
+ * every build that is out. The page reads it in the browser, so nothing about a release is baked into a build
+ * of this site.
+ */
+export const FEED_URL = import.meta.env.VITE_DESKTOP_FEED_URL || `${LINKS.downloads}stable/latest.json`

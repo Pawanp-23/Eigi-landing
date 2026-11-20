@@ -12,6 +12,7 @@ Decisions that shape this repository, newest last. Add an entry when a change in
 | [ADR-006](#adr-006-the-ai-visibility-tracker-is-manual) | The AI visibility tracker is manual | 2026-10-24 | Accepted |
 | [ADR-007](#adr-007-one-change-workflow-for-every-eigi-repo) | One change workflow for every Eigi repo | 2026-10-29 | Accepted (issue #18) |
 | [ADR-008](#adr-008-the-fde-page-is-a-page-of-the-main-site) | The FDE page is a page of the main site | 2026-11-13 | Accepted (PR #23) |
+| [ADR-009](#adr-009-the-download-page-reads-the-release-feed-in-the-browser) | The download page reads the release feed in the browser | 2026-11-19 | Accepted (branch `feat/download-page`) |
 
 ---
 
@@ -66,3 +67,10 @@ Decisions that shape this repository, newest last. Add an entry when a change in
 - **Decision:** `/fde/` is rebuilt as a page of the main app (`src/pages/Fde/`), on `SitePage` and `landing.css`, with its copy in `src/content/fde.ts`. It is pre-rendered like every page. The Docker image no longer builds `fde/` and nginx no longer serves it. The console doorway into `/fde/` stays. Supersedes ADR-002.
 - **Consequences:** one app, one design, one set of checks; the page shares the site's header, footer, themes and components. The `fde/` folder stays in the repo, unused, until the team decides to remove it.
 - **References:** PR #23.
+
+## ADR-009: The download page reads the release feed in the browser
+- **Context:** the desktop app is signed and published to `downloads.eigi.ai`, but nothing on the site points at it. Each platform is built and published on its own, so what is out changes without this site changing, and before the first release nothing is published at all.
+- **Decision:** `/download/` reads `stable/latest.json`, the file the publishing job writes, in the visitor's browser, and takes the version, link, size and checksum from it. Nothing about a release is written into this repo or baked into a build. The page says what is true in each state the feed can be in: a build for this machine, this machine still to come, nothing published, and a feed it cannot reach. A link from the feed is used only when it sits on the feed's own origin, so a feed that had been tampered with cannot send a download button elsewhere. The feed's address is `VITE_DESKTOP_FEED_URL`, defaulting to the public one.
+- **Consequences:** a release needs no change here and no deploy; the page is right the minute the publishing job finishes. The download host must allow this site's origin (CORS), or the page can only say it could not reach the service. The first paint, and every pre-rendered copy, shows the waiting state, so the machines are read from the feed a moment after the page appears.
+- **Alternatives:** writing the version and links into the site and deploying with each release (rejected: the site would be wrong between a release and its deploy, and wrong again for a platform published later); proxying the feed through our own nginx (kept in reserve if CORS cannot be set on the bucket); pre-rendering the feed's contents at build time (same staleness as hard-coding).
+- **References:** branch `feat/download-page`; the feed is written by `scripts/desktop/publish_release.py` in `eigi-ai/eigi-agent`.
