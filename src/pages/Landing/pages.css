@@ -1,3 +1,10 @@
+/* a page's own index in the left column: numbered links to what is on the page */
+.ridx { display: grid; box-shadow: inset 0 1px 0 var(--line); }
+.ridx-h { padding: 12px 0 8px; font: 500 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+.ridx a { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; align-items: baseline; padding: 10px 0; box-shadow: inset 0 -1px 0 var(--line); color: var(--ink2); font-size: 15px; line-height: 1.4; }
+.ridx a b { font: 500 11px/1.4 var(--mono); letter-spacing: .06em; color: var(--mute); }
+.ridx a:hover span, .ridx a[aria-current="page"] span { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.ridx a[aria-current="page"] b { color: var(--acc); }
 /*
  * The site's other pages (SitePage) in the home page's design. They use landing.css's page system: .pgv/.pgx,
  * .pgb, .pgh, .pgn, .pgt, the team cards (.pg/.pc), the role cards (.ri/.ric/.role/.two/.proof) and .cin. These

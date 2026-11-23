@@ -15,8 +15,19 @@ const DOCS: { path: string; label: string }[] = [
  * like the rest of the site in both themes.
  */
 export function LegalPage({ doc, crumb, id }: { doc: LegalDoc; crumb: string; id: string }) {
+  // the left column: the three documents, the current one marked
+  const rail = (
+    <nav className="ridx" aria-label="Legal documents">
+      <span className="ridx-h">Legal</span>
+      {DOCS.map((d, i) => (
+        <a key={d.path} href={d.path} aria-current={d.path === doc.path ? 'page' : undefined}>
+          <b>{String(i + 1).padStart(2, '0')}</b><span>{d.label}</span>
+        </a>
+      ))}
+    </nav>
+  )
   return (
-    <SitePage id={id} path={doc.path} crumb={crumb} labelledBy="leg-title" closing="Questions about your data?">
+    <SitePage id={id} path={doc.path} crumb={crumb} labelledBy="leg-title" closing="Questions about your data?" rail={rail} railWhatsapp={false}>
       <div className="w pgh">
         <span className="lab">Legal</span>
         <h1 className="big" id="leg-title">{doc.title}</h1>
@@ -24,6 +35,7 @@ export function LegalPage({ doc, crumb, id }: { doc: LegalDoc; crumb: string; id
           {DOCS.map(d => <a key={d.path} href={d.path} aria-current={d.path === doc.path ? 'page' : undefined}>{d.label}</a>)}
         </nav>
       </div>
+      <div className="rail-echo">{rail}</div>
 
       <div className="w lgl">
         <p>Effective {doc.effective} &middot; Last modified {doc.modified}</p>
@@ -41,7 +53,7 @@ export function LegalPage({ doc, crumb, id }: { doc: LegalDoc; crumb: string; id
             <h2 id={`${s.id}-h`}>{s.title}</h2>
             {s.blocks.map((b, i) => {
               if (b.kind === 'p') return <p key={i}>{inline(b.text)}</p>
-              if (b.kind === 'h') return <h4 key={i}>{b.text}</h4>
+              if (b.kind === 'h') return <h3 key={i}>{b.text}</h3>
               if (b.kind === 'ul') return <ul key={i}>{b.items.map((it, j) => <li key={j}>{inline(it)}</li>)}</ul>
               const cls = b.kind === 'warn' ? 'pal warn' : 'pal'
               return <div key={i} className={cls}>{b.title && <p><strong>{b.title}</strong></p>}<p>{inline(b.text)}</p></div>

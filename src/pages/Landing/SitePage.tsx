@@ -32,7 +32,7 @@ export function Stats({ items, label }: { items: { value: string; what: string; 
  * A page of the site in the home page's design: its header and footer, a breadcrumb back to Eigi, the page itself,
  * then "Go deeper" (cards to the other pages) and the home page's closing call to action.
  */
-export function SitePage({ id, path, crumb, labelledBy, closing = 'Start with one job.', rail, railWhatsapp = true, children }: {
+export function SitePage({ id, path, crumb, labelledBy, closing = 'Start with one job.', rail, railWhatsapp = true, sectionClass, children }: {
   /** the section's id (analytics names clicks by it) */
   id: string
   /** the page's own path, so "Go deeper" shows the others */
@@ -46,6 +46,8 @@ export function SitePage({ id, path, crumb, labelledBy, closing = 'Start with on
   rail?: ReactNode
   /** false when the page's own block already opens WhatsApp */
   railWhatsapp?: boolean
+  /** an extra class on the page's section, for a page that changes its own layout (a recipe's reading view) */
+  sectionClass?: string
   children: ReactNode
 }) {
   useEffect(() => {
@@ -68,8 +70,8 @@ export function SitePage({ id, path, crumb, labelledBy, closing = 'Start with on
 
   const deeper = PAGES.filter(p => p.path !== path).slice(0, 3)
   const page = <>
-    <main id="top">
-      <section className="pgv pgx" id={id} aria-labelledby={labelledBy}>
+    <main id="top" tabIndex={-1}>
+      <section className={`pgv pgx${sectionClass ? ` ${sectionClass}` : ''}`} id={id} aria-labelledby={labelledBy}>
         {crumb && !rail && <div className="w pgb"><a className="back" href="/">&larr; Back to Eigi</a><span>{crumb}</span></div>}
         {children}
 

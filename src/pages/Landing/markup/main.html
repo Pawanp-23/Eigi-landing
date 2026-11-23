@@ -1,4 +1,4 @@
-<main id="top">
+<main id="top" tabindex="-1">
   <section class="hero photo drawing" id="hero" style="--ph: url(/lp/climb/contour-summit.jpg); --ph-s: url(/lp/climb/contour-summit-960.jpg);">
     <div class="w hv">
       <div class="hv-l"><span class="hv-k">Eigi &middot; AI teammates</span><h1 class="big rv hx-h" data-now>Run a bigger business<br> than your headcount.</h1></div>
@@ -84,10 +84,40 @@
     </ul>
   </div></section>
 
-    <section class="hs" id="layers" aria-labelledby="hs-title"><div class="hs-pin"><div class="hs-stick"><div class="w hs-g">
-    <div class="hs-l"><div class="hair"></div><span class="lab">How it is built</span><h2 id="hs-title">Not a chatbot.<br> A system, five layers deep.</h2><ol class="hs-list"><li class="hs-s" data-i="0"><i class="hs-bar"><b></b></i><button type="button" aria-expanded="true"><span class="hs-tag">01</span><span class="hs-name">User interfaces</span></button><div class="hs-more"><p>Work comes in where you already are.</p><div class="hs-chips"><span>Slack</span><span>WhatsApp</span><span>Email</span><span>Phone</span><span>Anywhere your team works</span></div></div></li><li class="hs-s" data-i="1"><i class="hs-bar"><b></b></i><button type="button" aria-expanded="false"><span class="hs-tag">02</span><span class="hs-name">Agent layer</span></button><div class="hs-more"><p>The right Eigi picks up the job.</p><div class="hs-chips"><span>Sales</span><span>Support</span><span>Operations</span><span>Finance & admin</span></div></div></li><li class="hs-s" data-i="2"><i class="hs-bar"><b></b></i><button type="button" aria-expanded="false"><span class="hs-tag">03</span><span class="hs-name">Harness layer</span></button><div class="hs-more"><p>Every step runs inside your rules, and is logged.</p><div class="hs-chips"><span>Approvals</span><span>Scoped access</span><span>Action log</span></div></div></li><li class="hs-s" data-i="3"><i class="hs-bar"><b></b></i><button type="button" aria-expanded="false"><span class="hs-tag">04</span><span class="hs-name">Context layer</span></button><div class="hs-more"><p>It reads what your business already knows.</p><div class="hs-chips"><span>Your docs</span><span>CRM</span><span>Sheets</span></div></div></li><li class="hs-s" data-i="4"><i class="hs-bar"><b></b></i><button type="button" aria-expanded="false"><span class="hs-tag">05</span><span class="hs-name">Model layer</span></button><div class="hs-more"><p>Each step goes to the smallest model that does it well.</p><div class="hs-chips"><span>Small</span><span>Mid</span><span>Frontier</span></div></div></li></ol></div>
-    <div class="hs-card" aria-hidden="true"><div class="hs-imgs"><img src="/lp/lyr/l1.webp" alt="" data-i="0" loading="lazy" decoding="async"><img src="/lp/lyr/l2.webp" alt="" data-i="1" loading="lazy" decoding="async"><img src="/lp/lyr/l3.webp" alt="" data-i="2" loading="lazy" decoding="async"><img src="/lp/lyr/l4.webp" alt="" data-i="3" loading="lazy" decoding="async"><img src="/lp/lyr/l5.webp" alt="" data-i="4" loading="lazy" decoding="async"></div><div class="hs-stats"><div class="hs-stat" data-i="0"><b>4 channels</b><span>Slack, Discord, WhatsApp and calls</span></div><div class="hs-stat" data-i="1"><b>1 per job</b><span>Sales, support, ops and finance Eigis</span></div><div class="hs-stat" data-i="2"><b>1 tap</b><span>Anything in your name waits for you</span></div><div class="hs-stat" data-i="3"><b>Your docs</b><span>Answers come only from what you share</span></div><div class="hs-stat" data-i="4"><b>Right-sized</b><span>The smallest model that does the job</span></div></div><div class="hs-caps"><span>Follow one job</span><p class="hs-cap" data-i="0">Maya emails: "Do you take on small teams? We would like to start in March."</p><p class="hs-cap" data-i="1">Sales Eigi picks it up, because it is a new lead.</p><p class="hs-cap" data-i="2">The reply is drafted, then waits for your tap before it goes out.</p><p class="hs-cap" data-i="3">It checks your pricing doc and adds Maya to the CRM.</p><p class="hs-cap" data-i="4">A small model writes the reply. Nothing bigger is needed.</p></div></div>
-  </div></div></div></section>
+<section class="sys" id="layers" aria-labelledby="hs-title">
+    <div class="w sys-head">
+      <div class="hair"></div><span class="lab">How it is built</span>
+      <h2 class="big rv" id="hs-title" style="margin-top: 24px;">Not a chatbot.<br> A system, five layers deep.</h2>
+    </div>
+    <div class="w sys-body">
+      <div class="sys-win">
+        <div class="sys-bar">
+          <span class="sys-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="sys-title">Eigi Computer <em>&middot;</em> <b id="sysName">User interfaces</b></span>
+          <span class="sys-live">Follow one job</span>
+          <button class="sys-play" id="sysPlay" type="button" aria-label="Pause the layer cycle" data-paused="false"><span aria-hidden="true"></span></button>
+        </div>
+        <div class="sys-stage">
+          <div class="sys-job"><b>Follow one job</b><span>New lead &middot; starts in March</span></div>
+          <div class="sys-panels">
+            <section class="sys-panel on" data-panel="0"><header><span class="sys-n">01</span><h3>User interfaces</h3></header><p>Maya emails: &ldquo;Do you take on small teams? We would like to start in March.&rdquo;</p></section>
+            <section class="sys-panel" data-panel="1"><header><span class="sys-n">02</span><h3>Agent layer</h3></header><p>Sales Eigi picks it up, because it is a new lead.</p></section>
+            <section class="sys-panel" data-panel="2"><header><span class="sys-n">03</span><h3>Harness layer</h3></header><p>The reply is drafted, then waits for your tap before it goes out.</p></section>
+            <section class="sys-panel" data-panel="3"><header><span class="sys-n">04</span><h3>Context layer</h3></header><p>It checks your pricing doc and adds Maya to the CRM.</p></section>
+            <section class="sys-panel" data-panel="4"><header><span class="sys-n">05</span><h3>Model layer</h3></header><p>A small model writes the reply. Nothing bigger is needed.</p></section>
+          </div>
+        </div>
+        <div class="sys-foot"><span id="sysStep">Step 1 of 5</span><span>One job, walked through every layer</span><span>01 / 05</span></div>
+      </div>
+      <div class="sys-layers">
+        <article class="sys-layer on" data-layer="0" tabindex="0"><span class="sys-num">01</span><h3>User interfaces</h3><p>Work comes in where you already are.</p><span class="sys-tags">Slack &middot; WhatsApp &middot; Email &middot; Phone</span></article>
+        <article class="sys-layer" data-layer="1" tabindex="0"><span class="sys-num">02</span><h3>Agent layer</h3><p>The right Eigi picks up the job.</p><span class="sys-tags">Sales &middot; Support &middot; Operations &middot; Finance &amp; admin</span></article>
+        <article class="sys-layer" data-layer="2" tabindex="0"><span class="sys-num">03</span><h3>Harness layer</h3><p>Every step runs inside your rules, and is logged.</p><span class="sys-tags">Approvals &middot; Scoped access &middot; Action log</span></article>
+        <article class="sys-layer" data-layer="3" tabindex="0"><span class="sys-num">04</span><h3>Context layer</h3><p>It reads what your business already knows.</p><span class="sys-tags">Your docs &middot; CRM &middot; Sheets</span></article>
+        <article class="sys-layer" data-layer="4" tabindex="0"><span class="sys-num">05</span><h3>Model layer</h3><p>Each step goes to the smallest model that does it well.</p><span class="sys-tags">Small &middot; Mid &middot; Frontier</span></article>
+      </div>
+    </div>
+  </section>
   <section class="pad" id="tools"><div class="w">
     <div class="hair"></div><span class="lab">Connect to your existing tools</span>
     <h2 class="big rv" style="margin-top: 24px;">Works inside the tools you already use.</h2>
@@ -154,12 +184,13 @@
       </ol>
     </div>
   </section>
-  <section class="sa" id="slack-app" aria-labelledby="sa-title"><div class="w">
-    <div class="sa-g">
-      <div><span class="sa-mark" data-logo="slack" aria-hidden="true"></span><h2 class="big" id="sa-title">Ask in Slack, like a teammate.</h2></div>
-      <div><p>Mention an Eigi in any channel or DM. No prompts to perfect, no new app to learn.</p><p>Anything with your name or money on it waits for one tap. The rest just gets done.</p><p class="sa-also">Also works in Discord, WhatsApp, email and on calls.</p><div class="acts"><a class="btn acc-line" href="https://wa.me/918956086025?text=Hi%20Buddy%2C%20I%20would%20like%20to%20scope%20my%20first%20workflow%20with%20Eigi.%0A%0Aref%3A%20slack-app" target="_blank" rel="noopener">Text eigi on WhatsApp</a></div></div>
-    </div>
-    <div class="sa-pics"><img src="/lp/climb/cairn-960.jpg" alt="" width="960" height="720" loading="lazy" decoding="async"><img src="/lp/climb/hut-960.jpg" alt="" width="960" height="720" loading="lazy" decoding="async"></div>
+  <section class="sa photo" id="slack-app" aria-labelledby="sa-title" style="--ph: url(/lp/climb/cairn-960.jpg); --ph-s: url(/lp/climb/cairn-960.jpg);"><div class="sheet">
+    <span class="sa-mark" data-logo="slack" aria-hidden="true"></span>
+    <h2 class="big" id="sa-title">Ask in Slack, like a teammate.</h2>
+    <p>Mention an Eigi in any channel or DM. No prompts to perfect, no new app to learn.</p>
+    <p>Anything with your name or money on it waits for one tap. The rest just gets done.</p>
+    <p class="sa-also">Also works in Discord, WhatsApp, email and on calls.</p>
+    <div class="acts"><a class="btn acc-line" href="https://wa.me/918956086025?text=Hi%20Buddy%2C%20I%20would%20like%20to%20scope%20my%20first%20workflow%20with%20Eigi.%0A%0Aref%3A%20slack-app" target="_blank" rel="noopener">Text eigi on WhatsApp</a></div>
   </div></section>
 
   <section class="bg4 fe" id="build" aria-labelledby="build-title">
@@ -206,7 +237,7 @@
     <div class="sl">
       <article><small>Financial learning<br><em>Investment banking prep</em></small><h3>An AI-native company from day one.</h3><p>We&rsquo;re building an AI-native app that helps students prepare for investment banking roles. Behind it, Eigis run the founder&rsquo;s marketing, market research and customer handling, so he spends his time talking to customers.</p></article>
       <article><small>Supply chain<br><em>In daily use</em></small><h3>One brain for the whole company.</h3><p>Their Eigi is connected to every system they run, from the warehouse to B2B and D2C sales to the engineers. It answers support on Discord with everything the company knows.</p></article>
-      <article><small>Gondia, India<br><em>Free, on WhatsApp</em></small><h3>Meet Buddy. Free for everyday work.</h3><p>People in Gondia and Ramtek talk to Buddy on WhatsApp for everyday work, from finding jobs to filling in applications. It costs them nothing.</p></article>
+      <article><small>Free for anyone<br><em>On WhatsApp</em></small><h3>Meet Buddy. Free for everyday work.</h3><p>People in Gondia and Ramtek talk to Buddy on WhatsApp for everyday work, from finding jobs to filling in applications. It costs them nothing.</p></article>
     </div>
   </div></section>
 
@@ -214,9 +245,9 @@
     <div class="hair"></div><span class="lab">Go deeper</span>
     <h2 class="big rv" style="margin-top: 24px;">The people, the recipes, the roles.</h2>
     <div class="gdg">
-      <a href="/humans/" style="--card: url(/lp/climb/stairway-960.jpg);"><span>Team</span><b>The engineers who set it up and stay.</b><em aria-hidden="true">&rarr;</em></a>
-      <a href="/cookbook/" style="--card: url(/lp/climb/steps-960.jpg);"><span>The Cookbook</span><b>Copyable recipes for running a business on AI.</b><em aria-hidden="true">&rarr;</em></a>
-      <a href="/careers/" style="--card: url(/lp/climb/switchback-960.jpg);"><span>We are hiring</span><b>Sherpa, Sensei and GTM roles.</b><em aria-hidden="true">&rarr;</em></a>
+      <a href="/humans/"><span>Team</span><b>The engineers who set it up and stay.</b><em aria-hidden="true">&rarr;</em></a>
+      <a href="/cookbook/"><span>The Cookbook</span><b>Copyable recipes for running a business on AI.</b><em aria-hidden="true">&rarr;</em></a>
+      <a href="/careers/"><span>We are hiring</span><b>Sherpa, Sensei and GTM roles.</b><em aria-hidden="true">&rarr;</em></a>
     </div>
   </div></section>
 

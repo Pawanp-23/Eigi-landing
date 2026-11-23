@@ -15,7 +15,7 @@ declare global {
  */
 const ORDER = [
   'main', 'seen', 'numbers', 'slackFilm', 'launchFilm', 'seeItWork', 'studioLink',
-  'layers', 'filmLight', 'systemMap', 'footer', 'filmPoster', 'filmDevices', 'frames',
+  'layers', 'sysLayers', 'filmLight', 'systemMap', 'footer', 'filmPoster', 'filmDevices', 'frames',
 ] as const
 
 export function startLanding() {

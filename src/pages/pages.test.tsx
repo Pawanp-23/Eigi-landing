@@ -66,14 +66,13 @@ describe('the site as a whole', () => {
       expect(html, name).toContain('<footer class="fx"')        // the footer
       expect(html, name).not.toContain('data-paper')            // nothing left of the old design
     }
-    // home, download and careers sit in the two-column frame: the left column, and the phone's bottom bar
-    for (const page of ['home', 'download', 'careers'] as const) {
+    // every page now sits in the two-column frame: the left column, and the phone's bottom bar
+    for (const page of ['home', 'download', 'careers', 'stories', 'humans'] as const) {
       expect(PAGES[page], page).toContain('<aside class="rail"')
       expect(PAGES[page], page).toContain('class="act-bar"')
       expect(PAGES[page], page).toContain('href="https://discord.gg/pGv4brSnke"')
       expect(PAGES[page], page).toContain('>Text eigi on WhatsApp</a>')
     }
-    for (const page of ['stories', 'humans'] as const) expect(PAGES[page], page).toContain('class="tick"')
     for (const page of ['stories', 'careers', 'humans', 'download'] as const) {
       expect(PAGES[page], page).toMatch(/<section class="pgv pgx"/)   // the artifact's page layout
       expect(PAGES[page], page).toContain('class="gdg"')                // "Go deeper", as on the home page

@@ -4,9 +4,9 @@
  * things to click (Download eigi, Text eigi on WhatsApp, the Discord link). Every gap is on the 8px scale.
  */
 html:root {
-  --paper: #f7f8f2; --paper-2: #eef1e8; --cream: #eef1e8; --sand: #e6eadf;
-  --ink: #10231a; --ink2: #2b3a31; --mute: #5c6b60; --line: #dce1d5;
-  --acc: #1e7a3c; --acc-hover: #17622f;
+  --paper: #faf7ef; --paper-2: #f3efe4; --cream: #f3efe4; --sand: #e9e3d4;
+  --ink: #14211a; --ink2: #2d3a32; --mute: #5e6a61; --line: #e3ddcd;
+  --acc: #1c6b38; --acc-hover: #15522b;
   --display: "Geist", "Helvetica Neue", Arial, sans-serif; --text: var(--display); --display2: var(--display);
   --mono: "Geist Mono", ui-monospace, Menlo, monospace;
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
@@ -94,14 +94,14 @@ html :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 .frame .bg4, .frame .pace, .frame .band, .frame .nb { background: var(--paper-2) !important; color: var(--ink) !important; }
 .frame .band { padding: 96px var(--gut); }
 
-/* Slack */
-.frame .sa { padding-block: 128px; box-shadow: inset 0 1px 0 var(--line); }
-.frame .sa-g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: start; }
-.frame .sa-mark { display: block; width: 48px; height: 48px; margin-bottom: 32px; color: var(--ink); }
+/* Slack: the cairn photograph runs behind the words, which sit on their own sheet of paper */
+.frame .sa { box-shadow: none; }
+.frame .sa .sheet { max-width: 640px; }
+.frame .sa-mark { display: block; width: 40px; height: 40px; margin-bottom: 24px; color: var(--ink); }
 .frame .sa-mark svg { width: 100%; height: 100%; }
-.frame .sa-g p { font-size: 18px; color: var(--ink2); }
-.frame .sa-g p + p { margin-top: 16px; }
-.frame .sa-g .sa-also { color: var(--mute); font-size: 16px; }
+.frame .sa p { font-size: 18px; color: var(--ink2); }
+.frame .sa p + p { margin-top: 16px; }
+.frame .sa .sa-also { color: var(--mute); font-size: 16px; }
 
 /* tools: two rows of small pills drift past in opposite directions; "Any tool you use" stays pinned at the right end.
    Reduced motion: both rows stand still and wrap. */
@@ -197,19 +197,24 @@ html :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 .frame :where(a[class=""], a:not([class])) { padding-block: 0; }
 .frame #about .lf-pin { padding: 32px !important; }
 .frame .skip { border-radius: 4px; }
+.frame .skip:focus { top: 8px; left: 8px; box-shadow: 0 0 0 2px var(--paper), 0 8px 24px rgba(20, 33, 26, .18); }
+.frame main:focus { outline: none; }
 .frame .ln { padding-bottom: 16px; margin-bottom: -16px; }
 
-/* ---------- Four Eigis: a spec table, like a printed product sheet ---------- */
+/* ---------- Four Eigis: a spec sheet in four panels, two by two, like a printed product sheet ---------- */
 .frame .fe { background: var(--paper) !important; }
-.frame .spec { margin: 0; box-shadow: inset 0 1px 0 var(--ink); }
-.frame .spec-r { display: grid; grid-template-columns: 192px minmax(0, 1fr) minmax(0, 0.8fr); gap: 32px; padding: 32px 0; box-shadow: inset 0 -1px 0 var(--line); }
-.frame .spec dt { font: 500 20px/1.3 var(--display); letter-spacing: -0.01em; text-transform: uppercase; }
+.frame .spec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; box-shadow: inset 0 1px 0 var(--ink); }
+.frame .spec-r { display: flex; flex-direction: column; gap: 20px; padding: 40px 48px 32px 0; box-shadow: inset 0 -1px 0 var(--line); }
+.frame .spec-r:nth-child(2n) { padding: 40px 0 32px 48px; box-shadow: inset 1px 0 0 var(--line), inset 0 -1px 0 var(--line); }
+.frame .spec dt { font: 400 26px/1.15 var(--serif); letter-spacing: -0.01em; text-transform: none; color: var(--ink); }
 .frame .spec dd { margin: 0; }
-.frame .spec ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 17px; color: var(--ink2); }
-.frame .spec-w { font-size: 17px; color: var(--ink); }
-.frame .spec-w span { display: block; margin-bottom: 8px; font-size: 14px; color: var(--mute); }
+.frame .spec ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 16px; color: var(--ink2); }
+.frame .spec-w { margin-top: auto; padding-top: 20px; box-shadow: inset 0 1px 0 var(--line); font-size: 15px; color: var(--ink); }
+.frame .spec-w span { display: block; margin-bottom: 6px; font: 500 11px/1.4 var(--mono) !important; letter-spacing: 0.04em !important; text-transform: uppercase; color: var(--mute); }
 @media (max-width: 899px) {
-  .frame .spec-r { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 24px 0; }
+  .frame .spec { grid-template-columns: minmax(0, 1fr); }
+  .frame .spec-r, .frame .spec-r:nth-child(2n) { padding: 32px 0; box-shadow: inset 0 -1px 0 var(--line); }
+  .frame .spec-r:first-child { padding-top: 24px; }
 }
 
 /* ---------- How it fits together: the map gets the column's full width, and its cards their edges back ---------- */
@@ -273,6 +278,14 @@ html :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 .frame .bg4 > .bh { padding-left: var(--gut) !important; padding-right: var(--gut) !important; }
 .frame .bg4 > .bh > .lab, .frame .pace .ph3 > .lab, .frame .sk-pin > .lab { font: 500 12px/1.4 var(--mono) !important; letter-spacing: 0.08em !important; text-transform: uppercase !important; color: var(--mute) !important; }
 
+/* the drawing hero keeps the full first screen on a computer: the map fades out under the copy, which sits on plain paper */
+@media (min-width: 900px) {
+  .frame .hero.drawing { position: relative; display: flex !important; align-items: center; min-height: 100svh !important; }
+  .frame .hero.drawing::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(100deg, var(--paper) 0 56%, rgba(250, 247, 239, .96) 64%, rgba(250, 247, 239, 0) 78%); }
+  .frame .hero.drawing .w.hv { position: relative; z-index: 1; max-width: 600px !important; margin-left: 0 !important; padding: 0 !important; background: transparent !important; }
+}
+
 /* ---------- phones: the column folds into one slim row, logo and Menu ---------- */
 .rail-top, .rail-more { display: contents; }
 .rail-menu { display: none; }
@@ -310,15 +323,32 @@ html :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 .frame .stmt-src { grid-column: 2; font: 500 12px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); text-decoration: underline; text-underline-offset: 4px; }
 
 /* What we have built so far: the industries as one line of type, then the stories */
-.frame .ind { display: flex; flex-wrap: wrap; gap: 8px 0; margin: 48px 0 0; padding: 0 0 32px; list-style: none; box-shadow: inset 0 -1px 0 var(--line); }
+.frame .ind { display: flex; flex-wrap: wrap; gap: 8px 0; margin: 48px 0 0; padding: 0; list-style: none; }
 .frame .ind li { font: 400 clamp(28px, 3vw, 44px)/1.15 var(--serif); letter-spacing: -0.012em; color: var(--ink); }
 .frame .ind li:not(:last-child)::after { content: "/"; margin: 0 16px; color: var(--line); }
 .frame .ind li:nth-last-child(2)::after { content: ","; margin: 0 16px 0 0; color: var(--ink); }
 .frame .ind .ind-you { color: var(--mute); }
 
-/* Ask in Slack: two pictures under the words */
-.frame .sa-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 64px; }
-.frame .sa-pics img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+/* the stories: three panels under one ink rule, the words set as a printed page */
+.frame .sl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 56px 0 0; border-top: 0; }
+.frame .sl article { display: flex; flex-direction: column; gap: 16px; padding: 32px 32px 8px 0; border-bottom: 0; align-items: stretch; box-shadow: inset 0 1px 0 var(--ink); }
+.frame .sl article + article { padding-left: 32px; box-shadow: inset 1px 0 0 var(--line), inset 0 1px 0 var(--ink); }
+.frame .sl small { font: 500 11px/1.5 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--mute); }
+.frame .sl small em { color: var(--ink); }
+.frame .sl small em::before { display: none; }
+.frame .sl h3 { font: 400 26px/1.2 var(--serif); letter-spacing: -0.01em; color: var(--ink); }
+.frame .sl p { font-size: 16px; color: var(--ink2); }
+/* between the column and the phone the three panels would be too narrow to read: they stack */
+@media (max-width: 1199px) {
+  .frame .sl { grid-template-columns: minmax(0, 1fr); }
+  .frame .sl article, .frame .sl article + article { padding: 24px 0; box-shadow: inset 0 1px 0 var(--line); }
+  .frame .sl article:first-child { box-shadow: inset 0 1px 0 var(--ink); }
+}
+@media (max-width: 899px) {
+  .frame .sl { margin-top: 40px; }
+}
+
+/* Ask in Slack: the cairn photograph is the section's ground, so the two pictures are gone */
 
 /* How fast it moves: the route drawing behind the heading, a picture per stage */
 .frame .pace { background: var(--paper) var(--ph) top center / 100% auto no-repeat !important; }
@@ -326,13 +356,13 @@ html :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 .frame .pace article { box-shadow: none !important; padding: 0 !important; }
 .frame .pace .psrc { display: none; }
 
-/* Go deeper: each card leads with its picture */
-.frame .gdg a { display: grid; align-content: start; gap: 8px; padding: 0 0 24px; border-radius: 0; background: transparent !important; box-shadow: none !important; }
-.frame .gdg a::before { content: ""; display: block; aspect-ratio: 4 / 3; margin-bottom: 16px; border-radius: 8px; background: var(--paper-2) var(--card) center / cover no-repeat; }
-.frame .gdg a b { font: 400 22px/1.25 var(--serif); letter-spacing: -0.01em; }
-.frame .gdg a span { font: 500 12px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); }
-.frame .gdg a em { display: none; }
+/* Go deeper: three text cards under one hairline, no pictures */
+.frame .gdg a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; gap: 8px 16px; padding: 24px 0; border-radius: 0; background: transparent !important; box-shadow: inset 0 1px 0 var(--ink), inset 0 -1px 0 var(--line) !important; }
+.frame .gdg a span { grid-column: 1; font: 500 11px/1.4 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--mute); }
+.frame .gdg a b { grid-column: 1; font: 400 26px/1.2 var(--serif); letter-spacing: -0.01em; color: var(--ink); }
+.frame .gdg a em { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: block; font-style: normal; font-size: 20px; color: var(--mute); transition: transform .2s ease, color .2s ease; }
 .frame .gdg a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.frame .gdg a:hover em { transform: translateX(4px); color: var(--ink); }
 
 /* How it is built: the caption reads on its own ink panel; the Slack steps stay readable before their turn */
 .frame .hs-caps { left: 0; right: 0; bottom: 0; padding: 16px 24px; border-left: 0; background: var(--ink); }
@@ -342,18 +372,91 @@ html :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 .frame .sm-found { grid-column: 2 / 5; }
 .frame .sm-fs { grid-template-columns: repeat(3, minmax(0, 200px)); }
 
+/* ---------- How it is built: one job walked through the five layers, in a window ---------- */
+.frame .sys { padding-block: 128px; }
+.frame .sys-head { margin-bottom: 56px; }
+.frame .sys-head h2 { margin: 0; max-width: 9.5em; }
+.frame .sys-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 48px; align-items: start; }
+
+/* the window: bar, stage, status line */
+.frame .sys-win { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; border: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 94%, var(--line)); }
+.frame .sys-bar { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--paper-2); }
+.frame .sys-dots { display: inline-flex; gap: 5px; }
+.frame .sys-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.frame .sys-title { font: 500 11px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); }
+.frame .sys-title em { font-style: normal; color: var(--line); }
+.frame .sys-title b { color: var(--ink); font-weight: 500; }
+.frame .sys-live { margin-left: auto; font: 500 11px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); }
+.frame .sys-live::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 6px; border-radius: 50%; background: var(--acc); }
+.frame .sys-play { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 1px solid var(--line); border-radius: 2px; background: var(--paper); color: var(--ink); cursor: pointer; }
+.frame .sys-play span { width: 8px; height: 9px; border-left: 2px solid currentColor; border-right: 2px solid currentColor; }
+.frame .sys-play[data-paused="true"] span { width: 0; height: 0; border: 0; border-left: 8px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+
+.frame .sys-stage { display: grid; grid-template-rows: auto auto; padding: 16px; }
+.frame .sys-job { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; border: 1px solid var(--line); border-bottom: 0; background: var(--paper-2); font: 500 10px/1.5 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute); }
+.frame .sys-job b { color: var(--ink); font-weight: 500; }
+.frame .sys-panels { position: relative; min-height: 300px; border: 1px solid var(--line); background: var(--paper); overflow: hidden; }
+.frame .sys-panel { position: absolute; inset: 0; display: none; align-content: center; gap: 14px; padding: 28px; border-left: 3px solid transparent; }
+.frame .sys-panel.on { display: grid; border-left-color: var(--acc); background: color-mix(in srgb, var(--acc) 4%, var(--paper)); animation: sysPanel .5s ease both; }
+@keyframes sysPanel { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.frame .sys-panel header { display: flex; align-items: baseline; gap: 12px; }
+.frame .sys-n { font: 500 11px/1 var(--mono); letter-spacing: 0.06em; color: var(--mute); }
+.frame .sys-panel h3 { font: 400 26px/1.15 var(--serif); letter-spacing: -0.01em; color: var(--ink); }
+.frame .sys-panel p { font: 400 18px/1.5 var(--serif); color: var(--ink2); max-width: 40ch; }
+
+.frame .sys-foot { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; border-top: 1px solid var(--line); font: 500 10px/1.5 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute); }
+
+/* the five layers, annotated down the side */
+.frame .sys-layers { border-top: 1px solid var(--ink); }
+.frame .sys-layer { display: grid; grid-template-columns: 28px minmax(0, 1fr); grid-template-areas: "num title" "num copy" "num tags"; gap: 4px 12px; padding: 16px 0; border-bottom: 1px solid var(--line); transition: padding-left .35s ease, background-color .35s ease; }
+.frame .sys-layer.on { padding-left: 10px; background: color-mix(in srgb, var(--acc) 4%, transparent); }
+.frame .sys-num { grid-area: num; padding-top: 5px; font: 500 11px/1 var(--mono); letter-spacing: 0.06em; color: var(--mute); }
+.frame .sys-layer.on .sys-num { color: var(--acc); }
+.frame .sys-layer h3 { grid-area: title; font: 400 21px/1.2 var(--serif); letter-spacing: -0.01em; color: var(--ink); }
+.frame .sys-layer p { grid-area: copy; font-size: 15px; line-height: 1.5; color: var(--ink2); max-width: 36ch; }
+.frame .sys-tags { grid-area: tags; margin-top: 6px; font: 500 10px/1.5 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); }
+.frame .sys-layer:focus-visible { outline: 2px solid var(--acc); outline-offset: 4px; }
+
+@media (max-width: 1199px) {
+  .frame .sys-body { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+@media (max-width: 899px) {
+  .frame .sys { padding-block: 64px; }
+  .frame .sys-head { margin-bottom: 32px; }
+  .frame .sys-panels { min-height: 210px; }
+  .frame .sys-panel { padding: 20px; }
+  .frame .sys-panel h3 { font-size: 22px; }
+  .frame .sys-panel p { font-size: 16px; }
+  .frame .sys-live { display: none; }
+  .frame .sys-foot span:nth-child(2) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frame .sys-panel.on { animation: none; }
+  .frame .sys-layer { transition: none; }
+}
+
+/* the legal documents live in the left column now; a phone gets the same list through .rail-echo, so the in-page tab bar stands down */.frame .lgn { display: none; }
+/* the cookbook's own headings join the site's serif, so its pages read as the same design */
+.frame #cookbook .cbv h2, .frame #cookbook .cbv h3, .frame #cookbook .cbv section h2,
+.frame #cookbook .cbi-track b, .frame #cookbook .cbr .q { font-family: var(--serif) !important; }
+.frame #cookbook .cbv h2, .frame #cookbook .cbv h3, .frame #cookbook .cbv section h2, .frame #cookbook .cbv .sh h2 { font-weight: 400 !important; letter-spacing: -0.01em !important; text-transform: none !important; }
+.frame #cookbook .cbi-track b, .frame #cookbook .cbr .q { font-weight: 400 !important; letter-spacing: -0.01em !important; }
+/* the cookbook's chips and notes take the site's hairlines and its one accent */
+.frame #cookbook .cbv .ing li { padding: 14px 16px; border-radius: 4px; background: transparent !important; box-shadow: inset 0 0 0 1px var(--line); }
+.frame #cookbook .cbv .note { border-left-color: var(--acc) !important; border-radius: 0 4px 4px 0 !important; background: color-mix(in srgb, var(--acc) 4%, var(--paper)) !important; }
+.frame #cookbook .cbv .stp li { border-radius: 0 !important; }
 /* the footer: a dusk photograph in a 12px frame, the footer's line, the two actions, the links */
 .frame footer.fx, footer.fx { padding: 0 !important; background: var(--paper) !important; box-shadow: none; }
 .fx-band { margin: 16px; padding: 96px 64px 32px; border-radius: 12px; background: #1b2a22 url(/lp/climb/dusk.jpg) center / cover no-repeat; color: var(--paper); }
 .fx-band .fx-top { display: grid; gap: 32px; }
 .fx-band .fx-line { margin: 0; max-width: 16em; font: 400 clamp(36px, 4vw, 60px)/1.05 var(--serif); letter-spacing: -0.015em; color: var(--paper); text-wrap: balance; }
 .fx-band .fx-acts { display: flex; flex-wrap: wrap; gap: 8px; }
-.fx-band .fx-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 96px; padding-top: 32px; box-shadow: inset 0 1px 0 rgba(247, 248, 242, .24); }
-.frame .fx-band .fx-c h3, .fx-band .fx-c h3 { color: rgba(247, 248, 242, .72) !important; }
+.fx-band .fx-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 96px; padding-top: 32px; box-shadow: inset 0 1px 0 rgba(250, 247, 239, .24); }
+.frame .fx-band .fx-c h3, .fx-band .fx-c h3 { color: rgba(250, 247, 239, .72) !important; }
 .frame .fx-band .fx-c a, .fx-band .fx-c a, .frame .fx-band .fx-up, .fx-band .fx-up, .frame .fx-band .fx-fine, .fx-band .fx-fine { color: var(--paper) !important; }
-.fx-band .fx-c a i { color: rgba(247, 248, 242, .72); }
+.fx-band .fx-c a i { color: rgba(250, 247, 239, .72); }
 .frame .fx-band .fx-roll > span + span { color: var(--paper) !important; }
-.fx-band .fx-fine { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: 64px; padding-top: 24px; border-top: 1px solid rgba(247, 248, 242, .24) !important; font: 400 13px var(--text); }
+.fx-band .fx-fine { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: 64px; padding-top: 24px; border-top: 1px solid rgba(250, 247, 239, .24) !important; font: 400 13px var(--text); }
 .fx-band .fx-logo { width: 88px; height: 24px; color: var(--paper); }
 .btn.line-light { background: transparent; color: var(--paper); box-shadow: inset 0 0 0 1px var(--paper); }
 .btn.line-light:hover { background: var(--paper); color: var(--ink); }
@@ -362,7 +465,6 @@ html :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
   .frame .band.stmt { grid-template-columns: minmax(0, 1fr); padding: 64px 16px; }
   .frame .stmt-src { grid-column: 1; }
   .frame .ind li { font-size: 28px; }
-  .frame .sa-pics { margin-top: 32px; gap: 8px; }
   .fx-band { margin: 8px; padding: 64px 24px 24px; }
   .fx-band .fx-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 64px; }
 }

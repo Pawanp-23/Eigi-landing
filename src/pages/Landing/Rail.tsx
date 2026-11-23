@@ -83,6 +83,7 @@ export function Rail({ current, children, whatsappToo = true }: { current?: stri
     return () => removeEventListener('keydown', esc)
   }, [open])
   return <>
+    <a className="skip" href="#top" data-native="1">Skip to content</a>
     <aside className={open ? 'rail open' : 'rail'} aria-label="Eigi">
       <div className="rail-top">
         <a className="logo rail-logo" href="/" aria-label="Eigi home" />
