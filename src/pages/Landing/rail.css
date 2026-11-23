@@ -280,9 +280,10 @@ html :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 
 /* the drawing hero keeps the full first screen on a computer: the map fades out under the copy, which sits on plain paper */
 @media (min-width: 900px) {
-  .frame .hero.drawing { position: relative; display: flex !important; align-items: center; min-height: 100svh !important; }
-  .frame .hero.drawing::before { content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(100deg, var(--paper) 0 56%, rgba(250, 247, 239, .96) 64%, rgba(250, 247, 239, 0) 78%); }
+  /* the contour drawing runs across the whole hero; it is positioned so its open paper sits under the copy */
+  .frame .hero.drawing { position: relative; display: flex !important; align-items: center; min-height: 100svh !important;
+    background-position: 0% center !important; background-size: cover !important; }
+
   .frame .hero.drawing .w.hv { position: relative; z-index: 1; max-width: 600px !important; margin-left: 0 !important; padding: 0 !important; background: transparent !important; }
 }
 

@@ -4,6 +4,7 @@
 
 ### Changed
 
+- The home hero's contour drawing now runs across the whole band, positioned so its open paper sits under the copy, instead of being faded out behind it.
 - Every page now sits in the frame: Humans at Eigi, Success stories, the Cookbook index, each recipe, the three legal documents and the 404 all take the left column, the phone's action bar and the home page's closing band, instead of the old header and its theme switch. Each page's own block in the column indexes what is on it: the tribe's two groups, the stories, the ten recipes, a recipe's sections and its neighbours, the three documents, the ways back from a 404. The cookbook's styling moves onto the site's serif, hairlines and single green, so a recipe reads as the same page system.
 
 - How it is built is rebuilt on the artifact's window: a title bar that names the layer on screen, a five-step job walked through the layers inside it, a status line under the panel, and the five layers annotated down the side. The layer names, their lines and their tags are unchanged, and the panel steps are the section's own "follow one job" copy. The old pinned accordion and its five layer images are gone; the panel can be paused, and each layer can be picked on hover, click, focus or Enter.
