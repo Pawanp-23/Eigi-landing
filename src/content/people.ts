@@ -18,7 +18,7 @@ export interface Teammate {
 
 export const TRIBE: Teammate[] = [
   { name: 'Yash Pagade', role: 'Operations', team: 'sherpa', hook: 'Blazer on, chaos off.' },
-  { name: 'Rashmin Chaudhari', role: 'Chief of Staff', team: 'sherpa', hook: 'Keeps the tribe moving. Knows where everything is.' },
+  { name: 'Rashmin Chaudhari', role: 'Growth', team: 'sherpa', hook: 'Keeps the tribe moving. Knows where everything is.' },
   { name: 'Sanket Rautel', role: 'Senior FDE', team: 'sherpa', hook: 'Debugs best with an ocean view.' },
   { name: 'Aryan Seth', role: 'FDE', team: 'sherpa', hook: 'The future’s so bright, he ships in shades.' },
   { name: 'Aarsh Mishra', role: 'Senior FDE', team: 'sherpa', hook: 'Calm voice, clean deploys, zero panic.' },

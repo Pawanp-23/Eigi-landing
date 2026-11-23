@@ -6,8 +6,17 @@ import { StoryFilm } from './StoryFilm.tsx'
 /** The Success stories page (/stories/): our own story as a film, then real client and community stories only. */
 export function StoriesPage() {
   const p = STORIES_PAGE
+  // the left column: every story on the page, by name
+  const rail = (
+    <nav className="ridx" aria-label="The stories">
+      <span className="ridx-h">Stories</span>
+      {STORIES.map((s, i) => (
+        <a key={s.title} href={`#story-${i + 1}`}><b>{String(i + 1).padStart(2, '0')}</b><span>{s.label}</span></a>
+      ))}
+    </nav>
+  )
   return (
-    <SitePage id="stories" path="/stories/" crumb="Success stories" labelledBy="stories-title" closing={p.outro.join(' ')}>
+    <SitePage id="stories" path="/stories/" crumb="Success stories" labelledBy="stories-title" closing={p.outro.join(' ')} rail={rail} railWhatsapp={false}>
       <div className="w pgh sth">
         <div>
           <span className="lab">{p.eyebrow}</span>
@@ -18,6 +27,8 @@ export function StoriesPage() {
         <StoryFilm />
       </div>
 
+      {/* phones: the story index follows the hero (on a computer it sits in the left column) */}
+      <div className="rail-echo">{rail}</div>
       <Stats label="Eigi in numbers" items={[
         { value: '90%', what: 'faster client onboarding since Buddy took it over', source: 'Eigi, measured, October 2026' },
         { value: '67%', what: 'of AI projects bought from specialist partners succeeded', source: <a href="https://fortune.com/2025/08/18/mit-report-95-percent-generative-ai-pilots-at-companies-failing-cfo/" target="_blank" rel="noopener noreferrer">MIT NANDA, 2025 ↗</a> },

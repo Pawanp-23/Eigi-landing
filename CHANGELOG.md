@@ -2,7 +2,60 @@
 
 ## Development
 
+### Changed
+
+- The home hero's contour drawing now runs across the whole band, positioned so its open paper sits under the copy, instead of being faded out behind it.
+- Every page now sits in the frame: Humans at Eigi, Success stories, the Cookbook index, each recipe, the three legal documents and the 404 all take the left column, the phone's action bar and the home page's closing band, instead of the old header and its theme switch. Each page's own block in the column indexes what is on it: the tribe's two groups, the stories, the ten recipes, a recipe's sections and its neighbours, the three documents, the ways back from a 404. The cookbook's styling moves onto the site's serif, hairlines and single green, so a recipe reads as the same page system.
+
+- How it is built is rebuilt on the artifact's window: a title bar that names the layer on screen, a five-step job walked through the layers inside it, a status line under the panel, and the five layers annotated down the side. The layer names, their lines and their tags are unchanged, and the panel steps are the section's own "follow one job" copy. The old pinned accordion and its five layer images are gone; the panel can be paused, and each layer can be picked on hover, click, focus or Enter.
+
+- Fonts are served from the site itself: Newsreader, Geist and Geist Mono, plus Inter for the launch film, live in `public/fonts` with a generated `fonts.css`. The Google Fonts links and preconnects are gone, and the film's GSAP is vendored in `public/vendor`. The only third-party request left is the desktop release feed. The latin faces the first screen needs are preloaded; Inter keeps only its latin subset, because the film's copy is plain ASCII, so the other eighteen subsets are gone.
+- Warm paper throughout: paper `#faf7ef`, cream `#f3efe4`, sand `#e9e3d4`, hairline `#e3ddcd`, ink `#14211a`, and one green `#1c6b38` for actions. The theme colour, the dark footer's hairlines and the share card carry the same values.
+- Ask in Slack: the cairn photograph is now the section's ground, with the copy on a paper sheet, and the two pictures under it are gone.
+- Four Eigis: the spec table reads as a two-by-two sheet, so the four roles are panels instead of one long list.
+- What we have built so far: the three stories sit side by side under one ink rule, each with its label, headline and text.
+- Go deeper: the three cards are text only, under one hairline, with the arrow doing the work.
+- The Buddy card leads with "Free for anyone" instead of "Gondia, India".
+- `BRAND.md` now records the shipped palette, type and corners, and ADR-011 records why they changed.
+- Gave the home page, Download (`/download/`), We are hiring (`/careers/`) and Our engineers (`/fde/`) a new frame and look. The copy and the order of every home page section are unchanged.
+  - A left column that stays put while the page scrolls (after exe.dev): the Eigi name, one line, Download eigi, Text eigi on WhatsApp and the Discord link. On /download it holds every machine's download; on /careers, the open roles and Apply for each; on /fde, Let's build together and an index of the page. Below 900px it becomes the top of the page, and the two actions ride along the bottom of the screen.
+  - The look of the shared Eigi artifact: warm off-white paper, green-black ink and hairlines. One green marks only what we want clicked. One light theme; the light/dark switch is retired.
+  - Type after Harbor's, in free fonts: Newsreader (in place of Affairs) for headlines and leads in sentence case, Geist (for Diatype) for reading, Geist Mono (for Diatype Mono) in small capitals for buttons and labels. Inter and DM Mono are gone.
+  - Corners on one scale: 12px on image frames, 8px on cards and sheets, 4px on buttons, tags and pills. Circles and the device frames in the product films keep their shape.
+  - Removed the template decoration: gradients, the live colour canvases, backdrop blur, glows and soft drop shadows, the dark espresso bands, the floating job card, the ticker, the mascot and the numbered labels. Every margin, padding and gap is on the 8px scale.
+  - Contour-map drawings (ink on the page's own paper; lines packed close mean steep) behind the hero and the Sherpa band, and photographs of terraces, switchbacks and stone steps behind How it fits together, the Discord invitation, the closing call and the two pages' heads. The words sit on a plain sheet of paper wherever a line or photo would run through them.
+  - How it fits together keeps its full diagram on a computer, scaled to the column it sits in, and becomes a stacked list on a phone. Its rows and cards have their edges back.
+  - Build with Eigi's four Eigis read as a spec table: the role, its three jobs, and what it waits on.
+  - One Download eigi button on the home page that names the visitor's machine. It hands over the file only where it will surely open (Windows, or a Mac that says it has Apple Silicon) and sends everyone else to /download/.
+
 ### Added
+
+- A 1200x630 share card, `public/og.jpg`, built from the site's own type and logo. `og:image`, its width and height, and `twitter:card summary_large_image` point at it, so a shared link no longer shows the 128px favicon.
+- Added the AI-native film (decorated vs native) to How it fits together. It plays muted while on screen, and waits for its play button under reduced motion.
+- Added "Ask in Slack, like a teammate.", a section after See it work that sells the Slack interface, written only from lines already on the site.
+- Added the Discord invitation (`discord.gg/pGv4brSnke`) before the closing call, and in the left column of every reworked page. New CTA tags: `discord`, `download`; new places: `rail`, `action-bar`.
+- The tools now drift past as two rows of small logo pills moving opposite ways, under "We build on reliable foundations.", with "Any tool you use, or a custom MCP" pinned at the right end. Both rows stand still under reduced motion.
+- Added the Sherpa band after About: "The AI slope is steep. Our Sherpas make sure your business climbs at its own pace.", the line that says Sherpas are our forward-deployed engineers, and Meet the Sherpas (`/fde/`).
+
+### Fixed
+
+- Accessibility pass: the legal pages' sub-headings are `h3` rather than `h4`, so the heading order stops skipping a level; the frame has a "Skip to content" link again (the one in the hidden header went with it), and the main landmark takes focus when it is used. Measured on every route: one `h1`, no skipped levels, every image with `alt`, every control and field named, all text 4.5:1 or better (lowest 5.29:1), keyboard focus rings visible, and reduced motion stops every animation and pauses the film.
+- A heading that is jumped past (an anchor, a restored scroll position) no longer stays hidden: anything that reaches the viewport is revealed by a scroll sweep.
+- The home page's hero fills the first screen again on a computer. A rule written for the phone zeroed `.hero`'s height at every width, so the copy sat in 599px and the next section showed above the fold; the contour map now fades out under the copy instead of running through it.
+- One set of actions everywhere: the hero and every closing call offer Download eigi and Text eigi on WhatsApp, and every WhatsApp button now says "Text eigi on WhatsApp" (Get AI native, Talk to Buddy, Book a call and Talk to the founder are retired as button labels). Every Download eigi link names the visitor's machine.
+- The stat band's figures stay in the page for screen readers and find-in-page while the visible copy counts up; the smallest-business figure is labelled as its own group.
+- The "Follow one job" caption sits on its own ink panel; the Slack steps stay readable before their turn; the system map's Built in tiles no longer overflow.
+- Sections that render after the page loads (the download page's Ubuntu and checksum sections, which wait for the release feed) no longer stay invisible: only what the reveal script watches starts hidden.
+- The closing call on Download, We are hiring and Our engineers is the home page's: a photograph with the words and both buttons on a paper sheet. It had become a dark block with only one button readable.
+- Rashmin Chaudhari's role reads Growth.
+- On phones the left column no longer fills the first screen: it folds into one row (the logo and a Menu that opens the links and the Discord link), the hero keeps a short strip of its drawing, and the headline, its buttons and the Discord link land in the first screen. On Download, We are hiring and Our engineers the page's own block (machines, roles, page index) follows the hero.
+
+- Works inside the tools you already use moves between How it is built and How it fits together. What we have built so far opens on the industries we work in (Investment banking, Supply chain, Manufacturing, Academia, and yours) and tells three rewritten stories. The 45% finding is set as a large typographic statement. How fast it moves has a route drawing and a picture per stage; Ask in Slack has two pictures; the Go deeper cards lead with a picture; the footer is a dusk photograph with the footer's line and the two actions. Seven new images in `public/lp/climb/`.
+
+### Removed
+
+- Removed the "Eigi's timeline, as of November 2026." footnote.
+- Removed The office (the 3D sample office) from the home page, with its script, its styles, the three.js download and its menu links.
 
 - Added Download (`/download/`), where a person gets the Eigi desktop app, in the home page's design.
   - The visitor's own machine leads: one button with the version, the size and what the build needs beside it. All three machines stay on the page, because people download for a machine they are not sitting at.

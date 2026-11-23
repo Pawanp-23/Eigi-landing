@@ -3,7 +3,7 @@ import { COOKBOOK, RECIPES, type Recipe } from '../../content/cookbook.ts'
 import { buddy } from '../../content/site.ts'
 import { track } from '../../lib/analytics.ts'
 import { CHECKED, pad, recipePath, trackAnchor } from '../../lib/cookbook.ts'
-import { SiteFooter, SiteHeader } from '../Landing/SiteChrome.tsx'
+import { SitePage } from '../Landing/SitePage.tsx'
 import './cookbook.css'
 import { Linked } from './parts.tsx'
 import { isDone, useHashTrack, useTicked } from './progress.ts'
@@ -27,13 +27,20 @@ export function CookbookPage() {
     ...c.tracks.map(t => ({ id: t.id, name: t.title, anchor: trackAnchor(t.id) })),
   ]
 
-  return <>
-    <SiteHeader current="/cookbook/" />
-    <main id="top">
-      <section className="pgv" id="cookbook" aria-labelledby="cb-title">
-        <div className="w">
-          <a className="back" href="/">&larr; Back to Eigi</a>
-          <div className="cbh">
+  // the left column: the ten recipes, each its own page
+  const rail = (
+    <nav className="ridx" aria-label="The recipes">
+      <span className="ridx-h">Ten recipes</span>
+      {RECIPES.map(r => (
+        <a key={r.slug} href={recipePath(r)}><b>{pad(r.n)}</b><span>{r.question}</span></a>
+      ))}
+    </nav>
+  )
+
+  return (
+    <SitePage id="cookbook" path="/cookbook/" crumb="The Cookbook" labelledBy="cb-title" rail={rail} railWhatsapp={false}>
+      <div className="w pgh">
+        <div className="cbh">
             <span className="lab">{c.hero.eyebrow}</span>
             <h1 className="big" id="cb-title">{c.hero.h1}</h1>
             <p className="lede">{c.hero.sub}</p>
@@ -101,9 +108,7 @@ export function CookbookPage() {
             <a className="pill" href={buddy('I read the AI-Native Founder Cookbook. The job I would hand over first is:', 'cookbook')}
               target="_blank" rel="noopener noreferrer">{c.closing.cta}</a>
           </section>
-        </div>
-      </section>
-    </main>
-    <SiteFooter current="/cookbook/" />
-  </>
+      </div>
+    </SitePage>
+  )
 }

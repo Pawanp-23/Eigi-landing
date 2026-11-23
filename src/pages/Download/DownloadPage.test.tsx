@@ -91,7 +91,8 @@ describe('the page itself, as it is first served', () => {
   })
 
   it('shows a machine with nothing published as a card you cannot click', () => {
-    expect(html.match(/Not out yet/g)).toHaveLength(3)
+    // three machines, listed in the left column and again after the hero for phones
+    expect(html.match(/Not out yet/g)).toHaveLength(6)
     expect(html).not.toMatch(/<a[^>]*href[^>]*>(?:(?!<\/a>)[\s\S])*Not out yet/)
   })
 

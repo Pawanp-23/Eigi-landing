@@ -10,9 +10,22 @@ export default function systemMap() {
   var R = '', N = [[24, 46], [16, 34], [10, 22]]; N.forEach(function (n, k) { for (var i = 0; i < n[0]; i++) { var a = i / n[0] * Math.PI * 2, r = n[1], x = 50 + r * Math.cos(a), y = 50 + r * Math.sin(a); R += k === 1 && i % 4 === 0 ? '<rect x="' + (x - 1.4) + '" y="' + (y - 1.4) + '" width="2.8" height="2.8" fill="#2fa36f"/>' : '<circle cx="' + x + '" cy="' + y + '" r="' + (k === 0 ? .9 : 1.3) + '" fill="#2fa36f" opacity="' + (k === 0 ? .55 : .8) + '"/>'; } });
   for (var i = 0; i < 24; i++) { var a = i / 24 * Math.PI * 2; R += '<line x1="' + (50 + 12 * Math.cos(a)) + '" y1="' + (50 + 12 * Math.sin(a)) + '" x2="' + (50 + 44 * Math.cos(a)) + '" y2="' + (50 + 44 * Math.sin(a)) + '" stroke="#2fa36f" stroke-width=".25" opacity=".45" stroke-dasharray=".8 1.6"/>'; }
   sec.querySelector('.sm-ring').innerHTML = '<svg viewBox="0 0 100 100">' + R + '</svg>';
-  function box(el) { var a = el.getBoundingClientRect(), b = st.getBoundingClientRect(); return { l: a.left - b.left, r: a.right - b.left, t: a.top - b.top, b: a.bottom - b.top, cx: (a.left + a.right) / 2 - b.left, cy: (a.top + a.bottom) / 2 - b.top }; }
+  // positions in the stage's own (unscaled) units, so the wires land right however much the stage is scaled down
+  function box(el) { var a = el.getBoundingClientRect(), b = st.getBoundingClientRect(), k = b.width / st.offsetWidth || 1; return { l: (a.left - b.left) / k, r: (a.right - b.left) / k, t: (a.top - b.top) / k, b: (a.bottom - b.top) / k, cx: ((a.left + a.right) / 2 - b.left) / k, cy: ((a.top + a.bottom) / 2 - b.top) / k }; }
+  // the map is drawn for 1256px. With 1000px or more of room it keeps that layout and scales down to fit; with less,
+  // the stylesheet takes over (a narrower layout, then a stacked list on phones)
+  var DESIGN = 1256;
+  function fit() {
+    var host = st.parentElement, hs = getComputedStyle(host), w = host.clientWidth - parseFloat(hs.paddingLeft) - parseFloat(hs.paddingRight);
+    st.style.width = st.style.transform = st.style.transformOrigin = st.style.marginBottom = '';
+    if (w < 1000 || w >= DESIGN) return;
+    var k = w / DESIGN;
+    st.style.width = DESIGN + 'px'; st.style.transformOrigin = '0 0'; st.style.transform = 'scale(' + k + ')';
+    st.style.marginBottom = (st.offsetHeight * (k - 1)) + 'px';
+  }
   function draw() {
-    if (innerWidth < 900) { svg.innerHTML = ''; return; }
+    fit();
+    if (getComputedStyle(svg).display === 'none') { svg.innerHTML = ''; return; }
     var c = box(core), p = '', tops = [].slice.call(sec.querySelectorAll('.sm-top')).map(box), s = box(sec.querySelector('.sm-studio')), f = box(sec.querySelector('.sm-found'));
     function path(d, cls, k) { return '<path d="' + d + '"' + (k ? ' data-k="' + k + '"' : '') + '/><path class="fl" d="' + d + '"' + (k ? ' data-k="' + k + '"' : '') + '/>'; }
     var mid = (tops[0].b + s.t) / 2;

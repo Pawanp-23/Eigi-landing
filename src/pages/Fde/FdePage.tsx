@@ -50,12 +50,26 @@ function Stages() {
   )
 }
 
-/** Our engineers (/fde/): Eigi's forward-deployed engineers, in the home page's design. */
+/** The page's sections, as the left column lists them. */
+const FDE_INDEX = [
+  ['approach', 'Approach'], ['disciplines', 'Disciplines'], ['possibilities', 'Possibilities'], ['expertise', 'Expertise'],
+  ['method', 'Method'], ['building-blocks', 'Building blocks'], ['sherpas', 'Sherpas'], ['faq', 'FAQ'],
+] as const
+
+/** Our engineers (/fde/): Eigi's forward-deployed engineers, in the site's two-column frame. */
 export function FdePage() {
   const talk = (ref: string) => buddy('I would like to build something with your engineers.', ref)
   const sherpas = TRIBE.filter(t => t.team === 'sherpa')
+  // the left column: the one action this page is for, then the page itself, section by section
+  const rail = <>
+    <a className="btn acc" href={talk('fde-rail')} target="_blank" rel="noopener noreferrer">Let’s build together ↗</a>
+    <nav className="fe-index" aria-label="On this page">
+      <ul>{FDE_INDEX.map(([id, label]) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}</ul>
+    </nav>
+  </>
   return (
-    <SitePage id="fde" path="/fde/" labelledBy="fde-title" closing="Let’s build something useful.">
+    <SitePage id="fde" path="/fde/" labelledBy="fde-title" closing="Let’s build something useful." rail={rail} railWhatsapp={false}>
+      <div className="photo drawing fe-top" style={{ '--ph': 'url(/lp/climb/contour-route.jpg)', '--ph-s': 'url(/lp/climb/contour-route-960.jpg)' } as CSSProperties}>
       <div className="w pgh pg-hero fe-hero">
         <div>
           <span className="lab">{FDE_HERO.eyebrow}</span>
@@ -71,6 +85,9 @@ export function FdePage() {
         </div>
         <Stages />
       </div>
+      </div>
+      {/* phones: the page's index follows the hero (on a computer it sits in the left column) */}
+      <div className="rail-echo">{rail}</div>
 
       <section className="sec" id="approach" aria-labelledby="approach-title">
         <div className="w">

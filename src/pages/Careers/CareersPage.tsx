@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { OPEN_ROLES, applicationLink } from '../../content/careers.ts'
 import { SitePage } from '../Landing/SitePage.tsx'
 import { ApplicationForm } from './ApplicationForm.tsx'
@@ -12,11 +12,28 @@ export function CareersPage() {
   useEffect(() => {
     if (window.location.hash === '#apply') document.getElementById('apply')?.scrollIntoView({ behavior: 'instant' })
   }, [])
+  // the left column: every open role, and the way to apply for it
+  const rail = (
+    <nav className="cr-roles" aria-label="Open roles">
+      {OPEN_ROLES.map(role => (
+        <div key={role.id} className="cr-role">
+          <a href={`#${role.id}`}><b>{role.title}</b><span>{role.track}. {role.experience}</span></a>
+          <a className="cr-apply" href={applicationLink(role)}>Apply for {role.title}</a>
+        </div>
+      ))}
+    </nav>
+  )
   return (
-    <SitePage id="careers" path="/careers/" crumb="We are hiring" labelledBy="hiring-title">
-      <div className="w pgh">
+    <SitePage id="careers" path="/careers/" crumb="We are hiring" labelledBy="hiring-title" rail={rail}>
+      <div className="photo cr-hero" style={{ '--ph': 'url(/lp/climb/stairway.jpg)', '--ph-s': 'url(/lp/climb/stairway-960.jpg)' } as CSSProperties}>
+        <div className="sheet pgh">
         <span className="lab">Three roles. One mission.</span>
         <h1 className="big" id="hiring-title">We are hiring. <span className="mu">Join the tribe.</span></h1>
+        </div>
+      </div>
+      {/* phones: the roles and how to apply follow the hero (on a computer they sit in the left column) */}
+      <div className="rail-echo">{rail}</div>
+      <div className="w pgh">
         <div className="cin">
           <p className="lede">Make AI work for everyone.</p>
           <div>
@@ -25,13 +42,6 @@ export function CareersPage() {
             <p><a className="ul" href="/humans/">Meet the humans at Eigi ↗</a></p>
           </div>
         </div>
-        <nav className="ri" aria-label="Open roles">
-          {OPEN_ROLES.map((role, i) => (
-            <a key={role.id} className="ric" href={`#${role.id}`}>
-              <span className="lab">0{i + 1} · {role.experience}</span><b>{role.title}</b><span>{role.track}. {role.promise}</span>
-            </a>
-          ))}
-        </nav>
       </div>
 
       <section className="bg4" aria-labelledby="roles-glance-title">
@@ -54,7 +64,7 @@ export function CareersPage() {
               <span className="lab">{role.track}</span>
               <h2 id={`${role.id}-title`}>{role.title}</h2>
               <p className="xp">{role.experience}</p>
-              <a className="pill" href={applicationLink(role)}>Apply for {role.title} ↗</a>
+              <a className="btn line" href={applicationLink(role)}>Apply for {role.title}</a>
             </div>
             <div className="rr">
               <p className="sum">{role.summary}</p>

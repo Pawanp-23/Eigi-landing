@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { buildFor, fetchRelease, leadFor, published, readFeed, shortSha, size, type Release } from './desktopRelease.ts'
+import { buildFor, directBuild, fetchRelease, leadFor, published, readFeed, shortSha, size, type Release } from './desktopRelease.ts'
 
 const FEED = 'https://downloads.eigi.ai/desktop/stable/latest.json'
 const sha = (n: string) => n.repeat(64).slice(0, 64)
@@ -161,5 +161,20 @@ describe('the small print people read', () => {
 
   it('says the date the way the rest of the site does', () => {
     expect(published(new Date('2026-11-19T09:12:04Z'))).toBe('19 November 2026')
+  })
+})
+
+describe('the home page’s one Download button', () => {
+  const release = readFeed(ALL, FEED)
+  it('hands over the file only where it is sure to open', () => {
+    expect(directBuild(release, 'windows-x64', 'unknown')?.file).toMatch(/\.exe$/)
+    expect(directBuild(release, 'macos-arm64', 'apple')?.file).toMatch(/\.dmg$/)
+  })
+  it('sends everyone else to the download page', () => {
+    expect(directBuild(release, 'macos-arm64', 'unknown')).toBeNull()   // Safari never says which chip
+    expect(directBuild(release, 'macos-arm64', 'intel')).toBeNull()
+    expect(directBuild(release, 'linux-x64', 'unknown')).toBeNull()     // Ubuntu needs its two commands
+    expect(directBuild(release, null, 'unknown')).toBeNull()            // a phone
+    expect(directBuild(null, 'windows-x64', 'unknown')).toBeNull()      // the feed has not answered
   })
 })

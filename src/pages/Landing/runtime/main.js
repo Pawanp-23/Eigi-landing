@@ -8,7 +8,13 @@ export default function main() {
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   $$('[data-photo]').forEach(function (i) { i.loading = 'lazy'; i.decoding = 'async'; i.src = PHOTOS[i.dataset.photo]; });
-  $('#lg').innerHTML = [['slack', 'Slack'], ['github', 'GitHub'], ['gmail', 'Gmail'], ['googleworkspace', 'Google Workspace'], ['whatsapp', 'WhatsApp'], ['telegram', 'Telegram'], ['discord', 'Discord'], ['openai', 'OpenAI'], ['notion', 'Notion'], ['hubspot', 'HubSpot'], ['salesforce', 'Salesforce']].map(function (t) { return '<li>' + LOGOS[t[0]] + t[1] + '</li>'; }).join('') + '<li class="anyt"><span aria-hidden="true">+</span>Any tool you use,<br>or a custom MCP</li>';
+  /* the tools, as two rows of pills drifting opposite ways; each row runs twice so it loops without a seam, and the
+     second copy is hidden from screen readers */
+  var TOOLS = [['slack', 'Slack'], ['github', 'GitHub'], ['gmail', 'Gmail'], ['googleworkspace', 'Google Workspace'], ['whatsapp', 'WhatsApp'], ['telegram', 'Telegram'], ['discord', 'Discord'], ['openai', 'OpenAI'], ['notion', 'Notion'], ['hubspot', 'HubSpot'], ['salesforce', 'Salesforce']];
+  function pills(list) { return list.map(function (t) { return '<li>' + LOGOS[t[0]] + t[1] + '</li>'; }).join(''); }
+  function loopRow(el, list) { if (!el) return; var h = pills(list); el.innerHTML = h + h.replace(/<li/g, '<li aria-hidden="true"'); }
+  loopRow($('#lg'), TOOLS);
+  loopRow($('#lg2'), TOOLS.slice().reverse());
   /* (founders grid: removed, the real site has its own page) */
   
   /* (careers roles: removed, the real site has its own page) */
@@ -126,7 +132,7 @@ export default function main() {
   function jump(t, now) { if (lenis) lenis.scrollTo(t, { immediate: !!now, offset: t === 0 ? 0 : -96, duration: 1.4 }); else if (t === 0) scrollTo(0, 0); else $(t).scrollIntoView({ behavior: now || reduce ? 'auto' : 'smooth' }); }
   function show(h) { var pg = PAGES.indexOf(h) > -1; mainEl.hidden = pg; $$('.pgv').forEach(function (p) { p.hidden = '#' + p.id !== h; }); document.body.classList.toggle('inpage', pg); if (window.ScrollTrigger) ScrollTrigger.refresh(); return pg; }
   document.addEventListener('click', function (e) {
-    var a = e.target.closest('a[href^="#"]'); if (!a) return; var h = a.getAttribute('href');
+    var a = e.target.closest('a[href^="#"]'); if (!a || a.dataset.native) return; var h = a.getAttribute('href');
     if (PAGES.indexOf(h) > -1) { e.preventDefault(); if (a.dataset.r) cbPick(a.dataset.r); history.pushState(null, '', h); show(h); if (a.dataset.r) setTimeout(function () { jump('#cbw', true); }, 40); else jump(0, true); return; }
     var el = h.length > 1 ? $(h) : null; if (h !== '#top' && !el) return; e.preventDefault();
     if (mainEl.hidden && (h === '#top' || mainEl.contains(el))) { history.pushState(null, '', location.pathname + location.search); show(''); setTimeout(function () { jump(h === '#top' ? 0 : h, true); }, 40); return; }
@@ -143,14 +149,26 @@ export default function main() {
   function both(el, show, hide, start, end) {
     ScrollTrigger.create({ trigger: el, start: start || 'top 90%', end: end || 'bottom 8%', onEnter: function () { show(1); }, onEnterBack: function () { show(-1); }, onLeave: hide, onLeaveBack: hide });
   }
+  var pending = [];
   function reveal(el) {
     el.innerHTML = el.textContent.trim().split(/\s+/).map(function (w) { return '<span class="ln"><span class="li">' + w + '</span></span>'; }).join(' ');
     var lis = $$('.li', el), tw = null;
     G.set(lis, { yPercent: 118, rotate: 4, transformOrigin: '0% 100%' });
     var show = function (dir) { if (tw) tw.kill(); tw = G.fromTo(lis, { yPercent: 118 * dir, rotate: 4 * dir }, { yPercent: 0, rotate: 0, duration: 1.1, stagger: { each: 0.035, from: dir > 0 ? 'start' : 'end' }, ease: 'power4.out' }); };
     if (el.closest('#hero')) { G.set(lis, { yPercent: 0, rotate: 0 }); return; }
+    /* a heading already in view, or above it after a jump to an anchor, shows at once instead of waiting for a scroll */
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.92) { show(1); return; }
     var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); show(1); } }, { rootMargin: '0px 0px -8% 0px' }); io.observe(el);
+    pending.push({ el: el, show: show, io: io });
   }
+  /* a jump (an anchor, a restored scroll position) can pass a heading without the observer ever seeing it: sweep those */
+  function sweep() {
+    for (var i = pending.length - 1; i >= 0; i--) {
+      if (pending[i].el.getBoundingClientRect().top < window.innerHeight) { pending[i].io.disconnect(); pending[i].show(1); pending.splice(i, 1); }
+    }
+  }
+  var sweepRaf = 0;
+  addEventListener('scroll', function () { if (!sweepRaf) sweepRaf = requestAnimationFrame(function () { sweepRaf = 0; sweep(); }); }, { passive: true });
   var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
   ready.then(function () { $$('main .rv').forEach(reveal); ScrollTrigger.refresh(); });
 

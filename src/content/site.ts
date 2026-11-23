@@ -23,6 +23,8 @@ export const LINKS = {
   /** our forward-deployed engineers, the sherpas, on their own site */
   fde: '/fde/',   // Our engineers: one of this site's own pages
   email: 'mailto:buddy@eigi.ai',
+  /** the community: hear what we are building, talk to the engineers */
+  discord: 'https://discord.gg/pGv4brSnke',
 }
 
 /** The pages a link can mark as current. */
@@ -36,7 +38,6 @@ export const SITE_NAV = {
     { href: '#layers', label: 'How it is built' },
     { href: '#system', label: 'How it fits together' },
     { href: '#slack', label: 'See it work' },
-    { href: '#office', label: 'The office', wide: true },
     { href: '#build', label: 'Build with Eigi' },
     { href: '#security', label: 'Security and control' },
   ] as { href: string; label: string; wide?: boolean }[],
