@@ -24,7 +24,7 @@
 |---|---|---|
 | Aman Khandelwal | Co-founder & CEO | Direction, approvals, company facts, budget |
 | Mrunmay Chichkhede | Co-founder & CTO | Infrastructure, servers, deploys, code review, access |
-| Rashmin Chaudhari | Chief of Staff | GTM, ICP, keeping the tribe moving |
+| Rashmin Chaudhari | Growth | GTM, ICP, keeping the tribe moving |
 | Pawan Patil | FDE | The eigi.ai website and the FDE page; **owner of AEO** |
 | The sherpas | FDEs | Client work; verify cookbook recipes |
 

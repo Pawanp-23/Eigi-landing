@@ -13,7 +13,7 @@ async function at(path: string) {
 
 describe('the router', () => {
   it.each([
-    ['/', '<section class="hero grain" id="hero">'],
+    ['/', '<section class="hero photo drawing" id="hero"'],
     ['/stories/', 'id="stories-title"'],
     ['/humans/', 'id="humans-title"'],
     ['/careers/', 'id="hiring-title"'],

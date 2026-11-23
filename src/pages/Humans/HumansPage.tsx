@@ -9,8 +9,17 @@ const FOUNDER_PHOTOS = [aman, mrunmay]
 
 /** Humans at Eigi (/humans/): the mission, the Sensei who guide the tribe, and the Sherpas, our engineers. */
 export function HumansPage() {
+  // the left column: the two groups on the page, and the way to reach them
+  const rail = (
+    <nav className="ridx" aria-label="On this page">
+      <span className="ridx-h">The tribe</span>
+      <a href="#people"><b>01</b><span>Sensei</span></a>
+      <a href="#sherpas"><b>02</b><span>Sherpas</span></a>
+      <a href={LINKS.email}><b>&rarr;</b><span>Say hello to the tribe</span></a>
+    </nav>
+  )
   return (
-    <SitePage id="humans" path="/humans/" crumb="Humans at Eigi" labelledBy="humans-title">
+    <SitePage id="humans" path="/humans/" crumb="Humans at Eigi" labelledBy="humans-title" rail={rail} railWhatsapp={false}>
       <div className="w pgh pg-hero">
         <div>
           <span className="lab">One mission. One technical tribe.</span>
@@ -29,6 +38,8 @@ export function HumansPage() {
         </div>
       </div>
 
+      {/* phones: the index follows the hero (on a computer it sits in the left column) */}
+      <div className="rail-echo">{rail}</div>
       <Stats label="The tribe in numbers" items={[
         { value: String(FOUNDERS.length), what: 'co-founders guiding the tribe', source: FOUNDERS.map(f => f.name).join(' and ') },
         { value: String(TRIBE.filter(t => t.team === 'sherpa').length), what: 'Sherpas across engineering, research, operations and marketing', source: 'Every one of them, below' },

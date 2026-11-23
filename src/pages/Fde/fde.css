@@ -8,29 +8,28 @@
 /* hero: the four stages sit in a card beside the headline */
 .fe-hero { align-items: start; }
 .fe-stages {
-  padding: clamp(22px, 2.6vw, 34px); border-radius: 18px; background: #fff;
-  box-shadow: 0 0 0 1px var(--line), 0 24px 60px rgba(122, 76, 40, 0.08);
+  padding: 32px; border-radius: 8px; background: #fff;
+  box-shadow: none;
 }
 .fe-stages-h {
-  display: flex; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line);
+  display: flex; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line);
   font: 500 12px var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--mute);
 }
-.fe-stages .hs-list { margin-top: 18px; }
+.fe-stages .hs-list { margin-top: 16px; }
 /* the open stage's bar fills while it plays, then the next one opens */
 .fe-stages .hs-s[data-auto] .hs-bar b { animation: fe-fill 5.2s linear forwards; }
 @keyframes fe-fill { from { height: 0; } to { height: 100%; } }
-html[data-theme="dark"] .fe-stages { background: #0c0c0c; box-shadow: 0 0 0 1px var(--line); }
 
 /* approach: an engagement, five steps in a row */
 .fe-wide { max-width: 34em; margin-top: 24px; }
 .fe-run {
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; margin: 48px 0 0; padding: 0; list-style: none;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin: 48px 0 0; padding: 0; list-style: none;
 }
 .fe-run li { display: grid; gap: 8px; align-content: start; padding-top: 16px; border-top: 1px solid var(--line); }
 .fe-run .hs-tag { justify-self: start; }
 .fe-run b { font: 400 22px/1.2 var(--display); letter-spacing: -0.01em; }
 .fe-run li > span:last-child { color: var(--mute); font-size: 15px; }
-.fe-run + .sec-p { margin-top: 36px; }
+.fe-run + .sec-p { margin-top: 40px; }
 
 /* disciplines: the skills underneath */
 .sl article > div .tags { margin-top: 16px; }
@@ -39,29 +38,26 @@ html[data-theme="dark"] .fe-stages { background: #0c0c0c; box-shadow: 0 0 0 1px 
 /* the skills as a ribbon: a full-width band between two hairlines that drifts left, like the ticker at the top
    (same tickx motion), fading out at both edges; it pauses under the pointer and stands still with reduced motion */
 .fe-ribbon {
-  margin-top: 18px; overflow: hidden; border-block: 1px solid var(--line);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  margin-top: 16px; overflow: hidden; border-block: 1px solid var(--line);
 }
 .fe-ribbon-t { display: flex; width: max-content; animation: tickx 38s linear infinite; }
 .fe-ribbon:hover .fe-ribbon-t { animation-play-state: paused; }
 .fe-ribbon ul { display: flex; margin: 0; padding: 0; list-style: none; }
 .fe-ribbon li {
-  display: flex; align-items: center; gap: clamp(22px, 2.4vw, 40px); padding: clamp(18px, 2.4vw, 28px) 0;
-  padding-right: clamp(22px, 2.4vw, 40px); white-space: nowrap;
+  display: flex; align-items: center; gap: 40px; padding: 32px 0;
+  padding-right: 40px; white-space: nowrap;
   font: 600 clamp(22px, 2.4vw, 36px)/1 var(--display2); letter-spacing: -0.03em; color: var(--ink);
 }
-.fe-ribbon li::after { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--clay); transform: rotate(45deg); }
+.fe-ribbon li::after { content: ""; width: 8px; height: 8px; border-radius: 4px; background: var(--clay); transform: rotate(45deg); }
 @media (prefers-reduced-motion: reduce) {
-  .fe-ribbon { -webkit-mask-image: none; mask-image: none; }
-  .fe-ribbon-t { animation: none; width: auto; padding-inline: max(20px, calc((100vw - 1320px) / 2 + 32px)); }
+  .fe-ribbon-t { animation: none; width: auto; padding-inline: var(--gut, 32px); }
   .fe-ribbon ul { flex-wrap: wrap; column-gap: 0; }
   .fe-ribbon ul[aria-hidden] { display: none; }
 }
 
 /* possibilities: each concept's steps, numbered */
 .fe-steps { margin: 0; padding: 0; list-style: none; counter-reset: fe; }
-.fe-steps li { counter-increment: fe; display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 16px; }
+.fe-steps li { counter-increment: fe; display: flex; gap: 16px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 16px; }
 .fe-steps li::before { content: "0" counter(fe); font: 500 13px/1.7 var(--mono); color: var(--mute); }
 #possibilities .role:first-of-type { margin-top: 48px; }
 
@@ -69,14 +65,14 @@ html[data-theme="dark"] .fe-stages { background: #0c0c0c; box-shadow: 0 0 0 1px 
 .fe-machine .bh p { max-width: 36em; margin-top: 16px; color: var(--d-mute); }
 
 /* building blocks: two rows of four */
-.fe-blocks { row-gap: 36px; }
+.fe-blocks { row-gap: 40px; }
 
 /* sherpas: the closing line under the cards */
-.fe-quote { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); }
+.fe-quote { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
 .fe-quote .lede { max-width: 30em; }
 
 /* FAQ: the heading beside the questions */
-.fe-faq { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.fe-faq { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 80px; align-items: start; }
 
 @media (max-width: 900px) {
   .fe-run { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -84,8 +80,27 @@ html[data-theme="dark"] .fe-stages { background: #0c0c0c; box-shadow: 0 0 0 1px 
 }
 @media (max-width: 560px) {
   .fe-run { grid-template-columns: minmax(0, 1fr); }
-  .fe-stages-h { flex-direction: column; gap: 4px; }
+  .fe-stages-h { flex-direction: column; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .fe-stages .hs-s[data-auto] .hs-bar b { animation: none; height: 100%; }
 }
+
+
+/* ---------- in the site's two-column frame ---------- */
+/* the left column's index of this page */
+.fe-index { padding-top: 16px; box-shadow: inset 0 1px 0 var(--line); }
+.fe-index ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.fe-index a { color: var(--ink2); font-size: 16px; }
+.fe-index a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+/* the hero sits on the route drawing; the stages card covers the dense part of the map */
+.frame .fe-top { padding: 128px 0 96px; }
+.frame .fe-top .fe-hero { max-width: 1040px; padding-block: 0; }
+.frame .fe-top .fe-stages { box-shadow: inset 0 0 0 1px var(--line); }
+@media (max-width: 899px) {
+  .fe-index ul { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .frame .fe-top { padding: 192px 0 32px; }
+  .frame .fe-top .fe-hero > div:first-child { padding: 24px; border-radius: 8px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+}
+/* the skills ribbon speaks in the headline serif, like every other large phrase */
+.frame .fe-ribbon li { font-family: var(--serif) !important; font-weight: 400 !important; letter-spacing: -0.01em !important; }

@@ -126,3 +126,13 @@ export const published = (date: Date) =>
 
 /** Enough of a checksum to compare at a glance; the whole thing is one tap away on the Copy button. */
 export const shortSha = (sha256: string) => `${sha256.slice(0, 8)}…${sha256.slice(-4)}`
+
+/**
+ * The file the home page's one Download button can hand over directly, or null to send the visitor to /download/.
+ * Only when it is sure to open: Windows, or a Mac whose browser says it has Apple Silicon. Ubuntu needs its two
+ * commands, Safari never tells us the chip, and phones have no build, so they all get the full page.
+ */
+export function directBuild(release: Release | null, you: PlatformId | null, chip: MacChip): Build | null {
+  if (!release || !(you === 'windows-x64' || (you === 'macos-arm64' && chip === 'apple'))) return null
+  return buildFor(release, you)
+}

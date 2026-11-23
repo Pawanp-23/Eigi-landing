@@ -6,55 +6,91 @@
  */
 
 /* the action under the headline, in whichever of its shapes */
-.dl-lead { margin-top: 34px; }
+.dl-lead { margin-top: 32px; }
 .dl-say { max-width: 620px; font: 400 clamp(21px, 2vw, 25px)/1.35 var(--display); letter-spacing: -0.012em; }
-.dl-acts { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-.dl-say + .dl-acts { margin-top: 22px; }
+.dl-acts { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.dl-say + .dl-acts { margin-top: 24px; }
 .dl-meta { max-width: 42ch; font-size: 15px; color: var(--mute); }
-.dl-note { margin-top: 14px; max-width: 56ch; font-size: 15px; color: var(--mute); }
+.dl-note { margin-top: 16px; max-width: 56ch; font-size: 15px; color: var(--mute); }
 .dl-get svg { width: 15px; height: 15px; }
 /* .sq is written for links; on a button it still needs the browser's own chrome taken off */
 button.sq { border: 0; cursor: pointer; }
 
 /* while the feed is being read, the same space, so the page does not jump when the numbers land */
-.dl-wait { display: flex; align-items: center; gap: 18px; }
+.dl-wait { display: flex; align-items: center; gap: 16px; }
 .dl-wait span { display: block; height: 44px; width: 230px; background: color-mix(in srgb, var(--ink) 7%, transparent); }
 .dl-wait span + span { height: 12px; width: min(300px, 50vw); }
 
 /* the three machines, in the site's card */
 .dl-cards small { font: 400 13px var(--mono); color: var(--mute); }
-.dl-cards .dl-mine { box-shadow: 0 0 0 1px var(--ink); }
+.dl-cards .dl-mine { box-shadow: none; }
 .dl-cards .dl-soon { opacity: 0.66; }
-.dl-cards .dl-soon:hover { transform: none; box-shadow: 0 0 0 1px var(--line); }
-html[data-theme="dark"] .dl-cards .dl-mine { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45); }
-html[data-theme="dark"] .dl-cards .dl-soon:hover { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1); }
+.dl-cards .dl-soon:hover { transform: none; box-shadow: none; }
 
 /* the two lines an Ubuntu visitor runs */
-.dl-cmd { position: relative; max-width: 780px; margin-top: 26px; padding: 22px 56px 22px 24px; border-radius: 14px; background: var(--cream); box-shadow: 0 0 0 1px var(--line); }
+.dl-cmd { position: relative; max-width: 780px; margin-top: 24px; padding: 24px 56px 24px 24px; border-radius: 8px; background: var(--cream); box-shadow: none; }
 .dl-cmd pre { margin: 0; overflow-x: auto; }
 .dl-cmd code { font: 400 13.5px/2.05 var(--mono); }
-.dl-copy { position: absolute; top: 14px; right: 14px; height: 32px; padding: 0 12px; font-size: 12px; }
+.dl-copy { position: absolute; top: 14px; right: 14px; height: 32px; padding: 0 16px; font-size: 12px; }
 .dl-copy::after { content: none; }
-html[data-theme="dark"] .dl-cmd { background: #0a0a0a; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1); }
 .sec-p code { font: 400 15px var(--mono); }
 
 /* what people who check a download are after */
-.dl-sums { max-width: 780px; margin-top: 22px; }
-.dl-sums summary { display: inline-flex; align-items: center; gap: 10px; font-size: 19px; cursor: pointer; list-style: none; }
+.dl-sums { max-width: 780px; margin-top: 24px; }
+.dl-sums summary { display: inline-flex; align-items: center; gap: 8px; font-size: 19px; cursor: pointer; list-style: none; }
 .dl-sums summary::-webkit-details-marker { display: none; }
 .dl-sums summary em { font-style: normal; font-size: 15px; color: var(--mute); transition: transform .25s ease; }
 .dl-sums[open] summary em { transform: rotate(180deg); }
-.dl-sums ul { display: grid; gap: 14px; margin-top: 20px; }
-.dl-sums li { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.dl-sums ul { display: grid; gap: 16px; margin-top: 24px; }
+.dl-sums li { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 .dl-sums li span { flex: 1 1 260px; font-size: 15px; }
 .dl-sums li code { font: 400 13px var(--mono); color: var(--mute); }
-.dl-sums li .sq { height: 32px; padding: 0 12px; font-size: 12px; }
+.dl-sums li .sq { height: 32px; padding: 0 16px; font-size: 12px; }
 .dl-sums li .sq::after { content: none; }
 .dl-fine { margin-top: 24px; font: 400 13px var(--mono); color: var(--mute); }
 
 @media (max-width: 600px) {
   .dl-get { width: 100%; justify-content: center; }
   .dl-wait span { width: 100%; }
-  .dl-cmd { padding: 46px 18px 18px; }
+  .dl-cmd { padding: 48px 16px 16px; }
   .dl-copy { top: 10px; right: 10px; }
 }
+
+/* ---------- in the two-column frame: the downloads live in the left column ---------- */
+:is(.rail, .rail-echo) .dl-lead { margin-top: 0; }
+:is(.rail, .rail-echo) .dl-acts { display: grid; gap: 8px; }
+:is(.rail, .rail-echo) .dl-get { width: 100%; justify-content: center; }
+:is(.rail, .rail-echo) .dl-say { font-size: 18px; }
+:is(.rail, .rail-echo) .dl-meta, .rail .dl-note { font-size: 14px; }
+:is(.rail, .rail-echo) .dl-wait span { width: 100%; }
+.dl-machines { display: grid; gap: 8px; }
+.dl-machines h2 { font: 500 20px/1.3 var(--display); letter-spacing: -0.01em; }
+:is(.rail, .rail-echo) .dl-cards { display: grid; margin-top: 8px; box-shadow: inset 0 1px 0 var(--line); }
+:is(.rail, .rail-echo) .dl-cards a { position: relative; display: grid; gap: 0; padding: 16px 32px 16px 0; box-shadow: inset 0 -1px 0 var(--line); color: var(--ink); }
+:is(.rail, .rail-echo) .dl-cards a span { order: 2; font-size: 14px; color: var(--mute); }
+:is(.rail, .rail-echo) .dl-cards a b { order: 1; font-weight: 500; font-size: 17px; }
+:is(.rail, .rail-echo) .dl-cards a small { order: 3; font-size: 13px; }
+:is(.rail, .rail-echo) .dl-cards a em { position: absolute; right: 0; top: 16px; font-style: normal; color: var(--acc); }
+:is(.rail, .rail-echo) .dl-cards a[href]:hover b { text-decoration: underline; text-underline-offset: 4px; }
+:is(.rail, .rail-echo) .dl-cards .dl-mine b { font-weight: 600; }
+
+/* the page itself: the coast, then the app */
+.frame .pgv { min-height: 0; padding-top: 0; }
+.dl-hero { padding-block: 192px 64px; }
+.dl-hero .sheet { max-width: 760px; }
+.dl-hero h1.big { margin-top: 16px; }
+.dl-shot { margin: 0; padding-top: 96px; }
+.dl-shot img { display: block; width: 100%; height: auto; box-shadow: inset 0 0 0 1px var(--line); }
+.dl-cmd { padding-right: 112px; border-radius: 4px; background: var(--paper-2); }
+.dl-copy { top: 16px; right: 16px; min-height: 32px; padding: 0 16px; font-size: 14px; }
+.dl-sums li .btn { min-height: 32px; padding: 0 16px; font-size: 14px; }
+@media (max-width: 899px) {
+  .dl-hero { padding-block: 128px 32px; }
+  .dl-shot { padding-top: 48px; }
+}
+/* the left column: the machines get their own room below the button and its notes */
+:is(.rail, .rail-echo) .dl-machines { margin-top: 8px; padding-top: 16px; box-shadow: inset 0 1px 0 var(--line); }
+:is(.rail, .rail-echo) .dl-machines h2 { margin-top: 0; }
+/* the long download address wraps instead of scrolling sideways */
+.dl-cmd pre { overflow-x: visible; white-space: pre-wrap; word-break: break-all; }
+@media (max-width: 899px) { .dl-cmd { padding: 64px 16px 16px; } .dl-cmd code { line-height: 1.75; } }

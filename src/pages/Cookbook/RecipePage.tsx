@@ -1,6 +1,6 @@
 import { RECIPES, type Recipe } from '../../content/cookbook.ts'
 import { CHECKED, COOKBOOK_PATH, pad, recipePath, trackTitle } from '../../lib/cookbook.ts'
-import { SiteFooter, SiteHeader } from '../Landing/SiteChrome.tsx'
+import { SitePage } from '../Landing/SitePage.tsx'
 import './cookbook.css'
 import { Linked, Prompt } from './parts.tsx'
 import { toggleStep, useTicked } from './progress.ts'
@@ -15,12 +15,25 @@ export function RecipePage({ recipe: r }: { recipe: Recipe }) {
   const others = r.n === 6 ? RECIPES.filter(x => x.n !== 6) : []   // recipe 6 links to the other nine
   const done = useTicked()[r.slug] ?? []
 
-  return <>
-    <SiteHeader current="/cookbook/" />
-    <main id="top">
-      <section className="pgv reading" id="cookbook">
-        <div className="w">
-          <article className="cbv" aria-labelledby="recipe-title">
+  // the left column: what is on this recipe, then the recipe before and after it
+  const rail = (
+    <nav className="ridx" aria-label="On this page">
+      <span className="ridx-h">On this page</span>
+      <a href="#ingredients"><b>01</b><span>Ingredients</span></a>
+      <a href="#steps"><b>02</b><span>Steps</span></a>
+      <a href="#human-check"><b>03</b><span>Human check</span></a>
+      <a href="#done-when"><b>04</b><span>Done when</span></a>
+      {r.levelUp && <a href="#level-up"><b>05</b><span>Level up</span></a>}
+      {prev && <a href={recipePath(prev)}><b>&larr;</b><span>{prev.question}</span></a>}
+      {next && <a href={recipePath(next)}><b>&rarr;</b><span>{next.question}</span></a>}
+      <a href={COOKBOOK_PATH}><b>&equiv;</b><span>All recipes</span></a>
+    </nav>
+  )
+
+  return (
+    <SitePage id="cookbook" path="/cookbook/" crumb={`Recipe ${pad(r.n)}`} labelledBy="recipe-title" rail={rail} railWhatsapp={false} sectionClass="reading">
+      <div className="w">
+        <article className="cbv" aria-labelledby="recipe-title">
             <a className="cb-back" href={COOKBOOK_PATH}>&larr; Back to the cookbook</a>
             <header>
               <div className="cvn"><span>Recipe {pad(r.n)}</span><em>Track {r.track}: {trackTitle(r.track)}</em></div>
@@ -75,8 +88,6 @@ export function RecipePage({ recipe: r }: { recipe: Recipe }) {
             </nav>
           </article>
         </div>
-      </section>
-    </main>
-    <SiteFooter current="/cookbook/" />
-  </>
+    </SitePage>
+  )
 }

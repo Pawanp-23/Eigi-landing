@@ -24,8 +24,9 @@ describe('the AI-Native Founder Cookbook', () => {
     for (const { q, a } of COOKBOOK.faq) { expect(t).toContain(q); expect(t).toContain(a) }
     expect(t).toContain(COOKBOOK.closing.h2)
     expect(html).toContain('https://wa.me/')
-    expect(html).toContain('id="cookbook"')                      // the home page's cookbook design, light and dark
-    expect(html).toContain('id="thm"')                           // with the theme switch
+    expect(html).toContain('id="cookbook"')                      // the home page's cookbook design, in the frame
+    expect(html).toContain('<aside class="rail"')                // with the left column every page now has
+    expect(html).toContain('class="act-bar"')                    // and the phone's bottom bar
     expect(html).toContain('href="/#layers"')                    // header links to home page sections go home
     expect(html).not.toContain('id="jbPill"')                    // the job card stays on the home page
     for (const id of ['A', 'B']) expect(html).toContain(`id="track-${id.toLowerCase()}"`)   // breadcrumbs land on a track

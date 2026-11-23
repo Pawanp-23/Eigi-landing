@@ -158,6 +158,8 @@ const CTAS: [cta: string, test: (url: URL) => boolean][] = [
   ['studio', u => /^studio\./.test(u.hostname)],
   ['docs', u => /^docs\./.test(u.hostname)],
   ['email', u => u.protocol === 'mailto:'],
+  ['discord', u => u.hostname === 'discord.gg'],
+  ['download', u => u.origin === location.origin && u.pathname.startsWith('/download/')],
   ['cookbook', u => u.origin === location.origin && u.pathname.startsWith('/cookbook/')],
   ['careers', u => u.origin === location.origin && u.pathname.startsWith('/careers/')],
   ['engineers', u => u.origin === location.origin && u.pathname.startsWith('/fde/')],
@@ -168,6 +170,8 @@ const CTAS: [cta: string, test: (url: URL) => boolean][] = [
 /** Where on the page a link sits: its section, or the ticker, nav, menu or footer. */
 export function placeOf(el: Element): string {
   if (el.closest('.tick')) return 'ticker'
+  if (el.closest('.rail')) return 'rail'
+  if (el.closest('.act-bar')) return 'action-bar'
   if (el.closest('#menu')) return 'menu'
   if (el.closest('#nav, header')) return 'nav'
   if (el.closest('footer')) return 'footer'
