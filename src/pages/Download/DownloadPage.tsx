@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { aptCommands, PLATFORMS, platform, SIGNING, type PlatformId } from '../../content/download.ts'
 import { LINKS } from '../../content/site.ts'
 import { track } from '../../lib/analytics.ts'
@@ -16,13 +16,13 @@ function Copy({ text, what }: { text: string; what: string }) {
       setTimeout(() => setDone(false), 1600)
     }, () => {})
   }
-  return <button className="sq dl-copy" type="button" onClick={copy} aria-label={`Copy ${what}`}>{done ? 'Copied' : 'Copy'}</button>
+  return <button className="btn line dl-copy" type="button" onClick={copy} aria-label={`Copy ${what}`}>{done ? 'Copied' : 'Copy'}</button>
 }
 
 /** The way on for anyone the desktop app cannot serve right now. */
 function ToStudio({ primary }: { primary?: boolean }) {
   return (
-    <a className={primary ? 'sq pri' : 'sq'} href={LINKS.studio} target="_blank" rel="noopener"
+    <a className={primary ? 'btn' : 'btn line'} href={LINKS.studio} target="_blank" rel="noopener"
       onClick={() => track('cta_click', { section: 'download', cta: 'studio' })}>Open Eigi Studio</a>
   )
 }
@@ -45,7 +45,7 @@ export function Lead({ release, you, chip, onRetry }: {
         ? 'The desktop app is not out yet. The download appears here the moment it is.'
         : 'We could not reach the download service just now.'}</p>
       <p className="dl-acts">
-        <button className="sq" type="button" onClick={onRetry}>Check again</button>
+        <button className="btn line" type="button" onClick={onRetry}>Check again</button>
         <ToStudio primary />
       </p>
     </>
@@ -72,7 +72,7 @@ export function Lead({ release, you, chip, onRetry }: {
   const it = platform(mine.id)
   return <>
     <p className="dl-acts">
-      <a className="sq pri dl-get" href={mine.url} onClick={() => track('download_click', { platform: mine.id, version: mine.version })}>
+      <a className="btn acc dl-get" href={mine.url} onClick={() => track('download_click', { platform: mine.id, version: mine.version })}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M12 3v12" /><path d="M6 11l6 6 6-6" /><path d="M4 21h16" />
           </svg>
@@ -137,24 +137,33 @@ export function DownloadPage() {
   const out = release?.state === 'ready' ? release.builds : []
   const ubuntu = out.find(b => b.id === 'linux-x64')
 
-  return (
-    <SitePage id="download" path="/download/" crumb="Download" labelledBy="download-title">
-      <div className="w pgh">
-        <div className="hair" /><span className="lab">Eigi desktop</span>
-        <h1 className="big" id="download-title">Eigi, on your own machine. <span className="mu">The whole thing, at your desk.</span></h1>
-        <p>Your chats, your files, your terminal and the apps you already use, in one app. It runs on your machine, so it works with what is already there.</p>
-        <div className="dl-lead"><Lead release={release} you={you} chip={chip} onRetry={retry} /></div>
+  // the left column: the one button for this machine, then every machine
+  const rail = <>
+    <div className="dl-lead"><Lead release={release} you={you} chip={chip} onRetry={retry} /></div>
+    <section className="dl-machines" aria-label="Every machine">
+      <span className="lab">Every machine</span>
+      <h2>Pick yours.</h2>
+      <div className="dl-cards">
+        {PLATFORMS.map(p => <Card key={p.id} id={p.id} build={out.find(b => b.id === p.id) ?? null} mine={p.id === you} />)}
       </div>
+    </section>
+  </>
 
-      <section className="sec" id="machines" aria-labelledby="machines-title">
-        <div className="w">
-          <div className="hair" /><span className="lab">Every machine</span>
-          <h2 className="big" id="machines-title">Pick yours.</h2>
-          <div className="gdg dl-cards">
-            {PLATFORMS.map(p => <Card key={p.id} id={p.id} build={out.find(b => b.id === p.id) ?? null} mine={p.id === you} />)}
-          </div>
+  return (
+    <SitePage id="download" path="/download/" crumb="Download" labelledBy="download-title" rail={rail}>
+      <div className="photo dl-hero" style={{ '--ph': 'url(/lp/climb/switchback.jpg)', '--ph-s': 'url(/lp/climb/switchback-960.jpg)' } as CSSProperties}>
+        <div className="sheet pgh">
+          <span className="lab">Eigi desktop</span>
+          <h1 className="big" id="download-title">Eigi, on your own machine. <span className="mu">The whole thing, at your desk.</span></h1>
+          <p>Your chats, your files, your terminal and the apps you already use, in one app. It runs on your machine, so it works with what is already there.</p>
         </div>
-      </section>
+      </div>
+      <figure className="w dl-shot">
+        <img src="/lp/desktop-app.webp" width="1700" height="862" loading="lazy" decoding="async"
+          alt="The Eigi desktop app planning the day: it read the calendar and inbox, drafted two invoice reminders and waits for approval" />
+      </figure>
+      {/* phones: the downloads follow the hero (on a computer they sit in the left column) */}
+      <div className="rail-echo">{rail}</div>
 
       {ubuntu && (
         <section className="sec" id="ubuntu" aria-labelledby="ubuntu-title">

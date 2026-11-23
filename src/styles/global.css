@@ -4,7 +4,7 @@
  */
 @import './transitions.css';
 
-:root { --font-mono: 'DM Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace; }   /* the FDE doorway's typing */
+:root { --font-mono: 'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace; }   /* the FDE doorway's typing */
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: 110px; }

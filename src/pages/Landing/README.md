@@ -5,10 +5,9 @@ The home page (`/`) is the Halo Pro v3 design. It was imported once from its des
 ## How it is built
 
 - **`markup/`**: the page's HTML in three parts: the header (ticker, nav, menu, job card), the main sections, and the footer. `landingHtml.ts` joins them and points every Studio link at the deploy's own Studio (`LINKS.studio`).
-- **`landing.css`**: all of the page's styles, light and dark. The theme is set before first paint by the boot script in `index.html` (`localStorage['eigi-theme']` becomes `data-theme` on `<html>`).
+- **`landing.css`**: the page's original styles, now in one light theme. **`rail.css`** (with `Rail.tsx`) is the site's frame on top of it: the fixed left column, the phone's bottom bar, the photographs, the Slack, Discord and marquee sections, and the tokens (paper, ink, one green for the actions, Geist). The ticker, nav and job card stay in the markup for the scripts but are never shown.
 - **`runtime/`**: the motion and interactions, one script per part of the page. `runtime/index.ts` runs them in their designed order once the markup is in the page. If one part fails, it logs an error and the rest keep running.
   - GSAP and ScrollTrigger come from npm. They are handed to the scripts as `window.gsap` and `window.ScrollTrigger`.
-  - The 3D office loads three.js from a CDN, and only once the office scrolls near.
 - **`LandingPage.tsx`**: renders the markup, starts the runtime once per page load, and wires `window.__eigiTrack` to the site's `track()`. The scripts are bound to the page's elements, so leaving `/` for another route reloads that route fresh.
 - **`SiteChrome.tsx`**: the same header (ticker, nav, menu, theme switch) and footer for the site's other pages. On those pages:
   - links to home page sections point back to `/`

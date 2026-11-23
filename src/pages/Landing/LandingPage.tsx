@@ -2,6 +2,7 @@ import { useEffect, useMemo } from 'react'
 import { track, type EventName } from '../../lib/analytics.ts'
 import './landing.css'
 import { landingHtml } from './landingHtml.ts'
+import { Rail } from './Rail.tsx'
 
 declare global {
   interface Window { __eigiTrack?: (name: EventName, params?: Record<string, string | number>) => void }
@@ -29,16 +30,29 @@ export function LandingPage() {
       }
     }, { rootMargin: '0px 0px -50% 0px' }) : null
     document.querySelectorAll('main#top > section[id]').forEach(s => io?.observe(s))
+    // the AI-native film plays, muted, while it is on screen; with reduced motion it waits for its play button
+    const film = document.querySelector<HTMLVideoElement>('video[data-film]')
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const fo = film && !still && 'IntersectionObserver' in window ? new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) void film.play().catch(() => {}); else film.pause()
+    }, { threshold: 0.5 }) : null
+    if (film) fo?.observe(film)
     if (!started) {
       started = true
       void import('./runtime/index.ts').then(m => m.startLanding())
     }
     return () => {
       io?.disconnect()
+      fo?.disconnect()
       // The scripts hold on to this page's elements. Leaving the page for another route (the browser's back button,
       // say) loads that route fresh, so nothing keeps running against markup that is gone.
       if (location.pathname !== '/') location.reload()
     }
   }, [])
-  return <div className="lp" dangerouslySetInnerHTML={{ __html: html }} />
+  return (
+    <div className="frame">
+      <Rail current="/" />
+      <div className="frame-main lp" dangerouslySetInnerHTML={{ __html: html }} />
+    </div>
+  )
 }

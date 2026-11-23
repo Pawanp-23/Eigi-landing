@@ -8,7 +8,13 @@ export default function main() {
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   $$('[data-photo]').forEach(function (i) { i.loading = 'lazy'; i.decoding = 'async'; i.src = PHOTOS[i.dataset.photo]; });
-  $('#lg').innerHTML = [['slack', 'Slack'], ['github', 'GitHub'], ['gmail', 'Gmail'], ['googleworkspace', 'Google Workspace'], ['whatsapp', 'WhatsApp'], ['telegram', 'Telegram'], ['discord', 'Discord'], ['openai', 'OpenAI'], ['notion', 'Notion'], ['hubspot', 'HubSpot'], ['salesforce', 'Salesforce']].map(function (t) { return '<li>' + LOGOS[t[0]] + t[1] + '</li>'; }).join('') + '<li class="anyt"><span aria-hidden="true">+</span>Any tool you use,<br>or a custom MCP</li>';
+  /* the tools, as two rows of pills drifting opposite ways; each row runs twice so it loops without a seam, and the
+     second copy is hidden from screen readers */
+  var TOOLS = [['slack', 'Slack'], ['github', 'GitHub'], ['gmail', 'Gmail'], ['googleworkspace', 'Google Workspace'], ['whatsapp', 'WhatsApp'], ['telegram', 'Telegram'], ['discord', 'Discord'], ['openai', 'OpenAI'], ['notion', 'Notion'], ['hubspot', 'HubSpot'], ['salesforce', 'Salesforce']];
+  function pills(list) { return list.map(function (t) { return '<li>' + LOGOS[t[0]] + t[1] + '</li>'; }).join(''); }
+  function loopRow(el, list) { if (!el) return; var h = pills(list); el.innerHTML = h + h.replace(/<li/g, '<li aria-hidden="true"'); }
+  loopRow($('#lg'), TOOLS);
+  loopRow($('#lg2'), TOOLS.slice().reverse());
   /* (founders grid: removed, the real site has its own page) */
   
   /* (careers roles: removed, the real site has its own page) */

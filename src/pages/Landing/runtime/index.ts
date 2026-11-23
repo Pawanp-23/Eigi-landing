@@ -14,7 +14,7 @@ declare global {
  * global they expect.
  */
 const ORDER = [
-  'main', 'office', 'seen', 'numbers', 'slackFilm', 'launchFilm', 'seeItWork', 'studioLink',
+  'main', 'seen', 'numbers', 'slackFilm', 'launchFilm', 'seeItWork', 'studioLink',
   'layers', 'filmLight', 'systemMap', 'footer', 'filmPoster', 'filmDevices', 'frames',
 ] as const
 
