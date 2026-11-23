@@ -222,9 +222,14 @@ html :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 .frame .sm-tops, .frame .sm-found { box-shadow: inset 0 0 0 1px var(--line); }
 .frame .sm-row, .frame .sm-studio, .frame .sm-fs > div, .frame .sm-cap, .frame .sm-cl { box-shadow: inset 0 0 0 1px var(--line); }
 .frame .sm-row:hover, .frame .sm-row.hot { box-shadow: inset 0 0 0 1px var(--ink2); }
+/* the map's rows never outgrow their column: the label may shrink and the tool icons wrap under it, instead of
+   spilling into the next column (or off the screen, which is what happened between 720px and 1600px) */
+.frame .sm-row { height: auto; min-height: 48px; min-width: 0; flex-wrap: wrap; padding: 8px 12px; row-gap: 6px; }
+.frame .sm-row .sm-rn { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.frame .sm-row .sm-lgs { flex: 0 0 auto; }
+.frame .sm-side, .frame .sm-side > ul, .frame .sm-side > ul > li { min-width: 0; }
 @container sm (max-width: 719px) {
   .frame .sm-cap { order: 7; grid-template-columns: auto 1fr; justify-items: start; align-items: center; text-align: left; padding: 16px; }
-  .frame .sm-row { height: auto; min-height: 48px; }
   .frame .sm-rn { white-space: normal; }
 }
 @media (max-width: 899px) { .frame .sm > .w { padding-left: 16px; padding-right: 16px; } }
