@@ -15,8 +15,12 @@ export const ROLES: Record<Role, { name: string; short: string; mark: string; co
 }
 export const ROLE_ORDER: readonly Role[] = ['ops', 'support', 'sales', 'finance']
 
+/** The Eigi app: where a customer signs in. Its own URL can be overridden without moving the Studio link. */
+const STUDIO = import.meta.env.VITE_APP_STUDIO_BASE_URL || 'https://studio.eigi.ai/'
+
 export const LINKS = {
-  studio: import.meta.env.VITE_APP_STUDIO_BASE_URL || 'https://studio.eigi.ai/',
+  studio: STUDIO,
+  login: import.meta.env.VITE_APP_LOGIN_URL || STUDIO,
   docs: 'https://docs.eigi.ai/',
   /** the desktop app's downloads, published by the release job in the eigi-agent repository */
   downloads: 'https://downloads.eigi.ai/desktop/',

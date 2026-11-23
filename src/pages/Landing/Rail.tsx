@@ -61,7 +61,7 @@ const NAV = [
   { href: '/#layers', label: 'How it works' },
   { href: '/cookbook/', label: 'Cookbook' },
   { href: '/download/', label: 'Download' },
-  { href: LINKS.studio, label: 'Studio', external: true },
+  { href: LINKS.login, label: 'Login', external: true },
   { href: '/careers/', label: 'We are hiring' },
 ]
 
