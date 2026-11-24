@@ -38,10 +38,10 @@ import {
   type Capability,
 } from './sections/EigiSections';
 import { BUDDY_EMAIL, buddy } from '@/lib/buddy';
-import wordmark from '@/assets/eigi-wordmark.png';
+import wordmark from '@/assets/eigi-mark.svg';
 
 // Base-aware, so the site also works when served under a path such as /fde/.
-const logo = `${import.meta.env.BASE_URL}eigi-logo.ico`;
+const logo = `${import.meta.env.BASE_URL}eigi-icon.svg`;
 
 // Every "let's talk" button opens a chat with Buddy on WhatsApp, as on the rest of eigi.ai.
 const contact = buddy('I would like to build something with your engineers.', 'fde');
@@ -251,7 +251,7 @@ export default function Home() {
             className="e-brand"
             aria-label="eigi ai home"
           >
-            {/* the eigi.ai wordmark, as on eigi.ai's own bar */}
+            {/* the eigi mark, as on eigi.ai's own bar */}
             <span
               className="e-wordmark"
               style={{ '--logo': `url(${wordmark})` } as CSSProperties}
