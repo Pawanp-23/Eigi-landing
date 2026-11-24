@@ -4,6 +4,7 @@
 
 ### Changed
 
+- The new Eigi logo, the black-hole "e", replaces the "eigi.ai" wordmark in the left column, nav and footer (still drawn in the text colour, so it follows light and dark) and in the films, and the old tile as the favicon, home-screen icon and share picture. The FDE page uses the same mark and icon. (PR TBD)
 - The left column offers Login in place of Studio. Both point at the same app; `VITE_APP_LOGIN_URL` can move the login entry without touching the Studio link.
 - The home hero's contour drawing now runs across the whole band, positioned so its open paper sits under the copy, instead of being faded out behind it.
 - Every page now sits in the frame: Humans at Eigi, Success stories, the Cookbook index, each recipe, the three legal documents and the 404 all take the left column, the phone's action bar and the home page's closing band, instead of the old header and its theme switch. Each page's own block in the column indexes what is on it: the tribe's two groups, the stories, the ten recipes, a recipe's sections and its neighbours, the three documents, the ways back from a 404. The cookbook's styling moves onto the site's serif, hairlines and single green, so a recipe reads as the same page system.
