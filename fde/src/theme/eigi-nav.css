@@ -25,13 +25,13 @@
   gap: 16px;
 }
 
-/* the eigi.ai wordmark (white on transparent, used as a mask in the ink) */
+/* the eigi mark (used as a mask in the ink) */
 .e-header .e-brand {
   gap: 10px;
 }
 .e-wordmark {
   display: block;
-  width: 100px;
+  width: 48px;
   height: 28px;
   background: var(--nav-ink);
   -webkit-mask: var(--logo) left center / contain no-repeat;
@@ -139,6 +139,6 @@
 }
 @media (max-width: 600px) {
   .e-wordmark {
-    width: 84px;
+    width: 40px;
   }
 }

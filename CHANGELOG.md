@@ -4,6 +4,8 @@
 
 ### Changed
 
+- The new Eigi logo, the black-hole "e", replaces the "eigi.ai" wordmark in the left column, nav and footer (still drawn in the text colour, so it follows light and dark) and in the films, and the old tile as the favicon, home-screen icon and share picture. The FDE page uses the same mark and icon. (PR [#42](https://github.com/eigi-ai/eigi-lp/pull/42))
+- The left column offers Login in place of Studio. Both point at the same app; `VITE_APP_LOGIN_URL` can move the login entry without touching the Studio link.
 - The home hero's contour drawing now runs across the whole band, positioned so its open paper sits under the copy, instead of being faded out behind it.
 - Every page now sits in the frame: Humans at Eigi, Success stories, the Cookbook index, each recipe, the three legal documents and the 404 all take the left column, the phone's action bar and the home page's closing band, instead of the old header and its theme switch. Each page's own block in the column indexes what is on it: the tribe's two groups, the stories, the ten recipes, a recipe's sections and its neighbours, the three documents, the ways back from a 404. The cookbook's styling moves onto the site's serif, hairlines and single green, so a recipe reads as the same page system.
 
@@ -39,6 +41,7 @@
 
 ### Fixed
 
+- The "How it fits together" map no longer pushes its rows out of their columns: between 720px and 1600px of room each row was wider than the column it sat in, which spilled off the screen at 768px and overlapped the neighbouring column above 1200px. Rows now take the column's width, the label may shrink, and the tool icons wrap under it.
 - Accessibility pass: the legal pages' sub-headings are `h3` rather than `h4`, so the heading order stops skipping a level; the frame has a "Skip to content" link again (the one in the hidden header went with it), and the main landmark takes focus when it is used. Measured on every route: one `h1`, no skipped levels, every image with `alt`, every control and field named, all text 4.5:1 or better (lowest 5.29:1), keyboard focus rings visible, and reduced motion stops every animation and pauses the film.
 - A heading that is jumped past (an anchor, a restored scroll position) no longer stays hidden: anything that reaches the viewport is revealed by a scroll sweep.
 - The home page's hero fills the first screen again on a computer. A rule written for the phone zeroed `.hero`'s height at every width, so the copy sat in 599px and the next section showed above the fold; the contour map now fades out under the copy instead of running through it.
