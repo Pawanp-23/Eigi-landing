@@ -86,7 +86,7 @@ export function Rail({ current, children, whatsappToo = true }: { current?: stri
     <a className="skip" href="#top" data-native="1">Skip to content</a>
     <aside className={open ? 'rail open' : 'rail'} aria-label="Eigi">
       <div className="rail-top">
-        <a className="logo rail-logo" href="/" aria-label="Eigi home" />
+        <a className="rail-brand" href="/" aria-label="Eigi home"><span className="rail-brand-mark" aria-hidden="true" /><span className="rail-brand-word" aria-hidden="true" /></a>
         <button className="rail-menu" type="button" aria-expanded={open} aria-controls="rail-more" onClick={() => setOpen(o => !o)}>{open ? 'Close' : 'Menu'}</button>
       </div>
       <p className="rail-line">AI teammates and the engineers who make them stick.</p>

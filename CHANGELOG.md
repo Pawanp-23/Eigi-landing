@@ -4,6 +4,7 @@
 
 ### Changed
 
+- The left column shows the full logo again: the mark with "eigi.ai" beside it, set in the original logotype from the old design rather than re-typeset, masked from its own artwork so it takes the surface colour in a light or a dark band.
 - A link to the site previews as the mark: the share card is now the cream e on the dark tile at 1200x1200, with `twitter:card` set to `summary`, instead of the wide typographic card. The favicon carries the same artwork, with rounded corners and transparent edges so it sits in a light or a dark tab without a hard black square.
 - The new Eigi logo, the black-hole "e", replaces the "eigi.ai" wordmark in the left column, nav and footer (still drawn in the text colour, so it follows light and dark) and in the films, and the old tile as the favicon, home-screen icon and share picture. The FDE page uses the same mark and icon. (PR [#42](https://github.com/eigi-ai/eigi-lp/pull/42))
 - The left column offers Login in place of Studio. Both point at the same app; `VITE_APP_LOGIN_URL` can move the login entry without touching the Studio link.
