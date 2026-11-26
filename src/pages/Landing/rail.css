@@ -37,7 +37,14 @@ html :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 .frame-main { min-width: 0; }
 .rail { position: sticky; top: 0; z-index: 20; display: flex; flex-direction: column; gap: 24px; height: 100vh; height: 100dvh;
   overflow-y: auto; padding: 48px 32px 32px; background: var(--paper); box-shadow: inset -1px 0 0 var(--line); }
-.rail-logo { width: 56px; height: 32px; color: var(--ink); }
+/* the mark with the wordmark beside it, both masked from their own artwork so they take the surface's colour:
+   the mark is the current SVG path, the lettering is the original logotype's own "eigi.ai" */
+.rail-brand { display: inline-flex; align-items: center; gap: 10px; width: max-content; flex: 0 0 auto; align-self: flex-start; color: var(--ink); text-decoration: none; }
+.rail-brand-mark, .rail-brand-word { display: block; background: currentColor;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: left center; mask-position: left center;
+  -webkit-mask-size: contain; mask-size: contain; }
+.rail-brand-mark { width: 45px; height: 26px; -webkit-mask-image: var(--logo); mask-image: var(--logo); }
+.rail-brand-word { width: 67px; height: 26px; -webkit-mask-image: url(/eigi-wordmark.png); mask-image: url(/eigi-wordmark.png); }
 .rail-line { margin-top: 16px; font: 500 24px/1.25 var(--display); letter-spacing: -0.015em; color: var(--ink); text-wrap: balance; }
 .rail-acts { display: grid; gap: 8px; }
 .rail-acts .btn { width: 100%; }
@@ -299,7 +306,9 @@ html :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 @media (max-width: 899px) {
   .rail { gap: 0; padding: 8px 16px; }
   .rail-top { display: flex; align-items: center; justify-content: space-between; min-height: 48px; }
-  .rail-logo { width: 48px; height: 28px; }
+  .rail-brand { gap: 8px; }
+  .rail-brand-mark { width: 38px; height: 22px; }
+  .rail-brand-word { width: 57px; height: 22px; }
   .rail-menu { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 0; border-radius: 4px; background: transparent; box-shadow: inset 0 0 0 1px var(--ink); color: var(--ink); font: 500 12px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
   .rail-line, .rail .rail-acts, .rail .rail-acts.home { display: none; }
   .rail-more { display: none; }
