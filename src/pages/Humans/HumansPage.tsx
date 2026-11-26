@@ -7,6 +7,11 @@ import { SitePage, Stats } from '../Landing/SitePage.tsx'
 
 const FOUNDER_PHOTOS = [aman, mrunmay]
 
+/** The collage: six portraits in tribe order, with Pawan's own centred between the two rows. */
+const COLLAGE = TRIBE.filter(t => photoOf(t.name, t.photo))
+const MID_PERSON = TRIBE.find(t => t.name === 'Pawan Patil')
+const MID_PHOTO = MID_PERSON ? photoOf(MID_PERSON.name, MID_PERSON.photo) : undefined
+
 /** Humans at Eigi (/humans/): the mission, the Sensei who guide the tribe, and the Sherpas, our engineers. */
 export function HumansPage() {
   // the left column: the two groups on the page, and the way to reach them
@@ -34,7 +39,9 @@ export function HumansPage() {
           </div>
         </div>
         <div className="mos" aria-hidden="true">
-          {TRIBE.filter(t => photoOf(t.name, t.photo)).slice(0, 6).map(t => <img key={t.name} src={photoOf(t.name, t.photo)} alt="" width="200" height="250" decoding="async" />)}
+          {COLLAGE.slice(0, 3).map(t => <img key={t.name} src={photoOf(t.name, t.photo)} alt="" width="200" height="250" decoding="async" />)}
+          {MID_PHOTO && <img className="mos-mid" src={MID_PHOTO} alt="" width="200" height="250" decoding="async" />}
+          {COLLAGE.slice(3, 6).map(t => <img key={t.name} src={photoOf(t.name, t.photo)} alt="" width="200" height="250" decoding="async" />)}
         </div>
       </div>
 
