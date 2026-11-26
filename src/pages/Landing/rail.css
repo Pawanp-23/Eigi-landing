@@ -37,14 +37,6 @@ html :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 .frame-main { min-width: 0; }
 .rail { position: sticky; top: 0; z-index: 20; display: flex; flex-direction: column; gap: 24px; height: 100vh; height: 100dvh;
   overflow-y: auto; padding: 48px 32px 32px; background: var(--paper); box-shadow: inset -1px 0 0 var(--line); }
-/* the mark with the wordmark beside it, both masked from their own artwork so they take the surface's colour:
-   the mark is the current SVG path, the lettering is the original logotype's own "eigi.ai" */
-.rail-brand { display: inline-flex; align-items: center; gap: 10px; width: max-content; flex: 0 0 auto; align-self: flex-start; color: var(--ink); text-decoration: none; }
-.rail-brand-mark, .rail-brand-word { display: block; background: currentColor;
-  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: left center; mask-position: left center;
-  -webkit-mask-size: contain; mask-size: contain; }
-.rail-brand-mark { width: 45px; height: 26px; -webkit-mask-image: var(--logo); mask-image: var(--logo); }
-.rail-brand-word { width: 67px; height: 26px; -webkit-mask-image: url(/eigi-wordmark.png); mask-image: url(/eigi-wordmark.png); }
 .rail-line { margin-top: 16px; font: 500 24px/1.25 var(--display); letter-spacing: -0.015em; color: var(--ink); text-wrap: balance; }
 .rail-acts { display: grid; gap: 8px; }
 .rail-acts .btn { width: 100%; }
@@ -306,9 +298,6 @@ html :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 @media (max-width: 899px) {
   .rail { gap: 0; padding: 8px 16px; }
   .rail-top { display: flex; align-items: center; justify-content: space-between; min-height: 48px; }
-  .rail-brand { gap: 8px; }
-  .rail-brand-mark { width: 38px; height: 22px; }
-  .rail-brand-word { width: 57px; height: 22px; }
   .rail-menu { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 0; border-radius: 4px; background: transparent; box-shadow: inset 0 0 0 1px var(--ink); color: var(--ink); font: 500 12px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
   .rail-line, .rail .rail-acts, .rail .rail-acts.home { display: none; }
   .rail-more { display: none; }
@@ -484,3 +473,43 @@ html :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
   .fx-band .fx-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 64px; }
 }
 .fx-band .fx-fine { margin-top: 64px !important; }
+
+/* The name beside the mark: the eigi lettering (public/eigi-wordmark.png, cut pixel for pixel from the live header logo) as a second
+   mask layer on the same link, so it stays one link, one colour, and follows the text colour like the mark. */
+.rail .rail-logo { width: 130px; -webkit-mask: var(--logo) no-repeat left center / 56px 32px, url(/eigi-wordmark.png) no-repeat 64px 52% / auto 24px !important;
+  mask: var(--logo) no-repeat left center / 56px 32px, url(/eigi-wordmark.png) no-repeat 64px 52% / auto 24px !important; }
+@media (max-width: 899px) {
+  .rail .rail-logo { width: 118px; -webkit-mask-size: 48px 28px, auto 23px !important; mask-size: 48px 28px, auto 23px !important; -webkit-mask-position: left center, 55px 52% !important; mask-position: left center, 55px 52% !important; }
+
+  /* the menu: an icon that turns into a close mark, and the pages as one clean vertical list */
+  .rail-menu { width: 48px; height: 48px; min-height: 48px !important; padding: 0 !important; border-radius: 12px !important; box-shadow: none !important;
+    font-size: 0 !important; color: transparent !important; position: relative; }
+  .rail-menu::before, .rail-menu::after { content: ""; position: absolute; left: 14px; right: 14px; height: 1.6px; background: var(--ink); transition: transform 0.25s ease, top 0.25s ease; }
+  .rail-menu::before { top: 19px; } .rail-menu::after { top: 27px; }
+  .rail-menu[aria-expanded="true"]::before { top: 23px; transform: rotate(45deg); }
+  .rail-menu[aria-expanded="true"]::after { top: 23px; transform: rotate(-45deg); }
+  .rail.open .rail-nav { order: 1; padding-top: 0; box-shadow: none; }
+  .rail.open .rail-discord { order: 2; margin-top: 20px; }
+  .rail-nav ul { display: flex; flex-direction: column; gap: 0; }
+  .rail-nav li a { display: flex; align-items: center; justify-content: space-between; min-height: 56px; box-shadow: inset 0 -1px 0 var(--line);
+    font: 400 24px/1.2 var(--serif); letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+  .rail-nav li a::after { content: "\2192"; font: 400 18px var(--display); color: var(--mute); }
+  .rail-nav li a[aria-current="page"] { color: var(--acc); text-decoration: none; }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) { .rail-menu::before, .rail-menu::after { transition: none; } }
+
+/* phones: the menu is a full-screen sheet that slides in from the right; the close mark or Escape closes it (Rail.tsx) */
+@media (max-width: 899px) {
+  .rail .rail-more { display: flex !important; flex-direction: column; gap: 0; position: fixed; top: 0; right: 0; bottom: 0; z-index: 60;
+    width: 100%; overflow-y: auto; background: var(--paper);
+    padding: calc(84px + env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) 24px;
+    transform: translateX(105%); visibility: hidden; transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.32s; }
+  .rail.open .rail-more { transform: none; visibility: visible; transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+    padding: calc(84px + env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) 24px; }
+  .rail.open .rail-logo { position: fixed; top: calc(24px + env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); z-index: 70; }
+  .rail.open .rail-menu { position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); z-index: 70; }
+  .rail.open .rail-nav { order: 1; padding-top: 0; box-shadow: inset 0 1px 0 var(--line); }
+  .rail.open .rail-discord { order: 2; margin-top: 24px; }
+  html:has(.rail.open) { overflow: hidden; }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) { .rail .rail-more, .rail.open .rail-more { transition: none; } }
