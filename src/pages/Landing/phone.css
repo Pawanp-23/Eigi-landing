@@ -1,0 +1,80 @@
+/*
+ * The home page on a phone (below 900px), recomposed so it reads in about a third of the scroll:
+ *  - one story in order: the promise, the four Eigis, how it is built, how fast it moves, security, the Sherpas,
+ *    the stories, the closing call. The demo-heavy sections (in numbers, tools, how it fits together, Slack, the
+ *    explore cards, Discord) stay in the page for search and answer engines and on larger screens, but not here.
+ *  - one action at a time: the hero offers Download and a WhatsApp link; the bottom bar slides in only once the
+ *    hero's own buttons have scrolled away (LandingPage sets data-hero-cta on <html>).
+ *  - plain sentence case for buttons, labels and headings, and 48px touch targets.
+ *  - the four Eigis swipe sideways as cards; the five layers read as a list; the pace is a short route.
+ * Nothing here applies at 900px and up, so the desktop design is unchanged.
+ */
+@media (max-width: 899px) {
+  /* the order of the story */
+  .frame-main main#top { display: flex; flex-direction: column; }
+  .frame-main #hero { order: 0; }
+  .frame-main #build { order: 1; }
+  .frame-main #layers { order: 2; }
+  .frame-main #pace { order: 3; }
+  .frame-main #security, .frame-main .band.stmt { order: 4; }
+  .frame-main #sherpas { order: 5; }
+  .frame-main #stories { order: 6; }
+  .frame-main #book { order: 7; }
+  .frame-main #about, .frame-main #numbers, .frame-main #tools, .frame-main #system, .frame-main #slack,
+  .frame-main #slack-app, .frame-main #explore, .frame-main #discord { display: none; }
+
+  /* one rhythm: every chapter gets the same breathing room */
+  .frame-main main#top > section:not(#hero):not(#sherpas):not(#book) { padding-block: 64px !important; }
+  .frame-main .band.stmt { padding-block: 8px 64px !important; }
+
+  /* sentence case, one type voice */
+  .frame-main h1.big, .frame-main h2.big, .frame-main .hs-l h2, .frame-main .sk-head h2, .frame-main .sm-h h2, .frame-main .hero h1.hx-h {
+    text-transform: none; font: 400 clamp(32px, 9vw, 44px)/1.06 var(--serif) !important; letter-spacing: -0.015em !important; }
+  .frame-main .hero h1.hx-h { font-size: clamp(40px, 11vw, 56px) !important; line-height: 1.02 !important; }
+  .frame .btn, .frame .rail-menu {
+    text-transform: none !important; letter-spacing: 0 !important; font: 500 16px/1 var(--display) !important; border-radius: 999px; min-height: 48px; padding: 0 22px; }
+  .frame .frame-main .lab, .frame .frame-main .sm-h .lab, .frame .frame-main .hs-l .lab, .frame .spec-w span,
+  .frame .bg4 > .bh > .lab, .frame .pace .ph3 > .lab, .frame .sk-pin > .lab {
+    text-transform: none !important; letter-spacing: 0 !important; font: 500 14px/1.3 var(--display) !important; color: var(--acc) !important; }
+  .frame-main .hair { display: none; }
+
+  /* hero: the promise and one action; the Discord link and the kicker wait for larger screens */
+  .frame-main .hero .hv-k, .frame-main .hero .hero-discord { display: none; }
+  .frame-main .hero .acts { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+  .frame-main .hero .acts .btn.acc-line { min-height: 0; padding: 0 0 2px; border-radius: 0; background: none; box-shadow: none;
+    color: var(--ink); border-bottom: 1px solid currentColor; }
+
+  /* the bottom bar: hidden while the hero's own buttons are on screen */
+  .act-bar { transition: transform 0.3s ease; }
+  html[data-hero-cta="in"] .act-bar { transform: translateY(calc(100% + 8px)); }
+  .act-bar .btn { font-size: 15px !important; }
+
+  /* four Eigis: cards that swipe sideways, the next one peeking in */
+  .frame #build .spec { display: grid; grid-auto-flow: column; grid-auto-columns: 84%; grid-template-columns: none; gap: 12px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; padding: 4px 16px 8px; margin: 0 -16px;
+    box-shadow: none; scrollbar-width: none; }
+  .frame #build .spec::-webkit-scrollbar { display: none; }
+  .frame #build .spec-r, .frame #build .spec-r:nth-child(2n) { scroll-snap-align: start; padding: 22px 22px 20px; gap: 14px;
+    background: var(--cream); border-radius: 16px; box-shadow: none; min-width: 0; }
+  .frame #build .spec-r dt { font: 400 24px/1.15 var(--serif); }
+  .frame #build .spec-w { margin-top: auto; padding: 8px 12px; border-radius: 12px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+
+  /* how it is built: the five layers as a plain list; the animated window stays on larger screens */
+  .frame-main #layers .sys-win { display: none; }
+  .frame-main #layers .sys-layer { padding: 18px 0; box-shadow: inset 0 1px 0 var(--line); }
+  .frame-main #layers .sys-layer h3 { font: 500 17px/1.3 var(--display); }
+  .frame-main #layers .sys-layer p { color: var(--mute); }
+
+  /* how fast it moves: a short route, three waypoints, no photos */
+  .frame-main #pace .pace-img { display: none; }
+  .frame-main #pace article { position: relative; padding: 0 0 28px 40px !important; }
+  .frame-main #pace article::before { content: ""; position: absolute; left: 4px; top: 2px; width: 0; height: 0;
+    border-left: 10px solid transparent; border-right: 10px solid transparent; border-bottom: 17px solid var(--ink); }
+  .frame-main #pace article::after { content: ""; position: absolute; left: 13px; top: 26px; bottom: 4px; border-left: 1.5px dashed var(--ink); opacity: 0.45; }
+  .frame-main #pace article:last-of-type::before { border-bottom-color: var(--acc); }
+  .frame-main #pace article:last-of-type::after { display: none; }
+}
+
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) {
+  .act-bar { transition: none; }
+}
