@@ -3,6 +3,8 @@ import { track, type EventName } from '../../lib/analytics.ts'
 import './landing.css'
 import { landingHtml } from './landingHtml.ts'
 import { Rail } from './Rail.tsx'
+// after rail.css (imported by Rail), so the phone layout wins below 900px
+import './phone.css'
 
 declare global {
   interface Window { __eigiTrack?: (name: EventName, params?: Record<string, string | number>) => void }
@@ -37,6 +39,13 @@ export function LandingPage() {
       if (e.isIntersecting) void film.play().catch(() => {}); else film.pause()
     }, { threshold: 0.5 }) : null
     if (film) fo?.observe(film)
+    // phones: the bottom action bar waits until the hero's own buttons have scrolled away (see phone.css)
+    const acts = document.querySelector('#hero .acts')
+    const root = document.documentElement
+    const ho = acts && 'IntersectionObserver' in window ? new IntersectionObserver(([e]) => {
+      root.dataset.heroCta = e.isIntersecting || e.boundingClientRect.top > 0 ? 'in' : 'out'
+    }) : null
+    if (acts) { root.dataset.heroCta = 'in'; ho?.observe(acts) }
     if (!started) {
       started = true
       void import('./runtime/index.ts').then(m => m.startLanding())
@@ -44,6 +53,8 @@ export function LandingPage() {
     return () => {
       io?.disconnect()
       fo?.disconnect()
+      ho?.disconnect()
+      delete root.dataset.heroCta
       // The scripts hold on to this page's elements. Leaving the page for another route (the browser's back button,
       // say) loads that route fresh, so nothing keeps running against markup that is gone.
       if (location.pathname !== '/') location.reload()
