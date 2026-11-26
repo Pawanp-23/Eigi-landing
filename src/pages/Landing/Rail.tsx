@@ -74,6 +74,13 @@ const NAV = [
 export function Rail({ current, children, whatsappToo = true }: { current?: string; children?: ReactNode; whatsappToo?: boolean }) {
   // phones: the column folds into one row (logo and Menu); the links and the Discord link open from Menu
   const [open, setOpen] = useState(false)
+  // the phone menu is a drawer: Escape closes it
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    addEventListener('keydown', onKey)
+    return () => removeEventListener('keydown', onKey)
+  }, [open])
   const machine = useMachine()
   useDownloadLinks(machine)
   useEffect(() => {
@@ -84,7 +91,7 @@ export function Rail({ current, children, whatsappToo = true }: { current?: stri
   }, [open])
   return <>
     <a className="skip" href="#top" data-native="1">Skip to content</a>
-    <aside className={open ? 'rail open' : 'rail'} aria-label="Eigi">
+    <aside className={open ? 'rail open' : 'rail'} aria-label="Eigi" onClick={e => { if (open && e.target === e.currentTarget) setOpen(false) }}>
       <div className="rail-top">
         <a className="logo rail-logo" href="/" aria-label="Eigi home" />
         <button className="rail-menu" type="button" aria-expanded={open} aria-controls="rail-more" onClick={() => setOpen(o => !o)}>{open ? 'Close' : 'Menu'}</button>

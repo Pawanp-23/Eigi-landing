@@ -490,7 +490,6 @@ html :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
   .rail-menu::before { top: 19px; } .rail-menu::after { top: 27px; }
   .rail-menu[aria-expanded="true"]::before { top: 23px; transform: rotate(45deg); }
   .rail-menu[aria-expanded="true"]::after { top: 23px; transform: rotate(-45deg); }
-  .rail.open .rail-more { display: flex; flex-direction: column; gap: 0; padding: 8px 0 24px; }
   .rail.open .rail-nav { order: 1; padding-top: 0; box-shadow: none; }
   .rail.open .rail-discord { order: 2; margin-top: 20px; }
   .rail-nav ul { display: flex; flex-direction: column; gap: 0; }
@@ -500,3 +499,19 @@ html :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
   .rail-nav li a[aria-current="page"] { color: var(--acc); text-decoration: none; }
 }
 @media (max-width: 899px) and (prefers-reduced-motion: reduce) { .rail-menu::before, .rail-menu::after { transition: none; } }
+
+/* phones: the menu is a full-screen sheet that slides in from the right; the close mark or Escape closes it (Rail.tsx) */
+@media (max-width: 899px) {
+  .rail .rail-more { display: flex !important; flex-direction: column; gap: 0; position: fixed; top: 0; right: 0; bottom: 0; z-index: 60;
+    width: 100%; overflow-y: auto; background: var(--paper);
+    padding: calc(84px + env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) 24px;
+    transform: translateX(105%); visibility: hidden; transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.32s; }
+  .rail.open .rail-more { transform: none; visibility: visible; transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+    padding: calc(84px + env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) 24px; }
+  .rail.open .rail-logo { position: fixed; top: calc(24px + env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); z-index: 70; }
+  .rail.open .rail-menu { position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); z-index: 70; }
+  .rail.open .rail-nav { order: 1; padding-top: 0; box-shadow: inset 0 1px 0 var(--line); }
+  .rail.open .rail-discord { order: 2; margin-top: 24px; }
+  html:has(.rail.open) { overflow: hidden; }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) { .rail .rail-more, .rail.open .rail-more { transition: none; } }
