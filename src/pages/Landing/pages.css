@@ -107,6 +107,15 @@ html.rv-on .rv-w {
   transition: filter .4s ease, opacity .7s cubic-bezier(.2, .8, .2, 1) var(--d, 0ms), transform .7s cubic-bezier(.2, .8, .2, 1) var(--d, 0ms);
 }
 .mos img:nth-child(3n + 2) { translate: 0 28px; }
+/* the portrait Pawan asked for: one tile, centred between the two rows of three */
+.mos > .mos-mid { translate: none; grid-column: 1 / -1; grid-row: 2; justify-self: center; width: calc((100% - 16px) / 3); }
+.mos > img:nth-child(-n + 3) { grid-row: 1; }
+.mos > img:nth-child(n + 5) { grid-row: 3; }
+/* with the extra tile the middle column's offset lands one photo late; put it back on the middle of row 3 */
+@media (min-width: 901px) {
+  .mos > img:nth-child(5) { translate: none; }
+  .mos > img:nth-child(6) { translate: 0 28px; }
+}
 .mos img:hover { filter: none; }
 
 /* the closing band, sized for a page that has already said a lot */
