@@ -476,10 +476,10 @@ html :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 
 /* The name beside the mark: the eigi lettering (public/eigi-wordmark.png, cut pixel for pixel from the live header logo) as a second
    mask layer on the same link, so it stays one link, one colour, and follows the text colour like the mark. */
-.rail .rail-logo { width: 130px; -webkit-mask: var(--logo) no-repeat left center / 56px 32px, url(/eigi-wordmark.png) no-repeat 64px 52% / auto 24px !important;
+.rail .rail-logo { width: 130px; height: 32px; -webkit-mask: var(--logo) no-repeat left center / 56px 32px, url(/eigi-wordmark.png) no-repeat 64px 52% / auto 24px !important;
   mask: var(--logo) no-repeat left center / 56px 32px, url(/eigi-wordmark.png) no-repeat 64px 52% / auto 24px !important; }
 @media (max-width: 899px) {
-  .rail .rail-logo { width: 118px; -webkit-mask-size: 48px 28px, auto 23px !important; mask-size: 48px 28px, auto 23px !important; -webkit-mask-position: left center, 55px 52% !important; mask-position: left center, 55px 52% !important; }
+  .rail .rail-logo { width: 118px; height: 28px; -webkit-mask-size: 48px 28px, auto 23px !important; mask-size: 48px 28px, auto 23px !important; -webkit-mask-position: left center, 55px 52% !important; mask-position: left center, 55px 52% !important; }
 
   /* the menu: an icon that turns into a close mark, and the pages as one clean vertical list */
   .rail-menu { width: 48px; height: 48px; min-height: 48px !important; padding: 0 !important; border-radius: 12px !important; box-shadow: none !important;
