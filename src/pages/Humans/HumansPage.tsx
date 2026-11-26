@@ -39,9 +39,13 @@ export function HumansPage() {
           </div>
         </div>
         <div className="mos" aria-hidden="true">
-          {COLLAGE.slice(0, 3).map(t => <img key={t.name} src={photoOf(t.name, t.photo)} alt="" width="200" height="250" decoding="async" />)}
-          {MID_PHOTO && <img className="mos-mid" src={MID_PHOTO} alt="" width="200" height="250" decoding="async" />}
-          {COLLAGE.slice(3, 6).map(t => <img key={t.name} src={photoOf(t.name, t.photo)} alt="" width="200" height="250" decoding="async" />)}
+          <div className="mos-col">{COLLAGE.slice(0, 2).map(t => <img key={t.name} src={photoOf(t.name, t.photo)} alt="" width="200" height="250" decoding="async" />)}</div>
+          <div className="mos-col">
+            {COLLAGE.slice(2, 3).map(t => <img key={t.name} src={photoOf(t.name, t.photo)} alt="" width="200" height="250" decoding="async" />)}
+            {MID_PHOTO && <img className="mos-mid" src={MID_PHOTO} alt="" width="200" height="250" decoding="async" />}
+            {COLLAGE.slice(3, 4).map(t => <img key={t.name} src={photoOf(t.name, t.photo)} alt="" width="200" height="250" decoding="async" />)}
+          </div>
+          <div className="mos-col">{COLLAGE.slice(4, 6).map(t => <img key={t.name} src={photoOf(t.name, t.photo)} alt="" width="200" height="250" decoding="async" />)}</div>
         </div>
       </div>
 
