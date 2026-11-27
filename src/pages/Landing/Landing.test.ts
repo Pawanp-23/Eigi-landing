@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
+import { SOCIAL } from '../../content/company.ts'
 import { HOME } from '../../content/home.ts'
 import { landingHtml } from './landingHtml.ts'
+import footerHtml from './markup/footer.html?raw'
 
 /** Every file that ships under public/lp/, as the path the page asks for. */
 const shipped = new Set(Object.keys(import.meta.glob('../../../public/lp/**/*')).map(p => p.replace('../../../public', '')))
@@ -49,4 +51,8 @@ describe('the home page markup', () => {
     expect(html.match(/<h1\b/g)).toHaveLength(1)
     expect(text).not.toContain('—')
   })
+})
+
+it('lists every one of our profiles in the footer, opening in a new tab', () => {
+  for (const s of SOCIAL) expect(footerHtml).toContain(`<a href="${s.url}" target="_blank" rel="noopener">${s.name} `)
 })

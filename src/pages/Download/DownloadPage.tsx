@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { aptCommands, PLATFORMS, platform, SIGNING, type PlatformId } from '../../content/download.ts'
 import { LINKS } from '../../content/site.ts'
+import { machineIcon } from '../../lib/downloadMenu.ts'
 import { track } from '../../lib/analytics.ts'
 import { buildFor, fetchRelease, leadFor, published, shortSha, size, type Build, type Release } from '../../lib/desktopRelease.ts'
 import { macChip, visitorPlatform, type MacChip } from '../../lib/visitorPlatform.ts'
@@ -84,23 +85,67 @@ export function Lead({ release, you, chip, onRetry }: {
   </>
 }
 
+/** Each machine's card colour, from the site's paper family. */
+const TINT: Record<PlatformId | 'chrome', string> = {
+  'macos-arm64': '#e2e5d6', 'windows-x64': '#d9e4e1', 'linux-x64': '#ecdfc6', chrome: '#cfe3cd',
+}
+
+/** The words at the foot of each card: what clicking it does. */
+const GET: Record<PlatformId, string> = {
+  'macos-arm64': 'Download for Mac', 'windows-x64': 'Download for Windows', 'linux-x64': 'Download the .deb',
+}
+
 /**
- * One machine, in the card the rest of the site uses. A machine with nothing published keeps the same card
+ * One machine, as a whole card you click to get its file. A machine with nothing published keeps the same card
  * without an address, so it is read out as plain words and the keyboard walks past it instead of landing on
  * something that does nothing.
  */
 function Card({ id, build, mine }: { id: PlatformId; build: Build | null; mine: boolean }) {
   const it = platform(id)
-  // Ubuntu is not a file you double click: its card goes to the two lines that also keep it up to date
-  const ubuntu = id === 'linux-x64'
   return (
-    <a className={`${mine ? 'dl-mine ' : ''}${build ? '' : 'dl-soon'}`} href={build ? (ubuntu ? '#ubuntu' : build.url) : undefined}
-      onClick={() => { if (build && !ubuntu) track('download_click', { platform: id, version: build.version }) }}>
-      <span>{it.needs}</span>
+    <a className={`dl-pc${mine ? ' dl-mine' : ''}${build ? '' : ' dl-soon'}`} href={build?.url} style={{ '--tint': TINT[id] } as CSSProperties}
+      onClick={() => { if (build) track('download_click', { platform: id, version: build.version, where: 'machines' }) }}>
+      <span className="dl-pc-i" dangerouslySetInnerHTML={{ __html: machineIcon(id, id === 'windows-x64' ? 38 : 44) }} />
       <b>{it.name}</b>
+      <span>{it.needs}.</span>
       <small>{build ? `${build.version} · ${size(build.bytes)} · ${it.kind}` : 'Not out yet'}</small>
-      {build && <em aria-hidden="true">{ubuntu ? '→' : '↓'}</em>}
+      {build && <em>{GET[id]}<i aria-hidden="true">↓</i></em>}
     </a>
+  )
+}
+
+/** The Chrome extension, as the fourth card. */
+function ChromeCard() {
+  return (
+    <a className="dl-pc" href={LINKS.chrome} target="_blank" rel="noopener" style={{ '--tint': TINT.chrome } as CSSProperties}>
+      <span className="dl-pc-i" dangerouslySetInnerHTML={{ __html: machineIcon('chrome', 44, TINT.chrome) }} />
+      <b>Chrome</b>
+      <span>The extension, for Chrome on a computer.</span>
+      <small>Free · Chrome Web Store</small>
+      <em>Add to Chrome<i aria-hidden="true">↗</i></em>
+    </a>
+  )
+}
+
+const TICK = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+
+/** What the extension does, shown rather than told: Chrome with the My Chrome panel open beside an inbox. */
+function ChromeWindow() {
+  const row = (a: string, b: string, on = false) => <div className={on ? 'cw-row on' : 'cw-row'}><span /><div><i style={{ width: a }} /><i style={{ width: b }} /></div></div>
+  return (
+    <div className="cw" role="img" aria-label="Chrome with the Eigi side panel open, working on an inbox">
+      <div className="cw-top"><span className="cw-dots"><i /><i /><i /></span><span className="cw-url">mail.example.com/inbox</span><span className="cw-e logo" /></div>
+      <div className="cw-body">
+        <div className="cw-page"><i className="h" />{row('40%', '80%', true)}{row('52%', '70%')}{row('35%', '64%')}{row('46%', '76%')}</div>
+        <div className="cw-side">
+          <div className="cw-h">My Chrome <span className="cw-sw"><i />On</span></div>
+          <div className="cw-now"><small>Working on</small><b>mail.example.com</b></div>
+          <div className="cw-sites"><small>Websites Eigi may use</small><span>mail.example.com</span><span>crm.example.com</span><span>sheets.example.com</span></div>
+          <span className="cw-add">+ Allow a website</span>
+          <span className="cw-pause">Pause My Chrome</span>
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -137,33 +182,55 @@ export function DownloadPage() {
   const out = release?.state === 'ready' ? release.builds : []
   const ubuntu = out.find(b => b.id === 'linux-x64')
 
-  // the left column: the one button for this machine, then every machine
-  const rail = <>
-    <div className="dl-lead"><Lead release={release} you={you} chip={chip} onRetry={retry} /></div>
-    <section className="dl-machines" aria-label="Every machine">
-      <span className="lab">Every machine</span>
-      <h2>Pick yours.</h2>
-      <div className="dl-cards">
-        {PLATFORMS.map(p => <Card key={p.id} id={p.id} build={out.find(b => b.id === p.id) ?? null} mine={p.id === you} />)}
-      </div>
-    </section>
-  </>
-
   return (
-    <SitePage id="download" path="/download/" crumb="Download" labelledBy="download-title" rail={rail}>
+    <SitePage id="download" path="/download/" crumb="Download" labelledBy="download-title">
       <div className="photo dl-hero" style={{ '--ph': 'url(/lp/climb/switchback.jpg)', '--ph-s': 'url(/lp/climb/switchback-960.jpg)' } as CSSProperties}>
         <div className="sheet pgh">
           <span className="lab">Eigi desktop</span>
           <h1 className="big" id="download-title">Eigi, on your own machine. <span className="mu">The whole thing, at your desk.</span></h1>
           <p>Your chats, your files, your terminal and the apps you already use, in one app. It runs on your machine, so it works with what is already there.</p>
+          <div className="dl-lead"><Lead release={release} you={you} chip={chip} onRetry={retry} /></div>
         </div>
       </div>
+
+      {/* every machine, each card its file: one click and the download starts */}
+      <section className="sec dl-sec" id="machines" aria-labelledby="machines-title">
+        <div className="w">
+          <div className="hair" /><span className="lab">Every machine</span>
+          <h2 className="big" id="machines-title">Pick yours.</h2>
+          <div className="dl-pick">
+            {PLATFORMS.map(p => <Card key={p.id} id={p.id} build={out.find(b => b.id === p.id) ?? null} mine={p.id === you} />)}
+            <ChromeCard />
+          </div>
+        </div>
+      </section>
+
       <figure className="w dl-shot">
         <img src="/lp/desktop-app.webp" width="1700" height="862" loading="lazy" decoding="async"
           alt="The Eigi desktop app planning the day: it read the calendar and inbox, drafted two invoice reminders and waits for approval" />
       </figure>
-      {/* phones: the downloads follow the hero (on a computer they sit in the left column) */}
-      <div className="rail-echo">{rail}</div>
+
+      <section className="sec dl-sec" id="chrome" aria-labelledby="chrome-title">
+        <div className="w">
+          <div className="dl-crx">
+            <div>
+              <span className="lab">Eigi in Chrome</span>
+              <h2 className="big" id="chrome-title">Let your Eigi work in your Chrome. <span className="mu">On the websites you allow.</span></h2>
+              <p className="sec-p">Optional. Switch it on with My Chrome in your Eigi settings.</p>
+              <p className="dl-acts dl-crx-acts">
+                <a className="btn acc" href={LINKS.chrome} target="_blank" rel="noopener"><span dangerouslySetInnerHTML={{ __html: machineIcon('chrome', 16, 'var(--acc)') }} />Add to Chrome</a>
+                <span className="dl-meta">Free, from the Chrome Web Store</span>
+              </p>
+              <ul className="dl-ticks">
+                <li>{TICK}You choose the websites</li>
+                <li>{TICK}Pause it any time</li>
+                <li>{TICK}Your password stays yours</li>
+              </ul>
+            </div>
+            <ChromeWindow />
+          </div>
+        </div>
+      </section>
 
       {ubuntu && (
         <section className="sec" id="ubuntu" aria-labelledby="ubuntu-title">

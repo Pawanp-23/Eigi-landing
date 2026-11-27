@@ -29,6 +29,8 @@ export const LINKS = {
   email: 'mailto:buddy@eigi.ai',
   /** the community: hear what we are building, talk to the engineers */
   discord: 'https://discord.gg/pGv4brSnke',
+  /** the Eigi extension for Chrome, on the Chrome Web Store */
+  chrome: 'https://chromewebstore.google.com/detail/eigi/fkddjdeohepbcdhapflholpobpbnohfg',
 }
 
 /** The pages a link can mark as current. */

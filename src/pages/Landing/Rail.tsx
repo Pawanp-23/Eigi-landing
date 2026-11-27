@@ -1,47 +1,15 @@
-import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
-import { platform, type PlatformId } from '../../content/download.ts'
+import { useEffect, useState, type ReactNode } from 'react'
+import { platform } from '../../content/download.ts'
 import { buddy, LINKS } from '../../content/site.ts'
 import { track } from '../../lib/analytics.ts'
-import { directBuild, fetchRelease, type Build } from '../../lib/desktopRelease.ts'
-import { macChip, visitorPlatform } from '../../lib/visitorPlatform.ts'
+import { applyRelease, type Machine, useMachine, useMenuTracking, useRelease } from '../../lib/downloadMenu.ts'
+import { DownloadEigi } from './Downloads.tsx'
 import './rail.css'
-
-/** The browser never changes its mind about the machine it runs on, so there is nothing to subscribe to. */
-const noChange = () => () => {}
+// after rail.css: on a computer the bar takes over the column's logo and links
+import { TopBar } from './TopBar.tsx'
 
 /** Talk to Buddy on WhatsApp, the site's other primary action. */
 const whatsapp = (ref: string) => buddy('I would like to scope my first workflow with Eigi.', ref)
-
-type Machine = { you: PlatformId | null; direct: Build | null }
-
-/**
- * Which machine the visitor is on, and the file that will surely open there (Windows, or a Mac whose browser says
- * it has Apple Silicon). Everyone else, an Intel Mac, Safari's unknown chip, Ubuntu's two commands, a phone, gets
- * /download/ with every build.
- */
-function useMachine(): Machine {
-  const you = useSyncExternalStore(noChange, visitorPlatform, () => null)
-  const [direct, setDirect] = useState<Build | null>(null)
-  useEffect(() => {
-    if (you !== 'windows-x64' && you !== 'macos-arm64') return
-    const stop = new AbortController()
-    Promise.all([fetchRelease(stop.signal), you === 'macos-arm64' ? macChip() : Promise.resolve('apple' as const)])
-      .then(([release, chip]) => { if (!stop.signal.aborted) setDirect(directBuild(release, you, chip)) })
-    return () => stop.abort()
-  }, [you])
-  return { you, direct }
-}
-
-/** The one "Download eigi" button, naming the visitor's machine. */
-export function DownloadEigi({ where, machine, className = 'btn acc' }: { where: string; machine: Machine; className?: string }) {
-  const { you, direct } = machine
-  return (
-    <a className={className} href={direct?.url ?? '/download/'}
-      onClick={() => { if (direct) track('download_click', { platform: direct.id, version: direct.version, where }) }}>
-      Download eigi{you && <small>for {platform(you).name}</small>}
-    </a>
-  )
-}
 
 /** The page's other Download eigi links (written as plain markup with data-download) get the same machine. */
 function useDownloadLinks({ you, direct }: Machine) {
@@ -83,6 +51,10 @@ export function Rail({ current, children, whatsappToo = true }: { current?: stri
   }, [open])
   const machine = useMachine()
   useDownloadLinks(machine)
+  // the menus written as plain markup (the home page's) get their files once the feed answers
+  const release = useRelease()
+  useEffect(() => applyRelease(release), [release])
+  useMenuTracking()
   useEffect(() => {
     if (!open) return
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
@@ -91,7 +63,8 @@ export function Rail({ current, children, whatsappToo = true }: { current?: stri
   }, [open])
   return <>
     <a className="skip" href="#top" data-native="1">Skip to content</a>
-    <aside className={open ? 'rail open' : 'rail'} aria-label="Eigi" onClick={e => { if (open && e.target === e.currentTarget) setOpen(false) }}>
+    <TopBar current={current} machine={machine} />
+    <aside className={`rail${open ? ' open' : ''}${children ? '' : ' bare'}`} aria-label="Eigi" onClick={e => { if (open && e.target === e.currentTarget) setOpen(false) }}>
       <div className="rail-top">
         <a className="logo rail-logo" href="/" aria-label="Eigi home" />
         <button className="rail-menu" type="button" aria-expanded={open} aria-controls="rail-more" onClick={() => setOpen(o => !o)}>{open ? 'Close' : 'Menu'}</button>
@@ -99,7 +72,7 @@ export function Rail({ current, children, whatsappToo = true }: { current?: stri
       <p className="rail-line">AI teammates and the engineers who make them stick.</p>
       <div className={children ? 'rail-acts' : 'rail-acts home'}>
         {children ?? <DownloadEigi where="rail" machine={machine} />}
-        {whatsappToo && <a className={children ? 'btn line' : 'btn acc-line'} href={whatsapp('rail')} target="_blank" rel="noopener noreferrer">Text eigi on WhatsApp</a>}
+        {whatsappToo && <a className={children ? 'btn line rail-wa' : 'btn acc-line rail-wa'} href={whatsapp('rail')} target="_blank" rel="noopener noreferrer">Text eigi on WhatsApp</a>}
       </div>
       <div className="rail-more" id="rail-more" onClick={e => { if ((e.target as Element).closest('a')) setOpen(false) }}>
       <a className="rail-discord" href={LINKS.discord} target="_blank" rel="noopener noreferrer">Join the eigi Discord<span aria-hidden="true"> ↗</span></a>

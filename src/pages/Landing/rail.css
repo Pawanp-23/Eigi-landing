@@ -513,3 +513,83 @@ html :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
   html:has(.rail.open) { overflow: hidden; }
 }
 @media (max-width: 899px) and (prefers-reduced-motion: reduce) { .rail .rail-more, .rail.open .rail-more { transition: none; } }
+
+/* In numbers: the figures were caught by `.rbl span` (the 15px caption rule), because each figure sits in a span
+   inside its <b>; give them back their size, in the headline serif. */
+.frame .rbl b .rb-n { font: 400 clamp(52px, 5.2vw, 80px)/1 var(--serif); letter-spacing: -0.03em; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+.frame .rbl li { gap: 12px; padding-block: 40px; }
+@media (max-width: 899px) { .frame .rbl b .rb-n { font-size: 48px; } }
+
+/* ---------- How it is built, on a computer: wide, pinned under the top bar, the scroll walks the five layers ----------
+   The section is five screens' worth of scroll; its content stays put in one view while the window and the list
+   move from layer to layer, then the page carries on. (sysLayers.js adds .sys-scroll; without it, as on phones or
+   with reduced motion, the section is the plain cycling one above.) */
+@media (min-width: 900px) {
+  .frame #layers.sys-scroll { height: calc(100vh + 4 * 70vh); padding-block: 0; }
+  .frame #layers.sys-scroll .sys-pin { position: sticky; top: 96px; display: flex; flex-direction: column; justify-content: center;
+    height: calc(100vh - 96px); box-sizing: border-box; padding-block: 24px 40px; }
+  .frame #layers .w { max-width: 1440px; }
+  .frame #layers.sys-scroll .sys-pin > .w { width: 100%; box-sizing: border-box; }
+  .frame #layers.sys-scroll .sys-play { display: none; }
+  .frame #layers.sys-scroll .sys-head { margin-bottom: 40px; }
+  .frame #layers.sys-scroll .sys-head h2 { max-width: none; }
+  .frame #layers.sys-scroll .sys-head h2 br { display: none; }
+  .frame #layers.sys-scroll .sys-body { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 64px; align-items: stretch; }
+  .frame #layers.sys-scroll .sys-win { min-height: 420px; }
+  .frame #layers.sys-scroll .sys-stage { grid-template-rows: auto minmax(0, 1fr); }
+  .frame #layers.sys-scroll .sys-panels { min-height: 0; }
+  .frame #layers.sys-scroll .sys-panel { padding: 40px; }
+  .frame #layers.sys-scroll .sys-panel h3 { font-size: clamp(28px, 2.4vw, 36px); }
+  .frame #layers.sys-scroll .sys-panel p { font-size: clamp(18px, 1.5vw, 22px); }
+  .frame #layers.sys-scroll .sys-panel.on { animation: sysRise .55s cubic-bezier(.2, .7, .2, 1) both; }
+  /* the list: every layer by name, the one in view opens to its line and tags */
+  .frame #layers.sys-scroll .sys-layers { align-self: center; }
+  .frame #layers.sys-scroll .sys-layer { cursor: pointer; padding: 14px 0; }
+  .frame #layers.sys-scroll .sys-layer h3 { color: var(--mute); transition: color .3s ease; }
+  .frame #layers.sys-scroll .sys-layer.on h3 { color: var(--ink); }
+  .frame #layers.sys-scroll .sys-layer p, .frame #layers.sys-scroll .sys-layer .sys-tags { display: block; max-height: 0; overflow: hidden; opacity: 0;
+    transition: max-height .4s ease, opacity .3s ease; }
+  .frame #layers.sys-scroll .sys-layer.on p, .frame #layers.sys-scroll .sys-layer.on .sys-tags { max-height: 80px; opacity: 1; }
+}
+@keyframes sysRise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@media (min-width: 900px) and (max-height: 760px) {
+  .frame #layers.sys-scroll .sys-win { min-height: 340px; }
+  .frame #layers.sys-scroll .sys-head { margin-bottom: 24px; }
+}
+
+/* ---------- Four Eigis at work (runtime/fourEigis.js): tasks tick off, the status moves, Approve is yours to press ---------- */
+.frame #build .spec-r { position: relative; isolation: isolate; }
+/* the name, with the Eigi's mark and where it is up to */
+.frame #build .spec dt { display: flex; align-items: center; gap: 14px; }
+.eg-av { position: relative; flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--paper-2);
+  box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); transition: transform .3s cubic-bezier(.2, .7, .2, 1), background-color .3s ease; }
+.eg-av svg { width: 20px; height: 20px; }
+.spec-r:hover .eg-av { transform: translateY(-2px); background: #fff; }
+.eg-st { margin-left: auto; padding: 4px 12px; border-radius: 999px; background: var(--paper-2); font: 500 13px/18px var(--text); font-style: normal;
+  color: var(--mute); white-space: nowrap; transition: background-color .3s ease, color .3s ease; }
+[data-state="waiting"] .eg-st { color: var(--ink); }
+[data-state="done"] .eg-st { background: color-mix(in srgb, var(--acc) 10%, var(--paper)); color: var(--acc); }
+
+/* the tasks: a ring each, filled with a tick as it is done */
+.frame #build .spec ul { gap: 10px; }
+.frame #build .spec li { position: relative; padding-left: 28px; color: var(--mute); transition: color .3s ease; }
+.frame #build .spec li::before { content: ""; position: absolute; left: 0; top: .2em; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--line); transition: background-color .25s ease, box-shadow .25s ease, transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+.frame #build .spec li::after { content: ""; position: absolute; left: 5.5px; top: calc(.2em + 3.5px); width: 4px; height: 7px; border: solid var(--paper); border-width: 0 1.8px 1.8px 0;
+  transform: rotate(45deg) scale(0); transition: transform .25s ease .08s; }
+.frame #build .spec li.done { color: var(--ink); }
+.frame #build .spec li.done::before { background: var(--acc); box-shadow: none; }
+.frame #build .spec li.done::after { transform: rotate(45deg) scale(1); }
+
+/* what it waits on, and the button that is yours */
+.frame #build .spec-w { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+.frame #build .spec-w span { flex-basis: 100%; }
+.eg-ok { margin-left: auto; min-height: 34px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); font: 500 14px/1 var(--text); cursor: pointer;
+  transition: background-color .2s ease, opacity .2s ease, transform .2s ease; }
+.eg-ok:disabled { cursor: default; opacity: .35; }
+[data-state="waiting"] .eg-ok { background: var(--acc); opacity: 1; }
+[data-state="waiting"] .eg-ok:hover { transform: translateY(-1px); }
+[data-state="done"] .eg-ok { background: transparent; color: var(--acc); opacity: 1; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--acc) 40%, transparent); }
+[data-state="done"] .eg-ok::before { content: "\2713\00a0"; }
+@media (prefers-reduced-motion: reduce) { .spec-r:hover .eg-av { transform: none; } }
+@media (max-width: 899px) { .frame #build .eg-av { background: var(--paper); } }
