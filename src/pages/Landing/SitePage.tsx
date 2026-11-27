@@ -1,7 +1,9 @@
 import { useEffect, type CSSProperties, type ReactNode } from 'react'
 import { buddy } from '../../content/site.ts'
+import { useMachine } from '../../lib/downloadMenu.ts'
+import { DownloadMenu } from './Downloads.tsx'
 import { Rail } from './Rail.tsx'
-import { SiteFooter, SiteHeader } from './SiteChrome.tsx'
+import { SiteFooter } from './SiteChrome.tsx'
 import './pages.css'
 
 /** The site's pages, as the "Go deeper" cards at the foot of each page show them. */
@@ -29,20 +31,20 @@ export function Stats({ items, label }: { items: { value: string; what: string; 
 }
 
 /**
- * A page of the site in the home page's design: its header and footer, a breadcrumb back to Eigi, the page itself,
+ * A page of the site in the home page's design: the top bar and the footer, the page itself,
  * then "Go deeper" (cards to the other pages) and the home page's closing call to action.
  */
-export function SitePage({ id, path, crumb, labelledBy, closing = 'Start with one job.', rail, railWhatsapp = true, sectionClass, children }: {
+export function SitePage({ id, path, labelledBy, closing = 'Start with one job.', rail, railWhatsapp = true, sectionClass, children }: {
   /** the section's id (analytics names clicks by it) */
   id: string
   /** the page's own path, so "Go deeper" shows the others */
   path?: string
-  /** the breadcrumb back to Eigi; leave it out for a page that opens straight on its hero */
+  /** the page's name in the trail back to Eigi (the top bar's logo is that way back now) */
   crumb?: string
   labelledBy: string
   /** the closing band's headline */
   closing?: string
-  /** the page's own block in the left column; a page with one is laid out in the site's two-column frame */
+  /** the page's own block in the left column, under the top bar; without one the page runs the full width */
   rail?: ReactNode
   /** false when the page's own block already opens WhatsApp */
   railWhatsapp?: boolean
@@ -68,11 +70,11 @@ export function SitePage({ id, path, crumb, labelledBy, closing = 'Start with on
     return () => { io.disconnect(); document.documentElement.classList.remove('rv-on') }
   }, [])
 
+  const machine = useMachine()
   const deeper = PAGES.filter(p => p.path !== path).slice(0, 3)
   const page = <>
     <main id="top" tabIndex={-1}>
       <section className={`pgv pgx${sectionClass ? ` ${sectionClass}` : ''}`} id={id} aria-labelledby={labelledBy}>
-        {crumb && !rail && <div className="w pgb"><a className="back" href="/">&larr; Back to Eigi</a><span>{crumb}</span></div>}
         {children}
 
         <section className="sec gd" aria-labelledby={`${id}-deeper`}>
@@ -87,21 +89,20 @@ export function SitePage({ id, path, crumb, labelledBy, closing = 'Start with on
       </section>
 
       {/* in the two-column frame the closing call is the home page's: a photograph, the words on a sheet of paper */}
-      <section className={rail ? 'book photo' : 'book'} aria-labelledby={`${id}-book`}
-        style={rail ? { '--ph': 'url(/lp/climb/terraces-down.jpg)', '--ph-s': 'url(/lp/climb/terraces-down-960.jpg)' } as CSSProperties : undefined}>
-        <div className={rail ? 'sheet' : 'w'}>
+      <section className="book photo" aria-labelledby={`${id}-book`}
+        style={{ '--ph': 'url(/lp/climb/terraces-down.jpg)', '--ph-s': 'url(/lp/climb/terraces-down-960.jpg)' } as CSSProperties}>
+        <div className="sheet">
           <h2 className="big" id={`${id}-book`}>{closing}</h2>
           <p>Tell Buddy what eats your week. A real person picks it up from there.</p>
           <div className="acts">
-            {/* the site's two actions; the left column's machine check upgrades data-download links */}
-            <a className={rail ? 'btn acc' : 'pill'} href="/download/" data-download="">Download eigi</a>
-            <a className={rail ? 'btn acc-line' : 'pill o'} href={buddy('I would like to scope my first workflow with Eigi.', id)} target="_blank" rel="noopener noreferrer">Text eigi on WhatsApp</a>
+            {/* the site's two actions; Download eigi opens upwards onto every other way in */}
+            <DownloadMenu where={id} machine={machine} up />
+            <a className="btn acc-line" href={buddy('I would like to scope my first workflow with Eigi.', id)} target="_blank" rel="noopener noreferrer">Text eigi on WhatsApp</a>
           </div>
         </div>
       </section>
     </main>
     <SiteFooter current={path} />
   </>
-  if (rail) return <div className="frame"><Rail current={path} whatsappToo={railWhatsapp}>{rail}</Rail><div className="frame-main">{page}</div></div>
-  return <><SiteHeader current={path} />{page}</>
+  return <div className="frame"><Rail current={path} whatsappToo={railWhatsapp}>{rail}</Rail><div className="frame-main">{page}</div></div>
 }
