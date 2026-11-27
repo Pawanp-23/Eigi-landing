@@ -35,3 +35,11 @@ export const PAGES = [
   { path: '/terms-of-service', title: 'Terms of service', about: '' },
   { path: '/data-deletion', title: 'Data deletion', about: '' },
 ]
+
+/** Eigi's own profiles, as the footer's Follow column lists them. */
+export const SOCIAL = [
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/company/eigi-ai/', short: '/li' },
+  { name: 'X', url: 'https://x.com/eigiai', short: '/x', handle: '@eigiai' },
+  { name: 'Instagram', url: 'https://www.instagram.com/eigi.ai/', short: '/ig' },
+  { name: 'YouTube', url: 'https://www.youtube.com/@Eigi_AI', short: '/yt' },
+]
