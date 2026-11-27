@@ -91,9 +91,14 @@ describe('the page itself, as it is first served', () => {
   })
 
   it('shows a machine with nothing published as a card you cannot click', () => {
-    // three machines, listed in the left column and again after the hero for phones
-    expect(html.match(/Not out yet/g)).toHaveLength(6)
+    // the three machines, once each, in the cards under the hero
+    expect(html.match(/Not out yet/g)).toHaveLength(3)
     expect(html).not.toMatch(/<a[^>]*href[^>]*>(?:(?!<\/a>)[\s\S])*Not out yet/)
+  })
+
+  it('offers the Chrome extension beside the three machines', () => {
+    expect(html).toContain('Add to Chrome')
+    expect(html).toContain('https://chromewebstore.google.com/detail/eigi/fkddjdeohepbcdhapflholpobpbnohfg')
   })
 
   it('keeps the Ubuntu commands and the checksums off the page until there is something to say', () => {
