@@ -1,0 +1,82 @@
+/*
+ * The top bar (TopBar.tsx) and the Download eigi menu (Downloads.tsx). On a computer the bar floats across the top
+ * of every page; the left column, where a page has one, keeps only that page's own block (its index, its roles,
+ * its downloads) and sits under the bar. Phones keep the slim row with Menu and the bottom action bar.
+ */
+
+/* ---------- the bar ---------- */
+.tb { display: none; }
+@media (min-width: 900px) {
+  .tb { position: sticky; top: 0; z-index: 60; display: block; grid-column: 1 / -1; padding: 16px 40px 0; pointer-events: none; }
+  /* the download page: the photo starts 16px in and the bar sits inside it, 24px from its top. As the page scrolls
+     the bar glides up to the usual 16px (a transform, so nothing below it moves). */
+  .frame:has(.dl-hero) .tb { transform: translateY(24px); transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+  .frame:has(.dl-hero) .tb.moved { transform: none; }
+  /* Mrunmay's bar: the full width of the window less a 40px margin each side, 6px corners, a hairline and a soft drop */
+  .tb-bar { pointer-events: auto; transition: box-shadow .3s ease; display: flex; align-items: center; gap: 32px; height: 60px; margin: 0;
+    padding: 0 8px 0 20px; border-radius: 6px; background: rgba(250, 247, 239, .94);
+    -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px);
+    box-shadow: 0 0 0 1px rgba(20, 33, 26, .08), 0 10px 30px rgba(20, 33, 26, .16); }
+  /* the mark and the eigi lettering, as in the left column */
+  .tb-logo { flex: none; width: 118px; height: 28px; color: var(--ink);
+    -webkit-mask: var(--logo) no-repeat left center / 48px 28px, url(/eigi-wordmark.png) no-repeat 55px 52% / auto 22px !important;
+    mask: var(--logo) no-repeat left center / 48px 28px, url(/eigi-wordmark.png) no-repeat 55px 52% / auto 22px !important; }
+  .tb-nav { display: flex; gap: 6px; margin-right: auto; }
+  .tb-nav a, .tb-login { padding: 8px 10px; border-radius: 4px; color: var(--ink); font: 400 15px/24px var(--text); white-space: nowrap; transition: background-color .15s ease; }
+  .tb-nav a:hover, .tb-login:hover { background: var(--paper-2); }
+  .tb-nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--acc); text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+  .tb-dot { display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: var(--acc); vertical-align: 2px; }
+  .tb-login { margin-right: -16px; }
+  .tb .tb-get { min-height: 44px; padding: 0 18px; border-radius: 4px; }
+}
+@media (min-width: 900px) and (max-width: 1099px) { .tb-hire { display: none; } .tb-bar { gap: 20px; } }
+
+/* ---------- the frame under the bar ---------- */
+@media (min-width: 900px) {
+  /* a page without a block of its own (the home page, the download page) runs the full width */
+  .frame:has(> .rail.bare) { grid-template-columns: minmax(0, 1fr); }
+  .rail.bare { display: none; }
+  /* the column keeps the page's own block, under the bar; the logo, the line and the links are in the bar now */
+  .rail { top: 96px; height: calc(100vh - 96px); height: calc(100dvh - 96px); padding-top: 32px; }
+  .rail .rail-top, .rail .rail-line, .rail .rail-discord, .rail .rail-nav, .rail .rail-wa { display: none !important; }
+}
+
+/* ---------- the Download eigi menu ---------- */
+.dd { position: relative; display: inline-flex; }
+.dd-split { display: inline-flex; }
+@media (min-width: 900px) { .dd-split > .btn:first-child { border-top-right-radius: 0; border-bottom-right-radius: 0; } }
+/* phones keep the one round Download eigi button they have today: no chevron, no menu */
+@media (max-width: 899px) { .dd-more, .dd-menu { display: none !important; } }
+.dd-more { width: 44px; padding: 0 !important; border: 0; border-left: 1px solid rgba(255, 255, 255, .28); border-top-left-radius: 0; border-bottom-left-radius: 0; cursor: pointer; }
+.dd-more svg { transition: transform .2s ease; }
+.dd-menu { position: absolute; top: 100%; left: 0; z-index: 70; min-width: 316px; padding-top: 8px;
+  opacity: 0; visibility: hidden; transform: translateY(-4px);
+  transition: opacity .16s ease, transform .16s ease, visibility 0s linear .16s; }
+.dd.right .dd-menu { left: auto; right: 0; }
+.dd.up .dd-menu { top: auto; bottom: 100%; padding-top: 0; padding-bottom: 8px; transform: translateY(4px); }
+.dd:hover .dd-menu, .dd:focus-within .dd-menu { opacity: 1; visibility: visible; transform: none; transition: opacity .16s ease, transform .16s ease; }
+.dd:hover .dd-more svg, .dd:focus-within .dd-more svg { transform: rotate(180deg); }
+.dd.up:hover .dd-more svg, .dd.up:focus-within .dd-more svg { transform: none; }
+.dd-box { padding: 6px; border-radius: 10px; background: var(--paper); text-align: left;
+  box-shadow: 0 0 0 1px var(--line), 0 18px 40px color-mix(in srgb, var(--ink) 16%, transparent); }
+.dd-box a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 6px; color: var(--ink); font: 400 15px/20px var(--text);
+  letter-spacing: 0; text-transform: none; text-decoration: none; white-space: nowrap; }
+.dd-box a:hover, .dd-box a:focus-visible { background: var(--paper-2); color: var(--ink); outline: none; }
+.dd-box a svg { flex: none; }
+.dd-box a small { margin-left: auto; padding-left: 16px; font: 500 12px/1 var(--mono); color: var(--mute); }
+.dd-box hr { height: 1px; margin: 6px 4px; border: 0; background: var(--line); }
+.dd-box a.all { color: var(--acc); font-size: 14px; font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { .dd-menu, .dd-more svg { transition: none !important; } }
+
+/* the home hero clips its drawing at the sides only, so the menu under its button can drop below the fold */
+.frame .hero.photo, .frame .book.photo { overflow-x: clip; overflow-y: visible; }
+
+/* Go deeper: the arrow sits in its own column (landing.css had it absolutely placed, over the words) */
+.frame .gdg a em { position: static; }
+/* the legal pages open on plain text: give the title room under the bar */
+.frame-main section[aria-labelledby="leg-title"] > .pgh:first-child { padding-top: 48px; }
+
+@media (prefers-reduced-motion: reduce) { .frame:has(.dl-hero) .tb { transition: none; } }
+
+/* the footer: five columns now that Follow (LinkedIn, X, Instagram, YouTube) has its own */
+@media (min-width: 900px) { .fx-band .fx-cols { grid-template-columns: repeat(5, minmax(0, 1fr)); } }

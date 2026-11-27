@@ -66,9 +66,13 @@ describe('the site as a whole', () => {
       expect(html, name).toContain('<footer class="fx"')        // the footer
       expect(html, name).not.toContain('data-paper')            // nothing left of the old design
     }
-    // every page now sits in the two-column frame: the left column, and the phone's bottom bar
+    // every page sits in the frame: the top bar, the left column (phones, and pages with a block of their own),
+    // and the phone's bottom bar
     for (const page of ['home', 'download', 'careers', 'stories', 'humans'] as const) {
-      expect(PAGES[page], page).toContain('<aside class="rail"')
+      expect(PAGES[page], page).toContain('<header class="tb"')
+      expect(PAGES[page], page).toContain('>Login</a>')
+      expect(PAGES[page], page).toContain('class="dd-box"')   // the Download eigi menu
+      expect(PAGES[page], page).toMatch(/<aside class="rail/)
       expect(PAGES[page], page).toContain('class="act-bar"')
       expect(PAGES[page], page).toContain('href="https://discord.gg/pGv4brSnke"')
       expect(PAGES[page], page).toContain('>Text eigi on WhatsApp</a>')
