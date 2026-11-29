@@ -80,3 +80,22 @@
 
 /* the footer: five columns now that Follow (LinkedIn, X, Instagram, YouTube) has its own */
 @media (min-width: 900px) { .fx-band .fx-cols { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+/* the AI Workshop chip in the bar: ink, with the workshop's lime */
+.tb-ws { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 6px 0 12px; border-radius: 999px; background: var(--ink); color: var(--paper);
+  font: 500 11.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; transition: transform .2s ease; }
+.tb-ws:hover { color: var(--paper); transform: translateY(-1px); }
+.tb-ws-dots { display: grid; grid-template-columns: repeat(2, 4px); gap: 2px; }
+.tb-ws-dots b { width: 4px; height: 4px; border-radius: 1px; background: #b6ec3a; }
+.tb-ws-dots b:nth-child(2), .tb-ws-dots b:nth-child(3) { opacity: .4; }
+.tb-ws-go { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #b6ec3a; color: #10170a; font: 600 13px/1 var(--text); letter-spacing: 0; }
+@media (min-width: 900px) and (max-width: 1099px) { .tb-ws { padding-left: 10px; } }
+/* with the workshop chip the bar is fuller: "We are hiring" steps out sooner (it stays in the footer and the
+   phone menu), and on the narrowest laptops the chip and the Download button go compact */
+@media (min-width: 900px) and (max-width: 1239px) { .tb-hire { display: none; } }
+@media (min-width: 900px) and (max-width: 1023px) {
+  .tb-bar { gap: 16px; }
+  .tb-ws { padding: 0 12px; }
+  .tb-ws-dots, .tb-ws-go { display: none; }
+  .tb .tb-get small { display: none; }
+}
