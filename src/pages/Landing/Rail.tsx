@@ -68,6 +68,8 @@ export function Rail({ current, children, whatsappToo = true }: { current?: stri
     <aside className={`rail${open ? ' open' : ''}${children ? '' : ' bare'}`} aria-label="Eigi" onClick={e => { if (open && e.target === e.currentTarget) setOpen(false) }}>
       <div className="rail-top">
         <a className="logo rail-logo" href="/" aria-label="Eigi home" />
+        {/* phones: the AI Workshop stays in view beside Menu */}
+        <a className="rail-ws" href="/workshop/" aria-label="AI Workshop"><b>AI&nbsp;</b>Workshop<span aria-hidden="true">&#8599;</span></a>
         <button className="rail-menu" type="button" aria-expanded={open} aria-controls="rail-more" onClick={() => setOpen(o => !o)}>{open ? 'Close' : 'Menu'}</button>
       </div>
       <p className="rail-line">AI teammates and the engineers who make them stick.</p>

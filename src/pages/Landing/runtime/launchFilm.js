@@ -8,7 +8,7 @@ export default function launchFilm() {
   var f = box.querySelector('iframe'), snd = document.getElementById('lfSnd'), re = document.getElementById('lfRe'), ctl = box.querySelector('.lf-ctl');
   var PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>', PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
   var big = document.createElement('button'); big.type = 'button'; big.className = 'lf-big'; big.setAttribute('aria-label', 'Play the film with sound'); big.innerHTML = PLAY; box.appendChild(big);
-  var pp = document.createElement('button'); pp.type = 'button'; pp.className = 'lf-pp'; ctl.insertBefore(pp, ctl.firstChild);
+  var pp = document.createElement('button'); pp.type = 'button'; pp.className = 'lf-pp'; pp.setAttribute('aria-label', 'Play'); pp.innerHTML = PLAY; ctl.insertBefore(pp, ctl.firstChild);
   var loaded = false, ready = false, started = false, playing = false, sound = true, want = false;
   var ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
   var OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>';
