@@ -56,6 +56,7 @@
 
 ### Fixed
 
+- The Studio tour's play button, like the film's, has its name from the moment it is created rather than a moment later.
 - The film's play button has its name from the moment it is created, instead of a moment later, so it is never announced as an unlabelled button.
 - The logo is no longer clipped: the rail link was 24px tall while its masks are 32px on a computer and 28px on a phone, so the mark's top and the letters' ascenders were cut. The box now matches the mask.
 - The "How it fits together" map no longer pushes its rows out of their columns: between 720px and 1600px of room each row was wider than the column it sat in, which spilled off the screen at 768px and overlapped the neighbouring column above 1200px. Rows now take the column's width, the label may shrink, and the tool icons wrap under it.
