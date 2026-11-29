@@ -349,6 +349,18 @@ form.f { grid-column: 5 / span 8; display: grid; grid-template-columns: repeat(2
 .pill input:checked + span { background: var(--lime); color: var(--lime-ink); box-shadow: none; transform: translateY(-1px) }
 .pill input:focus-visible + span { outline: 2px solid var(--lime); outline-offset: 3px }
 .fld input::placeholder, .fld textarea::placeholder { color: rgba(241, 240, 235, .25) }
+/* autofilled fields: the browser paints them white; keep the page's own dark instead */
+.fld input:-webkit-autofill,
+.fld input:-webkit-autofill:hover,
+.fld input:-webkit-autofill:focus,
+.fld textarea:-webkit-autofill,
+.fld select:-webkit-autofill {
+  -webkit-text-fill-color: var(--paper);
+  -webkit-box-shadow: 0 0 0 1000px var(--night) inset;
+  box-shadow: 0 0 0 1000px var(--night) inset;
+  caret-color: var(--paper);
+  transition: background-color 600000s ease-in-out 0s;
+}
 .fld:focus-within { border-bottom-color: var(--lime) }
 .fld:focus-within label { color: var(--lime) }
 .fld .err { font: 500 12px var(--mono); color: #ff8f8f; min-height: 0 }
@@ -996,9 +1008,18 @@ form.addEventListener('submit', async e => {
   const commit = $('f-commit')
   if (!commit.checked) { commit.closest('.check').style.color = '#ff8f8f'; first = first || commit } else commit.closest('.check').style.color = ''
   if (first) { first.focus(); return }
-  const name = form.elements.name.value.trim().split(/\s+/)[0], email = form.elements.email.value.trim()
+  const name = form.elements.name.value.trim().split(/\s+/)[0]
   const btn = form.querySelector('button[type=submit]'), note = $('fNote')
   if (!SHEET_URL) { note.textContent = 'Registration is not connected yet. Message Buddy on WhatsApp and we will add you.'; return }
+    const LOCAL = /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname)
+    if (LOCAL) {
+      form.hidden = true
+      const d = $('done'); d.hidden = false
+      decrypt($('doneTop'), 'Test run · nothing was sent', 900)
+      decrypt($('doneH'), `You are in, ${name}.`, 1100)
+      $('doneP').textContent = 'This is a local preview, so no registration was saved. The live page writes to the Eigi sheet.'
+      return
+    }
   btn.disabled = true; btn.firstChild.textContent = 'Sending… '
   const data = new URLSearchParams(new FormData(form)); data.set('page', location.href)
   try {
@@ -1012,7 +1033,7 @@ form.addEventListener('submit', async e => {
   form.hidden = true; const d = $('done'); d.hidden = false
   decrypt($('doneTop'), 'Registration received · Cohort 01', 900)
   await decrypt($('doneH'), `You are in, ${name}.`, 1100)
-  $('doneP').textContent = `The team reads every registration. Next steps go to ${email}.`
+  $('doneP').textContent = 'The team reads every registration. We will be in touch by email with the next steps.'
 })
 
 /* back to eigi.ai */
