@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Rashmin Chaudhari's role on the workshop page reads Growth, matching the rest of the site.
 - The workshop's team faces are the site's own portraits, cropped at the same face line the Humans page uses, instead of small circular JPEGs whose framing was baked in; the 18% zoom that cut one portrait's head is gone.
 - The AI Workshop page reads properly on a laptop: the register section's number, headline, copy and seat counter share one left edge and the seats fill their column; the register CTA sits under the headline instead of below the fold; the hero sits higher on shorter windows and its title grows to 168px at most; the billboard film is no longer cropped top and bottom on wider screens. The register form gains a field 09 Payment, inert until its gateway is connected.
 - Phones: the AI Workshop chip sits in the header row beside Menu, so the workshop is one tap away without opening the menu ("Workshop" on the narrowest screens).
