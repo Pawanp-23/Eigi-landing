@@ -58,6 +58,7 @@
 
 ### Fixed
 
+- The workshop board's column headings keep their mono style now they are h3: the rules still targeted h4, so they had fallen back to browser defaults and were clipped.
 - The legal pages' contents grid no longer forces a 308px minimum: its column floor is capped at the space available, so a viewport narrower than 300px no longer scrolls sideways.
 - The workshop board's three column headings are h3, so the page's heading order no longer skips a level.
 - The Studio tour's play button, like the film's, has its name from the moment it is created rather than a moment later.
