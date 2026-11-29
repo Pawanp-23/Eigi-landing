@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The Eigi AI Workshop: learn to build AI agents that work beside people. Three months, project first, taught by the team that builds Eigi. First cohort, 30–40 seats.">
+<meta property="og:title" content="Eigi AI Workshop · AI next could be you">
+<meta property="og:description" content="Three months, project first, taught by the team that builds Eigi. First cohort, 30–40 seats.">
+<meta property="og:image" content="https://eigi.ai/workshop/media/film-poster.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>body{margin:0}img{max-width:100%}</style>
+<title>Eigi · AI Workshop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a Swiss twelve-column grid with its rules showing, one oversized grotesque, a mono voice for anything
+   machine-made. The experience runs in scenes: suspense, eigi.ai, the collapse, the billboard, registration.
+   One committed look (eigi paper, ink, the workshop film's lime), so no light/dark split. */
+:root {
+  --paper: #f1f0eb; --paper-2: #e7e5dd; --white: #fbfaf6; --ink: #121816; --ink-2: #3b4440; --mute: #6c736f;
+  --rule: rgba(18, 24, 22, .13); --rule-strong: rgba(18, 24, 22, .85);
+  --night: #0c110f; --night-2: #151c19; --night-rule: rgba(241, 240, 235, .12);
+  --green: #1c6b38; --lime: #b6ec3a; --lime-ink: #10170a; --amber: #e0a12e;
+  --site-paper: #faf7ef; --site-ink: #14211a; --site-green: #1c6b38;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --sans: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
+  --gut: max(16px, env(safe-area-inset-left, 0px));
+  --gut-r: max(16px, env(safe-area-inset-right, 0px));
+  color-scheme: light;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+html, body { background: var(--night); color: var(--ink) }
+body { font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden }
+body.lock { overflow: hidden }
+button { font: inherit; color: inherit }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px }
+.scene { display: none }
+body[data-scene="intro"] #intro, body[data-scene="site"] #site, body[data-scene="burst"] #site,
+body[data-scene="clip"] #clip, body[data-scene="reg"] #reg { display: block }
+.mono { font-family: var(--mono); letter-spacing: .02em }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+
+/* ---------- 0. Suspense ---------- */
+#intro { position: fixed; inset: 0; z-index: 30; background: var(--night); color: var(--paper) }
+.in-grid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(12, 1fr); pointer-events: none; opacity: 0; animation: fadeIn 1.2s .2s ease forwards }
+.in-grid i { border-left: 1px solid var(--night-rule) }
+.in-mid { position: absolute; left: var(--gut); right: var(--gut-r); top: 50%; transform: translateY(-50%); display: grid; gap: 14px; justify-items: start; max-width: 1180px; margin: 0 auto }
+.in-mid p { margin: 0; font: 500 clamp(13px, 1.4vw, 16px)/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--paper); min-height: 1.5em }
+.in-mid p.dim { color: rgba(241, 240, 235, .45) }
+.in-line { width: 0; height: 1px; background: var(--lime); transition: width 1.1s cubic-bezier(.7, 0, .2, 1) }
+.in-line.go { width: min(520px, 70vw) }
+.in-top, .in-bot { position: absolute; left: var(--gut); right: var(--gut-r); display: flex; justify-content: space-between; gap: 16px; font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: rgba(241, 240, 235, .5) }
+.in-top { top: calc(env(safe-area-inset-top, 0px) + 22px) }
+.in-bot { bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); align-items: center }
+.skip { border: 0; background: none; padding: 8px 0; font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: rgba(241, 240, 235, .7); cursor: pointer }
+.skip:hover { color: var(--lime) }
+
+/* ---------- 1. eigi.ai, as it stands, with the workshop's signal in the bar ---------- */
+#site { position: fixed; inset: 0; z-index: 10; background: var(--site-paper); color: var(--site-ink); overflow: hidden; font-family: var(--sans) }
+.s-hero { position: absolute; inset: 0; background: #f4f6ef url(media/hero-contour.jpg) right center / cover no-repeat }
+.s-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(244, 246, 239, .97) 0%, rgba(244, 246, 239, .85) 34%, rgba(244, 246, 239, 0) 62%) }
+.s-copy { position: absolute; z-index: 1; left: max(64px, var(--gut)); bottom: 15vh; max-width: 640px; display: grid; gap: 24px }
+.s-copy h1 { margin: 0; font: 400 clamp(44px, 5.4vw, 86px)/1.02 Newsreader, Georgia, serif; letter-spacing: -.015em; color: var(--site-ink) }
+.s-copy p { margin: 0; max-width: 34em; font: 400 19px/1.55 Newsreader, Georgia, serif; color: #2d3a32 }
+.s-acts { display: flex; flex-wrap: wrap; gap: 8px }
+.s-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 4px; font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; cursor: default }
+.s-btn.acc { background: var(--site-green); color: #fff }
+.s-btn.line { box-shadow: inset 0 0 0 1.5px var(--site-green); color: var(--site-green) }
+.tb { position: absolute; z-index: 5; top: 16px; left: max(40px, var(--gut)); right: max(40px, var(--gut-r)) }
+.tb-bar { display: flex; align-items: center; gap: 28px; height: 60px; padding: 0 8px 0 20px; border-radius: 6px; background: rgba(250, 247, 239, .94);
+  box-shadow: 0 0 0 1px rgba(20, 33, 26, .08), 0 10px 30px rgba(20, 33, 26, .16); backdrop-filter: blur(10px) }
+.tb-logo { display: flex; align-items: center; gap: 8px; flex: none }
+.tb-logo svg { width: 46px; height: 27px; color: var(--site-ink) }
+.tb-logo img { height: 21px; width: auto; display: block }
+.tb-nav { display: flex; gap: 4px; margin-right: auto; font-size: 15px }
+.tb-nav span { padding: 8px 10px; white-space: nowrap; color: var(--site-ink) }
+.tb-nav i { display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: var(--site-green); vertical-align: 2px }
+.tb-login { font-size: 15px; padding: 8px 6px; white-space: nowrap }
+.tb-get { flex: none }
+
+/* the signal: a live chip in the bar that only this cohort gets */
+.sig { position: relative; display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 6px 0 12px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper);
+  cursor: pointer; overflow: hidden; isolation: isolate; transition: padding .35s cubic-bezier(.2, .8, .2, 1), transform .2s ease }
+.sig::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, transparent 30%, rgba(182, 236, 58, .35) 50%, transparent 70%); transform: translateX(-100%); animation: sweep 3.6s 1.2s ease-in-out infinite }
+.sig:hover { padding-right: 10px; transform: translateY(-1px) }
+.sig-dots { display: grid; grid-template-columns: repeat(3, 4px); gap: 2px }
+.sig-dots b { width: 4px; height: 4px; border-radius: 1px; background: rgba(182, 236, 58, .25); animation: blip 1.6s steps(1) infinite }
+.sig-word { font: 500 11.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; min-width: 13ch; text-align: left }
+.sig-go { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--lime); color: var(--lime-ink); transition: transform .35s cubic-bezier(.2, .8, .2, 1) }
+.sig:hover .sig-go { transform: rotate(45deg) }
+.sig-go svg { width: 14px; height: 14px }
+.sig-wrap { position: relative; display: inline-flex }
+.sig-tag { position: absolute; z-index: 6; top: 54px; left: 6px; display: flex; align-items: center; gap: 8px; padding: 7px 10px 7px 8px; border-radius: 4px; background: var(--lime); color: var(--lime-ink);
+  font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; pointer-events: none; animation: tagIn .7s 1.4s cubic-bezier(.2, .8, .2, 1) both }
+.sig-tag::before { content: ""; position: absolute; top: -5px; left: 18px; width: 10px; height: 10px; background: var(--lime); transform: rotate(45deg) }
+@keyframes sweep { 0%, 55% { transform: translateX(-100%) } 85%, 100% { transform: translateX(100%) } }
+@keyframes blip { 0% { background: rgba(182, 236, 58, .25) } 40% { background: var(--lime) } 70% { background: rgba(182, 236, 58, .5) } }
+@keyframes tagIn { from { opacity: 0; transform: translateY(-6px) } to { opacity: 1; transform: none } }
+@keyframes fadeIn { to { opacity: 1 } }
+
+/* ---------- 2. The collapse ---------- */
+#burst { position: fixed; inset: 0; z-index: 40; width: 100vw; height: 100vh; display: none; pointer-events: none }
+#burst.on { display: block }
+
+/* ---------- 3. The billboard ---------- */
+#clip { position: fixed; inset: 0; z-index: 20; background: #000; overflow: hidden }
+#clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; transition: transform 1.4s cubic-bezier(.7, 0, .2, 1), filter 1.4s ease, border-radius 1.4s ease }
+@media (max-aspect-ratio: 1/1) { #clip video { object-fit: contain; transform: scale(1.5) } #clip.reveal video { transform: scale(1.05) } }
+#clip.reveal video { transform: scale(.58); filter: brightness(.38) saturate(.85) blur(1px); border-radius: 10px }
+#clip.open { animation: clipIn .35s ease both }
+@keyframes clipIn { from { opacity: 0 } to { opacity: 1 } }
+.c-shade { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(0, 0, 0, .15), rgba(0, 0, 0, .78)); opacity: 0; transition: opacity 1s ease }
+#clip.reveal .c-shade { opacity: 1 }
+.c-over { position: absolute; left: var(--gut); right: var(--gut-r); top: 50%; transform: translateY(-50%); display: grid; justify-items: center; gap: 4px; text-align: center; color: var(--paper); pointer-events: none }
+.c-over .mono { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--lime); min-height: 1.4em }
+.c-over .cl { display: block; margin: 0; min-height: .86em; font: 900 clamp(48px, 10.5vw, 178px)/.86 var(--display); font-stretch: 118%; letter-spacing: -.02em; text-transform: uppercase; text-shadow: 0 10px 40px rgba(0, 0, 0, .5) }
+.c-over .cl.is { font-size: clamp(30px, 4.4vw, 72px); line-height: 1.1; color: rgba(241, 240, 235, .85) }
+.c-over .mono { margin-bottom: 14px }
+/* parallax: each line rises from its own depth, the nearer ones travel further */
+.c-over > :not(.sr) { opacity: 0; transform: translateY(var(--d, 40px)); transition: opacity .7s ease, transform 1.2s cubic-bezier(.16, 1, .3, 1) }
+#cTop { --d: 24px } #cL1 { --d: 70px } #cL2 { --d: 120px } #cL3 { --d: 180px }
+#clip.reveal .c-over > :not(.sr) { opacity: 1; transform: none }
+#clip.reveal #cL1 { transition-delay: .08s } #clip.reveal #cL2 { transition-delay: .16s } #clip.reveal #cL3 { transition-delay: .22s }
+.c-over .lime { color: var(--lime) }
+.c-ui { position: absolute; left: var(--gut); right: var(--gut-r); bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); display: flex; justify-content: space-between; align-items: center; gap: 16px }
+.c-bar { flex: 1; height: 2px; background: rgba(255, 255, 255, .18); max-width: 360px }
+.c-bar i { display: block; height: 100%; width: 0; background: var(--lime) }
+.c-btn { border: 0; background: rgba(12, 17, 15, .55); backdrop-filter: blur(8px); padding: 10px 14px; border-radius: 999px; color: var(--paper); font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; cursor: pointer }
+.c-btn:hover { color: var(--lime) }
+#wipe { position: fixed; inset: 0; z-index: 50; display: grid; grid-template-columns: repeat(12, 1fr); pointer-events: none }
+#wipe i { background: var(--paper); transform: translateY(-101%) }
+#wipe.in i { transform: none; transition: transform .55s cubic-bezier(.7, 0, .2, 1) }
+#wipe.out i { transform: translateY(101%); transition: transform .6s cubic-bezier(.7, 0, .2, 1) }
+
+/* ---------- 4. Registration ---------- */
+#reg { position: relative; background: var(--paper); color: var(--ink); min-height: 100vh }
+.grid-rules { position: absolute; inset: 0; pointer-events: none; display: grid; grid-template-columns: repeat(12, 1fr); padding: 0 var(--gut-r) 0 var(--gut); max-width: 1440px; margin: 0 auto }
+.grid-rules i { border-left: 1px solid var(--rule) }
+.grid-rules i:last-child { border-right: 1px solid var(--rule) }
+.wrap { position: relative; max-width: 1440px; margin: 0 auto; padding-left: var(--gut); padding-right: var(--gut-r) }
+.cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)) }
+.cols > *, .r-under > * { min-width: 0 }
+.meta { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 8; background: rgba(241, 240, 235, .9); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule-strong) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 9; background: var(--paper) }
+.meta .cols { height: 52px; align-items: center; font-size: 14px }
+.meta b { font-weight: 600 }
+.meta .c1 { grid-column: 1 / span 4; display: flex; align-items: center; gap: 14px; min-width: 0 }
+.back { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px 0 8px; border: 0; border-radius: 999px; background: transparent; box-shadow: inset 0 0 0 1px var(--rule-strong); color: var(--ink); font: 500 13px var(--sans); white-space: nowrap; cursor: pointer; transition: background .2s ease, color .2s ease }
+.back:hover { background: var(--ink); color: var(--paper) }
+.back svg { width: 14px; height: 14px; transition: transform .25s ease }
+.back:hover svg { transform: translateX(-2px) }
+.meta .c1 .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.c-back { position: absolute; z-index: 2; top: calc(env(safe-area-inset-top, 0px) + 18px); left: var(--gut) } .meta .c2 { grid-column: 5 / span 4; text-align: center } .meta .c3 { grid-column: 9 / span 4; display: flex; justify-content: flex-end; align-items: center; gap: 16px }
+.meta a { color: var(--ink); text-decoration: none; font-weight: 500 }
+.meta a.cta { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 13px }
+.meta a.cta:hover { background: var(--green) }
+.count { font: 500 13px var(--mono); font-variant-numeric: tabular-nums; color: var(--mute) }
+
+section.sec { position: relative; padding-block: clamp(72px, 9vw, 140px); border-bottom: 1px solid var(--rule-strong) }
+.sec-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; margin-bottom: clamp(32px, 4vw, 56px) }
+.sec-n { grid-column: 1 / span 2; font: 500 13px/1 var(--mono); color: var(--mute) }
+.sec-head h2 { grid-column: 3 / span 10; margin: 0; font: 900 clamp(40px, 6.4vw, 104px)/.9 var(--display); font-stretch: 112%; letter-spacing: -.02em; text-transform: uppercase; text-wrap: balance }
+.sec-head h2 .g { color: var(--green) }
+.hl { background: var(--lime); padding: 0 .06em; box-decoration-break: clone; -webkit-box-decoration-break: clone }
+
+/* hero */
+.r-hero { padding-block: clamp(40px, 6vw, 88px) clamp(56px, 7vw, 104px) }
+.r-eyebrow { grid-column: 1 / -1; margin: 0 0 clamp(20px, 3vw, 36px); font: 500 clamp(14px, 1.5vw, 18px)/1.4 var(--mono); color: var(--green); min-height: 1.4em }
+.r-title { grid-column: 1 / -1; margin: 0; font: 900 clamp(64px, 14.2vw, 232px)/.84 var(--display); font-stretch: 116%; letter-spacing: -.035em; text-transform: uppercase }
+.r-title span { display: block; white-space: nowrap }
+.r-title .you { display: inline-block; background: var(--lime); padding: 0 .04em; margin-left: -.04em }
+.r-under { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px 0; margin-top: clamp(32px, 4vw, 56px); padding-top: 20px; border-top: 1px solid var(--rule-strong) }
+.r-lead { grid-column: 1 / span 5; margin: 0; font: 500 clamp(19px, 1.7vw, 24px)/1.35 var(--sans); letter-spacing: -.01em; padding-right: 24px }
+.r-acts { grid-column: 1 / span 5; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 8px }
+.r-ask { width: 100%; font: 500 13px var(--mono); color: var(--mute); text-transform: uppercase; letter-spacing: .12em }
+.btn { display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 10px 0 24px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); font: 600 16px/1 var(--sans); text-decoration: none; cursor: pointer; transition: background .2s ease, transform .2s ease }
+.btn .arr { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--lime); color: var(--lime-ink); transition: transform .3s cubic-bezier(.2, .8, .2, 1) }
+.btn:hover .arr { transform: translateY(3px) }
+.btn.lime { background: var(--lime); color: var(--lime-ink) }
+.btn.lime .arr { background: var(--ink); color: var(--lime) }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); padding-right: 24px }
+.btn.ghost:hover { background: var(--ink); color: var(--paper) }
+.spec { grid-column: 7 / span 6; margin: 0; display: grid }
+.spec div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule) }
+.spec div:first-child { padding-top: 0 }
+.spec dt { font: 500 12.5px/1.6 var(--mono); color: var(--mute); text-transform: uppercase; letter-spacing: .08em }
+.spec dd { margin: 0; font-weight: 500 }
+
+/* the film */
+.film { position: relative; grid-column: 1 / -1; aspect-ratio: 16 / 9; max-width: 100%; background: #000; border-radius: 4px; overflow: hidden }
+.film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block }
+.f-play { position: absolute; inset: 0; display: grid; place-items: center; border: 0; background: rgba(12, 17, 15, .25); cursor: pointer; transition: background .3s ease }
+.f-play:hover { background: rgba(12, 17, 15, .1) }
+.f-play span { display: flex; align-items: center; gap: 14px; height: 64px; padding: 0 26px 0 10px; border-radius: 999px; background: var(--lime); color: var(--lime-ink); font: 600 17px var(--sans) }
+.f-play span i { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--ink); color: var(--lime) }
+.f-play small { font: 500 12px var(--mono); opacity: .7 }
+.film.playing .f-play { opacity: 0; pointer-events: none }
+.f-ui { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: linear-gradient(transparent, rgba(0, 0, 0, .6)); color: #fff; opacity: 0; transition: opacity .25s ease }
+.film.playing:hover .f-ui, .film.paused .f-ui, .film.playing:focus-within .f-ui { opacity: 1 }
+.f-ui button { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .14); color: #fff; cursor: pointer }
+.f-ui button:hover { background: var(--lime); color: var(--lime-ink) }
+.f-time { font: 500 12px var(--mono); font-variant-numeric: tabular-nums; min-width: 9ch }
+.f-scrub { flex: 1; height: 18px; display: flex; align-items: center; cursor: pointer }
+.f-scrub div { position: relative; width: 100%; height: 3px; background: rgba(255, 255, 255, .25) }
+.f-scrub i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--lime) }
+.r-film { grid-column: 1 / -1; margin-top: clamp(40px, 5vw, 72px) }
+.sec-head h2.bill { display: grid; gap: 18px; text-transform: none }
+.bill-k { font: 500 clamp(13px, 1.3vw, 16px)/1.4 var(--mono); letter-spacing: .06em; color: var(--lime); text-transform: none }
+.bill-l { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .18em; font: 900 clamp(48px, 8.4vw, 136px)/.9 var(--display); font-stretch: 118%; letter-spacing: -.02em; text-transform: uppercase; color: var(--paper) }
+.bill-name { display: inline-block; min-width: 2ch; padding: 0 .08em; border-bottom: .06em solid var(--lime); max-width: 100%; overflow-wrap: anywhere }
+.bill-name.typed { color: var(--lime); border-bottom-color: transparent }
+.bill-e { width: 1.05em; height: .62em; color: var(--lime); flex: none; filter: drop-shadow(0 0 18px rgba(182, 236, 58, .45)) }
+.film-cap { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 14px; font: 500 13px var(--mono); color: var(--mute) }
+
+/* what you build: three live instruments */
+.build { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule-strong); border-left: 1px solid var(--rule-strong) }
+.inst { display: flex; flex-direction: column; min-width: 0; border-right: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); background: var(--white) }
+.inst-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 18px 20px 0 }
+.inst-h b { font: 900 clamp(26px, 2.4vw, 36px)/.95 var(--display); font-stretch: 112%; text-transform: uppercase; letter-spacing: -.01em }
+.inst-h span { font: 500 12px var(--mono); color: var(--mute) }
+.inst p { margin: 10px 20px 0; color: var(--ink-2); font-size: 15px }
+.stage { position: relative; flex: 1; min-height: 300px; margin: 18px 20px 20px; border-radius: 4px; background: var(--paper); overflow: hidden; border: 1px solid var(--rule) }
+/* agents: a live log */
+.log { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 14px }
+.log-h { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--rule); font: 500 12px var(--mono) }
+.log-h em { font-style: normal; display: inline-flex; align-items: center; gap: 6px; color: var(--green) }
+.log-h em::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green) }
+.log ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px }
+.log li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 4px; background: var(--white); border: 1px solid var(--rule); font-size: 14px; animation: logIn .5s cubic-bezier(.2, .8, .2, 1) both }
+.log li i { flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--green); display: grid; place-items: center; color: #fff; font-style: normal; font-size: 11px }
+.log li.wait i { background: var(--amber) }
+.log li small { margin-left: auto; font: 500 11px var(--mono); color: var(--mute) }
+@keyframes logIn { from { opacity: 0; transform: translateY(-8px) } }
+@keyframes blink { 50% { opacity: .3 } }
+/* LLM systems: a pipeline */
+.pipe { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr; padding: 14px; gap: 14px }
+.pipe-row { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding-top: 6px }
+.pipe-row::before { content: ""; position: absolute; left: 12%; right: 12%; top: 31px; height: 1px; background: var(--rule-strong) }
+.node { position: relative; display: grid; justify-items: center; gap: 8px; font: 500 11px/1.2 var(--mono); text-align: center; color: var(--mute) }
+.node b { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 4px; background: var(--white); border: 1px solid var(--rule-strong); font: 900 13px var(--display); color: var(--ink); transition: background .25s ease, color .25s ease, transform .25s ease }
+.node.on b { background: var(--lime); transform: translateY(-3px) }
+.node.on { color: var(--ink) }
+.pulse { position: absolute; top: 28px; width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(28, 107, 56, .18); left: 12% }
+.qa { display: grid; align-content: start; gap: 8px; border-top: 1px solid var(--rule); padding-top: 12px }
+.qa div { padding: 10px 12px; border-radius: 4px; font-size: 14px; line-height: 1.45; min-height: 42px }
+.qa .q { background: var(--ink); color: var(--paper); justify-self: end; max-width: 90% }
+.qa .a { background: var(--white); border: 1px solid var(--rule); max-width: 92% }
+.caret { display: inline-block; width: 7px; height: 1em; background: var(--green); vertical-align: -2px; margin-left: 2px; animation: blink .8s steps(1) infinite }
+/* integrations: a hub */
+.hub { position: absolute; inset: 0 }
+.hub svg { position: absolute; inset: 0; width: 100%; height: 100% }
+.hub .wire { fill: none; stroke: var(--rule-strong); stroke-width: 1 }
+.hub .flow { fill: none; stroke: var(--green); stroke-width: 2; stroke-dasharray: 6 120; stroke-dashoffset: 0; opacity: 0 }
+.hub .flow.on { opacity: 1; animation: flow 1.1s linear }
+@keyframes flow { to { stroke-dashoffset: -126 } }
+.hub .core { position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; text-align: center; font: 900 12px/1.05 var(--display); font-stretch: 112%; text-transform: uppercase; box-shadow: 0 0 0 8px rgba(182, 236, 58, .25) }
+.hub .tool { position: absolute; transform: translate(-50%, -50%); padding: 7px 10px; border-radius: 999px; background: var(--white); border: 1px solid var(--rule-strong); font: 500 12px var(--mono); white-space: nowrap; transition: background .25s ease, color .25s ease }
+.hub .tool.on { background: var(--ink); color: var(--paper) }
+
+/* humans + AI: a live board */
+.duo { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px 0; align-items: start }
+.duo-copy { grid-column: 1 / span 4; padding-right: 32px; display: grid; gap: 18px }
+.duo-copy p { margin: 0; font-size: 18px; line-height: 1.5; color: var(--ink-2) }
+.roles { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--rule-strong) }
+.roles li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 15px }
+.roles b { font: 500 12.5px/1.6 var(--mono); text-transform: uppercase; letter-spacing: .08em }
+.roles li.ai b { color: var(--green) }
+.board { grid-column: 5 / span 8; position: relative; height: 460px; border: 1px solid var(--rule-strong); background: var(--white); overflow: hidden }
+.b-cols { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr) }
+.b-col { border-right: 1px solid var(--rule); padding: 14px }
+.b-col:last-child { border-right: 0 }
+.b-col h4 { margin: 0; display: flex; justify-content: space-between; font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--mute) }
+.b-col h4 span { font-variant-numeric: tabular-nums; color: var(--ink) }
+.card { position: absolute; left: 0; top: 0; width: calc(33.333% - 28px); padding: 12px; border-radius: 4px; background: var(--paper); border: 1px solid var(--rule); font-size: 14px; line-height: 1.35;
+  transition: transform .9s cubic-bezier(.65, 0, .25, 1), background .3s ease, box-shadow .3s ease, opacity .4s ease }
+.card small { display: block; margin-top: 8px; font: 500 11px var(--mono); color: var(--mute) }
+.card.held { box-shadow: 0 14px 28px rgba(18, 24, 22, .16); background: var(--white) }
+.card.done { background: rgba(182, 236, 58, .25); border-color: rgba(28, 107, 56, .35) }
+.card.done small { color: var(--green) }
+.cur { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; transition: transform .9s cubic-bezier(.65, 0, .25, 1) }
+.cur svg { width: 18px; height: 18px; display: block }
+.cur span { position: absolute; left: 16px; top: 14px; padding: 3px 7px; border-radius: 3px; font: 500 11px/1.3 var(--mono); white-space: nowrap }
+.cur.human svg { color: var(--ink) } .cur.human span { background: var(--ink); color: var(--paper) }
+.cur.agent svg { color: var(--green) } .cur.agent span { background: var(--lime); color: var(--lime-ink) }
+.cur.click svg { animation: press .3s ease }
+@keyframes press { 50% { transform: scale(.8) } }
+
+/* who teaches you */
+.team { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); border-top: 1px solid var(--rule-strong) }
+.lead2 { grid-column: span 6; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--rule-strong) }
+.lead2 + .lead2 { padding-left: 24px; border-left: 1px solid var(--rule) }
+.face { position: relative; width: 112px; height: 112px; border-radius: 50%; overflow: hidden; background: var(--paper-2); box-shadow: 0 0 0 3px var(--lime) }
+.face img { position: absolute; inset: -9%; width: 118%; height: 118%; object-fit: cover; filter: saturate(.9) }
+.face img.fit { inset: 0; width: 100%; height: 100% }
+.who b { display: block; font: 900 clamp(30px, 3vw, 46px)/.95 var(--display); font-stretch: 112%; text-transform: uppercase; letter-spacing: -.01em }
+.who span { display: block; margin-top: 6px; font: 500 13px var(--mono); color: var(--mute); text-transform: uppercase; letter-spacing: .08em }
+.crew { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)) }
+.mate { display: grid; gap: 12px; padding: 20px 16px 20px 0; border-bottom: 1px solid var(--rule) }
+.mate .face { width: 64px; height: 64px; box-shadow: none }
+.mate b { font: 800 19px/1.1 var(--display); font-stretch: 108% }
+.mate span { font: 500 11.5px var(--mono); color: var(--mute); text-transform: uppercase; letter-spacing: .08em }
+.cert { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; gap: 24px 0; margin-top: clamp(48px, 6vw, 88px) }
+.cert-card { grid-column: 1 / span 5; position: relative; aspect-ratio: 1.55; border-radius: 14px; background: var(--night-2); color: var(--paper); padding: 28px; display: flex; flex-direction: column; justify-content: space-between;
+  box-shadow: 0 0 0 2px transparent, 0 30px 60px -30px rgba(0, 0, 0, .5); transform: rotate(-2.5deg); transition: transform .6s cubic-bezier(.2, .8, .2, 1) }
+.cert-card::before { content: ""; position: absolute; inset: -2px; z-index: -1; border-radius: 16px; background: conic-gradient(from 210deg, var(--lime), var(--green), #e8407a, var(--amber), var(--lime)) }
+.cert-card:hover { transform: rotate(0) scale(1.02) }
+.cert-card .mono { font-size: 13px; color: var(--lime) }
+.cert-card h3 { margin: 0; font: 900 clamp(30px, 3.4vw, 52px)/.88 var(--display); font-stretch: 108%; text-transform: uppercase }
+.cert-card h3 em { font-style: normal; color: var(--lime) }
+.cert-card small { font: 500 12px var(--mono); color: rgba(241, 240, 235, .6) }
+.cert-copy { grid-column: 7 / span 6; display: grid; gap: 12px }
+.cert-copy b { font: 900 clamp(32px, 3.6vw, 56px)/.92 var(--display); font-stretch: 112%; text-transform: uppercase }
+.cert-copy p { margin: 0; font-size: 18px; color: var(--ink-2); max-width: 30em }
+
+/* register */
+#register { background: var(--night); color: var(--paper); border-bottom: 0 }
+#register .grid-rules i { border-color: var(--night-rule) }
+#register .sec-n { color: rgba(241, 240, 235, .5) }
+#register .sec-head h2 .g { color: var(--lime) }
+.reg { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 }
+.reg-side { grid-column: 1 / span 4; padding-right: 32px; display: grid; align-content: start; gap: 20px }
+.reg-side p { margin: 0; font-size: 18px; line-height: 1.5; color: rgba(241, 240, 235, .75) }
+.seats { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; max-width: 280px }
+.seats i { aspect-ratio: 1; border-radius: 2px; background: rgba(182, 236, 58, .22) }
+@keyframes seat { 0%, 70%, 100% { background: rgba(182, 236, 58, .22) } 20% { background: var(--lime) } }
+.seats-cap { font: 500 12px var(--mono); color: rgba(241, 240, 235, .55); text-transform: uppercase; letter-spacing: .1em }
+form.f { grid-column: 5 / span 8; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; border-top: 1px solid rgba(241, 240, 235, .6) }
+.fld { display: grid; gap: 8px; padding: 18px 0 16px; border-bottom: 1px solid var(--night-rule) }
+.fld.wide { grid-column: 1 / -1 }
+.fld label { display: flex; gap: 12px; font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: rgba(241, 240, 235, .6) }
+.fld label i { font-style: normal; color: var(--lime) }
+.fld input, .fld select, .fld textarea { width: 100%; padding: 4px 0; border: 0; background: transparent; color: var(--paper); font: 700 clamp(20px, 1.9vw, 28px)/1.25 var(--display); font-stretch: 105%; letter-spacing: -.005em; outline: none; border-radius: 0 }
+.fld textarea { resize: vertical; min-height: 2.6em; font-weight: 600 }
+.fld .lbl { display: flex; gap: 12px; font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: rgba(241, 240, 235, .6) }
+.fld .lbl i { font-style: normal; color: var(--lime) }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px }
+.fld .pill { position: relative; display: inline-block; cursor: pointer; text-transform: none; letter-spacing: 0 }
+.pill input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
+.pill span { display: inline-flex; align-items: center; height: 48px; padding: 0 20px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgba(241, 240, 235, .28);
+  font: 700 17px/1 var(--display); font-stretch: 105%; color: var(--paper); transition: background .2s ease, color .2s ease, box-shadow .2s ease, transform .2s ease }
+.pill:hover span { box-shadow: inset 0 0 0 1.5px var(--paper) }
+.pill input:checked + span { background: var(--lime); color: var(--lime-ink); box-shadow: none; transform: translateY(-1px) }
+.pill input:focus-visible + span { outline: 2px solid var(--lime); outline-offset: 3px }
+.fld input::placeholder, .fld textarea::placeholder { color: rgba(241, 240, 235, .25) }
+.fld:focus-within { border-bottom-color: var(--lime) }
+.fld:focus-within label { color: var(--lime) }
+.fld .err { font: 500 12px var(--mono); color: #ff8f8f; min-height: 0 }
+.fld.bad { border-bottom-color: #ff8f8f }
+.check { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 20px 0; cursor: pointer; font-size: 16px; color: rgba(241, 240, 235, .85) }
+.check input { appearance: none; flex: none; width: 24px; height: 24px; margin: 0; border: 1.5px solid rgba(241, 240, 235, .6); border-radius: 3px; display: grid; place-items: center; cursor: pointer }
+.check input:checked { background: var(--lime); border-color: var(--lime) }
+.check input:checked::after { content: ""; width: 6px; height: 11px; border: solid var(--lime-ink); border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px, -1px) }
+.f-go { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px }
+.f-go .btn { height: 68px; padding-left: 30px; font-size: 19px }
+.f-go .btn .arr { width: 48px; height: 48px }
+.f-note { font: 500 12px var(--mono); color: rgba(241, 240, 235, .45); max-width: 34ch }
+.done { grid-column: 5 / span 8; display: grid; gap: 20px; align-content: start; padding-top: 20px; border-top: 1px solid rgba(241, 240, 235, .6) }
+.done h3 { margin: 0; font: 900 clamp(44px, 6vw, 96px)/.88 var(--display); font-stretch: 116%; text-transform: uppercase; color: var(--lime) }
+.done p { margin: 0; font-size: 19px; color: rgba(241, 240, 235, .8); max-width: 34em }
+.done .mono { font-size: 12px; color: rgba(241, 240, 235, .45) }
+.m-reg { display: none }
+@media (max-width: 860px) {
+  .m-reg { position: fixed; z-index: 12; left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+    display: flex; align-items: center; justify-content: space-between; height: 58px; padding: 0 8px 0 22px; border-radius: 999px; background: var(--lime); color: var(--lime-ink);
+    font: 700 17px var(--display); font-stretch: 108%; text-decoration: none; box-shadow: 0 14px 30px rgba(12, 17, 15, .28); transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .3s ease }
+  .m-reg .arr { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--ink); color: var(--lime) }
+  .m-reg.away { transform: translateY(140%); opacity: 0; pointer-events: none }
+  body:not([data-scene="reg"]) .m-reg { display: none }
+}
+.foot { background: var(--night); color: rgba(241, 240, 235, .55); border-top: 1px solid var(--night-rule) }
+.foot .cols { padding-block: 24px calc(env(safe-area-inset-bottom, 0px) + 24px); font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .1em; align-items: center }
+.foot .c1 { grid-column: 1 / span 6 } .foot .c2 { grid-column: 7 / span 6; text-align: right }
+.foot button { border: 0; background: none; padding: 0; color: var(--lime); font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer }
+
+/* reveal: words that arrive as you scroll */
+.rise { opacity: 1 }
+.rise.in { opacity: 1; transform: none }
+
+@media (max-width: 1100px) {
+  .tb-nav .x { display: none }
+  .build { grid-template-columns: minmax(0, 1fr) }
+  .crew { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+}
+@media (max-width: 860px) {
+  .tb { left: 12px; right: 12px; top: 10px }
+  .tb-bar { height: 56px; gap: 10px; padding: 0 6px 0 14px }
+  .tb-nav, .tb-login, .tb-get { display: none }
+  .tb-logo { margin-right: auto }
+  .sig-word { min-width: 11ch; font-size: 10.5px }
+  .sig-tag { left: auto; right: 0 }
+  .sig-tag::before { left: auto; right: 22px }
+  .s-copy { left: 16px; right: 16px; bottom: 12vh }
+  .s-hero::after { background: linear-gradient(0deg, rgba(244, 246, 239, .97) 30%, rgba(244, 246, 239, .55) 70%, rgba(244, 246, 239, .2) 100%) }
+  .grid-rules { grid-template-columns: repeat(4, 1fr) }
+  .grid-rules i:nth-child(n+5) { display: none }
+  .meta .c2 { display: none } .meta .c1 { grid-column: 1 / span 6 } .meta .c3 { grid-column: 7 / span 6 }
+  .meta .c3 .count { display: none }
+  .meta .c1 .name { display: none }
+  .sec-n { grid-column: 1 / -1; margin-bottom: 14px }
+  .sec-head h2 { grid-column: 1 / -1 }
+  .r-lead, .r-acts, .spec, .duo-copy, .board, .reg-side, form.f, .done, .cert-card, .cert-copy { grid-column: 1 / -1; padding-right: 0 }
+  .spec { margin-top: 24px }
+  .r-title { font-size: clamp(40px, 14.2vw, 110px); font-stretch: 108% }
+  .r-title span { white-space: normal }
+  .board { height: 520px; margin-top: 8px }
+  .b-cols { grid-template-columns: 1fr; grid-template-rows: repeat(3, 1fr) }
+  .b-col { border-right: 0; border-bottom: 1px solid var(--rule) }
+  .card { width: calc(100% - 28px) }
+  .lead2 { grid-column: 1 / -1; grid-template-columns: 84px minmax(0, 1fr) }
+  .lead2 + .lead2 { padding-left: 0; border-left: 0 }
+  .lead2 .face { width: 84px; height: 84px }
+  .crew { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .cert-card { margin-bottom: 8px }
+  form.f { grid-template-columns: minmax(0, 1fr); margin-top: 32px }
+  .reg-side { margin-bottom: 8px }
+  .foot .c1, .foot .c2 { grid-column: 1 / -1; text-align: left }
+  .c-over .cl { font-size: clamp(30px, 10vw, 72px); font-stretch: 100% }
+  section.sec { padding-block: 64px }
+  .r-hero { padding-block: 32px 56px }
+  .r-eyebrow { font-size: 13px; margin-bottom: 18px }
+  .r-lead { font-size: 19px }
+  .spec div { grid-template-columns: 7.5em minmax(0, 1fr); gap: 10px }
+  .r-acts .btn { width: 100%; justify-content: space-between }
+  .r-acts .btn.ghost { justify-content: center }
+  .r-film { margin-top: 32px }
+  .film { border-radius: 6px }
+  .f-play span { height: 54px; font-size: 15px }
+  .f-play span i { width: 38px; height: 38px }
+  .f-ui { opacity: 1 }
+  .film.playing .f-ui { opacity: 1 }
+  .film-cap { flex-direction: column; gap: 4px }
+  .sec-head { margin-bottom: 28px }
+  .sec-head h2 { font-size: clamp(36px, 11vw, 56px) }
+  .sec-head h2.bill { gap: 12px }
+  .bill-l { font-size: clamp(40px, 12.6vw, 72px); font-stretch: 108% }
+  .reg-side p { font-size: 17px }
+  .seats { max-width: 220px }
+  .fld { padding: 16px 0 14px }
+  .fld input, .fld textarea { font-size: 22px }
+  .pill span { height: 46px; padding: 0 16px; font-size: 16px }
+  .f-go { padding-top: 8px }
+  .f-go .btn { width: 100%; justify-content: space-between; height: 64px }
+  .inst-h { padding: 16px 16px 0 }
+  .inst p { margin: 8px 16px 0 }
+  .stage { margin: 14px 16px 16px; min-height: 280px }
+  .duo-copy p { font-size: 17px }
+  .board { height: 560px }
+  .mate { padding-right: 8px }
+  .cert-card { padding: 22px }
+  .foot .cols { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 96px) }
+  .c-over .cl.is { font-size: 28px }
+  .film-cap { font-size: 12px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important }
+  .rise { opacity: 1; transform: none }
+}
+</style>
+</head>
+<body>
+
+
+
+<!-- 3. The billboard -->
+<div class="scene" id="clip" aria-label="Eigi AI Workshop billboard">
+  <video id="bb" src="/workshop/media/billboard.mp4" playsinline preload="auto" poster="/workshop/media/billboard-end.jpg"></video>
+  <div class="c-shade"></div>
+  <div class="c-over" aria-live="polite">
+    <span class="mono" id="cTop"></span>
+    <h2 class="sr">Registration is open.</h2>
+    <span class="cl" id="cL1" aria-hidden="true"></span>
+    <span class="cl is" id="cL2" aria-hidden="true"></span>
+    <span class="cl lime" id="cL3" aria-hidden="true"></span>
+  </div>
+  <button class="c-btn c-back" type="button" data-back>&larr; Back to eigi.ai</button>
+  <div class="c-ui">
+    <div class="c-bar" aria-hidden="true"><i id="cBar"></i></div>
+    <span style="display:flex;gap:8px"><button class="c-btn" type="button" id="cSound">Sound on</button><button class="c-btn" type="button" id="cSkip">Skip to registration</button></span>
+  </div>
+</div>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<!-- 4. Registration -->
+<main class="scene" id="reg">
+  <div class="meta">
+    <div class="wrap"><div class="cols">
+      <span class="c1"><button class="back" type="button" data-back><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>eigi.ai</button><span class="name"><b>Eigi</b> AI Workshop</span></span>
+      <span class="c2">First cohort · Campus program</span>
+      <span class="c3"><span class="count" id="count">01 / 05</span><a class="cta" href="#register" data-jump="register">Register</a></span>
+    </div></div>
+  </div>
+
+  <section class="sec r-hero" id="top" data-n="01">
+    <div class="grid-rules" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="wrap"><div class="cols">
+      <p class="r-eyebrow" data-decrypt>A new era of engineers starts here.</p>
+      <h1 class="r-title" id="rTitle"><span data-decrypt>AI next</span><span data-decrypt>could be</span><span><span class="you" data-decrypt>you.</span></span></h1>
+      <div class="r-under">
+        <p class="r-lead rise">Learn to build AI agents that work beside people. Three months, project first, taught by the team that builds Eigi.</p>
+        <dl class="spec rise">
+          <div><dt>Program</dt><dd>Eigi AI Workshop, campus program</dd></div>
+          <div><dt>Cohort</dt><dd>The first one, 30–40 seats</dd></div>
+          <div><dt>Length</dt><dd>3 months, project first</dd></div>
+          <div><dt>Taught by</dt><dd>The founder, the CTO and Eigi’s engineers</dd></div>
+          <div><dt>You leave with</dt><dd>A completion certificate as a Forward Deployed Engineer</dd></div>
+        </dl>
+        <div class="r-acts rise">
+          <span class="r-ask">What are you waiting for?</span>
+          <a class="btn lime" href="#register" data-jump="register">Register for the workshop <span class="arr" aria-hidden="true">↓</span></a>
+          <a class="btn ghost" href="#film" data-jump="film">Watch the film</a>
+        </div>
+      </div>
+      <div class="r-film rise" id="film">
+        <div class="film paused" id="film-box">
+          <video id="fv" src="/workshop/media/film.mp4" poster="/workshop/media/film-poster.jpg" playsinline preload="metadata"></video>
+          <button class="f-play" type="button" id="fPlay"><span><i aria-hidden="true"><svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor"><path d="M0 0l14 8-14 8z"/></svg></i>Play the film <small>1:00</small></span></button>
+          <div class="f-ui">
+            <button type="button" id="fToggle" aria-label="Pause"><svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" id="fIcon"><path d="M0 0h4v14H0zM8 0h4v14H8z"/></svg></button>
+            <span class="f-time" id="fTime">0:00 / 1:00</span>
+            <div class="f-scrub" id="fScrub" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0" tabindex="0"><div><i id="fFill"></i></div></div>
+            <button type="button" id="fMute" aria-label="Mute"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor" stroke="none"/><path d="M11.5 5.5a3.5 3.5 0 010 5M13.5 3.5a6.5 6.5 0 010 9" id="fWaves"/></svg></button>
+            <button type="button" id="fFull" aria-label="Full screen"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 5V1h4M9 1h4v4M13 9v4H9M5 13H1V9"/></svg></button>
+          </div>
+        </div>
+        <div class="film-cap"><span>Eigi AI Workshop, the film</span><span>Why forward-deployed engineering, who teaches it, and what you build</span></div>
+      </div>
+    </div></div>
+  </section>
+
+
+  <section class="sec" id="register" data-n="02" aria-labelledby="reg-h">
+    <div class="grid-rules" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-n">02 / Register</span><h2 id="reg-h" class="nodec bill"><span class="bill-k mono">The billboard is missing one human.</span><span class="bill-l"><span class="bill-name" id="billName">You</span><svg class="bill-e" viewBox="0 0 2245.78 1308" fill="currentColor" aria-hidden="true"><path d="M1693.91,919.18s-71.99,276.17-413.85,314.54c-305.56,34.29-477.72-217.57-532.33-348.07-32.24-77.04-19.16-141.86,17.55-174.66,40.01-35.75,98.62-52.84,432.62-59.09,376.41-7.04,1047.88,0,1047.88,0-40.65-.56-208.87-5.61-277.42-35.23-48.34-20.88-67.74-43.54-83.36-64.44-29.29-39.22-46.5-79.69-80.24-149.94-129.27-269.1-385.01-402.26-606.52-402.29-263.07,0-448.14,127.04-601.2,377.76-40.5,66.35-65.02,104.78-101.25,148.1-42.82,51.21-86.44,71.9-142.53,90.81-71.79,24.21-245.35,34.82-353.26,35.23,8.34-.03,19.45-.09,30.85-.09,102.69,0,280.06,22.56,338.31,45.26,59.72,23.27,91.84,44.84,127.13,86.3,45.02,52.89,81.85,136.52,165.39,246.68,131.42,173.3,311.73,278,537.45,277.95,387.84-.08,494.79-388.81,494.79-388.81ZM737.8,404.76c47.43-168.12,270.75-416.13,614.57-327.98,250.61,64.26,347.79,341.91,316.24,427.65-11.28,30.65-30.38,62.49-112.19,83.39-105.22,26.87-235.1,26.66-359.83,26.66-259.14,0-348.95-23.27-387.83-38.69-75.44-29.91-92.78-93.72-70.96-171.04Z"/></svg><span>AI</span></span></h2></div>
+      <div class="reg">
+        <div class="reg-side">
+          <p>Write your name in and it goes up next to AI. The rest takes two minutes, and the team reads every one. The first cohort has 30–40 seats.</p>
+          <div class="seats" aria-hidden="true" id="seats"></div>
+          <span class="seats-cap">First cohort · 30–40 seats</span>
+        </div>
+        <form class="f" id="form" novalidate>
+          <div class="fld"><label for="f-name"><i>01</i>Full name</label><input id="f-name" name="name" autocomplete="name" placeholder="Your name" required><span class="err"></span></div>
+          <div class="fld"><label for="f-email"><i>02</i>Email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@college.edu" required><span class="err"></span></div>
+          <div class="fld"><label for="f-phone"><i>03</i>Phone, on WhatsApp</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91" required><span class="err"></span></div>
+          <div class="fld"><label for="f-college"><i>04</i>College</label><input id="f-college" name="college" autocomplete="organization" placeholder="Where you study" required><span class="err"></span></div>
+
+          <div class="fld"><label for="f-branch"><i>05</i>Branch or field</label><input id="f-branch" name="branch" placeholder="e.g. Computer science" required><span class="err"></span></div>
+          <div class="fld wide"><span class="lbl" id="f-year-l"><i>06</i>Year</span><div class="pills" role="radiogroup" aria-labelledby="f-year-l"><label class="pill"><input type="radio" name="year" value="First year" required><span>First year</span></label><label class="pill"><input type="radio" name="year" value="Second year"><span>Second year</span></label><label class="pill"><input type="radio" name="year" value="Third year"><span>Third year</span></label><label class="pill"><input type="radio" name="year" value="Final year"><span>Final year</span></label><label class="pill"><input type="radio" name="year" value="Graduated"><span>Graduated</span></label></div><span class="err"></span></div>
+          <div class="fld wide"><label for="f-idea"><i>07</i>What would you build first?</label><textarea id="f-idea" name="idea" rows="2" placeholder="An agent that…" required></textarea><span class="err"></span></div>
+          <div class="fld wide"><label for="f-link"><i>08</i>GitHub, LinkedIn or portfolio <span style="color:rgba(241,240,235,.4)">(optional)</span></label><input id="f-link" name="link" type="url" placeholder="https://"><span class="err"></span></div>
+          <label class="check"><input type="checkbox" id="f-commit" name="commit" required>I can commit to three months, project first.</label>
+          <div class="f-go">
+            <button class="btn lime" type="submit">Register <span class="arr" aria-hidden="true">↗</span></button>
+            <span class="f-note">Preview: this version keeps your answers on this page and sends nothing.</span>
+          </div>
+        </form>
+        <div class="done" id="done" hidden>
+          <span class="mono" id="doneTop"></span>
+          <h3 id="doneH">You are in.</h3>
+          <p id="doneP"></p>
+          <span class="mono">Preview: nothing was sent. On eigi.ai this goes to the team.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="build" data-n="03" aria-labelledby="build-h">
+    <div class="grid-rules" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-n">03 / What you build</span><h2 id="build-h">Three things. <span class="g">All of them real.</span></h2></div>
+      <div class="cols"><div class="build">
+        <article class="inst">
+          <div class="inst-h"><b>AI agents</b><span>01</span></div>
+          <p>Agents that do real work, and check with a person before anything goes out.</p>
+          <div class="stage"><div class="log">
+            <div class="log-h"><span>front-desk agent</span><em>working</em></div>
+            <ul id="log" aria-live="off"></ul>
+          </div></div>
+        </article>
+        <article class="inst">
+          <div class="inst-h"><b>LLM systems</b><span>02</span></div>
+          <p>Systems that think with a business’s own data, not just the model’s.</p>
+          <div class="stage"><div class="pipe">
+            <div class="pipe-row" id="pipe">
+              <div class="node"><b>?</b>Question</div>
+              <div class="node"><b>DB</b>Your data</div>
+              <div class="node"><b>LLM</b>Model</div>
+              <div class="node"><b>→</b>Answer</div>
+              <span class="pulse" id="pulse"></span>
+            </div>
+            <div class="qa"><div class="q" id="qq"></div><div class="a" id="qa"></div></div>
+          </div></div>
+        </article>
+        <article class="inst">
+          <div class="inst-h"><b>Integrations</b><span>03</span></div>
+          <p>Wired into the tools businesses already use.</p>
+          <div class="stage"><div class="hub" id="hub">
+            <svg aria-hidden="true" id="hubSvg"></svg>
+            <div class="core">Your<br>agent</div>
+          </div></div>
+        </article>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="together" data-n="04" aria-labelledby="duo-h">
+    <div class="grid-rules" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-n">04 / Humans + AI</span><h2 id="duo-h">Build together. <span class="g">Ship together.</span></h2></div>
+      <div class="cols"><div class="duo">
+        <div class="duo-copy">
+          <p>You work beside the people who build Eigi, on real projects, with AI agents doing the repeat work and a person deciding what ships.</p>
+          <ul class="roles">
+            <li><b>Founder</b><span>Aman, on what to build and why it matters</span></li>
+            <li><b>CTO</b><span>Mrunmay, on how the system holds together</span></li>
+            <li><b>FDE team</b><span>The engineers who deploy Eigi with real businesses</span></li>
+            <li class="ai"><b>AI agents</b><span>Draft, research, follow up, then wait for you</span></li>
+          </ul>
+        </div>
+        <div class="board" id="board" aria-label="A live board: an agent drafts work, a person approves it, and it ships">
+          <div class="b-cols">
+            <div class="b-col"><h4>Agent drafts <span id="n0">0</span></h4></div>
+            <div class="b-col"><h4>You review <span id="n1">0</span></h4></div>
+            <div class="b-col"><h4>Shipped <span id="n2">0</span></h4></div>
+          </div>
+          <div class="cur agent" id="curA"><svg viewBox="0 0 18 18" fill="currentColor"><path d="M2 1l13 7-6 1.5L6 16z"/></svg><span>Agent</span></div>
+          <div class="cur human" id="curH"><svg viewBox="0 0 18 18" fill="currentColor"><path d="M2 1l13 7-6 1.5L6 16z"/></svg><span>You</span></div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="team" data-n="05" aria-labelledby="team-h">
+    <div class="grid-rules" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-n">05 / Who teaches you</span><h2 id="team-h">One team. <span class="hl">One Eigi.</span></h2></div>
+      <div class="cols">
+        <div class="team">
+          <div class="lead2 rise"><span class="face"><img class="fit" src="/workshop/team/aman.jpg" alt="Aman"></span><span class="who"><b>Aman</b><span>Co-founder &amp; CEO</span></span></div>
+          <div class="lead2 rise"><span class="face"><img src="/workshop/team/mrunmay.jpg" alt="Mrunmay"></span><span class="who"><b>Mrunmay</b><span>Co-founder &amp; CTO</span></span></div>
+          <div class="crew">
+            <div class="mate rise"><span class="face"><img src="/workshop/team/sanket.jpg" alt="Sanket"></span><b>Sanket</b><span>Senior FDE</span></div>
+            <div class="mate rise"><span class="face"><img src="/workshop/team/rashmin.jpg" alt="Rashmin"></span><b>Rashmin</b><span>Chief of Staff</span></div>
+            <div class="mate rise"><span class="face"><img src="/workshop/team/sanchal.jpg" alt="Sanchal"></span><b>Sanchal</b><span>FDE</span></div>
+            <div class="mate rise"><span class="face"><img src="/workshop/team/chaitanya.jpg" alt="Chaitanya"></span><b>Chaitanya</b><span>FDE</span></div>
+            <div class="mate rise"><span class="face"><img src="/workshop/team/devansh.jpg" alt="Devansh"></span><b>Devansh</b><span>FDE</span></div>
+            <div class="mate rise"><span class="face"><img src="/workshop/team/pawan.jpg" alt="Pawan"></span><b>Pawan</b><span>FDE</span></div>
+            <div class="mate rise"><span class="face"><img src="/workshop/team/aryan.jpg" alt="Aryan"></span><b>Aryan</b><span>FDE</span></div>
+          </div>
+        </div>
+        <div class="cert">
+          <div class="cert-card rise">
+            <span class="mono">Completion certificate</span>
+            <h3>Forward<br>Deployed<br><em>Engineer</em></h3>
+            <small>Eigi AI Workshop · Cohort 1</small>
+          </div>
+          <div class="cert-copy rise"><b>Finish strong.</b><p>See the project through and you earn the completion certificate as a Forward Deployed Engineer, from the first cohort of the Eigi AI Workshop.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <a class="m-reg" id="mReg" href="#register" data-jump="register"><span>Claim your seat</span><span class="arr" aria-hidden="true">↓</span></a>
+  <footer class="foot"><div class="wrap"><div class="cols"><span class="c1">Eigi AI Workshop · First cohort · eigi.ai</span><span class="c2"><button type="button" data-back>Back to eigi.ai</button> &nbsp;·&nbsp; <button type="button" id="replay">Replay from the start</button></span></div></div></footer>
+</main>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id)
+const body = document.body
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+const CALM = true
+const sleep = ms => new Promise(r => setTimeout(r, ms))
+
+/* ---------- the cipher: text arrives scrambled and settles into place ---------- */
+const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=/<>[]{}$@'
+function decrypt(el, text, dur = 900) {
+  text = text ?? el.dataset.t ?? el.dataset.final ?? el.textContent
+  el.dataset.final = text
+  if (still || CALM) { el.textContent = text; return Promise.resolve() }
+  const n = text.length, start = performance.now()
+  const settle = Array.from(text, (_, i) => (i / n) * 0.7 + Math.random() * 0.3)
+  return new Promise(done => {
+    const tick = now => {
+      const p = Math.min(1, (now - start) / dur)
+      let s = ''
+      for (let i = 0; i < n; i++) {
+        const c = text[i]
+        s += c === ' ' || p >= settle[i] ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0]
+      }
+      el.textContent = p >= 1 ? text : s
+      p < 1 ? requestAnimationFrame(tick) : done()
+    }
+    requestAnimationFrame(tick)
+  })
+}
+
+/* ---------- scenes ---------- */
+function go(scene) { body.dataset.scene = scene; body.classList.toggle('lock', scene !== 'reg') }
+
+/* 3: the billboard, then it steps back and the registration words take the screen */
+let revealed = false
+function toClip() {
+  go('clip')
+  const clip = $('clip')
+  clip.classList.remove('reveal', 'open'); void clip.offsetWidth; clip.classList.add('open')
+  revealed = false; ['cTop', 'cL1', 'cL2', 'cL3'].forEach(id => { $(id).textContent = '' })
+  bb.currentTime = 0
+  $('cSound').hidden = !bb.muted
+  bb.play().catch(() => { bb.muted = true; $('cSound').hidden = false; bb.play().catch(() => {}) })
+}
+bb.addEventListener('timeupdate', () => {
+  $('cBar').style.width = (bb.currentTime / (bb.duration || 4.3) * 100) + '%'
+  if (!revealed && bb.duration && bb.currentTime > bb.duration - .25) reveal()
+})
+bb.addEventListener('ended', () => reveal())
+async function reveal() {
+  if (revealed) return
+  revealed = true
+  $('clip').classList.add('reveal')
+  $('cTop').textContent = 'Eigi AI Workshop · First cohort'
+  $('cL1').textContent = 'Registration'; $('cL2').textContent = 'is'; $('cL3').textContent = 'open.'
+  await sleep(still ? 300 : 2600)
+  if (body.dataset.scene === 'clip') toReg()
+}
+$('cSound').addEventListener('click', () => { bb.muted = false; $('cSound').hidden = true })
+$('cSkip').addEventListener('click', () => { bb.pause(); reveal() })
+
+/* 4: a Swiss column wipe opens the registration page */
+let regOn = false
+async function toReg() {
+  if (regOn) return
+  regOn = true
+  const w = $('wipe')
+
+  bb.pause()
+  go('reg'); scrollTo(0, 0)
+  if (location.hash !== '#register') history.pushState(null, '', '#workshop')
+
+  startReg()
+}
+
+/* ---------- registration page ---------- */
+let regStarted = false
+function startReg() {
+  if (regStarted) { return }
+  regStarted = true
+  // the hero headline decrypts line by line
+  const parts = document.querySelectorAll('#top [data-decrypt]')
+  parts.forEach(el => { el.dataset.final = el.textContent })
+  ;(async () => { for (const el of parts) { decrypt(el, el.dataset.final, el.classList.contains('r-eyebrow') ? 1100 : 750); await sleep(220) } })()
+  // things rise as they arrive
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { rootMargin: '0px 0px -10% 0px' })
+  document.querySelectorAll('.rise').forEach((el, i) => { el.style.transitionDelay = (i % 7) * 60 + 'ms'; io.observe(el) })
+  // the section count in the bar
+  const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $('count').textContent = e.target.dataset.n + ' / 05' }), { rootMargin: '-45% 0px -50% 0px' })
+  document.querySelectorAll('#reg section[data-n]').forEach(s => so.observe(s))
+  agentLog(); pipeline(); hub(); board()
+  // the phone's register bar steps aside while the form is on screen
+  const mo = new IntersectionObserver(es => es.forEach(e => $('mReg').classList.toggle('away', e.isIntersecting)), { rootMargin: '0px 0px -30% 0px' })
+  mo.observe($('register'))
+}
+// keep a heading's highlighted span intact while it decrypts: decrypt each text part on its own
+document.querySelectorAll('.sec-head h2:not(.nodec)').forEach(h => {
+  const parts = [...h.childNodes]
+  h.innerHTML = ''
+  parts.forEach(n => {
+    const s = document.createElement('span')
+    if (n.nodeType === 3) { s.textContent = n.textContent } else { s.className = n.className; s.textContent = n.textContent }
+    s.dataset.final = s.textContent
+    h.appendChild(s)
+  })
+})
+// re-point the heading observer at each part
+const decryptHeadings = () => {
+  const ho = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return
+    let d = 0
+    e.target.querySelectorAll('span').forEach(s => { setTimeout(() => decrypt(s, s.dataset.final, 800), d); d += 260 })
+    ho.unobserve(e.target)
+  }), { threshold: .5 })
+  document.querySelectorAll('.sec-head h2:not(.nodec)').forEach(h => ho.observe(h))
+}
+
+/* the agent's log: the work arrives, one line at a time */
+function agentLog() {
+  const items = [['Answered 3 calls', 'now'], ['Booked a table for 4', 'now'], ['Followed up with 2 new leads', 'now'], ['Updated the CRM', 'now'], ['Drafted a reply to a customer', 'waits for you', 'wait'], ['Chased an unpaid invoice', 'waits for you', 'wait']]
+  let i = 0
+  const ul = $('log')
+  const add = () => {
+    const [t, m, cls] = items[i++ % items.length]
+    const li = document.createElement('li')
+    if (cls) li.className = cls
+    li.innerHTML = `<i>${cls ? '!' : '✓'}</i><span></span><small></small>`
+    li.querySelector('span').textContent = t; li.querySelector('small').textContent = m
+    ul.prepend(li)
+    while (ul.children.length > 5) ul.lastChild.remove()
+  }
+  for (let k = 0; k < 3; k++) add()
+
+}
+
+/* the pipeline: a question travels through the data and the model to an answer */
+function pipeline() {
+  const qs = [['Which invoices are overdue?', 'Two, both from last month. Draft the reminders?'], ['Who asked about pricing this week?', 'Four new leads. Three have no reply yet.'], ['What did the customer ask on Monday’s call?', 'A demo for their team, and a quote by Friday.']]
+  const nodes = [...document.querySelectorAll('#pipe .node')], pulse = $('pulse')
+  let k = 0
+  const run = async () => {
+    const [q, a] = qs[k++ % qs.length]
+    $('qq').textContent = q; $('qa').textContent = ''
+    for (let n = 0; n < nodes.length; n++) {
+      nodes.forEach((x, j) => x.classList.toggle('on', j === n))
+      pulse.style.transition = 'none'
+      pulse.style.left = (12 + n * 25.3) + '%'
+    }
+    $('qa').textContent = a; for (let c = a.length + 1; c <= a.length; c++) { $('qa').innerHTML = ''; $('qa').append(a.slice(0, c)); if (c < a.length) { const cr = document.createElement('span'); cr.className = 'caret'; $('qa').append(cr) } await sleep(still ? 0 : 24) }
+  }
+  run()
+}
+
+/* the hub: the agent reaches into one tool after another */
+function hub() {
+  const box = $('hub'), svg = $('hubSvg')
+  const tools = ['Slack', 'WhatsApp', 'Email', 'Calendar', 'CRM', 'Sheets']
+  const draw = () => {
+    const W = box.clientWidth, H = box.clientHeight, cx = W / 2, cy = H / 2
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`)
+    svg.innerHTML = ''; box.querySelectorAll('.tool').forEach(t => t.remove())
+    tools.forEach((name, i) => {
+      const a = -Math.PI / 2 + i * Math.PI * 2 / tools.length, rx = W * .36, ry = H * .36
+      const x = cx + Math.cos(a) * rx, y = cy + Math.sin(a) * ry
+      const mx = cx + Math.cos(a + .35) * rx * .45, my = cy + Math.sin(a + .35) * ry * .45
+      const d = `M${cx} ${cy} Q${mx} ${my} ${x} ${y}`
+      svg.insertAdjacentHTML('beforeend', `<path class="wire" d="${d}"/><path class="flow" data-i="${i}" d="${d}"/>`)
+      const t = document.createElement('span'); t.className = 'tool'; t.textContent = name; t.style.left = x + 'px'; t.style.top = y + 'px'; t.dataset.i = i
+      box.appendChild(t)
+    })
+  }
+  draw(); new ResizeObserver(draw).observe(box)
+}
+
+/* the board: the agent drafts, you approve, it ships */
+function board() {
+  const b = $('board'), curA = $('curA'), curH = $('curH')
+  const jobs = ['Reply to new leads in minutes', 'Chase unpaid invoices', 'Confirm tomorrow’s bookings', 'Answer repeat questions', 'Keep the CRM current', 'Get the weekly update ready', 'Turn a brief into a proposal', 'Find a missing order']
+  const by = [[], [], []]
+  let j = 0
+  const geo = () => {
+    const W = b.clientWidth, H = b.clientHeight, col = innerWidth <= 860
+    return (c, slot) => col ? [14, c * (H / 3) + 40 + slot * 64] : [c * (W / 3) + 14, 46 + slot * 86]
+  }
+  const place = () => {
+    const at = geo()
+    by.forEach((list, c) => list.forEach((card, s) => { const [x, y] = at(c, s); card.style.transform = `translate(${x}px, ${y}px)` }))
+    by.forEach((l, c) => { $('n' + c).textContent = l.length })
+  }
+  const make = () => {
+    const card = document.createElement('div'); card.className = 'card'
+    card.innerHTML = '<span></span><small>drafted by the agent</small>'
+    card.querySelector('span').textContent = jobs[j++ % jobs.length]
+    const [x, y] = geo()(0, by[0].length); card.style.transform = `translate(${x}px, ${y - 20}px)`; card.style.opacity = 0
+    b.appendChild(card); by[0].push(card)
+    requestAnimationFrame(() => { card.style.opacity = 1; place() })
+  }
+  const point = (cur, card, dx = card.offsetWidth - 34, dy = card.offsetHeight - 10) => { const m = /translate\(([-\d.]+)px, ([-\d.]+)px\)/.exec(card.style.transform); if (m) cur.style.transform = `translate(${+m[1] + dx}px, ${+m[2] + dy}px)` }
+  const click = cur => { cur.classList.remove('click'); void cur.offsetWidth; cur.classList.add('click') }
+  make(); make()
+  curA.style.transform = 'translate(30px, 30px)'; curH.style.transform = `translate(${b.clientWidth * .7}px, ${b.clientHeight * .8}px)`
+  const loop = async () => {
+    // the agent drafts a new job, then hands the oldest one over for review
+    make(); await sleep(700)
+    const card = by[0][0]; point(curA, card); await sleep(950); click(curA); card.classList.add('held')
+    by[0].shift(); by[1].push(card); card.querySelector('small').textContent = 'waits for your approval'; place()
+    point(curA, card); await sleep(1000); card.classList.remove('held')
+    curA.style.transform = `translate(${40 + Math.random() * 80}px, ${b.clientHeight - 60}px)`
+    // the person reviews and ships it
+    if (by[1].length) {
+      const r = by[1][0]; point(curH, r); await sleep(1000); click(curH)
+      by[1].shift(); by[2].unshift(r); r.classList.add('done'); r.querySelector('small').textContent = 'approved · shipped'; place()
+      point(curH, r); await sleep(1000)
+      while (by[2].length > 4) { const old = by[2].pop(); old.style.opacity = 0; setTimeout(() => old.remove(), 400) }
+      place()
+    }
+    await sleep(500); loop()
+  }
+  addEventListener('resize', place)
+  make(); { const c = by[0].shift(); by[1].push(c); c.querySelector('small').textContent = 'waits for your approval' }
+  { make(); const c = by[0].shift(); by[2].push(c); c.classList.add('done'); c.querySelector('small').textContent = 'approved · shipped' }
+  setTimeout(place, 50)
+  curA.style.display = curH.style.display = 'none'
+}
+
+/* seats: the cohort, drawn as 40 squares, the first 30 lit */
+for (let i = 0; i < 40; i++) { const s = document.createElement('i'); s.style.animationDelay = (i * 60) + 'ms'; $('seats').appendChild(s) }
+
+/* ---------- the film's own controls ---------- */
+const fv = $('fv'), fb = $('film-box')
+const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
+const setState = () => { fb.classList.toggle('playing', !fv.paused); fb.classList.toggle('paused', fv.paused); $('fIcon').innerHTML = fv.paused ? '<path d="M0 0l12 7-12 7z"/>' : '<path d="M0 0h4v14H0zM8 0h4v14H8z"/>'; $('fToggle').setAttribute('aria-label', fv.paused ? 'Play' : 'Pause') }
+$('fPlay').addEventListener('click', () => { fv.play() })
+$('fToggle').addEventListener('click', () => { fv.paused ? fv.play() : fv.pause() })
+fv.addEventListener('click', () => { fv.paused ? fv.play() : fv.pause() })
+fv.addEventListener('play', setState); fv.addEventListener('pause', setState)
+fv.addEventListener('timeupdate', () => { const d = fv.duration || 60; $('fFill').style.width = (fv.currentTime / d * 100) + '%'; $('fTime').textContent = `${fmt(fv.currentTime)} / ${fmt(d)}`; $('fScrub').setAttribute('aria-valuenow', Math.round(fv.currentTime)) })
+const seek = e => { const r = $('fScrub').getBoundingClientRect(); fv.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * (fv.duration || 60) }
+$('fScrub').addEventListener('pointerdown', e => { seek(e); const mv = ev => seek(ev); addEventListener('pointermove', mv); addEventListener('pointerup', () => removeEventListener('pointermove', mv), { once: true }) })
+$('fScrub').addEventListener('keydown', e => { if (e.key === 'ArrowRight') fv.currentTime += 5; if (e.key === 'ArrowLeft') fv.currentTime -= 5 })
+$('fMute').addEventListener('click', () => { fv.muted = !fv.muted; $('fWaves').style.display = fv.muted ? 'none' : ''; $('fMute').setAttribute('aria-label', fv.muted ? 'Unmute' : 'Mute') })
+$('fFull').addEventListener('click', () => { const r = fb.requestFullscreen?.(); r?.catch?.(() => {}) })
+
+/* in-page jumps */
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-jump]'); if (!a) return
+  e.preventDefault()
+  const t = $(a.dataset.jump); if (t) scrollTo({ top: t.getBoundingClientRect().top + scrollY - 60, behavior: still ? 'auto' : 'smooth' })
+})
+
+/* ---------- the form ---------- */
+const form = $('form')
+const rules = {
+  name: v => v.trim().length > 1 || 'Tell us your name.',
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) || 'That email does not look complete.',
+  phone: v => v.replace(/\D/g, '').length >= 10 || 'Add the number you use on WhatsApp.',
+  college: v => v.trim().length > 1 || 'Which college are you at?',
+  year: v => !!v || 'Choose your year.',
+  branch: v => v.trim().length > 1 || 'Add your branch or field.',
+  idea: v => v.trim().length > 3 || 'A line is enough: what would you build?',
+  link: v => !v.trim() || /^https:\/\//.test(v.trim()) || 'Start the link with https://',
+}
+const check = el => {
+  const fn = rules[el.name]; if (!fn) return true
+  const ok = fn(el.type === 'radio' ? form.elements[el.name].value : el.value), fld = el.closest('.fld')
+  fld.classList.toggle('bad', ok !== true); fld.querySelector('.err').textContent = ok === true ? '' : ok
+  return ok === true
+}
+form.addEventListener('blur', e => { if (e.target.name && e.target.value && e.target.type !== 'radio') check(e.target) }, true)
+form.addEventListener('change', e => { if (e.target.type === 'radio') check(e.target) })
+form.addEventListener('submit', async e => {
+  e.preventDefault()
+  let first = null
+  for (const el of form.elements) if (el.name && rules[el.name] && !check(el) && !first) first = el
+  const commit = $('f-commit')
+  if (!commit.checked) { commit.closest('.check').style.color = '#ff8f8f'; first = first || commit } else commit.closest('.check').style.color = ''
+  if (first) { first.focus(); return }
+  const name = form.elements.name.value.trim().split(/\s+/)[0], email = form.elements.email.value.trim()
+  form.hidden = true; const d = $('done'); d.hidden = false
+  decrypt($('doneTop'), 'Registration received · Cohort 01', 900)
+  await decrypt($('doneH'), `You are in, ${name}.`, 1100)
+  $('doneP').textContent = `The team reads every registration. Next steps go to ${email}.`
+})
+
+/* back to eigi.ai */
+document.addEventListener('click', e => { if (e.target.closest('[data-back]')) location.href = '/' })
+
+/* the billboard in the heading takes your name as you type it */
+let nameT = 0
+$('f-name').addEventListener('input', e => {
+  clearTimeout(nameT)
+  nameT = setTimeout(() => {
+    const first = e.target.value.trim().split(/\s+/)[0].slice(0, 14)
+    $('billName').classList.toggle('typed', !!first)
+    decrypt($('billName'), first || 'You', 420)
+  }, 220)
+})
+
+$('replay').addEventListener('click', () => { regOn = false; history.replaceState(null, '', location.pathname); scrollTo(0, 0); toClip() })
+
+/* ---------- start: a link to #register or #workshop skips straight to the page ---------- */
+decryptHeadings()
+if (['#register', '#workshop', '#film'].includes(location.hash)) {
+  regOn = true; go('reg'); startReg()
+  const t = $(location.hash.slice(1)); if (t) setTimeout(() => scrollTo(0, t.getBoundingClientRect().top + scrollY - 60), 50)
+} else toClip()
+})()
+</script>
+
+</body>
+</html>

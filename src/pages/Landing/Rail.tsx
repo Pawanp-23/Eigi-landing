@@ -31,6 +31,7 @@ const NAV = [
   { href: '/download/', label: 'Download' },
   { href: LINKS.login, label: 'Login', external: true },
   { href: '/careers/', label: 'We are hiring' },
+  { href: '/workshop/', label: 'AI Workshop' },
 ]
 
 /**

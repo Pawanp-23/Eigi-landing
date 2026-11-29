@@ -37,6 +37,10 @@ export function TopBar({ current, machine }: { current?: string; machine: Machin
             </a>
           ))}
         </nav>
+        {/* the AI Workshop: opens the billboard, then registration */}
+        <a className="tb-ws" href="/workshop/" aria-label="AI Workshop, registration open">
+          <span className="tb-ws-dots" aria-hidden="true"><b /><b /><b /><b /></span>AI Workshop<span className="tb-ws-go" aria-hidden="true">&#8599;</span>
+        </a>
         <a className="tb-login" href={LINKS.login} target="_blank" rel="noopener">Login</a>
         <DownloadMenu where="top-bar" machine={machine} split={false} align="right" className="btn acc tb-get" />
       </div>
