@@ -8,8 +8,8 @@
 <meta property="og:description" content="Three months, project first, taught by the team that builds Eigi. First cohort, 30–40 seats.">
 <meta property="og:image" content="https://eigi.ai/workshop/media/film-poster.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style>body{margin:0}img{max-width:100%}</style>
-<title>Eigi · AI Workshop</title>
+<style>body{margin:0}img{max-width:100%}
+</style><title>Eigi · AI Workshop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
@@ -109,6 +109,9 @@ body[data-scene="clip"] #clip, body[data-scene="reg"] #reg { display: block }
 #clip { position: fixed; inset: 0; z-index: 20; background: #000; overflow: hidden }
 #clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; transition: transform 1.4s cubic-bezier(.7, 0, .2, 1), filter 1.4s ease, border-radius 1.4s ease }
 @media (max-aspect-ratio: 1/1) { #clip video { object-fit: contain; transform: scale(1.5) } #clip.reveal video { transform: scale(1.05) } }
+/* a viewport wider than the film crops its top and bottom; show the whole frame instead, so the last row of the
+   billboard (the companies) is never sliced */
+@media (min-aspect-ratio: 16/9) { #clip video { object-fit: contain } }
 #clip.reveal video { transform: scale(.58); filter: brightness(.38) saturate(.85) blur(1px); border-radius: 10px }
 #clip.open { animation: clipIn .35s ease both }
 @keyframes clipIn { from { opacity: 0 } to { opacity: 1 } }
@@ -169,12 +172,13 @@ section.sec { position: relative; padding-block: clamp(72px, 9vw, 140px); border
 /* hero */
 .r-hero { padding-block: clamp(40px, 6vw, 88px) clamp(56px, 7vw, 104px) }
 .r-eyebrow { grid-column: 1 / -1; margin: 0 0 clamp(20px, 3vw, 36px); font: 500 clamp(14px, 1.5vw, 18px)/1.4 var(--mono); color: var(--green); min-height: 1.4em }
-.r-title { grid-column: 1 / -1; margin: 0; font: 900 clamp(64px, 14.2vw, 232px)/.84 var(--display); font-stretch: 116%; letter-spacing: -.035em; text-transform: uppercase }
+.r-title { grid-column: 1 / -1; margin: 0; font: 900 clamp(64px, 9.2vw, 168px)/.86 var(--display); font-stretch: 116%; letter-spacing: -.035em; text-transform: uppercase }
 .r-title span { display: block; white-space: nowrap }
 .r-title .you { display: inline-block; background: var(--lime); padding: 0 .04em; margin-left: -.04em }
 .r-under { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px 0; margin-top: clamp(32px, 4vw, 56px); padding-top: 20px; border-top: 1px solid var(--rule-strong) }
 .r-lead { grid-column: 1 / span 5; margin: 0; font: 500 clamp(19px, 1.7vw, 24px)/1.35 var(--sans); letter-spacing: -.01em; padding-right: 24px }
 .r-acts { grid-column: 1 / span 5; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 8px }
+.r-acts { grid-column: 1 / span 6; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: clamp(20px, 2.4vw, 34px) }
 .r-ask { width: 100%; font: 500 13px var(--mono); color: var(--mute); text-transform: uppercase; letter-spacing: .12em }
 .btn { display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 10px 0 24px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); font: 600 16px/1 var(--sans); text-decoration: none; cursor: pointer; transition: background .2s ease, transform .2s ease }
 .btn .arr { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--lime); color: var(--lime-ink); transition: transform .3s cubic-bezier(.2, .8, .2, 1) }
@@ -458,8 +462,32 @@ form.f { grid-column: 5 / span 8; display: grid; grid-template-columns: repeat(2
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important }
   .rise { opacity: 1; transform: none }
 }
-</style>
-</head>
+/* 09 Payment: a sealed panel inside the form, waiting for its gateway */
+.pay-box { display: grid; gap: 14px; padding: 18px; border: 1px solid var(--night-rule); border-radius: 8px; background: rgba(241, 240, 235, .03) }
+.pay-sum { display: flex; align-items: baseline; justify-content: space-between; gap: 16px }
+.pay-lab { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: rgba(241, 240, 235, .6) }
+.pay-amt { font: 700 clamp(16px, 1.4vw, 20px)/1.2 var(--display); color: var(--paper) }
+.pay .btn[disabled] { opacity: .45; cursor: not-allowed }
+.pay-note { margin: 0; font: 400 13px/1.5 var(--sans); color: rgba(241, 240, 235, .55) }
+
+/* the register section: number, headline, copy and seats share one left edge, and the seats fill their column */
+@media (min-width: 1101px) {
+  #register .sec-head { grid-template-columns: minmax(0, 1fr); row-gap: 14px; align-items: start }
+  #register .sec-n, #register .sec-head h2 { grid-column: 1 / -1 }
+  #register .reg-side { padding-right: 40px }
+  #register .seats { max-width: none }
+}
+
+/* shorter laptop windows: lift the hero so the register CTA is not left below the fold */
+@media (min-width: 1101px) and (max-height: 1020px) {
+  section.sec.r-hero { padding-block: clamp(20px, 2.2vw, 46px) clamp(24px, 3vw, 56px) }
+  .r-eyebrow { margin-bottom: clamp(12px, 1.4vw, 22px) }
+}
+
+ }
+
+}
+</style></head>
 <body>
 
 
@@ -498,6 +526,13 @@ form.f { grid-column: 5 / span 8; display: grid; grid-template-columns: repeat(2
     <div class="wrap"><div class="cols">
       <p class="r-eyebrow" data-decrypt>A new era of engineers starts here.</p>
       <h1 class="r-title" id="rTitle"><span data-decrypt>AI next</span><span data-decrypt>could be</span><span><span class="you" data-decrypt>you.</span></span></h1>
+          <div class="r-acts rise">
+          <span class="r-ask">What are you waiting for?</span>
+          <a class="btn lime" href="#register" data-jump="register">Register for the workshop <span class="arr" aria-hidden="true">↓</span></a>
+          <a class="btn ghost" href="#film" data-jump="film">Watch the film</a>
+        </div>
+      
+        
       <div class="r-under">
         <p class="r-lead rise">Learn to build AI agents that work beside people. Three months, project first, taught by the team that builds Eigi.</p>
         <dl class="spec rise">
@@ -507,16 +542,12 @@ form.f { grid-column: 5 / span 8; display: grid; grid-template-columns: repeat(2
           <div><dt>Taught by</dt><dd>The founder, the CTO and Eigi’s engineers</dd></div>
           <div><dt>You leave with</dt><dd>A completion certificate as a Forward Deployed Engineer</dd></div>
         </dl>
-        <div class="r-acts rise">
-          <span class="r-ask">What are you waiting for?</span>
-          <a class="btn lime" href="#register" data-jump="register">Register for the workshop <span class="arr" aria-hidden="true">↓</span></a>
-          <a class="btn ghost" href="#film" data-jump="film">Watch the film</a>
         </div>
-      </div>
-      <div class="r-film rise" id="film">
+        <div class="r-film rise" id="film">
         <div class="film paused" id="film-box">
           <video id="fv" src="/workshop/media/film.mp4" poster="/workshop/media/film-poster.jpg" playsinline preload="metadata"></video>
           <button class="f-play" type="button" id="fPlay"><span><i aria-hidden="true"><svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor"><path d="M0 0l14 8-14 8z"/></svg></i>Play the film <small>1:00</small></span></button>
+                    
           <div class="f-ui">
             <button type="button" id="fToggle" aria-label="Pause"><svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" id="fIcon"><path d="M0 0h4v14H0zM8 0h4v14H8z"/></svg></button>
             <span class="f-time" id="fTime">0:00 / 1:00</span>
@@ -526,6 +557,8 @@ form.f { grid-column: 5 / span 8; display: grid; grid-template-columns: repeat(2
           </div>
         </div>
         <div class="film-cap"><span>Eigi AI Workshop, the film</span><span>Why forward-deployed engineering, who teaches it, and what you build</span></div>
+
+    
       </div>
     </div></div>
   </section>
@@ -551,6 +584,21 @@ form.f { grid-column: 5 / span 8; display: grid; grid-template-columns: repeat(2
           <div class="fld wide"><span class="lbl" id="f-year-l"><i>06</i>Year</span><div class="pills" role="radiogroup" aria-labelledby="f-year-l"><label class="pill"><input type="radio" name="year" value="First year" required><span>First year</span></label><label class="pill"><input type="radio" name="year" value="Second year"><span>Second year</span></label><label class="pill"><input type="radio" name="year" value="Third year"><span>Third year</span></label><label class="pill"><input type="radio" name="year" value="Final year"><span>Final year</span></label><label class="pill"><input type="radio" name="year" value="Graduated"><span>Graduated</span></label></div><span class="err"></span></div>
           <div class="fld wide"><label for="f-idea"><i>07</i>What would you build first?</label><textarea id="f-idea" name="idea" rows="2" placeholder="An agent that…" required></textarea><span class="err"></span></div>
           <div class="fld wide"><label for="f-link"><i>08</i>GitHub, LinkedIn or portfolio <span style="color:rgba(241,240,235,.4)">(optional)</span></label><input id="f-link" name="link" type="url" placeholder="https://"><span class="err"></span></div>
+
+          <!-- 09 Payment. The gateway goes here: load the provider's script, fill PAY_AMOUNT and PAY_CURRENCY,
+               then remove the disabled attribute from #payGo and point it at the checkout. Nothing else in the
+               form needs to change: it submits as it does today. -->
+          <div class="fld wide pay" id="pay">
+            <span class="lbl"><i>09</i>Payment</span>
+            <div class="pay-box">
+              <div class="pay-sum">
+                <span class="pay-lab">Registration fee</span>
+                <span class="pay-amt" id="payAmt">To be announced</span>
+              </div>
+              <button class="btn lime" type="button" id="payGo" disabled>Pay and register <span class="arr" aria-hidden="true">&#8599;</span></button>
+              <p class="pay-note">Payment opens once the gateway is connected. Your details above are kept either way.</p>
+            </div>
+          </div>
           <input class="sr" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label class="check"><input type="checkbox" id="f-commit" name="commit" required>I can commit to three months, project first.</label>
           <div class="f-go">

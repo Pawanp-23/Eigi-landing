@@ -4,6 +4,7 @@
 
 ### Changed
 
+- The AI Workshop page reads properly on a laptop: the register section's number, headline, copy and seat counter share one left edge and the seats fill their column; the register CTA sits under the headline instead of below the fold; the hero sits higher on shorter windows and its title grows to 168px at most; the billboard film is no longer cropped top and bottom on wider screens. The register form gains a field 09 Payment, inert until its gateway is connected.
 - Phones: the AI Workshop chip sits in the header row beside Menu, so the workshop is one tap away without opening the menu ("Workshop" on the narrowest screens).
 - The AI Workshop: an "AI Workshop" chip in the top bar (and in the phone menu) opens `/workshop/`, a static page in `public/workshop/`. It plays the HUMAN e AI billboard, shows "Registration is open." in layers, then the registration page: the hero, the workshop film, the form (your name goes up on the billboard as you type), what you build, humans + AI, the team and the certificate. Registrations go to a Google Sheet through a small Apps Script (`scripts/workshop-sheet.gs`, setup steps at its top); the page needs its web app URL in `SHEET_URL`, and until then the form says so and points to Buddy on WhatsApp.
 
