@@ -57,6 +57,7 @@
 
 ### Fixed
 
+- The workshop board's three column headings are h3, so the page's heading order no longer skips a level.
 - The Studio tour's play button, like the film's, has its name from the moment it is created rather than a moment later.
 - The film's play button has its name from the moment it is created, instead of a moment later, so it is never announced as an unlabelled button.
 - The logo is no longer clipped: the rail link was 24px tall while its masks are 32px on a computer and 28px on a phone, so the mark's top and the letters' ascenders were cut. The box now matches the mask.
