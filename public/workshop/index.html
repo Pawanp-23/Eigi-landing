@@ -939,7 +939,7 @@ const check = el => {
 form.addEventListener('blur', e => { if (e.target.name && e.target.value && e.target.type !== 'radio') check(e.target) }, true)
 form.addEventListener('change', e => { if (e.target.type === 'radio') check(e.target) })
 /* registrations go to the team's Google Sheet (scripts/workshop-sheet.gs); paste its web app URL here */
-const SHEET_URL = ''
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxcblK-rVza-XQokWhz4NJXJQZjP60DQYY3-XpJI_O6WSymkWLfvJjjfI3zdqHFIK85cQ/exec'
 
 form.addEventListener('submit', async e => {
   e.preventDefault()
