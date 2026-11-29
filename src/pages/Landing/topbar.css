@@ -99,3 +99,14 @@
   .tb-ws-dots, .tb-ws-go { display: none; }
   .tb .tb-get small { display: none; }
 }
+
+/* phones: the AI Workshop chip in the header row, between the logo and Menu */
+.rail-ws { display: none; }
+@media (max-width: 899px) {
+  .rail-ws { display: inline-flex; align-items: center; gap: 8px; height: 40px; margin-left: auto; margin-right: 8px; padding: 0 6px 0 14px; border-radius: 999px;
+    background: var(--ink); color: var(--paper); font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+  .rail-ws:hover { color: var(--paper); }
+  .rail-ws b { font-weight: inherit; }
+  .rail-ws span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #b6ec3a; color: #10170a; font: 600 13px/1 var(--text); letter-spacing: 0; }
+}
+@media (max-width: 379px) { .rail-ws { margin-right: 4px; padding-left: 10px; gap: 6px; } .rail-ws b { display: none; } }

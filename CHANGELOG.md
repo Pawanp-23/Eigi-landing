@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Phones: the AI Workshop chip sits in the header row beside Menu, so the workshop is one tap away without opening the menu ("Workshop" on the narrowest screens).
 - The AI Workshop: an "AI Workshop" chip in the top bar (and in the phone menu) opens `/workshop/`, a static page in `public/workshop/`. It plays the HUMAN e AI billboard, shows "Registration is open." in layers, then the registration page: the hero, the workshop film, the form (your name goes up on the billboard as you type), what you build, humans + AI, the team and the certificate. Registrations go to a Google Sheet through a small Apps Script (`scripts/workshop-sheet.gs`, setup steps at its top); the page needs its web app URL in `SHEET_URL`, and until then the form says so and points to Buddy on WhatsApp.
 
 - A top bar on every page on a computer: the logo, How it works, Cookbook, Download, We are hiring, Login and Download eigi, floating across the full width with a 40px margin. Pointing at or tabbing to Download eigi opens every way in: macOS, Windows and Ubuntu (their files read from the live release feed), the Chrome extension and all downloads; the home hero and every closing band carry the same menu. Pages with their own index keep it in the column under the bar; the home and download pages run the full width. Studio leaves the nav, since Login opens the same app. Phones keep the Menu row and the bottom action bar (`src/pages/Landing/TopBar.tsx`, `topbar.css`, `src/lib/downloadMenu.ts`).
@@ -54,6 +55,7 @@
 
 ### Fixed
 
+- The film's play button has its name from the moment it is created, instead of a moment later, so it is never announced as an unlabelled button.
 - The logo is no longer clipped: the rail link was 24px tall while its masks are 32px on a computer and 28px on a phone, so the mark's top and the letters' ascenders were cut. The box now matches the mask.
 - The "How it fits together" map no longer pushes its rows out of their columns: between 720px and 1600px of room each row was wider than the column it sat in, which spilled off the screen at 768px and overlapped the neighbouring column above 1200px. Rows now take the column's width, the label may shrink, and the tool icons wrap under it.
 - Accessibility pass: the legal pages' sub-headings are `h3` rather than `h4`, so the heading order stops skipping a level; the frame has a "Skip to content" link again (the one in the hidden header went with it), and the main landmark takes focus when it is used. Measured on every route: one `h1`, no skipped levels, every image with `alt`, every control and field named, all text 4.5:1 or better (lowest 5.29:1), keyboard focus rings visible, and reduced motion stops every animation and pauses the film.
