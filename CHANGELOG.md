@@ -4,6 +4,9 @@
 
 ### Changed
 
+- Rashmin Chaudhari's role on the workshop page reads Growth, matching the rest of the site.
+- The workshop's team faces are the site's own portraits, cropped at the same face line the Humans page uses, instead of small circular JPEGs whose framing was baked in; the 18% zoom that cut one portrait's head is gone.
+- The AI Workshop page reads properly on a laptop: the register section's number, headline, copy and seat counter share one left edge and the seats fill their column; the register CTA sits under the headline instead of below the fold; the hero sits higher on shorter windows and its title grows to 168px at most; the billboard film is no longer cropped top and bottom on wider screens. The register form gains a field 09 Payment, inert until its gateway is connected.
 - Phones: the AI Workshop chip sits in the header row beside Menu, so the workshop is one tap away without opening the menu ("Workshop" on the narrowest screens).
 - The AI Workshop: an "AI Workshop" chip in the top bar (and in the phone menu) opens `/workshop/`, a static page in `public/workshop/`. It plays the HUMAN e AI billboard, shows "Registration is open." in layers, then the registration page: the hero, the workshop film, the form (your name goes up on the billboard as you type), what you build, humans + AI, the team and the certificate. Registrations go to a Google Sheet through a small Apps Script (`scripts/workshop-sheet.gs`, setup steps at its top); the page needs its web app URL in `SHEET_URL`, and until then the form says so and points to Buddy on WhatsApp.
 
@@ -55,6 +58,9 @@
 
 ### Fixed
 
+- The legal pages' contents grid no longer forces a 308px minimum: its column floor is capped at the space available, so a viewport narrower than 300px no longer scrolls sideways.
+- The workshop board's three column headings are h3, so the page's heading order no longer skips a level.
+- The Studio tour's play button, like the film's, has its name from the moment it is created rather than a moment later.
 - The film's play button has its name from the moment it is created, instead of a moment later, so it is never announced as an unlabelled button.
 - The logo is no longer clipped: the rail link was 24px tall while its masks are 32px on a computer and 28px on a phone, so the mark's top and the letters' ascenders were cut. The box now matches the mask.
 - The "How it fits together" map no longer pushes its rows out of their columns: between 720px and 1600px of room each row was wider than the column it sat in, which spilled off the screen at 768px and overlapped the neighbouring column above 1200px. Rows now take the column's width, the label may shrink, and the tool icons wrap under it.

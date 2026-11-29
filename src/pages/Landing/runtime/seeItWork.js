@@ -11,7 +11,7 @@ export default function seeItWork() {
   var label = play.innerHTML;
   // play/pause while the tour plays, the same button as the launch film's
   var PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>', PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
-  var ctl = document.createElement('div'); ctl.className = 'lf-ctl sk-st-ctl'; var pp = document.createElement('button'); pp.type = 'button'; pp.className = 'lf-pp'; ctl.appendChild(pp); st.appendChild(ctl);
+  var ctl = document.createElement('div'); ctl.className = 'lf-ctl sk-st-ctl'; var pp = document.createElement('button'); pp.type = 'button'; pp.className = 'lf-pp'; pp.setAttribute('aria-label', 'Play the Studio tour'); pp.innerHTML = PLAY; ctl.appendChild(pp); st.appendChild(ctl);
   var running = false;
   function ui() { pp.innerHTML = running ? PAUSE : PLAY; pp.setAttribute('aria-label', running ? 'Pause the Studio tour' : 'Play the Studio tour'); }
   pp.addEventListener('click', function () { running = !running; if (fr.contentWindow) fr.contentWindow.postMessage(running ? 'eigi-play' : 'eigi-pause', '*'); ui(); });
