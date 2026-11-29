@@ -551,17 +551,17 @@ form.f { grid-column: 5 / span 8; display: grid; grid-template-columns: repeat(2
           <div class="fld wide"><span class="lbl" id="f-year-l"><i>06</i>Year</span><div class="pills" role="radiogroup" aria-labelledby="f-year-l"><label class="pill"><input type="radio" name="year" value="First year" required><span>First year</span></label><label class="pill"><input type="radio" name="year" value="Second year"><span>Second year</span></label><label class="pill"><input type="radio" name="year" value="Third year"><span>Third year</span></label><label class="pill"><input type="radio" name="year" value="Final year"><span>Final year</span></label><label class="pill"><input type="radio" name="year" value="Graduated"><span>Graduated</span></label></div><span class="err"></span></div>
           <div class="fld wide"><label for="f-idea"><i>07</i>What would you build first?</label><textarea id="f-idea" name="idea" rows="2" placeholder="An agent that…" required></textarea><span class="err"></span></div>
           <div class="fld wide"><label for="f-link"><i>08</i>GitHub, LinkedIn or portfolio <span style="color:rgba(241,240,235,.4)">(optional)</span></label><input id="f-link" name="link" type="url" placeholder="https://"><span class="err"></span></div>
+          <input class="sr" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label class="check"><input type="checkbox" id="f-commit" name="commit" required>I can commit to three months, project first.</label>
           <div class="f-go">
             <button class="btn lime" type="submit">Register <span class="arr" aria-hidden="true">↗</span></button>
-            <span class="f-note">Preview: this version keeps your answers on this page and sends nothing.</span>
+            <span class="f-note" id="fNote">Goes straight to the Eigi team. We only use it for the workshop.</span>
           </div>
         </form>
         <div class="done" id="done" hidden>
           <span class="mono" id="doneTop"></span>
           <h3 id="doneH">You are in.</h3>
           <p id="doneP"></p>
-          <span class="mono">Preview: nothing was sent. On eigi.ai this goes to the team.</span>
         </div>
       </div>
     </div>
@@ -938,6 +938,9 @@ const check = el => {
 }
 form.addEventListener('blur', e => { if (e.target.name && e.target.value && e.target.type !== 'radio') check(e.target) }, true)
 form.addEventListener('change', e => { if (e.target.type === 'radio') check(e.target) })
+/* registrations go to the team's Google Sheet (scripts/workshop-sheet.gs); paste its web app URL here */
+const SHEET_URL = ''
+
 form.addEventListener('submit', async e => {
   e.preventDefault()
   let first = null
@@ -946,6 +949,18 @@ form.addEventListener('submit', async e => {
   if (!commit.checked) { commit.closest('.check').style.color = '#ff8f8f'; first = first || commit } else commit.closest('.check').style.color = ''
   if (first) { first.focus(); return }
   const name = form.elements.name.value.trim().split(/\s+/)[0], email = form.elements.email.value.trim()
+  const btn = form.querySelector('button[type=submit]'), note = $('fNote')
+  if (!SHEET_URL) { note.textContent = 'Registration is not connected yet. Message Buddy on WhatsApp and we will add you.'; return }
+  btn.disabled = true; btn.firstChild.textContent = 'Sending… '
+  const data = new URLSearchParams(new FormData(form)); data.set('page', location.href)
+  try {
+    // the sheet's script answers without CORS headers, so the reply is opaque; a network failure still throws
+    await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: data })
+  } catch {
+    btn.disabled = false; btn.firstChild.textContent = 'Register '
+    note.textContent = 'That did not go through. Check your connection and press Register again.'
+    return
+  }
   form.hidden = true; const d = $('done'); d.hidden = false
   decrypt($('doneTop'), 'Registration received · Cohort 01', 900)
   await decrypt($('doneH'), `You are in, ${name}.`, 1100)
