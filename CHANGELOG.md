@@ -58,6 +58,8 @@
 
 ### Fixed
 
+- Autofilled fields on the workshop form keep the page's dark instead of the browser's white, so a filled field no longer breaks the form.
+- The workshop's confirmation no longer prints the email someone typed: it says the team reads every registration and will be in touch with the next steps.
 - The workshop board's column headings keep their mono style now they are h3: the rules still targeted h4, so they had fallen back to browser defaults and were clipped.
 - The legal pages' contents grid no longer forces a 308px minimum: its column floor is capped at the space available, so a viewport narrower than 300px no longer scrolls sideways.
 - The workshop board's three column headings are h3, so the page's heading order no longer skips a level.
