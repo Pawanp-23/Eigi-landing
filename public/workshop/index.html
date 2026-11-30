@@ -364,6 +364,11 @@ form.f { grid-column: 5 / span 8; display: grid; grid-template-columns: repeat(2
 .fld:focus-within { border-bottom-color: var(--lime) }
 .fld:focus-within label { color: var(--lime) }
 .fld .err { font: 500 12px var(--mono); color: #ff8f8f; min-height: 0 }
+/* the event's questions (from Core) sit straight in the form's grid */
+.qs { display: contents }
+.q-wait { grid-column: 1 / -1; margin: 0; padding: 18px 0 16px; border-bottom: 1px solid var(--night-rule); font: 500 12px var(--mono); color: rgba(241, 240, 235, .55) }
+.fld .opt { color: rgba(241, 240, 235, .4) }
+.fld .hint { font-size: 14px; line-height: 1.45; color: rgba(241, 240, 235, .55) }
 .fld.bad { border-bottom-color: #ff8f8f }
 .check { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 20px 0; cursor: pointer; font-size: 16px; color: rgba(241, 240, 235, .85) }
 .check input { appearance: none; flex: none; width: 24px; height: 24px; margin: 0; border: 1.5px solid rgba(241, 240, 235, .6); border-radius: 3px; display: grid; place-items: center; cursor: pointer }
@@ -590,18 +595,14 @@ form.f { grid-column: 5 / span 8; display: grid; grid-template-columns: repeat(2
           <div class="fld"><label for="f-name"><i>01</i>Full name</label><input id="f-name" name="name" autocomplete="name" placeholder="Your name" required><span class="err"></span></div>
           <div class="fld"><label for="f-email"><i>02</i>Email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@college.edu" required><span class="err"></span></div>
           <div class="fld"><label for="f-phone"><i>03</i>Phone, on WhatsApp</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91" required><span class="err"></span></div>
-          <div class="fld"><label for="f-college"><i>04</i>College</label><input id="f-college" name="college" autocomplete="organization" placeholder="Where you study" required><span class="err"></span></div>
-
-          <div class="fld"><label for="f-branch"><i>05</i>Branch or field</label><input id="f-branch" name="branch" placeholder="e.g. Computer science" required><span class="err"></span></div>
-          <div class="fld wide"><span class="lbl" id="f-year-l"><i>06</i>Year</span><div class="pills" role="radiogroup" aria-labelledby="f-year-l"><label class="pill"><input type="radio" name="year" value="First year" required><span>First year</span></label><label class="pill"><input type="radio" name="year" value="Second year"><span>Second year</span></label><label class="pill"><input type="radio" name="year" value="Third year"><span>Third year</span></label><label class="pill"><input type="radio" name="year" value="Final year"><span>Final year</span></label><label class="pill"><input type="radio" name="year" value="Graduated"><span>Graduated</span></label></div><span class="err"></span></div>
-          <div class="fld wide"><label for="f-idea"><i>07</i>What would you build first?</label><textarea id="f-idea" name="idea" rows="2" placeholder="An agent that…" required></textarea><span class="err"></span></div>
-          <div class="fld wide"><label for="f-link"><i>08</i>GitHub, LinkedIn or portfolio <span style="color:rgba(241,240,235,.4)">(optional)</span></label><input id="f-link" name="link" type="url" placeholder="https://"><span class="err"></span></div>
+          <!-- 04 onwards: the event's own questions, drawn by the script from Core (set in Studio › Eigi Admin › Events) -->
+          <div class="qs" id="qs"><p class="q-wait" id="qWait" role="status">Loading the questions…</p></div>
 
           <!-- 09 Payment. The gateway goes here: load the provider's script, fill PAY_AMOUNT and PAY_CURRENCY,
                then remove the disabled attribute from #payGo and point it at the checkout. Nothing else in the
                form needs to change: it submits as it does today. -->
           <div class="fld wide pay" id="pay">
-            <span class="lbl"><i>09</i>Payment</span>
+            <span class="lbl"><i id="payN">09</i>Payment</span>
             <div class="pay-box">
               <div class="pay-sum">
                 <span class="pay-lab">Registration fee</span>
@@ -612,7 +613,8 @@ form.f { grid-column: 5 / span 8; display: grid; grid-template-columns: repeat(2
             </div>
           </div>
           <input class="sr" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label class="check"><input type="checkbox" id="f-commit" name="commit" required>I can commit to three months, project first.</label>
+          <!-- the event's tick boxes, e.g. "I can commit to three months, project first." -->
+          <div class="qs" id="ticks"></div>
           <div class="f-go">
             <button class="btn lime" type="submit">Register <span class="arr" aria-hidden="true">↗</span></button>
             <span class="f-note" id="fNote">Goes straight to the Eigi team. We only use it for the workshop.</span>
@@ -727,6 +729,8 @@ form.f { grid-column: 5 / span 8; display: grid; grid-template-columns: repeat(2
   <footer class="foot"><div class="wrap"><div class="cols"><span class="c1">Eigi AI Workshop · First cohort · eigi.ai</span><span class="c2"><button type="button" data-back>Back to eigi.ai</button> &nbsp;·&nbsp; <button type="button" id="replay">Replay from the start</button></span></div></div></footer>
 </main>
 
+<!-- the Agent360 API address, written by the build from VITE_APP_BASE_URL -->
+<script src="/workshop/api.js"></script>
 <script>
 (() => {
 const $ = id => document.getElementById(id)
@@ -978,56 +982,201 @@ document.addEventListener('click', e => {
   const t = $(a.dataset.jump); if (t) scrollTo({ top: t.getBoundingClientRect().top + scrollY - 60, behavior: still ? 'auto' : 'smooth' })
 })
 
-/* ---------- the form ---------- */
+/* ---------- the form ----------
+   Full name, email and phone are asked on every event. The rest are the event's own questions: the page
+   reads them from Core and draws them here, so a question added or changed in Studio shows up without a
+   change to this page. Registrations go to Core, which checks every answer again. */
 const form = $('form')
+const API = String(window.EIGI_API_BASE || '').replace(/\/+$/, '')
+const EVENT_URL = `${API}/v1/events/eigi-ai-workshop-cohort-registration`
+const FIXED = 3 // 01 to 03 are name, email and phone
+const WIDE = ['LONG_TEXT', 'URL', 'SINGLE_CHOICE', 'MULTI_CHOICE']
+const INPUT_TYPES = { SHORT_TEXT: 'text', EMAIL: 'email', PHONE: 'tel', URL: 'url', NUMBER: 'text', DATE: 'date' }
+const CLOSED = {
+  NOT_OPEN_YET: 'Registration opens soon. Check back here.',
+  CLOSED: 'Registration for this cohort is closed.',
+  FULL: 'This cohort is full.',
+}
+let questions = [] // the event's questions, in its order
+let signupState = '' // OPEN, NOT_OPEN_YET, CLOSED or FULL
+let ready = false // the event has loaded (it may ask no questions of its own)
+/* a request timeout where the browser has one (Safari before 16 doesn't) */
+const timeout = ms => (typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(ms) : undefined)
+
 const rules = {
   name: v => v.trim().length > 1 || 'Tell us your name.',
   email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) || 'That email does not look complete.',
   phone: v => v.replace(/\D/g, '').length >= 10 || 'Add the number you use on WhatsApp.',
-  college: v => v.trim().length > 1 || 'Which college are you at?',
-  year: v => !!v || 'Choose your year.',
-  branch: v => v.trim().length > 1 || 'Add your branch or field.',
-  idea: v => v.trim().length > 3 || 'A line is enough: what would you build?',
-  link: v => !v.trim() || /^https:\/\//.test(v.trim()) || 'Start the link with https://',
 }
+
+/* an element with attributes and children; text is always set as text, never as HTML */
+const make = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag)
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === false || v == null) continue
+    if (k === 'class') n.className = v
+    else n.setAttribute(k, v === true ? '' : v)
+  }
+  n.append(...kids)
+  return n
+}
+const nameOf = q => 'q-' + q.key
+
+/* one question as one row of the form, numbered after the fixed three */
+function row(q, n) {
+  const id = nameOf(q), num = make('i', {}, String(n).padStart(2, '0'))
+  const label = [num, q.label, ...(q.required ? [] : [' ', make('span', { class: 'opt' }, '(optional)')])]
+  const hint = q.help_text ? [make('span', { class: 'hint', id: id + '-h' }, q.help_text)] : []
+  const described = q.help_text ? id + '-h' : null
+  const err = make('span', { class: 'err' })
+  if (q.field_type === 'SINGLE_CHOICE' || q.field_type === 'MULTI_CHOICE') {
+    const one = q.field_type === 'SINGLE_CHOICE'
+    const pills = make('div', { class: 'pills', role: one ? 'radiogroup' : 'group', 'aria-labelledby': id + '-l', 'aria-describedby': described },
+      ...q.options.map(o => make('label', { class: 'pill' },
+        make('input', { type: one ? 'radio' : 'checkbox', name: id, value: o, required: one && q.required }), make('span', {}, o))))
+    return make('div', { class: 'fld wide', 'data-q': q.key }, make('span', { class: 'lbl', id: id + '-l' }, ...label), pills, ...hint, err)
+  }
+  const box = q.field_type === 'LONG_TEXT'
+    ? make('textarea', { id, name: id, rows: '2', placeholder: q.placeholder, required: q.required, 'aria-describedby': described })
+    : make('input', { id, name: id, type: INPUT_TYPES[q.field_type] || 'text', placeholder: q.placeholder, required: q.required, 'aria-describedby': described,
+        inputmode: q.field_type === 'NUMBER' ? 'decimal' : null, autocomplete: q.key === 'college' ? 'organization' : null })
+  return make('div', { class: WIDE.includes(q.field_type) ? 'fld wide' : 'fld', 'data-q': q.key }, make('label', { for: id }, ...label), box, ...hint, err)
+}
+
+/* a tick box, beside Register like the commitment always was */
+const tick = q => make('label', { class: 'check', 'data-q': q.key },
+  make('input', { type: 'checkbox', name: nameOf(q), required: q.required }), q.label, ...(q.required ? [] : [' ', make('span', { class: 'opt' }, '(optional)')]))
+
+/* the answer the form holds for a question: text, a choice, the choices picked, or a tick */
+function answerOf(q) {
+  const name = nameOf(q)
+  if (q.field_type === 'MULTI_CHOICE') return [...form.querySelectorAll(`input[name="${name}"]:checked`)].map(i => i.value)
+  if (q.field_type === 'CONSENT') return form.elements[name].checked
+  // the checked one: with a single option, form.elements[name] is that radio and its value is set even unpicked
+  if (q.field_type === 'SINGLE_CHOICE') return form.querySelector(`input[name="${name}"]:checked`)?.value || ''
+  return String(form.elements[name].value || '').trim()
+}
+
+/* what is wrong with an answer, in words for the person, or '' (Core checks again) */
+function problem(q, v) {
+  if (v === '' || v === false || (Array.isArray(v) && !v.length)) {
+    if (!q.required) return ''
+    return { SINGLE_CHOICE: 'Choose one.', MULTI_CHOICE: 'Choose at least one.', CONSENT: 'Tick this to register.' }[q.field_type] || 'Add your answer.'
+  }
+  if (q.field_type === 'URL' && !/^https?:\/\/\S+$/i.test(v)) return 'Start the link with http:// or https://'
+  if (q.field_type === 'EMAIL' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'That email does not look complete.'
+  if (q.field_type === 'PHONE' && v.replace(/\D/g, '').length < 7) return 'Add the number with its country code.'
+  if (q.field_type === 'NUMBER' && !Number.isFinite(Number(v))) return 'Add a number, without commas.'
+  return ''
+}
+
+/* mark a row as wrong (or right again), and say why */
+function mark(holder, why) {
+  if (holder.classList.contains('check')) { holder.style.color = why ? '#ff8f8f' : ''; return }
+  holder.classList.toggle('bad', !!why)
+  holder.querySelector('.err').textContent = why
+}
+
+/* check one field by its name: a fixed one, or one of the event's questions */
 const check = el => {
-  const fn = rules[el.name]; if (!fn) return true
-  const ok = fn(el.type === 'radio' ? form.elements[el.name].value : el.value), fld = el.closest('.fld')
-  fld.classList.toggle('bad', ok !== true); fld.querySelector('.err').textContent = ok === true ? '' : ok
-  return ok === true
+  const fn = rules[el.name]
+  if (fn) {
+    const ok = fn(el.value)
+    mark(el.closest('.fld'), ok === true ? '' : ok)
+    return ok === true
+  }
+  const q = questions.find(x => nameOf(x) === el.name)
+  if (!q) return true
+  const why = problem(q, answerOf(q))
+  mark(form.querySelector(`[data-q="${q.key}"]`), why)
+  return !why
 }
-form.addEventListener('blur', e => { if (e.target.name && e.target.value && e.target.type !== 'radio') check(e.target) }, true)
-form.addEventListener('change', e => { if (e.target.type === 'radio') check(e.target) })
-/* registrations go to the team's Google Sheet (scripts/workshop-sheet.gs); paste its web app URL here */
-const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxcblK-rVza-XQokWhz4NJXJQZjP60DQYY3-XpJI_O6WSymkWLfvJjjfI3zdqHFIK85cQ/exec'
+form.addEventListener('blur', e => { if (e.target.name && e.target.value && !['radio', 'checkbox'].includes(e.target.type)) check(e.target) }, true)
+form.addEventListener('change', e => { if (['radio', 'checkbox'].includes(e.target.type)) check(e.target) })
+
+const btn = form.querySelector('button[type=submit]'), note = $('fNote')
+/* Register works only while the event takes sign-ups; otherwise the note says why */
+function setSignupState(next) {
+  signupState = next
+  const closed = CLOSED[signupState]
+  btn.disabled = !!closed
+  if (closed) note.textContent = closed
+}
+
+/* read the event and draw its questions */
+async function loadQuestions() {
+  try {
+    if (!API) throw new Error('no API address')
+    const res = await fetch(EVENT_URL, { signal: timeout(15000) })
+    if (!res.ok) throw new Error('event ' + res.status)
+    const ev = await res.json()
+    questions = Array.isArray(ev.form_fields) ? ev.form_fields : []
+    const rows = questions.filter(q => q.field_type !== 'CONSENT')
+    $('qs').replaceChildren(...rows.map((q, i) => row(q, FIXED + i + 1)))
+    $('ticks').replaceChildren(...questions.filter(q => q.field_type === 'CONSENT').map(tick))
+    $('payN').textContent = String(FIXED + rows.length + 1).padStart(2, '0')
+    setSignupState(ev.registration_state)
+    ready = true
+  } catch {
+    $('qWait').textContent = 'The form could not load. Refresh the page, or message Buddy on WhatsApp and we will add you.'
+    btn.disabled = true
+  }
+}
+loadQuestions()
 
 form.addEventListener('submit', async e => {
   e.preventDefault()
+  if (!ready) return
   let first = null
   for (const el of form.elements) if (el.name && rules[el.name] && !check(el) && !first) first = el
-  const commit = $('f-commit')
-  if (!commit.checked) { commit.closest('.check').style.color = '#ff8f8f'; first = first || commit } else commit.closest('.check').style.color = ''
+  const answers = {}
+  for (const q of questions) {
+    const v = answerOf(q), why = problem(q, v), holder = form.querySelector(`[data-q="${q.key}"]`)
+    mark(holder, why)
+    if (why && !first) first = holder.querySelector('input, textarea')
+    if (v !== '' && !(Array.isArray(v) && !v.length) && !(q.field_type === 'CONSENT' && !v)) answers[q.key] = v
+  }
   if (first) { first.focus(); return }
+  if (CLOSED[signupState]) { note.textContent = CLOSED[signupState]; return }
   const name = form.elements.name.value.trim().split(/\s+/)[0]
-  const btn = form.querySelector('button[type=submit]'), note = $('fNote')
-  if (!SHEET_URL) { note.textContent = 'Registration is not connected yet. Message Buddy on WhatsApp and we will add you.'; return }
-    const LOCAL = /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname)
-    if (LOCAL) {
-      form.hidden = true
-      const d = $('done'); d.hidden = false
-      decrypt($('doneTop'), 'Test run · nothing was sent', 900)
-      decrypt($('doneH'), `You are in, ${name}.`, 1100)
-      $('doneP').textContent = 'This is a local preview, so no registration was saved. The live page writes to the Eigi sheet.'
-      return
-    }
+  // A local preview of a build that points at the live API must not put test sign-ups into it.
+  const LOCAL = /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname) && /\/\/api\.eigi\.ai$/.test(API)
+  if (LOCAL) {
+    form.hidden = true
+    const d = $('done'); d.hidden = false
+    decrypt($('doneTop'), 'Test run · nothing was sent', 900)
+    decrypt($('doneH'), `You are in, ${name}.`, 1100)
+    $('doneP').textContent = 'This is a local preview of the live site, so no registration was saved.'
+    return
+  }
+  const params = new URLSearchParams(location.search)
+  const payload = {
+    name: form.elements.name.value.trim(),
+    email: form.elements.email.value.trim(),
+    contact: form.elements.phone.value.trim(),
+    answers,
+    source_page: location.href.slice(0, 500),
+    utm_source: params.get('utm_source') || undefined,
+    utm_medium: params.get('utm_medium') || undefined,
+    utm_campaign: params.get('utm_campaign') || undefined,
+    website: form.elements.website.value,
+  }
   btn.disabled = true; btn.firstChild.textContent = 'Sending… '
-  const data = new URLSearchParams(new FormData(form)); data.set('page', location.href)
+  let res, data = {}
   try {
-    // the sheet's script answers without CORS headers, so the reply is opaque; a network failure still throws
-    await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: data })
+    res = await fetch(`${EVENT_URL}/registrations`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: timeout(20000),
+    })
+    data = await res.json().catch(() => ({}))
   } catch {
     btn.disabled = false; btn.firstChild.textContent = 'Register '
     note.textContent = 'That did not go through. Check your connection and press Register again.'
+    return
+  }
+  if (!res.ok) {
+    // Core writes its messages for the person: a missing answer, registration closed, the cohort full.
+    btn.disabled = res.status === 409; btn.firstChild.textContent = 'Register '
+    note.textContent = typeof data.detail === 'string' && data.detail ? data.detail : 'That did not go through. Please try again in a moment.'
     return
   }
   form.hidden = true; const d = $('done'); d.hidden = false

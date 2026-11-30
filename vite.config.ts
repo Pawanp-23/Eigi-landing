@@ -46,6 +46,27 @@ function aeo(): Plugin {
   }
 }
 
+/**
+ * The workshop page (public/workshop/index.html) is plain HTML the build copies as it is, so it can't read
+ * VITE_APP_BASE_URL like the React forms do. This writes the address into /workshop/api.js, which the page
+ * loads before its own script (and the dev server answers it too).
+ */
+function workshopApi(base: string): Plugin {
+  const source = () => `window.EIGI_API_BASE = ${JSON.stringify(base.replace(/\/+$/, ''))}\n`
+  return {
+    name: 'eigi-workshop-api',
+    configureServer(server) {
+      server.middlewares.use('/workshop/api.js', (_req, res) => {
+        res.setHeader('Content-Type', 'text/javascript; charset=utf-8')
+        res.end(source())
+      })
+    },
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'workshop/api.js', source: source() })
+    },
+  }
+}
+
 // One entry (index.html → src/main.tsx); the router in src/App.tsx serves every page.
 // Form submissions go straight to the Agent360 API at VITE_APP_BASE_URL.
 export default defineConfig(({ command, mode }) => {
@@ -57,5 +78,5 @@ export default defineConfig(({ command, mode }) => {
     '/ingest/static': { target: 'https://us-assets.i.posthog.com', changeOrigin: true, rewrite: (p: string) => p.replace(/^\/ingest/, '') },
     '/ingest': { target: 'https://us.i.posthog.com', changeOrigin: true, rewrite: (p: string) => p.replace(/^\/ingest/, '') },
   }
-  return { plugins: [react(), aeo()], server: { proxy }, preview: { proxy } }
+  return { plugins: [react(), aeo(), workshopApi(env.VITE_APP_BASE_URL || '')], server: { proxy }, preview: { proxy } }
 })
