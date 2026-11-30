@@ -999,6 +999,9 @@ const CLOSED = {
 }
 let questions = [] // the event's questions, in its order
 let signupState = '' // OPEN, NOT_OPEN_YET, CLOSED or FULL
+let ready = false // the event has loaded (it may ask no questions of its own)
+/* a request timeout where the browser has one (Safari before 16 doesn't) */
+const timeout = ms => (typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(ms) : undefined)
 
 const rules = {
   name: v => v.trim().length > 1 || 'Tell us your name.',
@@ -1049,6 +1052,8 @@ function answerOf(q) {
   const name = nameOf(q)
   if (q.field_type === 'MULTI_CHOICE') return [...form.querySelectorAll(`input[name="${name}"]:checked`)].map(i => i.value)
   if (q.field_type === 'CONSENT') return form.elements[name].checked
+  // the checked one: with a single option, form.elements[name] is that radio and its value is set even unpicked
+  if (q.field_type === 'SINGLE_CHOICE') return form.querySelector(`input[name="${name}"]:checked`)?.value || ''
   return String(form.elements[name].value || '').trim()
 }
 
@@ -1058,10 +1063,10 @@ function problem(q, v) {
     if (!q.required) return ''
     return { SINGLE_CHOICE: 'Choose one.', MULTI_CHOICE: 'Choose at least one.', CONSENT: 'Tick this to register.' }[q.field_type] || 'Add your answer.'
   }
-  if (q.field_type === 'URL' && !/^https?:\/\/\S+$/i.test(v)) return 'Start the link with https://'
+  if (q.field_type === 'URL' && !/^https?:\/\/\S+$/i.test(v)) return 'Start the link with http:// or https://'
   if (q.field_type === 'EMAIL' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'That email does not look complete.'
   if (q.field_type === 'PHONE' && v.replace(/\D/g, '').length < 7) return 'Add the number with its country code.'
-  if (q.field_type === 'NUMBER' && !Number.isFinite(Number(v.replace(/,/g, '')))) return 'Add a number.'
+  if (q.field_type === 'NUMBER' && !Number.isFinite(Number(v))) return 'Add a number, without commas.'
   return ''
 }
 
@@ -1102,7 +1107,7 @@ function setSignupState(next) {
 async function loadQuestions() {
   try {
     if (!API) throw new Error('no API address')
-    const res = await fetch(EVENT_URL, { signal: AbortSignal.timeout(15000) })
+    const res = await fetch(EVENT_URL, { signal: timeout(15000) })
     if (!res.ok) throw new Error('event ' + res.status)
     const ev = await res.json()
     questions = Array.isArray(ev.form_fields) ? ev.form_fields : []
@@ -1111,6 +1116,7 @@ async function loadQuestions() {
     $('ticks').replaceChildren(...questions.filter(q => q.field_type === 'CONSENT').map(tick))
     $('payN').textContent = String(FIXED + rows.length + 1).padStart(2, '0')
     setSignupState(ev.registration_state)
+    ready = true
   } catch {
     $('qWait').textContent = 'The form could not load. Refresh the page, or message Buddy on WhatsApp and we will add you.'
     btn.disabled = true
@@ -1120,7 +1126,7 @@ loadQuestions()
 
 form.addEventListener('submit', async e => {
   e.preventDefault()
-  if (!questions.length && !$('qs').querySelector('.fld')) return
+  if (!ready) return
   let first = null
   for (const el of form.elements) if (el.name && rules[el.name] && !check(el) && !first) first = el
   const answers = {}
@@ -1159,7 +1165,7 @@ form.addEventListener('submit', async e => {
   let res, data = {}
   try {
     res = await fetch(`${EVENT_URL}/registrations`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: AbortSignal.timeout(20000),
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: timeout(20000),
     })
     data = await res.json().catch(() => ({}))
   } catch {
