@@ -504,6 +504,72 @@ form.f { grid-column: 5 / span 8; display: grid; grid-template-columns: repeat(2
  }
 
 }
+
+/* ---- hero, calm: sentence-case headline, one line, three facts, one action ---- */
+.r-hero { padding-block: clamp(64px, 9vw, 136px) clamp(64px, 8vw, 120px) }
+.r-eyebrow { margin: 0 0 clamp(18px, 2vw, 28px); font: 500 clamp(13px, 1.1vw, 15px)/1.4 var(--mono) }
+.r-title { max-width: 14em; font: 700 clamp(44px, 6.2vw, 96px)/1.02 var(--display); font-stretch: 100%; letter-spacing: -.03em; text-transform: none; text-wrap: balance }
+.r-title span { display: block; white-space: normal }
+.r-title .mu { color: var(--mute) }
+.r-under { align-items: start }
+.r-lead { grid-column: 1 / span 5 }
+.r-facts { grid-column: 7 / span 6; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none }
+.r-facts li { display: grid; gap: 4px; padding: 14px 16px 0 0 }
+.r-facts b { white-space: nowrap; font: 700 clamp(17px, 1.5vw, 22px)/1.1 var(--display); letter-spacing: -.01em }
+.r-facts span { font-size: 14px; color: var(--mute) }
+.r-acts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 12px }
+.r-watch { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 6px }
+.r-watch:hover { text-decoration-color: var(--ink) }
+.r-watch span { font: 500 12px var(--mono); color: var(--mute) }
+.r-film { grid-column: 1 / -1; margin-top: clamp(40px, 5vw, 72px) }
+
+/* ---- registration, one question at a time ---- */
+#register .reg { display: block; max-width: 860px }
+@media (min-width: 861px) { #register .reg { margin-left: calc(100% * 2 / 12) } }
+form.f { display: block; border-top: 0 }
+.f-top { display: flex; align-items: center; gap: 16px; margin-bottom: 28px }
+.f-count { flex: none; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: rgba(241, 240, 235, .55) }
+.f-bar { flex: 1; height: 2px; background: rgba(241, 240, 235, .14) }
+.f-bar i { display: block; height: 100%; width: 25%; background: var(--lime); transition: width .35s cubic-bezier(.2, .8, .2, 1) }
+.step { display: none; margin: 0; padding: 0; border: 0; min-width: 0 }
+.step.on { display: block; animation: stepIn .35s cubic-bezier(.2, .8, .2, 1) both }
+@keyframes stepIn { from { opacity: 0; transform: translateY(10px) } }
+.step .fld { border-bottom: 0; padding: 0 }
+.step .fld > label, .step .fld > .lbl { display: block; margin-bottom: 8px; font: 700 clamp(24px, 2.6vw, 36px)/1.15 var(--display); letter-spacing: -.01em; text-transform: none; color: var(--paper) }
+.step .fld > label i, .step .fld > .lbl i { display: none }
+.step .fld:focus-within > label { color: var(--paper) }
+.step .fld input:not([type=radio]):not([type=checkbox]), .step .fld textarea { padding: 10px 0 12px; border-bottom: 1.5px solid rgba(241, 240, 235, .28); font-size: clamp(22px, 2.4vw, 32px) }
+.step .fld input:focus, .step .fld textarea:focus { border-bottom-color: var(--lime) }
+.step .fld textarea { resize: none; min-height: 2.8em }
+.step .pills { padding-top: 6px }
+#ticks { display: block }
+#ticks .check, #paidTick { padding: 14px 0 0 }
+.f-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 30px }
+.f-back { height: 56px; padding: 0 20px; border: 0; border-radius: 999px; background: transparent; box-shadow: inset 0 0 0 1.5px rgba(241, 240, 235, .3); color: var(--paper); font: 600 16px var(--sans); cursor: pointer }
+.f-back:hover { box-shadow: inset 0 0 0 1.5px var(--paper) }
+.f-hint { font-size: 12px; color: rgba(241, 240, 235, .4) }
+.f-note { display: block; margin-top: 22px; font: 500 12px var(--mono); color: rgba(241, 240, 235, .45) }
+.pay-box { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 24px; padding: 20px; margin-top: 8px }
+.pay-qr { display: block; width: 220px; height: 220px; border-radius: 8px; background: #fff; padding: 10px; object-fit: contain }
+.pay-side { display: grid; gap: 8px; align-content: center }
+.pay-amt { font-size: clamp(26px, 2.6vw, 36px) }
+@media (max-width: 860px) {
+  .r-hero { padding-block: 48px 56px }
+  .r-eyebrow { font-size: 12px; margin-bottom: 14px }
+  .r-title { font-size: clamp(34px, 10vw, 56px); line-height: 1.05 }
+  .r-lead, .r-facts, .r-acts { grid-column: 1 / -1 }
+  .r-lead { font-size: 17px; line-height: 1.5 }
+  .r-facts { grid-template-columns: minmax(0, 1fr); margin-top: 16px }
+  .r-facts li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--rule) }
+  .r-facts b { font-size: 17px }
+  .r-acts .btn { width: 100% }
+  .r-watch { margin: 4px auto 0 }
+  .f-hint { display: none }
+  .f-nav .f-next { flex: 1; justify-content: space-between }
+  .step .fld > label, .step .fld > .lbl { font-size: 24px }
+  .pay-box { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center }
+  .pay-qr { width: 240px; height: 240px }
+}
 </style></head>
 <body>
 
@@ -541,26 +607,21 @@ form.f { grid-column: 5 / span 8; display: grid; grid-template-columns: repeat(2
   <section class="sec r-hero" id="top" data-n="01">
     <div class="grid-rules" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="wrap"><div class="cols">
-      <p class="r-eyebrow" data-decrypt>A new era of engineers starts here.</p>
-      <h1 class="r-title" id="rTitle"><span data-decrypt>AI next</span><span data-decrypt>could be</span><span><span class="you" data-decrypt>you.</span></span></h1>
-          <div class="r-acts rise">
-          <span class="r-ask">What are you waiting for?</span>
-          <a class="btn lime" href="#register" data-jump="register">Register for the workshop <span class="arr" aria-hidden="true">↓</span></a>
-          <a class="btn ghost" href="#film" data-jump="film">Watch the film</a>
-        </div>
-      
-        
+      <p class="r-eyebrow">Eigi AI Workshop · First cohort</p>
+      <h1 class="r-title" id="rTitle"><span>Build AI agents</span><span class="mu">with the team that builds Eigi.</span></h1>
       <div class="r-under">
-        <p class="r-lead rise">Learn to build AI agents that work beside people. Three months, project first, taught by the team that builds Eigi.</p>
-        <dl class="spec rise">
-          <div><dt>Program</dt><dd>Eigi AI Workshop, campus program</dd></div>
-          <div><dt>Cohort</dt><dd>The first one, 30–40 seats</dd></div>
-          <div><dt>Length</dt><dd>3 months, project first</dd></div>
-          <div><dt>Taught by</dt><dd>The founder, the CTO and Eigi’s engineers</dd></div>
-          <div><dt>You leave with</dt><dd>A completion certificate as a Forward Deployed Engineer</dd></div>
-        </dl>
+        <p class="r-lead">A three-month, project-first program for students. You work beside our founder, CTO and engineers on agents that do real work.</p>
+        <ul class="r-facts">
+          <li><b>3 months</b><span>Project first</span></li>
+          <li><b>30–40 seats</b><span>The first cohort</span></li>
+          <li><b>FDE certificate</b><span>When you finish</span></li>
+        </ul>
+        <div class="r-acts">
+          <a class="btn lime" href="#register" data-jump="register">Claim your seat <span class="arr" aria-hidden="true">↓</span></a>
+          <a class="r-watch" href="#film" data-jump="film">Watch the film <span aria-hidden="true">1:00</span></a>
         </div>
-        <div class="r-film rise" id="film">
+      </div>
+        <div class="r-film" id="film">
         <div class="film paused" id="film-box">
           <video id="fv" src="/workshop/media/film.mp4" poster="/workshop/media/film-poster.jpg" playsinline preload="metadata"></video>
           <button class="f-play" type="button" id="fPlay"><span><i aria-hidden="true"><svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor"><path d="M0 0l14 8-14 8z"/></svg></i>Play the film <small>1:00</small></span></button>
@@ -573,7 +634,6 @@ form.f { grid-column: 5 / span 8; display: grid; grid-template-columns: repeat(2
             <button type="button" id="fFull" aria-label="Full screen"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 5V1h4M9 1h4v4M13 9v4H9M5 13H1V9"/></svg></button>
           </div>
         </div>
-        <div class="film-cap"><span>Eigi AI Workshop, the film</span><span>Why forward-deployed engineering, who teaches it, and what you build</span></div>
 
     
       </div>
@@ -586,39 +646,37 @@ form.f { grid-column: 5 / span 8; display: grid; grid-template-columns: repeat(2
     <div class="wrap">
       <div class="sec-head"><span class="sec-n">02 / Register</span><h2 id="reg-h" class="nodec bill"><span class="bill-k mono">The billboard is missing one human.</span><span class="bill-l"><span class="bill-name" id="billName">You</span><svg class="bill-e" viewBox="0 0 2245.78 1308" fill="currentColor" aria-hidden="true"><path d="M1693.91,919.18s-71.99,276.17-413.85,314.54c-305.56,34.29-477.72-217.57-532.33-348.07-32.24-77.04-19.16-141.86,17.55-174.66,40.01-35.75,98.62-52.84,432.62-59.09,376.41-7.04,1047.88,0,1047.88,0-40.65-.56-208.87-5.61-277.42-35.23-48.34-20.88-67.74-43.54-83.36-64.44-29.29-39.22-46.5-79.69-80.24-149.94-129.27-269.1-385.01-402.26-606.52-402.29-263.07,0-448.14,127.04-601.2,377.76-40.5,66.35-65.02,104.78-101.25,148.1-42.82,51.21-86.44,71.9-142.53,90.81-71.79,24.21-245.35,34.82-353.26,35.23,8.34-.03,19.45-.09,30.85-.09,102.69,0,280.06,22.56,338.31,45.26,59.72,23.27,91.84,44.84,127.13,86.3,45.02,52.89,81.85,136.52,165.39,246.68,131.42,173.3,311.73,278,537.45,277.95,387.84-.08,494.79-388.81,494.79-388.81ZM737.8,404.76c47.43-168.12,270.75-416.13,614.57-327.98,250.61,64.26,347.79,341.91,316.24,427.65-11.28,30.65-30.38,62.49-112.19,83.39-105.22,26.87-235.1,26.66-359.83,26.66-259.14,0-348.95-23.27-387.83-38.69-75.44-29.91-92.78-93.72-70.96-171.04Z"/></svg><span>AI</span></span></h2></div>
       <div class="reg">
-        <div class="reg-side">
-          <p>Write your name in and it goes up next to AI. The rest takes two minutes, and the team reads every one. The first cohort has 30–40 seats.</p>
-          <div class="seats" aria-hidden="true" id="seats"></div>
-          <span class="seats-cap">First cohort · 30–40 seats</span>
-        </div>
         <form class="f" id="form" novalidate>
-          <div class="fld"><label for="f-name"><i>01</i>Full name</label><input id="f-name" name="name" autocomplete="name" placeholder="Your name" required><span class="err"></span></div>
-          <div class="fld"><label for="f-email"><i>02</i>Email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@college.edu" required><span class="err"></span></div>
-          <div class="fld"><label for="f-phone"><i>03</i>Phone, on WhatsApp</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91" required><span class="err"></span></div>
+          <div class="f-top"><span class="f-count mono" id="fCount">1 of 4</span><span class="f-bar" aria-hidden="true"><i id="fBar"></i></span></div>
+          <fieldset class="step on"><div class="fld"><label for="f-name">First, your name. It goes up on the billboard.</label><input id="f-name" name="name" autocomplete="name" placeholder="Your full name" required><span class="err"></span></div></fieldset>
+          <fieldset class="step"><div class="fld"><label for="f-email">Where should we write to you?</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@college.edu" required><span class="err"></span></div></fieldset>
+          <fieldset class="step"><div class="fld"><label for="f-phone">Your WhatsApp number</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91" required><span class="err"></span></div></fieldset>
           <!-- 04 onwards: the event's own questions, drawn by the script from Core (set in Studio › Eigi Admin › Events) -->
           <div class="qs" id="qs"><p class="q-wait" id="qWait" role="status">Loading the questions…</p></div>
 
-          <!-- 09 Payment. The gateway goes here: load the provider's script, fill PAY_AMOUNT and PAY_CURRENCY,
-               then remove the disabled attribute from #payGo and point it at the checkout. Nothing else in the
-               form needs to change: it submits as it does today. -->
-          <div class="fld wide pay" id="pay">
-            <span class="lbl"><i id="payN">09</i>Payment</span>
-            <div class="pay-box">
-              <div class="pay-sum">
-                <span class="pay-lab">Registration fee</span>
-                <span class="pay-amt" id="payAmt">To be announced</span>
+          <!-- Payment: pay the fee to the UPI QR, then register. PAY_AMOUNT sits in the script below. -->
+          <fieldset class="step pay" id="pay">
+            <div class="fld wide"><span class="lbl" id="pay-l">Last step. Pay the registration fee.</span>
+              <div class="pay-box">
+                <img class="pay-qr" src="/workshop/media/pay-qr.png" width="220" height="220" alt="UPI QR code for the Eigi AI Workshop fee">
+                <div class="pay-side">
+                  <span class="pay-lab">Registration fee</span>
+                  <span class="pay-amt" id="payAmt"></span>
+                  <p class="pay-note">Scan with any UPI app (Google Pay, PhonePe, Paytm). On a phone, take a screenshot and open it from your UPI app's scanner. Then tick below and press Register.</p>
+                </div>
               </div>
-              <button class="btn lime" type="button" id="payGo" disabled>Pay and register <span class="arr" aria-hidden="true">&#8599;</span></button>
-              <p class="pay-note">Payment opens once the gateway is connected. Your details above are kept either way.</p>
             </div>
-          </div>
+          </fieldset>
           <input class="sr" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <!-- the event's tick boxes, e.g. "I can commit to three months, project first." -->
+          <!-- the event's tick boxes, e.g. "I can commit to three months, project first.", shown on the last step -->
           <div class="qs" id="ticks"></div>
-          <div class="f-go">
-            <button class="btn lime" type="submit">Register <span class="arr" aria-hidden="true">↗</span></button>
-            <span class="f-note" id="fNote">Goes straight to the Eigi team. We only use it for the workshop.</span>
+          <label class="check" id="paidTick" hidden><input type="checkbox" id="f-paid">I have paid the registration fee.</label>
+          <div class="f-nav">
+            <button class="f-back" type="button" id="fBack" hidden>Back</button>
+            <button class="btn lime f-next" type="submit" id="fNext">Continue <span class="arr" aria-hidden="true">→</span></button>
+            <span class="f-hint mono">or press Enter</span>
           </div>
+          <span class="f-note" id="fNote">Goes straight to the Eigi team. We only use it for the workshop.</span>
         </form>
         <div class="done" id="done" hidden>
           <span class="mono" id="doneTop"></span>
@@ -725,7 +783,7 @@ form.f { grid-column: 5 / span 8; display: grid; grid-template-columns: repeat(2
     </div>
   </section>
 
-  <a class="m-reg" id="mReg" href="#register" data-jump="register"><span>Claim your seat</span><span class="arr" aria-hidden="true">↓</span></a>
+  <a class="m-reg away" id="mReg" href="#register" data-jump="register"><span>Claim your seat</span><span class="arr" aria-hidden="true">↓</span></a>
   <footer class="foot"><div class="wrap"><div class="cols"><span class="c1">Eigi AI Workshop · First cohort · eigi.ai</span><span class="c2"><button type="button" data-back>Back to eigi.ai</button> &nbsp;·&nbsp; <button type="button" id="replay">Replay from the start</button></span></div></div></footer>
 </main>
 
@@ -824,8 +882,14 @@ function startReg() {
   document.querySelectorAll('#reg section[data-n]').forEach(s => so.observe(s))
   agentLog(); pipeline(); hub(); board()
   // the phone's register bar steps aside while the form is on screen
-  const mo = new IntersectionObserver(es => es.forEach(e => $('mReg').classList.toggle('away', e.isIntersecting)), { rootMargin: '0px 0px -30% 0px' })
-  mo.observe($('register'))
+  // the phone's Claim your seat bar appears only once the hero's own button has scrolled up past the top,
+  // and steps aside while the form is on screen
+  const acts = document.querySelector('.r-acts'), regSec = $('register')
+  const barCheck = () => {
+    const past = acts.getBoundingClientRect().bottom < 0, r = regSec.getBoundingClientRect()
+    $('mReg').classList.toggle('away', !past || (r.top < innerHeight * .85 && r.bottom > 0))
+  }
+  addEventListener('scroll', barCheck, { passive: true }); addEventListener('resize', barCheck); barCheck()
 }
 // keep a heading's highlighted span intact while it decrypts: decrypt each text part on its own
 document.querySelectorAll('.sec-head h2:not(.nodec)').forEach(h => {
@@ -958,7 +1022,6 @@ function board() {
 }
 
 /* seats: the cohort, drawn as 40 squares, the first 30 lit */
-for (let i = 0; i < 40; i++) { const s = document.createElement('i'); s.style.animationDelay = (i * 60) + 'ms'; $('seats').appendChild(s) }
 
 /* ---------- the film's own controls ---------- */
 const fv = $('fv'), fb = $('film-box')
@@ -1094,7 +1157,46 @@ const check = el => {
 form.addEventListener('blur', e => { if (e.target.name && e.target.value && !['radio', 'checkbox'].includes(e.target.type)) check(e.target) }, true)
 form.addEventListener('change', e => { if (['radio', 'checkbox'].includes(e.target.type)) check(e.target) })
 
-const btn = form.querySelector('button[type=submit]'), note = $('fNote')
+const btn = $('fNext'), note = $('fNote')
+/* the registration fee, shown on the payment step */
+const PAY_AMOUNT = ''
+
+/* one question at a time: the fixed three, then each of the event's questions, then payment and Register */
+let steps = [], at = 0
+function wrapSteps() {
+  const qs = $('qs'), rows = [...qs.querySelectorAll(':scope > .fld')]
+  rows.forEach(r => { const s = make('fieldset', { class: 'step' }); r.replaceWith(s); s.append(r) })
+  qs.replaceWith(...qs.childNodes)
+  steps = [...form.querySelectorAll('.step')]
+  show(0)
+}
+function show(n) {
+  steps.forEach((s, i) => s.classList.toggle('on', i === n)); at = n
+  const last = at === steps.length - 1
+  $('fCount').textContent = `${at + 1} of ${steps.length}`
+  $('fBar').style.width = ((at + 1) / steps.length * 100) + '%'
+  $('fBack').hidden = at === 0
+  $('ticks').hidden = $('paidTick').hidden = !last
+  btn.firstChild.textContent = last ? 'Register ' : 'Continue '
+  const first = steps[at].querySelector('input:not([type=radio]):not([type=checkbox]), textarea')
+  if (first && matchMedia('(pointer: fine)').matches) first.focus({ preventScroll: true })
+}
+/* is this step answered? marks what is missing */
+function stepOk(s) {
+  let ok = true
+  for (const el of s.querySelectorAll('[name]')) if (rules[el.name] && !check(el)) ok = false
+  for (const h of s.querySelectorAll('[data-q]')) {
+    const q = questions.find(x => x.key === h.dataset.q); if (!q) continue
+    const why = problem(q, answerOf(q)); mark(h, why); if (why) ok = false
+  }
+  return ok
+}
+$('fBack').addEventListener('click', () => show(at - 1))
+form.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'TEXTAREA' && !e.shiftKey) { e.preventDefault(); form.requestSubmit() } })
+form.addEventListener('change', e => {
+  if (e.target.type === 'radio' && at < steps.length - 1) setTimeout(() => { if (stepOk(steps[at])) show(at + 1) }, 260)
+})
+$('payAmt').textContent = PAY_AMOUNT || 'Shown in the QR'
 /* Register works only while the event takes sign-ups; otherwise the note says why */
 function setSignupState(next) {
   signupState = next
@@ -1114,9 +1216,9 @@ async function loadQuestions() {
     const rows = questions.filter(q => q.field_type !== 'CONSENT')
     $('qs').replaceChildren(...rows.map((q, i) => row(q, FIXED + i + 1)))
     $('ticks').replaceChildren(...questions.filter(q => q.field_type === 'CONSENT').map(tick))
-    $('payN').textContent = String(FIXED + rows.length + 1).padStart(2, '0')
     setSignupState(ev.registration_state)
     ready = true
+    wrapSteps()
   } catch {
     $('qWait').textContent = 'The form could not load. Refresh the page, or message Buddy on WhatsApp and we will add you.'
     btn.disabled = true
@@ -1127,6 +1229,8 @@ loadQuestions()
 form.addEventListener('submit', async e => {
   e.preventDefault()
   if (!ready) return
+  if (at < steps.length - 1) { if (stepOk(steps[at])) show(at + 1); return }
+  if (!$('f-paid').checked) { $('paidTick').style.color = '#ff8f8f'; $('f-paid').focus(); return } else $('paidTick').style.color = ''
   let first = null
   for (const el of form.elements) if (el.name && rules[el.name] && !check(el) && !first) first = el
   const answers = {}
@@ -1136,7 +1240,7 @@ form.addEventListener('submit', async e => {
     if (why && !first) first = holder.querySelector('input, textarea')
     if (v !== '' && !(Array.isArray(v) && !v.length) && !(q.field_type === 'CONSENT' && !v)) answers[q.key] = v
   }
-  if (first) { first.focus(); return }
+  if (first) { const s = steps.indexOf(first.closest('.step')); if (s > -1 && s !== at) show(s); first.focus(); return }
   if (CLOSED[signupState]) { note.textContent = CLOSED[signupState]; return }
   const name = form.elements.name.value.trim().split(/\s+/)[0]
   // A local preview of a build that points at the live API must not put test sign-ups into it.
