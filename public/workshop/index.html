@@ -594,6 +594,27 @@ form.f { display: block; border-top: 0 }
   .pay-upi { justify-content: center }
   .pay-app { justify-self: stretch; justify-content: space-between }
 }
+
+/* pre-registration: the split and the terms */
+.pay-amt small { font: 500 15px var(--sans); letter-spacing: 0; color: rgba(241, 240, 235, .6) }
+.pay-split { font-size: 14px; line-height: 1.45; color: rgba(241, 240, 235, .55) }
+.terms-fld { margin-top: 18px }
+.terms-hook { margin: 0 0 12px; font: 600 16px/1.4 var(--sans); color: var(--lime) }
+.terms { display: grid; gap: 4px; padding: 20px 22px 14px; border: 1px solid var(--night-rule); border-radius: 8px; background: rgba(241, 240, 235, .03); color: rgba(241, 240, 235, .8) }
+.terms-h { margin: 0 0 8px; padding-bottom: 12px; border-bottom: 1px solid var(--night-rule); font: 400 13px/1.5 var(--sans); color: rgba(241, 240, 235, .5) }
+.terms-h b { display: block; font: 700 18px/1.3 var(--display); color: var(--paper) }
+.fld .tc { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; cursor: pointer; font: 400 15px/1.5 var(--sans); letter-spacing: 0; text-transform: none; color: rgba(241, 240, 235, .8) }
+.fld .tc span { color: rgba(241, 240, 235, .8); font: inherit; letter-spacing: 0; text-transform: none }
+.fld .tc b { font-weight: 600; color: var(--paper) }
+.tc input { appearance: none; flex: none; display: grid; place-items: center; width: 22px; height: 22px; margin: 0; border: 1.5px solid rgba(241, 240, 235, .6); border-radius: 3px; background: transparent; cursor: pointer; transition: background-color .15s ease, border-color .15s ease }
+.tc input:checked { background: var(--lime); border-color: var(--lime) }
+.tc input:checked::after { content: ""; width: 5px; height: 10px; border: solid var(--lime-ink); border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px, -1px) }
+.tc input:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px }
+.tc.miss input { border-color: #ff8f8f }
+.terms-fld .err { margin-top: 8px }
+@media (max-width: 860px) {
+  .terms { padding: 16px 16px 10px }
+}
 </style></head>
 <body>
 
@@ -680,21 +701,34 @@ form.f { display: block; border-top: 0 }
 
           <!-- Payment: Aman's UPI QR, then the transaction ID. The ID goes to the event's own transaction question once it exists in Studio. -->
           <fieldset class="step pay" id="pay">
-            <div class="fld wide"><span class="lbl" id="pay-l">Last step. Pay the registration fee.</span>
+            <div class="fld wide"><span class="lbl" id="pay-l">Pre-register for only ₹1,999.</span>
               <div class="pay-box">
-                <div class="pay-frame"><img class="pay-qr" src="/workshop/media/pay-qr.png" width="300" height="300" alt="UPI QR code to pay the ₹8,000 fee to Aman Khandelwal, amangondia@okhdfcbank"><span class="pay-scan" aria-hidden="true"></span><span class="pay-cap mono">Scan to pay</span></div>
+                <div class="pay-frame"><img class="pay-qr" src="/workshop/media/pay-qr.png" width="300" height="300" alt="UPI QR code to pay only ₹1,999, the pre-registration fee, to Aman Khandelwal, amangondia@okhdfcbank"><span class="pay-scan" aria-hidden="true"></span><span class="pay-cap mono">Scan to pay</span></div>
                 <div class="pay-side">
-                  <span class="pay-lab">Registration fee</span>
-                  <span class="pay-amt">₹8,000</span>
+                  <span class="pay-lab">Pre-registration</span>
+                  <span class="pay-amt">₹1,999 <small>only</small></span>
                   <span class="pay-to">to Aman Khandelwal</span>
+                  <span class="pay-split">The other ₹5,999 only is due in the first week of the workshop.</span>
                   <span class="pay-upi"><code id="upiId">amangondia@okhdfcbank</code><button class="pay-copy" type="button" id="upiCopy">Copy</button></span>
-                  <a class="btn lime pay-app" href="upi://pay?pa=amangondia@okhdfcbank&amp;pn=AMAN%20KHANDELWAL&amp;am=8000&amp;cu=INR&amp;tn=Eigi%20AI%20Workshop">Pay with a UPI app <span class="arr" aria-hidden="true">&#8599;</span></a>
-                  <p class="pay-note">Scan with Google Pay, PhonePe, Paytm or any UPI app and pay ₹8,000. Then add the transaction ID from your payment below.</p>
+                  <a class="btn lime pay-app" href="upi://pay?pa=amangondia@okhdfcbank&amp;pn=AMAN%20KHANDELWAL&amp;am=1999&amp;cu=INR&amp;tn=Eigi%20AI%20Workshop%20pre-registration">Pay with a UPI app <span class="arr" aria-hidden="true">&#8599;</span></a>
+                  <p class="pay-note">Scan with Google Pay, PhonePe, Paytm or any UPI app and pay ₹1,999 only. Then add the transaction ID from your payment below.</p>
                 </div>
               </div>
             </div>
             <div class="fld wide" data-pay="txn"><label for="f-txn">Transaction ID</label><input id="f-txn" name="pay_txn" autocomplete="off" inputmode="text" placeholder="The 12-digit UPI reference" required><span class="err"></span></div>
+            <!-- the terms, one tick each. Sent as the event's terms question once it exists in Studio. -->
+            <div class="fld wide terms-fld">
+              <p class="terms-hook">Get a taste of Eigi first. Then build something crazy with us.</p>
+              <div class="terms" role="group" aria-labelledby="terms-t">
+                <p class="terms-h" id="terms-t"><b>Terms and conditions</b>Tick each one to agree.</p>
+                <label class="tc"><input type="checkbox" name="terms_pay" required><span>I pay <b>₹1,999 only</b> now to pre-register and hold my seat.</span></label>
+                <label class="tc"><input type="checkbox" name="terms_refund" required><span>The ₹1,999 pre-registration fee is <b>not refundable</b>.</span></label>
+                <label class="tc"><input type="checkbox" name="terms_balance" required><span>I pay the other <b>₹5,999 only</b> within the <b>first week of the workshop</b>.</span></label>
+              </div>
+              <span class="err"></span>
+            </div>
           </fieldset>
+
           <input class="sr" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <!-- the event's tick boxes, e.g. "I can commit to three months, project first.", shown on the last step -->
           <div class="qs" id="ticks"></div>
@@ -1090,11 +1124,13 @@ const CLOSED = {
 let questions = [] // the event's questions, in its order
 let signupState = '' // OPEN, NOT_OPEN_YET, CLOSED or FULL
 let txnQ = null // the event's transaction ID question, when it has one
+let termsQ = null // the event's terms question, when it has one: answered by the three terms ticks
 let ready = false // the event has loaded (it may ask no questions of its own)
 /* a request timeout where the browser has one (Safari before 16 doesn't) */
 const timeout = ms => (typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(ms) : undefined)
 
 const rules = {
+  terms_pay: v => v === true, terms_refund: v => v === true, terms_balance: v => v === true,
   pay_txn: v => /^[A-Za-z0-9]{8,30}$/.test(v.replace(/\s/g, '')) || 'Add the transaction ID from your UPI app, letters and numbers only.',
   name: v => v.trim().length > 1 || 'Tell us your name.',
   email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) || 'That email does not look complete.',
@@ -1170,10 +1206,19 @@ function mark(holder, why) {
 }
 
 /* check one field by its name: a fixed one, or one of the event's questions */
+const TERMS = ['terms_pay', 'terms_refund', 'terms_balance']
+const termsAgreed = () => TERMS.every(n => form.elements[n].checked)
 const check = el => {
+  // the terms: every tick is needed; the unticked ones are marked
+  if (TERMS.includes(el.name)) {
+    const all = termsAgreed(), fld = el.closest('.fld')
+    mark(fld, all ? '' : 'Tick all three to agree to the terms.')
+    for (const n of TERMS) form.elements[n].closest('.tc').classList.toggle('miss', !form.elements[n].checked)
+    return el.checked
+  }
   const fn = rules[el.name]
   if (fn) {
-    const ok = fn(el.value)
+    const ok = fn(el.type === 'checkbox' ? el.checked : el.value)
     mark(el.closest('.fld'), ok === true ? '' : ok)
     return ok === true
   }
@@ -1190,7 +1235,8 @@ form.addEventListener('input', e => {
   if (holder && (holder.classList.contains('bad') || holder.querySelector('.err')?.textContent)) check(e.target)
 })
 form.addEventListener('blur', e => { if (e.target.name && e.target.value && !['radio', 'checkbox'].includes(e.target.type)) check(e.target) }, true)
-form.addEventListener('change', e => { if (['radio', 'checkbox'].includes(e.target.type)) check(e.target) })
+// a terms tick re-checks only once the terms have been flagged, so ticking the first one does not shout about the others
+form.addEventListener('change', e => { if (['radio', 'checkbox'].includes(e.target.type) && !(TERMS.includes(e.target.name) && !e.target.closest('.fld').classList.contains('bad'))) check(e.target) })
 
 const btn = $('fNext'), note = $('fNote')
 /* one question at a time: the fixed three, then each of the event's questions, then payment and Register */
@@ -1250,9 +1296,10 @@ async function loadQuestions() {
     questions = Array.isArray(ev.form_fields) ? ev.form_fields : []
     // the transaction question, once the event has one, is answered on the payment step rather than as its own step
     txnQ = questions.find(q => /transaction|utr/i.test(q.key)) || null
+    termsQ = questions.find(q => q.field_type === 'CONSENT' && /terms/i.test(q.key)) || null
     const rows = questions.filter(q => q.field_type !== 'CONSENT' && q !== txnQ)
     $('qs').replaceChildren(...rows.map((q, i) => row(q, FIXED + i + 1)))
-    $('ticks').replaceChildren(...questions.filter(q => q.field_type === 'CONSENT').map(tick))
+    $('ticks').replaceChildren(...questions.filter(q => q.field_type === 'CONSENT' && q !== termsQ).map(tick))
     setSignupState(ev.registration_state)
     ready = true
     wrapSteps()
@@ -1271,7 +1318,7 @@ form.addEventListener('submit', async e => {
   for (const el of form.elements) if (el.name && rules[el.name] && !check(el) && !first) first = el
   const answers = {}
   for (const q of questions) {
-    if (q === txnQ) continue
+    if (q === txnQ || q === termsQ) continue
     const v = answerOf(q), why = problem(q, v), holder = form.querySelector(`[data-q="${q.key}"]`)
     mark(holder, why)
     if (why && !first) first = holder.querySelector('input, textarea')
@@ -1291,6 +1338,7 @@ form.addEventListener('submit', async e => {
     return
   }
   if (txnQ) answers[txnQ.key] = form.elements.pay_txn.value.replace(/\s/g, '')
+  if (termsQ) answers[termsQ.key] = termsAgreed()
   const params = new URLSearchParams(location.search)
   const payload = {
     name: form.elements.name.value.trim(),
