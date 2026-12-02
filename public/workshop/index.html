@@ -525,7 +525,6 @@ form.f { grid-column: 5 / span 8; display: grid; grid-template-columns: repeat(2
 
 /* ---- registration, one question at a time ---- */
 #register .reg { display: block; max-width: 860px }
-@media (min-width: 861px) { #register .reg { margin-left: calc(100% * 2 / 12) } }
 form.f { display: block; border-top: 0 }
 .f-top { display: flex; align-items: center; gap: 16px; margin-bottom: 28px }
 .f-count { flex: none; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: rgba(241, 240, 235, .55) }
@@ -543,7 +542,7 @@ form.f { display: block; border-top: 0 }
 .step .fld textarea { resize: none; min-height: 2.8em }
 .step .pills { padding-top: 6px }
 #ticks { display: block }
-#ticks .check, #paidTick { padding: 14px 0 0 }
+#ticks .check { padding: 14px 0 0 }
 .f-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 30px }
 .f-back { height: 56px; padding: 0 20px; border: 0; border-radius: 999px; background: transparent; box-shadow: inset 0 0 0 1.5px rgba(241, 240, 235, .3); color: var(--paper); font: 600 16px var(--sans); cursor: pointer }
 .f-back:hover { box-shadow: inset 0 0 0 1.5px var(--paper) }
@@ -552,7 +551,15 @@ form.f { display: block; border-top: 0 }
 .pay-box { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 24px; padding: 20px; margin-top: 8px }
 .pay-qr { display: block; width: 220px; height: 220px; border-radius: 8px; background: #fff; padding: 10px; object-fit: contain }
 .pay-side { display: grid; gap: 8px; align-content: center }
-.pay-amt { font-size: clamp(26px, 2.6vw, 36px) }
+.pay-amt { font-size: clamp(22px, 2.2vw, 30px) }
+.pay-upi { display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
+.pay-upi code { font: 500 15px var(--mono); color: var(--paper) }
+.pay-copy { height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: rgba(241, 240, 235, .12); color: var(--paper); font: 500 12px var(--mono); cursor: pointer }
+.pay-copy:hover { background: rgba(241, 240, 235, .2) }
+.pay-app { display: none; justify-self: start }
+.step .fld[data-pay] { margin-top: 26px }
+.step .fld[data-pay] > label { font-size: clamp(18px, 1.6vw, 22px) }
+@media (pointer: coarse) { .pay-app { display: inline-flex } }
 @media (max-width: 860px) {
   .r-hero { padding-block: 48px 56px }
   .r-eyebrow { font-size: 12px; margin-bottom: 14px }
@@ -569,6 +576,8 @@ form.f { display: block; border-top: 0 }
   .step .fld > label, .step .fld > .lbl { font-size: 24px }
   .pay-box { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center }
   .pay-qr { width: 240px; height: 240px }
+  .pay-upi { justify-content: center }
+  .pay-app { justify-self: stretch; justify-content: space-between }
 }
 </style></head>
 <body>
@@ -654,23 +663,25 @@ form.f { display: block; border-top: 0 }
           <!-- 04 onwards: the event's own questions, drawn by the script from Core (set in Studio › Eigi Admin › Events) -->
           <div class="qs" id="qs"><p class="q-wait" id="qWait" role="status">Loading the questions…</p></div>
 
-          <!-- Payment: pay the fee to the UPI QR, then register. PAY_AMOUNT sits in the script below. -->
+          <!-- Payment: Aman's UPI QR, then the transaction ID. The ID goes to the event's own transaction question once it exists in Studio. -->
           <fieldset class="step pay" id="pay">
             <div class="fld wide"><span class="lbl" id="pay-l">Last step. Pay the registration fee.</span>
               <div class="pay-box">
-                <img class="pay-qr" src="/workshop/media/pay-qr.png" width="220" height="220" alt="UPI QR code for the Eigi AI Workshop fee">
+                <img class="pay-qr" src="/workshop/media/pay-qr.png" width="220" height="220" alt="UPI QR code to pay Aman Khandelwal, amangondia@okhdfcbank">
                 <div class="pay-side">
-                  <span class="pay-lab">Registration fee</span>
-                  <span class="pay-amt" id="payAmt"></span>
-                  <p class="pay-note">Scan with any UPI app (Google Pay, PhonePe, Paytm). On a phone, take a screenshot and open it from your UPI app's scanner. Then tick below and press Register.</p>
+                  <span class="pay-lab">Pay to</span>
+                  <span class="pay-amt">Aman Khandelwal</span>
+                  <span class="pay-upi"><code id="upiId">amangondia@okhdfcbank</code><button class="pay-copy" type="button" id="upiCopy">Copy</button></span>
+                  <a class="btn lime pay-app" href="upi://pay?pa=amangondia@okhdfcbank&amp;pn=AMAN%20KHANDELWAL&amp;cu=INR">Pay with a UPI app <span class="arr" aria-hidden="true">&#8599;</span></a>
+                  <p class="pay-note">Scan with Google Pay, PhonePe, Paytm or any UPI app. Then add the transaction ID from your payment below.</p>
                 </div>
               </div>
             </div>
+            <div class="fld wide" data-pay="txn"><label for="f-txn">Transaction ID</label><input id="f-txn" name="pay_txn" autocomplete="off" inputmode="text" placeholder="The 12-digit UPI reference" required><span class="err"></span></div>
           </fieldset>
           <input class="sr" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <!-- the event's tick boxes, e.g. "I can commit to three months, project first.", shown on the last step -->
           <div class="qs" id="ticks"></div>
-          <label class="check" id="paidTick" hidden><input type="checkbox" id="f-paid">I have paid the registration fee.</label>
           <div class="f-nav">
             <button class="f-back" type="button" id="fBack" hidden>Back</button>
             <button class="btn lime f-next" type="submit" id="fNext">Continue <span class="arr" aria-hidden="true">→</span></button>
@@ -1062,11 +1073,13 @@ const CLOSED = {
 }
 let questions = [] // the event's questions, in its order
 let signupState = '' // OPEN, NOT_OPEN_YET, CLOSED or FULL
+let txnQ = null // the event's transaction ID question, when it has one
 let ready = false // the event has loaded (it may ask no questions of its own)
 /* a request timeout where the browser has one (Safari before 16 doesn't) */
 const timeout = ms => (typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(ms) : undefined)
 
 const rules = {
+  pay_txn: v => /^[A-Za-z0-9]{8,30}$/.test(v.replace(/\s/g, '')) || 'Add the transaction ID from your UPI app, letters and numbers only.',
   name: v => v.trim().length > 1 || 'Tell us your name.',
   email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) || 'That email does not look complete.',
   phone: v => v.replace(/\D/g, '').length >= 10 || 'Add the number you use on WhatsApp.',
@@ -1154,13 +1167,16 @@ const check = el => {
   mark(form.querySelector(`[data-q="${q.key}"]`), why)
   return !why
 }
+// a field showing an error re-checks as it is typed in, so the error clears before Register is tapped
+// (clearing it on blur would move the button out from under the finger)
+form.addEventListener('input', e => {
+  const holder = e.target.closest('.fld, [data-q]')
+  if (holder && (holder.classList.contains('bad') || holder.querySelector('.err')?.textContent)) check(e.target)
+})
 form.addEventListener('blur', e => { if (e.target.name && e.target.value && !['radio', 'checkbox'].includes(e.target.type)) check(e.target) }, true)
 form.addEventListener('change', e => { if (['radio', 'checkbox'].includes(e.target.type)) check(e.target) })
 
 const btn = $('fNext'), note = $('fNote')
-/* the registration fee, shown on the payment step */
-const PAY_AMOUNT = ''
-
 /* one question at a time: the fixed three, then each of the event's questions, then payment and Register */
 let steps = [], at = 0
 function wrapSteps() {
@@ -1176,7 +1192,7 @@ function show(n) {
   $('fCount').textContent = `${at + 1} of ${steps.length}`
   $('fBar').style.width = ((at + 1) / steps.length * 100) + '%'
   $('fBack').hidden = at === 0
-  $('ticks').hidden = $('paidTick').hidden = !last
+  $('ticks').hidden = !last
   btn.firstChild.textContent = last ? 'Register ' : 'Continue '
   const first = steps[at].querySelector('input:not([type=radio]):not([type=checkbox]), textarea')
   if (first && matchMedia('(pointer: fine)').matches) first.focus({ preventScroll: true })
@@ -1196,7 +1212,10 @@ form.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagNam
 form.addEventListener('change', e => {
   if (e.target.type === 'radio' && at < steps.length - 1) setTimeout(() => { if (stepOk(steps[at])) show(at + 1) }, 260)
 })
-$('payAmt').textContent = PAY_AMOUNT || 'Shown in the QR'
+/* the UPI ID copies with one tap */
+$('upiCopy').addEventListener('click', () => {
+  navigator.clipboard?.writeText($('upiId').textContent).then(() => { $('upiCopy').textContent = 'Copied'; setTimeout(() => { $('upiCopy').textContent = 'Copy' }, 1600) }, () => {})
+})
 /* Register works only while the event takes sign-ups; otherwise the note says why */
 function setSignupState(next) {
   signupState = next
@@ -1213,7 +1232,9 @@ async function loadQuestions() {
     if (!res.ok) throw new Error('event ' + res.status)
     const ev = await res.json()
     questions = Array.isArray(ev.form_fields) ? ev.form_fields : []
-    const rows = questions.filter(q => q.field_type !== 'CONSENT')
+    // the transaction question, once the event has one, is answered on the payment step rather than as its own step
+    txnQ = questions.find(q => /transaction|utr/i.test(q.key)) || null
+    const rows = questions.filter(q => q.field_type !== 'CONSENT' && q !== txnQ)
     $('qs').replaceChildren(...rows.map((q, i) => row(q, FIXED + i + 1)))
     $('ticks').replaceChildren(...questions.filter(q => q.field_type === 'CONSENT').map(tick))
     setSignupState(ev.registration_state)
@@ -1230,11 +1251,11 @@ form.addEventListener('submit', async e => {
   e.preventDefault()
   if (!ready) return
   if (at < steps.length - 1) { if (stepOk(steps[at])) show(at + 1); return }
-  if (!$('f-paid').checked) { $('paidTick').style.color = '#ff8f8f'; $('f-paid').focus(); return } else $('paidTick').style.color = ''
   let first = null
   for (const el of form.elements) if (el.name && rules[el.name] && !check(el) && !first) first = el
   const answers = {}
   for (const q of questions) {
+    if (q === txnQ) continue
     const v = answerOf(q), why = problem(q, v), holder = form.querySelector(`[data-q="${q.key}"]`)
     mark(holder, why)
     if (why && !first) first = holder.querySelector('input, textarea')
@@ -1253,6 +1274,7 @@ form.addEventListener('submit', async e => {
     $('doneP').textContent = 'This is a local preview of the live site, so no registration was saved.'
     return
   }
+  if (txnQ) answers[txnQ.key] = form.elements.pay_txn.value.replace(/\s/g, '')
   const params = new URLSearchParams(location.search)
   const payload = {
     name: form.elements.name.value.trim(),
